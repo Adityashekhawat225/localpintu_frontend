@@ -11,20 +11,25 @@ export function CartProvider({ children }) {
   const [items, setItems] = useState(() => read(SERVICE_KEY));
   const [productItems, setProductItems] = useState(() => read(PRODUCT_KEY));
   useEffect(() => {
-    if (!items.length) return;
-    getFreshServicePlans().then((plans) => {
+    let active = true;
+    const refresh = () => getFreshServicePlans().then((plans) => {
+      if (!active) return;
       const currentById = new Map(plans.map((plan) => [String(plan._id), plan]));
       setItems((current) => {
+        if (!current.length) return current;
         const next = current.map((item) => {
           const plan = currentById.get(String(item.planId));
-          return plan ? { ...item, image: plan.image || item.image, price: plan.price, offerPrice: plan.offerPrice, platformFee: plan.platformFee ?? 5, customerPrice: plan.customerPrice, regularCustomerPrice: plan.regularCustomerPrice } : item;
+          return plan ? { ...item, image: plan.image || item.image, updatedAt: plan.updatedAt, price: plan.price, offerPrice: plan.offerPrice, platformFee: plan.platformFee ?? 5, customerPrice: plan.customerPrice, regularCustomerPrice: plan.regularCustomerPrice } : item;
         });
         persist(SERVICE_KEY, next);
         return next;
       });
     }).catch(() => {});
-  // Refresh persisted cart snapshots once when the cart provider mounts.
-  // eslint-disable-next-line react-hooks/exhaustive-deps
+    const refreshWhenVisible = () => { if (document.visibilityState !== "hidden") refresh(); };
+    refresh();
+    window.addEventListener("focus", refresh);
+    document.addEventListener("visibilitychange", refreshWhenVisible);
+    return () => { active = false; window.removeEventListener("focus", refresh); document.removeEventListener("visibilitychange", refreshWhenVisible); };
   }, []);
   const addItem = useCallback((item) => setItems((current) => { const existing = current.find((entry) => entry.planId === item.planId); const next = existing ? current.map((entry) => entry.planId === item.planId ? { ...entry, image: item.image || entry.image, quantity: Math.max(1, Number(entry.quantity || 1) + 1), addedAt: new Date().toISOString() } : entry) : [...current, { ...item, quantity: 1, addedAt: new Date().toISOString() }]; persist(SERVICE_KEY, next); toast.success(existing ? "Service quantity increased" : "Service added to your cart", { description: item.planTitle || "Your selected service is ready.", action: { label: "View cart", onClick: () => { window.location.href = "/cart"; } } }); return next; }), []);
   const removeItem = useCallback((planId) => setItems((current) => { const next = current.filter((item) => item.planId !== planId); persist(SERVICE_KEY, next); toast.info("Service removed from cart"); return next; }), []);

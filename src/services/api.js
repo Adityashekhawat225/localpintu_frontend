@@ -51,7 +51,7 @@ const getFreshCatalog = async (path, key) =>
 ============================ */
 
 export const getPricingSettings = async () =>
-  (await apiClient.get("/pricing-settings")).data.data;
+  (await apiClient.get("/pricing-settings", { params: { refresh: Date.now() } })).data.data;
 
 export const getSiteSettings = getPricingSettings;
 
@@ -72,13 +72,13 @@ export const getServicePlans = async () =>
   // may be an embedded upload, so request it with the plan list rather than
   // relying on the optional per-image endpoint being present on every API
   // deployment.
-  getFreshCatalog("/service-plans?includeImages=true", "servicePlans");
+  activeOnly(unwrap(await apiClient.get("/service-plans", { params: { includeImages: "true", refresh: Date.now() } }), "servicePlans"));
 
 export const getServicePlan = async (id) =>
   (await apiClient.get(`/service-plans/${encodeURIComponent(id)}`)).data.servicePlan;
 
 export const getFreshServicePlans = async () =>
-  getFreshCatalog("/service-plans", "servicePlans");
+  activeOnly(unwrap(await apiClient.get("/service-plans", { params: { refresh: Date.now() } }), "servicePlans"));
 
 export const getProducts = async (params = {}) =>
   activeOnly(unwrap(await apiClient.get("/products", { params }), "products"));
