@@ -8,6 +8,7 @@ import Nav from "../layouts/nav";
 import Footer from "../layouts/Footer";
 import ServicePlanImage from "../components/ServicePlanImage";
 import { getApplianceServices, getBlogBySlug, getBlogs, getChildServices, getServiceCategories, getServicePlans } from "../services/api";
+import { usePricingSettings } from "../hooks/usePricingSettings";
 import "../styles/Allblogs/AllBlogs.css";
 
 const fallbackArticle = (blog) => {
@@ -99,6 +100,7 @@ const relatedPlansForBlog = (blog, catalog) => {
 
 const BlogDetails = () => {
   const { blogSlug } = useParams();
+  const { settings: pricingSettings } = usePricingSettings();
   const [blog, setBlog] = useState(null);
   const [blogs, setBlogs] = useState([]);
   const [catalog, setCatalog] = useState(null);
@@ -160,7 +162,7 @@ const BlogDetails = () => {
               <aside className="blog-detail-aside">
                 <div className="blog-detail-toc"><small>In this guide</small><a href="#overview">Overview</a><a href="#expert-notes">Expert notes</a><a href="#next-step">Next step</a></div>
                 <div className="blog-detail-help"><FiShield /><strong>Need professional help?</strong><p>Choose a verified expert and convenient doorstep slot.</p><Link to={relatedService.to}>{relatedService.label} <FiArrowRight /></Link></div>
-                {relatedPlans.length > 0 && <section className="blog-related-plans" aria-labelledby="related-plans-title"><span>Recommended for this guide</span><h2 id="related-plans-title">Related service plans</h2>{relatedPlans.map(({ plan, child, category, service }, index) => <Link className="blog-related-plan" key={plan._id} to={`/applications/${service.slug}/${category.slug}/${child.slug}/${plan.slug}`}><ServicePlanImage plan={plan} index={index} alt="" loading="lazy" /><div><small>{child.title}</small><strong>{plan.title}</strong><b>{money(plan.customerPrice ?? plan.offerPrice ?? plan.price)}</b></div><FiArrowRight /></Link>)}</section>}
+                {relatedPlans.length > 0 && <section className="blog-related-plans" aria-labelledby="related-plans-title"><span>Recommended for this guide</span><h2 id="related-plans-title">Related service plans</h2>{relatedPlans.map(({ plan, child, category, service }, index) => <Link className="blog-related-plan" key={plan._id} to={`/applications/${service.slug}/${category.slug}/${child.slug}/${plan.slug}`}><ServicePlanImage plan={plan} index={index} alt="" loading="lazy" /><div><small>{child.title}</small><strong>{plan.title}</strong><b>{money(pricingSettings.pricingDisplayMode === "total_only" ? (plan.customerPrice ?? plan.offerPrice ?? plan.price) : (plan.offerPrice ?? plan.price))}</b></div><FiArrowRight /></Link>)}</section>}
               </aside>
 
               <div className="blog-detail-body">
