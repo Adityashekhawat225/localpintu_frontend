@@ -80,11 +80,10 @@ export const getChildServices = async () =>
   getFreshCatalog("/child-services", "childServices");
 
 export const getServicePlans = async () =>
-  // Plan artwork is managed in Admin. Unlike the other catalogue images it
-  // may be an embedded upload, so request it with the plan list rather than
-  // relying on the optional per-image endpoint being present on every API
-  // deployment.
-  activeOnly(unwrap(await apiClient.get("/service-plans", { params: { includeImages: "true", refresh: Date.now() } }), "servicePlans"));
+  // Keep the catalogue response lightweight. ServicePlanImage loads each
+  // existing Admin image from the dedicated image endpoint and retains its
+  // bundled fallback if that image is unavailable.
+  activeOnly(unwrap(await apiClient.get("/service-plans", { params: { refresh: Date.now() } }), "servicePlans"));
 
 export const getServicePlan = async (id) =>
   (await apiClient.get(`/service-plans/${encodeURIComponent(id)}`)).data.servicePlan;
@@ -228,6 +227,9 @@ export const getMyBookings = async () =>
     await apiClient.get("/bookings/my")
   ).data.bookings || [];
 
+export const cancelMyBooking = async (id, reason = "Cancelled by customer") =>
+  (await apiClient.patch(`/bookings/${encodeURIComponent(id)}/cancel`, { reason })).data.booking;
+
 export const getSlotAvailability = async (params) =>
   (await apiClient.get("/bookings/slot-availability", { params })).data.slots || [];
 
@@ -290,11 +292,6 @@ export const technicianLogout = async (token) =>
 ================================== */
 
 export default apiClient;
-
-
-
-
-
 
 
 
