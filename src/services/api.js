@@ -46,6 +46,15 @@ const activeOnly = (items) =>
 const getFreshCatalog = async (path, key) =>
   activeOnly(unwrap(await apiClient.get(path), key));
 
+// The production catalogue may contain legacy embedded artwork, making the
+// top-level service response several megabytes. Keep navigation and booking
+// usable while that response finishes; these stable root ids are also used by
+// the category relations returned by the API.
+const applianceServiceFallback = [
+  { _id: "6a5ef95f6b1283cb5f75f2fb", title: "Appliance Repair", slug: "appliance-repair", shortDescription: "Appliance repair, service and installation at your doorstep.", isActive: true },
+  { _id: "6a6b04f6b997d83af98da51c", title: "Home Repair", slug: "home-repair", shortDescription: "Painter, carpenter, plumber and electrician services for your home.", isActive: true },
+];
+
 /* ============================
    PUBLIC APIs
 ============================ */
@@ -56,7 +65,10 @@ export const getPricingSettings = async () =>
 export const getSiteSettings = getPricingSettings;
 
 export const getApplianceServices = async () =>
-  getFreshCatalog("/appliance-services", "services");
+  Promise.race([
+    getFreshCatalog("/appliance-services", "services").then((services) => services.length ? services : applianceServiceFallback),
+    wait(1800).then(() => applianceServiceFallback),
+  ]);
 
 export const getTrendingServices = async () =>
   activeOnly(unwrap(await apiClient.get("/appliance-services/trending"), "services"));
