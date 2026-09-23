@@ -48,7 +48,15 @@ export default function CheckoutPage() {
     return () => { active = false; };
   }, [canLoadAvailability, serviceIds, form.bookingDate, location.selectedAreaId]);
 
-  const done = (created) => { cart.clearCart(); navigate(`/booking-success/${created.at(-1)._id}`, { state: { bookingCount: created.length } }); };
+  const done = (created) => {
+    const confirmedBooking = created.at(-1);
+    if (!confirmedBooking?._id) throw new Error("Booking was created but its confirmation reference is missing.");
+    try {
+      sessionStorage.setItem(`localpintu-booking-confirmation:${confirmedBooking._id}`, JSON.stringify(confirmedBooking));
+    } catch { /* The confirmation route can still load the booking from the API. */ }
+    cart.clearCart();
+    window.location.assign(`/booking-success/${encodeURIComponent(confirmedBooking._id)}`);
+  };
   const submit = async (event) => {
     event.preventDefault(); if (!valid || busy) return; setBusy(true); setError("");
     try {

@@ -5,10 +5,18 @@ import { FaCheck, FaClipboardList, FaClock, FaHome, FaShieldAlt, FaTools } from 
 import { getBookingById } from "../services/api";
 import "../styles/booking/bookingService.css";
 
+const cachedBooking = (bookingId) => {
+  try {
+    return JSON.parse(sessionStorage.getItem(`localpintu-booking-confirmation:${bookingId}`) || "null");
+  } catch {
+    return null;
+  }
+};
+
 const BookingSuccess = () => {
   const { bookingId } = useParams();
-  const [booking, setBooking] = useState(null);
-  const [loading, setLoading] = useState(true);
+  const [booking, setBooking] = useState(() => cachedBooking(bookingId));
+  const [loading, setLoading] = useState(() => !cachedBooking(bookingId));
   const [error, setError] = useState("");
 
   useEffect(() => {
