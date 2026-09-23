@@ -1,10 +1,10 @@
 import { API_BASE } from "./apiConfig";
 const buildUrl=(path,params)=>{const url=new URL(`${API_BASE}${path}`,typeof window!=="undefined"?window.location.origin:"http://localhost");Object.entries(params||{}).forEach(([key,value])=>{if(value!==undefined&&value!==null&&value!=="")url.searchParams.set(key,value)});return url.toString()};
 const wait=(milliseconds)=>new Promise(resolve=>window.setTimeout(resolve,milliseconds));
-const fetchWithRetry = async (url, options, attempts) => {
+const fetchWithRetry = async (url, options, attempts, timeoutMs = 15000) => {
   for (let attempt = 0; attempt < attempts; attempt += 1) {
     const controller = new AbortController();
-    const timeout = setTimeout(() => controller.abort(), 15000);
+    const timeout = setTimeout(() => controller.abort(), timeoutMs);
     try {
       const response = await fetch(url, { ...options, signal: controller.signal });
       // Retry temporary gateway failures once; repeating an application 500
@@ -21,7 +21,7 @@ const fetchWithRetry = async (url, options, attempts) => {
   }
   throw new Error("Request failed");
 };
-const request=async(method,path,data,config={},withCustomerAuth=true)=>{const headers={...(config.headers||{})};if(withCustomerAuth&&typeof localStorage!=="undefined"){try{const token=JSON.parse(localStorage.getItem("localpintu-auth")||"{}").token;if(token)headers.Authorization=`Bearer ${token}`}catch{/* malformed legacy session */}}const options={method,headers,cache:"default"};if(data!==undefined&&method!=="GET"){if(data instanceof FormData)options.body=data;else{headers["Content-Type"]="application/json";options.body=JSON.stringify(data)}}const response=await fetchWithRetry(buildUrl(path,config.params),options,method==="GET"?2:1);const payload=response.status===204?{}:await response.json().catch(()=>({}));if(!response.ok){const error=new Error(payload?.message||`Request failed (${response.status})`);error.status=response.status;error.code=payload?.code;throw error}return{data:payload}};
+const request=async(method,path,data,config={},withCustomerAuth=true)=>{const headers={...(config.headers||{})};if(withCustomerAuth&&typeof localStorage!=="undefined"){try{const token=JSON.parse(localStorage.getItem("localpintu-auth")||"{}").token;if(token)headers.Authorization=`Bearer ${token}`}catch{/* malformed legacy session */}}const options={method,headers,cache:"default"};if(data!==undefined&&method!=="GET"){if(data instanceof FormData)options.body=data;else{headers["Content-Type"]="application/json";options.body=JSON.stringify(data)}}const response=await fetchWithRetry(buildUrl(path,config.params),options,method==="GET"?2:1,config.timeoutMs);const payload=response.status===204?{}:await response.json().catch(()=>({}));if(!response.ok){const error=new Error(payload?.message||`Request failed (${response.status})`);error.status=response.status;error.code=payload?.code;throw error}return{data:payload}};
 const publicPrefixes=["/appliance-services","/pricing-settings","/service-categories","/child-services","/service-plans","/products","/offers","/states","/cities","/areas","/pincodes","/blogs"];
 const publicGetCache=new Map(),publicGetInFlight=new Map(),PUBLIC_GET_TTL=60*1000;
 const cachedGet=(path,config)=>{
@@ -170,7 +170,7 @@ export const byId = (items, id) =>
 
 export const createBooking = async (payload) =>
   (
-    await apiClient.post("/bookings", payload)
+    await apiClient.post("/bookings", payload, { timeoutMs: 60000 })
   ).data?.booking;
 
 export const createRazorpayOrder = async (bookingIds) =>
@@ -292,7 +292,6 @@ export const technicianLogout = async (token) =>
 ================================== */
 
 export default apiClient;
-
 
 
 
