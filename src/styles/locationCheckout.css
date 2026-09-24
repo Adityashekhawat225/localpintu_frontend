@@ -28,3 +28,4 @@
 .location-privacy-note { display: flex; align-items: center; gap: 7px; margin: 14px 0 0; color: #667085; font-size: 11px; }
 .location-privacy-note svg { color: #059669; }
 @media (max-width: 650px) { .location-mode-options { grid-template-columns: 1fr; } }
+.location-address-field{display:grid;gap:7px}.location-address-field>span{color:#475467;font-size:11px;font-weight:800}.location-address-field textarea{width:100%;min-height:92px;padding:12px;border:1px solid #d9e0ea;border-radius:12px;outline:0;resize:vertical}.location-address-field textarea:focus{border-color:#818cf8;box-shadow:0 0 0 4px rgba(99,102,241,.1)}.location-confirm-loading{display:flex;align-items:center;justify-content:center;gap:5px}.location-confirm-loading i{width:6px;height:6px;border-radius:50%;background:currentColor;animation:search-dot 1s ease-in-out infinite}.location-confirm-loading i:nth-child(2){animation-delay:.14s}.location-confirm-loading i:nth-child(3){animation-delay:.28s}
