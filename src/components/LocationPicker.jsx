@@ -4,7 +4,7 @@ import { useLocationPreference } from "../hooks/useLocationPreference";
 
 const relation = (value) => typeof value === "object" ? value?._id : value;
 
-export default function LocationPicker({ address = "", onAddressChange, requireAddress = false, confirmLabel = "Use this pincode", onConfirmed }) {
+export default function LocationPicker({ address = "", onAddressChange, requireAddress = false, confirmLabel = "Use this pincode", onConfirmed, hideDetection = false }) {
   const location = useLocationPreference();
   const { ensureCatalog } = location;
   const [selection, setSelection] = useState({ stateId: "", cityId: "", areaId: "", pincodeId: "" });
@@ -35,9 +35,7 @@ export default function LocationPicker({ address = "", onAddressChange, requireA
   };
 
   return <section className="location-picker">
-    <div className="location-picker-head"><FiMapPin/><div><strong>Choose your service location</strong><p>Select an active city pincode to check service availability.</p></div></div>
-    <button className="gps-button" disabled={location.loadingLocation} onClick={location.refreshLocation} type="button"><FiNavigation/>{location.loadingLocation ? "Detecting location…" : "Detect location & pincode"}</button>
-    {permissionDenied ? <div className="location-permission-help" role="alert"><strong>Allow location to detect your area automatically.</strong><span>Open browser site settings, set Location to Allow, then tap Try again.</span><button type="button" disabled={location.loadingLocation} onClick={location.refreshLocation}><FiNavigation/>Try again</button></div> : null}
+    {!hideDetection ? <><div className="location-picker-head"><FiMapPin/><div><strong>Choose your service location</strong><p>Select an active city pincode to check service availability.</p></div></div><button className="gps-button" disabled={location.loadingLocation} onClick={location.refreshLocation} type="button"><FiNavigation/>{location.loadingLocation ? "Detecting location…" : "Detect location & pincode"}</button>{permissionDenied ? <div className="location-permission-help" role="alert"><strong>Allow location to detect your area automatically.</strong><span>Open browser site settings, set Location to Allow, then tap Try again.</span><button type="button" disabled={location.loadingLocation} onClick={location.refreshLocation}><FiNavigation/>Try again</button></div> : null}</> : null}
     <div className="location-selects">
       <select value={selection.stateId} onChange={(event) => setSelection({ stateId: event.target.value, cityId: "", areaId: "", pincodeId: "" })}><option value="">Select state</option>{location.states.map((item) => <option value={item._id} key={item._id}>{item.name}</option>)}</select>
       <select value={selection.cityId} disabled={!selection.stateId} onChange={(event) => setSelection((value) => ({ ...value, cityId: event.target.value, areaId: "", pincodeId: "" }))}><option value="">Select city</option>{cities.map((item) => <option value={item._id} key={item._id}>{item.name}</option>)}</select>
