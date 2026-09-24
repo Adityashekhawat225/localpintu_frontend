@@ -10,6 +10,7 @@ import { useAuth } from "../context/AuthContext";
 import { useLocationPreference } from "../hooks/useLocationPreference";
 import { usePriceBreakdown } from "../hooks/usePricingSettings";
 import { createBooking, createRazorpayOrder, getSlotAvailability, initiatePayuPayment, updateProfile, verifyRazorpayPayment } from "../services/api";
+import { toast } from "../utils/toast";
 import "../styles/commerce.css";
 import "../styles/locationCheckout.css";
 
@@ -76,7 +77,7 @@ export default function CheckoutPage() {
   };
   const submit = async (event) => {
     event.preventDefault();
-    if (form.customerName.trim().length < 2) { setEditingName(true); setNameError("Please enter your name before confirming the booking."); return; }
+    if (form.customerName.trim().length < 2) { const message = "Please enter your name before confirming the booking."; setEditingName(true); setNameError(message); toast.error("Name required", { description: message }); return; }
     if (!valid || busy) return; setBusy(true); setError(""); setNameError("");
     try {
       const bookingName = form.customerName.trim();
