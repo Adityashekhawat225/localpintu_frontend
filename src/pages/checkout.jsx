@@ -42,7 +42,7 @@ export default function CheckoutPage() {
   const canLoadAvailability = Boolean(form.bookingDate && serviceIds.length && location.selectedAreaId);
   const selectedSlot = (canLoadAvailability ? availability : []).find((item) => item.timeSlot === form.timeSlot);
   const visibleSlots = slots.filter((slot) => !isPastSlot(form.bookingDate, slot));
-  const valid = Boolean(cart.items.length && form.customerName.trim().length >= 2 && location.serviceAvailable && form.bookingDate && form.timeSlot && !isPastSlot(form.bookingDate, form.timeSlot) && selectedSlot?.available && serviceAddress.length >= 8 && /^\d{6}$/.test(pin));
+  const valid = Boolean(cart.items.length && form.customerName.trim().length >= 2 && location.serviceAvailable && form.bookingDate && form.timeSlot && !isPastSlot(form.bookingDate, form.timeSlot) && selectedSlot?.available && serviceAddress.trim().length > 0 && /^\d{6}$/.test(pin));
 
   useEffect(() => {
     if (!canLoadAvailability) return undefined;

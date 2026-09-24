@@ -18,8 +18,8 @@ export default function LocationPicker({ address = "", onAddressChange, requireA
   const pincodes = useMemo(() => Array.from(new Map(location.pincodes.filter((item) => relation(item.stateId) === selection.stateId && relation(item.cityId) === selection.cityId && item.isActive !== false && item.serviceAvailable !== false).map((item) => [item.code, item])).values()), [location.pincodes, selection.cityId, selection.stateId]);
 
   const apply = async () => {
-    if (requireAddress && address.trim().length < 8) {
-      setError("Enter complete house, building, street and landmark details.");
+    if (requireAddress && !address.trim()) {
+      setError("Enter your service address.");
       return;
     }
     setBusy(true);
