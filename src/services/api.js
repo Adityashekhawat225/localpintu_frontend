@@ -187,18 +187,10 @@ export const getBookingById = async (id) =>
     await apiClient.get(`/bookings/${id}`)
   ).data?.booking || null;
 
-export const signup = async (payload) =>
-  (
-    await apiClient.post("/auth/signup", payload)
-  ).data;
-
 export const login = async (payload) =>
   (
     await apiClient.post("/auth/login", payload)
   ).data;
-
-export const verifySignupOtp = async (payload) =>
-  (await apiClient.post("/auth/signup/verify-otp", payload)).data;
 
 export const verifyLoginOtp = async (payload) =>
   (await apiClient.post("/auth/login/verify-otp", payload)).data;
@@ -292,6 +284,5 @@ export const technicianLogout = async (token) =>
 ================================== */
 
 export default apiClient;
-
 
 

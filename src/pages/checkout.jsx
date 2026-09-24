@@ -1,6 +1,6 @@
 import "../styles/luxurySystem.css";
 import { useEffect, useMemo, useState } from "react";
-import { FiArrowLeft, FiCalendar, FiCheckCircle, FiClock, FiEdit3, FiExternalLink, FiLock, FiMapPin, FiNavigation, FiShield, FiSmartphone } from "react-icons/fi";
+import { FiArrowLeft, FiCalendar, FiCheckCircle, FiClock, FiEdit3, FiExternalLink, FiLock, FiMapPin, FiNavigation, FiShield, FiSmartphone, FiUser } from "react-icons/fi";
 import { Link, useNavigate } from "react-router-dom";
 import Nav from "../layouts/nav";
 import Footer from "../layouts/Footer";
@@ -9,7 +9,7 @@ import { useCart } from "../context/CartContext";
 import { useAuth } from "../context/AuthContext";
 import { useLocationPreference } from "../hooks/useLocationPreference";
 import { usePriceBreakdown } from "../hooks/usePricingSettings";
-import { createBooking, createRazorpayOrder, getSlotAvailability, initiatePayuPayment, verifyRazorpayPayment } from "../services/api";
+import { createBooking, createRazorpayOrder, getSlotAvailability, initiatePayuPayment, updateProfile, verifyRazorpayPayment } from "../services/api";
 import "../styles/commerce.css";
 import "../styles/locationCheckout.css";
 
@@ -21,8 +21,8 @@ const isMapsLink = (value) => !value || /^https:\/\/(?:www\.)?(?:google\.[^/]+\/
 const loadRazorpay = () => new Promise((resolve, reject) => { if (window.Razorpay) return resolve(); const script = document.createElement("script"); script.src = "https://checkout.razorpay.com/v1/checkout.js"; script.onload = resolve; script.onerror = () => reject(new Error("Razorpay checkout could not load.")); document.head.append(script); });
 
 export default function CheckoutPage() {
-  const cart = useCart(), { customer, logout } = useAuth(), location = useLocationPreference(), navigate = useNavigate();
-  const [form, setForm] = useState({ bookingDate: "", timeSlot: "", address: customer?.address || "", pincode: customer?.pincode || "", locationLink: "" });
+  const cart = useCart(), { customer, logout, setCustomer } = useAuth(), location = useLocationPreference(), navigate = useNavigate();
+  const [form, setForm] = useState({ customerName: customer?.fullName && customer.fullName !== "Customer" ? customer.fullName : "", bookingDate: "", timeSlot: "", address: customer?.address || "", pincode: customer?.pincode || "", locationLink: "" });
   const [locationMode, setLocationMode] = useState("current");
   const [method, setMethod] = useState("razorpay"), [busy, setBusy] = useState(false), [error, setError] = useState(""), [availability, setAvailability] = useState([]);
   const pin = location.selectedPincode?.code || form.pincode;
@@ -39,7 +39,7 @@ export default function CheckoutPage() {
   const canLoadAvailability = Boolean(form.bookingDate && serviceIds.length && location.selectedAreaId);
   const selectedSlot = (canLoadAvailability ? availability : []).find((item) => item.timeSlot === form.timeSlot);
   const visibleSlots = slots.filter((slot) => !isPastSlot(form.bookingDate, slot));
-  const valid = Boolean(cart.items.length && location.serviceAvailable && form.bookingDate && form.timeSlot && !isPastSlot(form.bookingDate, form.timeSlot) && selectedSlot?.available && serviceAddress.length >= 8 && /^\d{6}$/.test(pin) && isMapsLink(serviceLocationLink));
+  const valid = Boolean(cart.items.length && form.customerName.trim().length >= 2 && location.serviceAvailable && form.bookingDate && form.timeSlot && !isPastSlot(form.bookingDate, form.timeSlot) && selectedSlot?.available && serviceAddress.length >= 8 && /^\d{6}$/.test(pin) && isMapsLink(serviceLocationLink));
 
   useEffect(() => {
     if (!canLoadAvailability) return undefined;
@@ -64,11 +64,13 @@ export default function CheckoutPage() {
   const submit = async (event) => {
     event.preventDefault(); if (!valid || busy) return; setBusy(true); setError("");
     try {
+      const bookingName = form.customerName.trim();
+      if (bookingName !== customer.fullName) setCustomer(await updateProfile({ fullName: bookingName }));
       const created = [];
       for (const [index, item] of cart.items.entries()) {
         const productItems = index === 0 ? { pricingItems: { planIds: [item.planId], productIds: cart.productItems.map((product) => product.productId) } } : {};
         const coordinates = locationMode === "current" && location.coordinates ? { latitude: location.coordinates.latitude, longitude: location.coordinates.longitude, capturedAt: new Date().toISOString() } : undefined;
-        created.push(await createBooking({ ...productItems, paymentMethod: method === "cod" ? "Cash on Service (COD)" : method === "payu" ? "PayU" : "Razorpay", stateId: location.selectedStateId, cityId: location.selectedCityId, areaId: location.selectedAreaId, applianceServiceId: item.serviceId, serviceCategoryId: item.categoryId, childServiceId: item.childId, servicePlanId: item.planId, quantity: item.quantity, bookingDate: form.bookingDate, timeSlot: form.timeSlot, customerLocation: coordinates, customerLocationLink: serviceLocationLink, customer: { name: customer.fullName, mobileNumber: customer.mobileNumber, email: customer.email, address: serviceAddress, pincode: pin, problemDescription: `${item.planTitle} requested through checkout.` } }));
+        created.push(await createBooking({ ...productItems, paymentMethod: method === "cod" ? "Cash on Service (COD)" : method === "payu" ? "PayU" : "Razorpay", stateId: location.selectedStateId, cityId: location.selectedCityId, areaId: location.selectedAreaId, applianceServiceId: item.serviceId, serviceCategoryId: item.categoryId, childServiceId: item.childId, servicePlanId: item.planId, quantity: item.quantity, bookingDate: form.bookingDate, timeSlot: form.timeSlot, customerLocation: coordinates, customerLocationLink: serviceLocationLink, customer: { name: bookingName, mobileNumber: customer.mobileNumber, email: customer.email, address: serviceAddress, pincode: pin, problemDescription: `${item.planTitle} requested through checkout.` } }));
       }
       if (method === "cod") return done(created);
       const ids = created.map((booking) => booking._id);
@@ -79,6 +81,7 @@ export default function CheckoutPage() {
 
   if (!cart.items.length) return <><Nav/><main className="commerce-page"><section className="lux-state"><FiCheckCircle/><h2>Your cart is empty</h2><Link className="primary-action" to="/applications">Explore services</Link></section></main><Footer/></>;
   return <><Nav/><main className="commerce-page"><Link className="checkout-back" to="/cart"><FiArrowLeft/>Back to cart</Link><header className="commerce-hero compact"><span>Private & secure checkout</span><h1>Book with confidence</h1><p>Each service is matched with a technician qualified for that exact work.</p></header><form className="checkout-layout" onSubmit={submit}><section className="checkout-main">
+    <article className="checkout-card"><div className="checkout-title"><FiUser/><div><h2>Who is this booking for?</h2><p>Your name will be saved for faster future bookings.</p></div></div><div className="checkout-fields"><label className="wide"><span>Customer name</span><input autoComplete="name" placeholder="Enter your full name" minLength="2" maxLength="100" value={form.customerName} onChange={(event) => setForm({ ...form, customerName: event.target.value })} required/></label></div></article>
     <article className="checkout-card"><div className="checkout-title"><FiMapPin/><div><h2>Where should we provide the service?</h2><p>Use your current location or book for another property.</p></div></div><div className="location-mode-options"><button type="button" className={locationMode === "current" ? "active" : ""} onClick={() => { setLocationMode("current"); location.refreshLocation(); }}><FiNavigation/><span><strong>Current location</strong><small>Detect securely with GPS</small></span></button><button type="button" className={locationMode === "manual" ? "active" : ""} onClick={() => setLocationMode("manual")}><FiEdit3/><span><strong>Another address</strong><small>Book for family or another property</small></span></button></div>{locationMode === "manual" ? <LocationPicker/> : location.serviceAvailable ? <div className="detected-address"><FiCheckCircle/><div><strong>{location.selectedArea?.name}, {location.selectedCity?.name} — {location.selectedPincode?.code}</strong><p>{location.selectedState?.name} · Current location is serviceable</p></div><button type="button" onClick={location.refreshLocation}>Refresh GPS</button></div> : <LocationPicker/>}</article>
     <article className="checkout-card"><div className="checkout-title"><FiCalendar/><div><h2>Choose your visit</h2><p>Only available upcoming time slots are shown.</p></div></div><div className="checkout-fields"><label><span><FiCalendar/>Date</span><input type="date" min={new Date().toISOString().slice(0, 10)} value={form.bookingDate} onChange={(event) => setForm({ ...form, bookingDate: event.target.value, timeSlot: "" })} required/></label><label><span><FiClock/>Time</span><select value={form.timeSlot} onChange={(event) => setForm({ ...form, timeSlot: event.target.value })} required><option value="">Select a time slot</option>{visibleSlots.map((slot) => { const row = availability.find((item) => item.timeSlot === slot); return <option key={slot} value={slot} disabled={!row?.available}>{slot}{row?.available === false ? " — Fully booked" : ""}</option>; })}</select></label></div></article>
     {locationMode === "manual" ? <article className="checkout-card"><div className="checkout-title"><FiMapPin/><div><h2>Complete doorstep address</h2><p>Precise details help your professional reach without repeated calls.</p></div></div><div className="checkout-fields"><label className="wide"><span>House/flat, building, street and landmark</span><textarea placeholder="Flat 204, Shree Residency, near Central Park, Mansarovar" value={form.address} onChange={(event) => setForm({ ...form, address: event.target.value })} required/></label><label><span>Service pincode</span><input value={pin} readOnly={Boolean(location.selectedPincode?.code)} onChange={(event) => setForm({ ...form, pincode: event.target.value.replace(/\D/g, "").slice(0, 6) })} required/></label><label><span><FiExternalLink/>Google Maps link (optional)</span><input type="url" placeholder="https://maps.app.goo.gl/..." value={form.locationLink} onChange={(event) => setForm({ ...form, locationLink: event.target.value })}/>{!isMapsLink(form.locationLink) ? <small className="field-error">Enter a valid Google Maps link.</small> : null}</label></div><p className="location-privacy-note"><FiShield/>Location is used only for serviceability and technician navigation.</p></article> : null}
