@@ -42,9 +42,10 @@ export default function LocationPicker({ address = "", onAddressChange, requireA
       <select value={selection.stateId} onChange={(event) => setSelection({ stateId: event.target.value, cityId: "", areaId: "", pincodeId: "" })}><option value="">Select state</option>{location.states.map((item) => <option value={item._id} key={item._id}>{item.name}</option>)}</select>
       <select value={selection.cityId} disabled={!selection.stateId} onChange={(event) => setSelection((value) => ({ ...value, cityId: event.target.value, areaId: "", pincodeId: "" }))}><option value="">Select city</option>{cities.map((item) => <option value={item._id} key={item._id}>{item.name}</option>)}</select>
       <select value={selection.pincodeId} disabled={!selection.cityId} onChange={(event) => setSelection((value) => ({ ...value, pincodeId: event.target.value, areaId: "" }))}><option value="">Select active pincode</option>{pincodes.map((item) => <option value={item._id} key={item._id}>{item.code}</option>)}</select>
-      <button type="button" disabled={!selection.pincodeId || busy} onClick={apply}>{busy ? <span className="location-confirm-loading" aria-label="Confirming address"><i/><i/><i/></span> : confirmLabel}</button>
+      {!requireAddress ? <button type="button" disabled={!selection.pincodeId || busy} onClick={apply}>{busy ? <span className="location-confirm-loading" aria-label="Confirming address"><i/><i/><i/></span> : confirmLabel}</button> : null}
     </div>
     {requireAddress ? <label className="location-address-field"><span>House/flat, building, street and landmark</span><textarea placeholder="Flat 204, Shree Residency, near Central Park, Mansarovar" value={address} onChange={(event) => onAddressChange?.(event.target.value)} required/></label> : null}
+    {requireAddress ? <button className="location-confirm-button" type="button" disabled={!selection.pincodeId || busy} onClick={apply}>{busy ? <span className="location-confirm-loading" aria-label="Confirming address"><i/><i/><i/></span> : confirmLabel}</button> : null}
     {selection.cityId && !pincodes.length ? <p className="field-error">No active service pincodes are configured for this city.</p> : null}
     {error ? <p className="field-error">{error}</p> : null}
   </section>;
