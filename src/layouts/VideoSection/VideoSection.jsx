@@ -1,89 +1,115 @@
-import { useRef, useState } from "react";
-import { FiCheck, FiPause, FiPlay, FiShield, FiVolume2, FiVolumeX } from "react-icons/fi";
-import posterImage from "../../assets/premium/webp/hero-premium-v3-branded.webp";
-import "../../styles/Home/VideoSection.css";
-import "../../styles/Home/VideoSectionSpacing.css";
+﻿import { useEffect, useRef, useState } from "react";
+import { FiArrowUpRight, FiPause, FiPlay } from "react-icons/fi";
+import "../../styles/Home/careFilm.css";
 
 const journey = [
-  { number: "01", title: "Choose your service", text: "Select the home service you need in just a few taps." },
-  { number: "02", title: "Expert arrives", text: "A background-verified professional visits at your chosen time." },
-  { number: "03", title: "Relax, it’s handled", text: "Track the work, pay securely and enjoy dependable after-service care." },
+  { title: "Find your service", text: "Explore care for your home, all in one place." },
+  { title: "Pick a convenient time", text: "Choose a visit that fits around your day." },
+  { title: "Leave it to the expert", text: "A local professional takes care of the rest." },
 ];
 
 const VideoSection = () => {
   const videoRef = useRef(null);
-  const [isPlaying, setIsPlaying] = useState(true);
-  const [isMuted, setIsMuted] = useState(true);
+  const wantsPlayback = useRef(true);
+  const hasError = useRef(false);
+  const [isPlaying, setIsPlaying] = useState(false);
+  const [videoError, setVideoError] = useState(false);
+
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video) return undefined;
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    wantsPlayback.current = !reducedMotion.matches && !navigator.connection?.saveData;
+    let isVisible = false;
+    let disposed = false;
+
+    const syncPlayback = () => {
+      if (disposed || hasError.current) return;
+      if (isVisible && !document.hidden && wantsPlayback.current) {
+        video.play().catch(() => { /* The play button remains available if autoplay is blocked. */ });
+      } else {
+        video.pause();
+      }
+    };
+    const onMotionChange = () => {
+      if (reducedMotion.matches) wantsPlayback.current = false;
+      syncPlayback();
+    };
+    const observer = new IntersectionObserver(([entry]) => {
+      isVisible = entry.isIntersecting && entry.intersectionRatio >= 0.2;
+      syncPlayback();
+    }, { threshold: [0, 0.2] });
+
+    observer.observe(video);
+    document.addEventListener("visibilitychange", syncPlayback);
+    reducedMotion.addEventListener("change", onMotionChange);
+    return () => {
+      disposed = true;
+      observer.disconnect();
+      document.removeEventListener("visibilitychange", syncPlayback);
+      reducedMotion.removeEventListener("change", onMotionChange);
+      video.pause();
+    };
+  }, []);
 
   const togglePlayback = async () => {
     const video = videoRef.current;
-    if (!video) return;
+    if (!video || videoError) return;
     if (video.paused) {
-      await video.play();
-      setIsPlaying(true);
+      wantsPlayback.current = true;
+      try {
+        await video.play();
+      } catch {
+        wantsPlayback.current = false;
+      }
     } else {
+      wantsPlayback.current = false;
       video.pause();
-      setIsPlaying(false);
     }
   };
 
-  const toggleMute = () => {
-    const video = videoRef.current;
-    if (!video) return;
-    video.muted = !video.muted;
-    setIsMuted(video.muted);
-  };
-
   return (
-    <section className="video-section" aria-labelledby="how-it-works-title">
-      <div className="video-section__glow" aria-hidden="true" />
-      <div className="video-section__container">
-        <div className="video-heading" data-reveal="up">
-          <span className="video-heading__eyebrow"><FiPlay aria-hidden="true" /> The LocalPintu experience</span>
-          <h2 id="how-it-works-title">See how effortless <em>home care</em> can be</h2>
-          <p>From booking to a beautifully finished job, watch how LocalPintu brings trusted professionals right to your doorstep.</p>
+    <section className="care-film" aria-labelledby="how-it-works-title">
+      <div className="care-film__inner">
+        <div className="care-film__intro">
+          <span className="care-film__eyebrow">The LocalPintu way</span>
+          <h2 id="how-it-works-title">Little jobs.<br /><span>A lighter day.</span></h2>
+          <p>More time for what you love. A little help with everything else.</p>
+          <a className="care-film__link" href="#home-services">Find your next service <FiArrowUpRight aria-hidden="true" /></a>
         </div>
 
-        <div className="video-story">
-          <div className="video-story__steps" data-reveal="left">
-            <span className="video-story__label">Your service journey</span>
-            <div className="video-story__timeline">
-              {journey.map((step) => (
-                <article className="video-story__step" key={step.number}>
-                  <span className="video-story__number">{step.number}</span>
-                  <div><h3>{step.title}</h3><p>{step.text}</p></div>
-                </article>
-              ))}
-            </div>
-            <div className="video-story__promise">
-              <FiShield aria-hidden="true" />
-              <div><strong>LocalPintu Promise</strong><span><FiCheck aria-hidden="true" /> Verified experts &amp; transparent pricing</span></div>
-            </div>
-          </div>
-
-          <div className="video-wrapper" data-reveal="zoom">
+        <figure className="care-film__player">
+          {videoError ? (
+            <img className="care-film__media" src="/media/localpintu-care-film-poster.webp" alt="A local service professional and a homeowner, alongside a cleaning expert" width="960" height="600" loading="lazy" />
+          ) : (
             <video
+              className="care-film__media"
               ref={videoRef}
-              src="/media/localpintu-how-it-works.mp4"
-              poster={posterImage}
-              autoPlay
+              src="/media/localpintu-care-film.mp4"
+              poster="/media/localpintu-care-film-poster.webp"
+              width="960"
+              height="600"
               muted
               loop
               playsInline
-              preload="metadata"
+              preload="none"
               onPlay={() => setIsPlaying(true)}
               onPause={() => setIsPlaying(false)}
-              aria-label="LocalPintu home service experience"
+              onError={() => { hasError.current = true; setVideoError(true); setIsPlaying(false); }}
+              aria-label="A silent service film featuring cleaning, appliance care, painting and plumbing"
+              aria-describedby="care-film-description"
             />
-            <div className="video-wrapper__shade" aria-hidden="true" />
-            <div className="video-wrapper__topline"><span><i /> Live service story</span><span>15 sec</span></div>
-            <div className="video-wrapper__caption"><span>Care for every corner</span><strong>Skilled hands. Happier homes.</strong></div>
-            <div className="video-controls">
-              <button type="button" onClick={togglePlayback} aria-label={isPlaying ? "Pause video" : "Play video"}>{isPlaying ? <FiPause aria-hidden="true" /> : <FiPlay aria-hidden="true" />}</button>
-              <button type="button" onClick={toggleMute} aria-label={isMuted ? "Unmute video" : "Mute video"}>{isMuted ? <FiVolumeX aria-hidden="true" /> : <FiVolume2 aria-hidden="true" />}</button>
-            </div>
-          </div>
-        </div>
+          )}
+          <figcaption className="care-film__caption">
+            <div><strong>Care, made simple.</strong><span id="care-film-description">{videoError ? "A glimpse of everyday care" : "15-second service film · No audio"}</span></div>
+            {!videoError && <button type="button" className="care-film__play" onClick={togglePlayback} aria-label={isPlaying ? "Pause service film" : "Play service film"}>{isPlaying ? <FiPause aria-hidden="true" /> : <FiPlay aria-hidden="true" />}<span>{isPlaying ? "Pause" : "Play"}</span></button>}
+          </figcaption>
+          {videoError && <p className="care-film__fallback" role="status">The film couldn't load. You can still explore all our services.</p>}
+        </figure>
+
+        <ol className="care-film__steps" aria-label="How LocalPintu works">
+          {journey.map((step, index) => <li key={step.title}><span className="care-film__number">0{index + 1}</span><div><h3>{step.title}</h3><p>{step.text}</p></div></li>)}
+        </ol>
       </div>
     </section>
   );

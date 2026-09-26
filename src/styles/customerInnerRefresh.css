@@ -1,0 +1,509 @@
+﻿/* Customer routes share the storefront's quiet lavender, charcoal and violet.
+   The root scope also wins over older route styles loaded by lazy imports. */
+#root :is(.aboutPage, .allBlogs, .blogHero, .blog-detail-page, .contact-us-page,
+  .faq-page, .legal-page, .service-flow-page, .application-services-section,
+  .auth-page, .commerce-page, .booking-service-page, .booking-result-page,
+  .booking-details-page, .booking-arrival-page) {
+  --inner-ink: #242428;
+  --inner-muted: #6c6877;
+  --inner-violet: #7651c9;
+  --inner-line: #e4dfee;
+  --inner-soft: #f0ebf8;
+  --inner-shadow: 0 8px 24px rgba(43, 31, 67, .045);
+  --ab-blue: #7651c9;
+  --ab-ink: #242428;
+  --ab-muted: #6c6877;
+  --contact-primary: #7651c9;
+  --contact-text: #242428;
+  --contact-muted: #6c6877;
+  --contact-border: #e4dfee;
+  --lux-ink: #242428;
+  --lux-muted: #6c6877;
+  --lux-line: #e4dfee;
+  --lux-shadow: 0 8px 24px rgba(43, 31, 67, .045);
+  --lux-shadow-sm: 0 4px 16px rgba(43, 31, 67, .035);
+  color: var(--inner-ink) !important;
+  background: #e2d8ef !important;
+}
+
+/* Keep page introductions compact and use one type family throughout. */
+#root :is(.aboutHero__copy h1, .blogHero__copy h1, .contact-command-hero h1,
+  .contact-hero h1, .faq-hero h1, .legal-hero h1, .application-flow-heading h1,
+  .orders-premium-hero h1, .booking-detail-premium-copy h1) {
+  font-size: clamp(32px, 4.1vw, 52px) !important;
+  font-weight: 750 !important;
+  letter-spacing: -.045em !important;
+  line-height: 1.15 !important;
+}
+#root :is(.aboutStory h2, .aboutSectionHeading h2, .aboutProcess h2,
+  .allBlogs__heading h2, .faq-content h2, .contact-details-card h2,
+  .contact-form-card h2, .contact-feature-intro h2, .blog-detail-related__head h2) {
+  font-size: clamp(27px, 3vw, 38px) !important;
+  font-weight: 750 !important;
+  letter-spacing: -.035em !important;
+  line-height: 1.2 !important;
+}
+#root :is(.aboutPage, .blogHero, .allBlogs, .contact-us-page, .faq-page,
+  .service-flow-page) :is(h1, h2, h3) em {
+  color: #7651c9 !important;
+  font-family: inherit !important;
+  font-size: inherit !important;
+  font-style: normal !important;
+  font-weight: inherit !important;
+}
+#root :is(.aboutEyebrow, .blogHero__badge, .allBlogs__heading > div > span,
+  .blog-detail-category, .blog-detail-section-label, .contact-section-kicker,
+  .contact-command-hero__eyebrow, .application-card-meta,
+  .application-flow-heading__eyebrow, .price-card > span, .cart-item-copy > span,
+  .quick-plan-copy > span, .quick-booking-intro > div > span, .quick-picker-modal > header span) {
+  color: #7651c9 !important;
+}
+#root :is(.aboutHero__copy > p, .aboutStory__copy > p, .aboutSectionHeading p,
+  .allBlogs__heading p, .allBlogs__featuredCopy > p, .allBlogs__content > p,
+  .blogHero__copy > p, .blog-detail-header > p, .blog-detail-body p,
+  .application-flow-heading p, .cart-item-copy p, .checkout-title p) {
+  color: #6c6877 !important;
+  line-height: 1.75 !important;
+}
+
+/* Shared card treatment; status and validation messages retain their colours. */
+#root :is(.aboutStats, .aboutValue, .aboutStory__float, .allBlogs__featured,
+  .allBlogs__card, .allBlogs__toolbar, .blog-detail-takeaways,
+  .blog-detail-related__grid article, .blog-detail-assurance, .contact-card,
+  .contact-details-card, .contact-form-card, .contact-trust-card, .contact-concierge,
+  .application-service-card, .application-flow-card, .application-plan-card,
+  .application-plan-detail, .auth-card, .cart-item, .price-card, .checkout-card,
+  .order-card, .order-premium-card, .orders-controls, .orders-toolbar > div,
+  .booking-detail-panel, .booking-progress, .booking-service-card, .booking-step-panel,
+  .booking-summary-panel, .booking-feature-card, .booking-flow-card,
+  .booking-result-card, .booking-detail-item, .booking-arrival-card,
+  .quick-plan-list > article, .quick-picker-grid > button, .faq-toolbar,
+  .faq-list article, .faq-side > div, .legal-content article, .legal-content aside) {
+  color: #242428 !important;
+  background: #edf3fb !important;
+  border-color: #e4dfee !important;
+  border-radius: 18px !important;
+  box-shadow: 0 8px 24px rgba(43, 31, 67, .045) !important;
+}
+#root :is(.aboutValue, .allBlogs__card, .application-service-card,
+  .application-flow-card, .application-plan-card, .contact-feature-card,
+  .order-card, .quick-picker-grid > button):hover {
+  border-color: #c9b8e9 !important;
+  box-shadow: 0 12px 28px rgba(43, 31, 67, .075) !important;
+  transform: translateY(-3px) !important;
+}
+#root :is(.aboutStats__card > span, .aboutValue__top > span,
+  .contact-info-item__icon, .contact-feature-card__icon, .contact-trust-card__badge,
+  .contact-concierge__icon, .application-service-icon, .application-feature-icon,
+  .application-view-button > span, .cart-image-placeholder, .order-icon,
+  .booking-header-icon, .booking-feature-icon, .profile-section-title > strong) {
+  color: #7651c9 !important;
+  background: #f0ebf8 !important;
+  box-shadow: none !important;
+}
+#root :is(.aboutButton--primary, .aboutCta > a, .blogHero__actions a:first-child,
+  .contact-submit-button, .contact-command-hero__actions > a.is-primary,
+  .application-book-link, .application-plan-card__actions button,
+  .application-plan-detail > div > button, .booking-submit-btn,
+  .auth-link-button, .customer-login-submit, .coupon-entry button,
+  .quick-cart-pill, .quick-plan-action button, .booking-arrival-actions a:first-child) {
+  border-color: transparent !important;
+  color: #fff !important;
+  background: #242428 !important;
+  border-radius: 12px !important;
+  box-shadow: none !important;
+}
+#root :is(.aboutButton, .blogHero__actions a, .contact-command-hero__actions > a) {
+  box-shadow: none !important;
+  border-radius: 12px !important;
+  font-size: 12px !important;
+}
+
+/* About */
+#root .aboutHero { padding: 58px 0 48px; gap: clamp(32px, 5vw, 72px); }
+#root .aboutHero__visual { height: 490px; border-radius: 22px; box-shadow: none; }
+#root .aboutStory { padding: 76px 0; }
+#root .aboutStory__visual { height: 460px; }
+#root .aboutStory__visual > img { border-radius: 22px; box-shadow: none; }
+#root .aboutStory blockquote { color: #4f485d; background: #eee9f7; border-color: #7651c9; border-radius: 0 12px 12px 0; }
+#root .aboutValues { padding: 24px 0 70px; }
+#root .aboutSectionHeading { margin-bottom: 30px; }
+#root .aboutValue { min-height: 245px; }
+#root .aboutValue h3 { margin-top: 26px; }
+#root .aboutValue > i { background: #d7cbed; }
+#root .aboutProcess {
+  padding: 44px;
+  border: 1px solid #e0d7ef !important;
+  border-radius: 22px;
+  color: #242428 !important;
+  background: #eee8f8 !important;
+  box-shadow: none !important;
+}
+#root .aboutProcess :is(h2, h3) { color: #242428 !important; }
+#root .aboutProcess :is(p, .aboutProcess__heading > p) { color: #6c6877 !important; }
+#root .aboutProcess__heading > a { color: #6441b0; }
+#root .aboutProcess__steps article { min-height: 175px; background: #f8f6fc; border-color: #e0d7ef; border-radius: 15px; }
+#root .aboutProcess__steps article > span { color: #7651c9; background: #e8dff5; }
+#root .aboutProcess__steps small { color: #9685af; }
+#root .aboutCta { margin-block: 70px; padding: 30px; background: #eee8f8 !important; border-color: #e0d7ef !important; border-radius: 20px; box-shadow: none !important; }
+
+/* Journal listing and article pages */
+#root .blogHero { padding-block: 58px 64px; }
+#root .blogHero__content { gap: clamp(32px, 5vw, 72px); }
+#root .blogHero__mesh { background: radial-gradient(ellipse at 15% 18%, #ebe4f6, transparent 60%); }
+#root .blogHero__badge { background: #eee8f8 !important; border-color: #e0d7ef; box-shadow: none; }
+#root .blogHero__visual { min-height: 490px; }
+#root .blogHero__image { border-radius: 22px; box-shadow: none; }
+#root .blogHero__issue { border-color: #e4dfee; background: #edf3fb; box-shadow: 0 8px 24px rgba(43,31,67,.08); }
+#root .blogHero__issue strong { font-family: inherit; }
+#root .blogHero__note { background: rgba(36,36,40,.85); box-shadow: none; }
+#root .blogHero__note strong { color: #fff !important; }
+#root .blogHero__note small { color: #d3cadd !important; }
+#root .allBlogs__heading { margin-bottom: 30px; }
+#root .allBlogs__category { color: #6441b0 !important; background: #eee8f8 !important; }
+#root .allBlogs__image .allBlogs__category { color: #fff !important; background: rgba(36,36,40,.8) !important; }
+#root :is(.allBlogs__read, .allBlogs__read-more, .blog-detail-back, .blog-detail-toc small,
+  .blog-detail-help > svg, .blog-detail-help a, .blog-detail-related__head > a) { color: #7651c9 !important; }
+#root .allBlogs__read > span { color: #7651c9; background: #f0ebf8; }
+#root .allBlogs__search { color: #6c6877; background: #e2d8ef; border-color: #e4dfee; }
+#root .allBlogs__categories button.is-active { color: #6441b0 !important; background: #eee8f8 !important; }
+#root .blog-detail-header h1 { color: #242428; font-size: clamp(32px, 4.2vw, 54px) !important; line-height: 1.17; letter-spacing: -.04em; }
+#root .blog-detail-body h2 { color: #242428; font-size: clamp(24px, 2.6vw, 32px); line-height: 1.3; letter-spacing: -.025em; }
+#root .blog-detail-cover { border-color: #e4dfee; border-radius: 22px; box-shadow: none; }
+#root .blog-detail-assurance strong { color: #242428 !important; }
+#root .blog-detail-assurance small { color: #6c6877 !important; }
+#root .blog-detail-assurance > span { border-color: #e4dfee !important; }
+#root :is(.blog-detail-help, .blog-detail-takeaways, .blog-detail-cta,
+  .blog-detail-service-link, .blog-detail-internal-links) {
+  border-color: #e0d7ef !important;
+  color: #242428 !important;
+  background: #eee8f8 !important;
+  border-radius: 18px;
+  box-shadow: none !important;
+}
+#root .blog-detail-cta :is(h2, strong) { color: #242428 !important; }
+#root .blog-detail-cta p { color: #6c6877 !important; }
+#root .blog-detail-cta > a { background: #242428; color: #fff; border-radius: 10px; }
+#root .blog-detail-cta > span { color: #7651c9; background: #e4d9f4; }
+#root .blog-detail-takeaways > div > svg { background: #7651c9; }
+#root .blog-detail-toc { border-color: #e4dfee !important; }
+#root .blog-detail-faq details { border-color: #e4dfee; background: #edf3fb; }
+#root .blog-detail-pagination a { border-color: #e4dfee; background: #edf3fb; box-shadow: none; }
+
+/* Contact */
+#root .contact-command-hero { padding: 44px; border-color: #e0d7ef; background: #eee8f8; box-shadow: none; border-radius: 22px; }
+#root .contact-command-hero::before { border-color: #dfd5ee; box-shadow: 0 0 0 44px rgba(118,81,201,.025); }
+#root .contact-command-hero__eyebrow { color: #7651c9; border-color: #d7cbed; background: #f8f5ff; }
+#root .contact-command-hero__copy > p { color: #6c6877 !important; }
+#root .contact-command-hero__actions > a { border-color: #ddd5e9; }
+#root .contact-concierge__head { background: #242428; }
+#root .contact-concierge__head strong { color: #fff !important; }
+#root .contact-concierge__body > :is(a, div) { border-color: #ebe6f2; }
+#root .contact-concierge__body > a:hover { background: #f5f1fb; }
+#root .contact-concierge__foot { color: #242428; background: #eee8f8; }
+#root .contact-concierge__foot p > strong { color: #242428 !important; }
+#root .contact-concierge__foot p > span { color: #6c6877 !important; }
+#root .contact-concierge__foot > svg { stroke: #7651c9; }
+#root .contact-section-kicker { color: #7651c9; background: #f0ebf8; }
+#root .contact-info-item { border-color: #e4dfee !important; background: #f9f7fc !important; box-shadow: none !important; }
+#root .contact-form :is(input, textarea, select) { background: #edf3fb !important; border-color: #e0d9ea !important; color: #242428; }
+#root .contact-form :is(input, textarea, select):focus { border-color: #a78bd7 !important; box-shadow: 0 0 0 3px rgba(118,81,201,.1) !important; }
+#root .contact-feature-strip { background: #eee8f8 !important; border-color: #e0d7ef !important; box-shadow: none !important; border-radius: 22px !important; }
+#root .contact-feature-intro :is(h2, p, a) { color: #242428 !important; }
+#root .contact-feature-intro p { color: #6c6877 !important; }
+#root .contact-feature-card { background: #edf3fb !important; border-color: #e4dfee !important; box-shadow: none !important; border-radius: 16px; }
+#root .contact-feature-card h3 { color: #242428 !important; }
+#root .contact-feature-card p { color: #6c6877 !important; }
+
+/* FAQ and policy pages */
+#root .faq-hero { padding-block: 58px 48px; }
+#root .faq-content { padding-top: 46px; background: #e2d8ef; }
+#root .faq-hero__card { background: #242428; border-color: #343139; box-shadow: none; }
+#root .faq-hero__card > i { color: #7651c9; background: #eee8f8; }
+#root .faq-hero__card small { color: #cbb8ec; }
+#root .faq-side > div { background: #eee8f8 !important; }
+#root .faq-list article.is-open { border-color: #baa3dd !important; }
+#root .faq-filters button.is-active { color: #6441b0; background: #eee8f8; border-color: #e0d7ef; }
+#root .legal-hero { padding-block: 58px 50px; background: #eee8f8; color: #242428; border-bottom: 1px solid #e0d7ef; }
+#root .legal-hero span { color: #7651c9; }
+#root .legal-hero :is(p, small) { color: #6c6877; }
+#root .legal-content h2 { color: #242428; }
+#root .legal-content :is(p, li) { color: #6c6877; }
+#root .legal-content :is(a, aside strong) { color: #7651c9; }
+#root .legal-contact { background: #f0ebf8; }
+
+/* Authentication and account settings */
+#root .customer-login-page { background: radial-gradient(ellipse at 25% 15%, #ece5f7, transparent 65%), #e2d8ef !important; }
+#root .customer-login-page::before, #root .customer-login-page::after { border-color: #e0d7ef; box-shadow: none; }
+#root .customer-login-card { border-top-color: #c9b8e9 !important; }
+#root .customer-login-card::before { background: radial-gradient(circle at 100% 0, #f0e9fa, transparent 70%); }
+#root .auth-card h1 { color: #242428 !important; font-size: clamp(29px, 3.4vw, 38px) !important; line-height: 1.2; }
+#root .auth-card .auth-brand > span { background: transparent !important; border: 0 !important; box-shadow: none !important; }
+#root .customer-login-card .auth-brand small { color: #7651c9 !important; }
+#root .customer-login-card .auth-input-field { background: transparent !important; }
+#root .auth-card :is(input, select, textarea) { color: #242428; background: #edf3fb !important; border-color: #e0d9ea !important; box-shadow: none !important; }
+#root .auth-card :is(input, select, textarea):focus { border-color: #a78bd7 !important; box-shadow: 0 0 0 3px rgba(118,81,201,.1) !important; }
+#root .customer-login-card .auth-input-field > div > svg { color: #7651c9; }
+#root .customer-login-card .auth-new-account { border-color: #e4dfee; }
+#root .customer-login-card .auth-trust svg { color: #7651c9; }
+#root .auth-card form > button, #root .profile-form-actions button[type="submit"] { color: #fff !important; background: #242428 !important; box-shadow: none !important; }
+#root .profile-overview { border-color: #e0d7ef; background: #f0ebf8; }
+#root .profile-avatar { background: #7651c9; box-shadow: none; }
+#root .profile-field input:disabled { color: #6c6877 !important; background: #f2eff7 !important; border-color: #e4dfee !important; }
+#root .profile-empty { border-color: #d9cee8; background: #f9f7fc; }
+
+/* Service selection, plans and booking pages */
+#root :is(.application-flow-heading, .commerce-hero, .orders-premium-hero,
+  .booking-detail-premium-hero, .quick-appliance-showcase) {
+  color: #242428 !important;
+  background: #eee8f8 !important;
+  border-color: #e0d7ef !important;
+  border-radius: 22px !important;
+  box-shadow: none !important;
+}
+#root :is(.application-flow-heading, .commerce-hero, .orders-premium-hero,
+  .booking-detail-premium-copy, .quick-appliance-showcase__copy) :is(h1, h2, h3, strong) { color: #242428 !important; }
+#root :is(.application-flow-heading, .commerce-hero, .orders-premium-hero,
+  .booking-detail-premium-copy, .quick-appliance-showcase__copy) p { color: #6c6877 !important; }
+#root .application-flow-heading__eyebrow { border-color: #dcd0ef !important; color: #7651c9 !important; background: #f8f5fc !important; }
+#root .application-flow-heading :is(.application-back-link, .application-progress, .application-flow-heading__crumb) { color: #6c6877 !important; }
+#root .application-progress .is-active i { border-color: #7651c9 !important; color: #fff !important; background: #7651c9 !important; }
+#root .application-flow-heading__proof span { color: #6c6877 !important; background: #f7f3fc !important; border-color: #dfd5ed !important; }
+#root .application-flow-heading__proof svg { color: #7651c9 !important; }
+#root .application-search-row { background: #edf3fb; border-color: #e4dfee; box-shadow: none; }
+#root .application-search-row:focus-within { border-color: #a78bd7; box-shadow: 0 0 0 3px rgba(118,81,201,.1); }
+#root .application-trust-strip { background: #f0ebf8 !important; border-color: #e0d7ef !important; box-shadow: none !important; }
+#root .application-service-card::before { background: #f0ebf8; }
+#root .application-feature-strip { background: #eee8f8 !important; border-color: #e0d7ef !important; box-shadow: none !important; }
+#root .application-feature-card { background: #edf3fb !important; border-color: #e4dfee !important; box-shadow: none !important; }
+#root .application-feature-card :is(h3, p) { color: #242428 !important; }
+#root .application-feature-card p { color: #6c6877 !important; }
+#root .quick-booking-shell { background: #edf3fb; border-color: #e4dfee; box-shadow: none; border-radius: 20px; }
+#root .quick-step-title > i, #root .quick-selection-strip > span { color: #fff; background: #7651c9; box-shadow: none; }
+#root .quick-step + .quick-step { border-color: #e4dfee; }
+#root .quick-appliance-showcase::before { border-color: #ddd0ee; box-shadow: none; }
+#root .quick-appliance-showcase__media { box-shadow: none; }
+#root .quick-appliance-showcase__copy > small { color: #7651c9; }
+#root .quick-appliance-showcase__copy > div span { color: #6c6877; background: #f8f5fc; border-color: #e0d7ef; }
+#root .quick-appliance-showcase__copy svg { color: #7651c9; }
+#root .quick-appliance-showcase > button { color: #6441b0; background: #edf3fb; box-shadow: none; border-color: #ddd0ee; }
+#root .quick-child-grid > button { color: #242428; border-color: #e4dfee; box-shadow: none; }
+#root .quick-child-grid > button.is-active { border-color: #baa3dd !important; background: #f0ebf8 !important; box-shadow: 0 0 0 1px #baa3dd; }
+#root .quick-child-grid > button.is-active > svg { color: #fff; background: #7651c9; }
+#root .quick-category-tabs > button.is-active { border-color: #7651c9; background: #7651c9; box-shadow: none; }
+#root .quick-selection-strip { background: #eee8f8; border-color: #e0d7ef; box-shadow: none; }
+#root .quick-selection-strip strong i { color: #a18bbb; }
+#root .quick-plan-list > article.is-added { border-color: #baa3dd !important; background: #f7f3fc !important; }
+#root .quick-plan-list > article::before { background: none; }
+#root .quick-plan-list > article.is-added::after { background: #7651c9; box-shadow: none; }
+#root .is-added .quick-plan-action button { color: #6441b0 !important; background: #e9dff7 !important; }
+#root .quick-plan-action em { color: #6441b0; background: #eee8f8; }
+#root .quick-picker-modal { background: #e2d8ef; border-color: #e0d7ef; box-shadow: 0 24px 75px rgba(24,18,36,.2); }
+#root .quick-picker-modal::before { border-color: #e0d7ef; box-shadow: none; }
+#root .quick-picker-grid > button > span { background: #f0ebf8; }
+#root .quick-booking-intro__actions > button:hover { border-color: #baa3dd; background: #f0ebf8; }
+
+/* Cart, checkout and post-booking surfaces; payment behaviour is unchanged. */
+#root .commerce-hero { padding: 30px; }
+#root .commerce-hero > span, #root .orders-premium-kicker { color: #7651c9 !important; }
+#root .commerce-hero h1 { font-size: clamp(30px, 4vw, 44px); }
+#root .orders-summary article { border-color: #e0d7ef; background: #f8f5fc; }
+#root .orders-summary :is(small, span) { color: #6c6877 !important; }
+#root .orders-summary strong { color: #242428 !important; }
+#root :is(.orders-assurance, .booking-detail-support) { border-color: #e0d7ef; background: #f0ebf8; box-shadow: none; }
+#root .booking-detail-visit > div { background: #edf3fb; border-color: #e4dfee; }
+#root .booking-progress .is-complete i { box-shadow: none; }
+#root .cart-product-item { background: #edf3fb !important; }
+#root .product-line { border-left-color: #baa3dd; }
+#root .payment-luxury { background: #f5f1fb !important; border-color: #e0d7ef !important; }
+#root .payment-option { color: #242428 !important; background: #edf3fb !important; border-color: #e0d7ef !important; }
+#root .payment-option:hover { border-color: #baa3dd !important; box-shadow: none !important; }
+#root .payment-option.selected { border-color: #aa8fd1 !important; background: #f0eafa !important; box-shadow: 0 0 0 2px rgba(118,81,201,.1) !important; }
+#root .payment-option > svg { background: #7651c9; }
+#root .payment-option.selected i { border-color: #7651c9; background: #7651c9; }
+#root .payment-option :is(small, em), #root .payment-luxury__head small { color: #6c6877; }
+#root .service-quantity { border-color: #d9cbea; background: #f5f1fb; box-shadow: none; }
+#root .service-quantity::before { border-color: #e8dff2; }
+#root .service-quantity button { color: #7651c9; background: #eae1f6; box-shadow: none; }
+#root .service-quantity button:last-child { color: #fff; background: #7651c9; box-shadow: none; }
+#root .checkout-fields :is(input, select, textarea) { color: #242428; background: #edf3fb; border-color: #e0d9ea; }
+#root .checkout-fields :is(input, select, textarea):focus { border-color: #a78bd7; box-shadow: 0 0 0 3px rgba(118,81,201,.1); }
+#root .booking-service-header { background: #242428 !important; }
+#root .booking-service-header :is(h1, h2, p) { color: #fff !important; }
+#root :is(.booking-arrival-promise, .booking-arrival-reference) { background: #f0ebf8; border-color: #e0d7ef; box-shadow: none; }
+#root .booking-arrival-check > span { background: #7651c9; box-shadow: none; }
+#root .booking-arrival-clock { color: #7651c9; box-shadow: none; }
+
+@media (max-width: 760px) {
+  #root :is(.aboutHero__copy h1, .blogHero__copy h1, .contact-command-hero h1,
+    .faq-hero h1, .legal-hero h1, .application-flow-heading h1,
+    .orders-premium-hero h1, .booking-detail-premium-copy h1) { font-size: clamp(30px, 8.5vw, 40px) !important; }
+  #root .aboutHero { padding: 36px 0; gap: 30px; }
+  #root .aboutHero__visual { height: 380px; }
+  #root .aboutStory { padding: 48px 0; gap: 30px; }
+  #root .aboutStory__visual { height: 360px; }
+  #root .aboutStory__float { right: 12px; }
+  #root .aboutValues { padding-block: 12px 44px; }
+  #root .aboutProcess { padding: 25px 20px; gap: 26px; }
+  #root .aboutCta { margin-block: 44px; padding: 24px; }
+  #root .blogHero { padding: 36px 18px 44px; }
+  #root .blogHero__content { gap: 32px; }
+  #root .blogHero__visual { min-height: 380px; }
+  #root .contact-command-hero { padding: 28px 20px; }
+  #root .contact-concierge__body small { font-size: 10px; }
+  #root .contact-concierge__body strong { font-size: 13px; }
+  #root .contact-concierge__foot strong { font-size: 12px; }
+  #root .contact-concierge__foot span { font-size: 11px; }
+  #root .faq-hero { padding-block: 36px; }
+  #root .legal-hero { padding: 40px 20px; }
+  #root .commerce-hero { padding: 24px 20px; }
+  #root .customer-login-card { padding: 28px 22px !important; }
+  #root .auth-card :is(input, select, textarea),
+  #root .contact-form :is(input, select, textarea),
+  #root .checkout-fields :is(input, select, textarea) { font-size: 16px !important; }
+  #root .blog-detail-header h1 { font-size: clamp(30px, 8vw, 39px) !important; }
+}
+
+/* Slightly deeper page canvas keeps white content surfaces crisp and readable. */
+html,
+body,
+#root {
+  background-color: #e9e5f0;
+}
+
+body {
+  background-image: radial-gradient(circle at 88% 0%, rgba(118, 81, 201, 0.07), transparent 30%);
+}
+
+/* Give the existing mascot a polished gold-and-violet presentation. */
+#root .logo-mark {
+  position: relative;
+  width: 58px !important;
+  height: 58px !important;
+  padding: 3px !important;
+  overflow: hidden;
+  border: 1px solid #c7a66d !important;
+  border-radius: 18px !important;
+  background: linear-gradient(145deg, #fffdf8, #eee5d6) !important;
+  box-shadow: 0 8px 22px rgba(53, 33, 63, 0.16), inset 0 1px 0 #fff !important;
+  transition: transform 180ms ease, box-shadow 180ms ease;
+}
+
+#root .logo-mark::before {
+  position: absolute;
+  z-index: 1;
+  inset: 3px;
+  border: 1px solid rgba(118, 81, 201, 0.22);
+  border-radius: 13px;
+  content: "";
+  pointer-events: none;
+}
+
+#root .logo-mark img {
+  position: relative;
+  z-index: 0;
+  width: 52px !important;
+  height: 52px !important;
+  object-fit: contain;
+  filter: drop-shadow(0 2px 2px rgba(45, 32, 58, 0.12));
+}
+
+#root .premium-logo:hover .logo-mark {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 26px rgba(53, 33, 63, 0.2), inset 0 1px 0 #fff !important;
+}
+
+#root .site-footer__brand > img {
+  padding: 3px;
+  border: 1px solid #c7a66d;
+  border-radius: 16px;
+  background: linear-gradient(145deg, #fffdf8, #eee5d6);
+  box-shadow: 0 7px 18px rgba(53, 33, 63, 0.14), inset 0 1px 0 #fff;
+}
+
+#root .auth-brand > span {
+  width: 52px !important;
+  height: 52px !important;
+  padding: 3px;
+  border: 1px solid #c7a66d !important;
+  border-radius: 16px !important;
+  background: linear-gradient(145deg, #fffdf8, #eee5d6) !important;
+  box-shadow: 0 8px 20px rgba(53, 33, 63, 0.15) !important;
+}
+
+#root .premium-logo > img.brand-lockup {
+  display: block;
+  width: 166px !important;
+  height: auto !important;
+  max-width: none !important;
+  filter: drop-shadow(0 4px 8px rgba(53, 33, 63, 0.1));
+}
+
+#root .site-footer__brand > img.brand-lockup {
+  width: 180px !important;
+  height: auto !important;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  filter: drop-shadow(0 4px 8px rgba(53, 33, 63, 0.08));
+}
+
+#root .auth-brand > img.brand-lockup {
+  display: block;
+  width: 180px !important;
+  height: auto !important;
+  filter: drop-shadow(0 4px 8px rgba(53, 33, 63, 0.1));
+}
+
+@media (max-width: 760px) {
+  #root .premium-logo > img.brand-lockup {
+    width: 150px !important;
+  }
+
+  #root .site-footer__brand > img.brand-lockup,
+  #root .auth-brand > img.brand-lockup {
+    width: 165px !important;
+  }
+
+  #root .logo-mark {
+    width: 50px !important;
+    height: 50px !important;
+    border-radius: 15px !important;
+  }
+
+  #root .logo-mark img {
+    width: 44px !important;
+    height: 44px !important;
+  }
+}
+
+@media (max-width: 720px) {
+  #root .mobile-bottom-nav {
+    border-color: rgba(118, 81, 201, 0.34) !important;
+    background:
+      radial-gradient(circle at 50% -80%, rgba(118, 81, 201, 0.26), transparent 48%),
+      linear-gradient(110deg, #35213f, #291931) !important;
+    box-shadow: 0 18px 44px rgba(53, 33, 63, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.12) !important;
+  }
+
+  #root .mobile-bottom-nav > a {
+    color: #e5dced !important;
+  }
+
+  #root .mobile-bottom-nav > a.active {
+    border-color: rgba(118, 81, 201, 0.3) !important;
+    color: #35213f !important;
+    background: linear-gradient(145deg, #fffdf8, #eee8f4) !important;
+  }
+
+  #root .mobile-bottom-nav > a.active::before {
+    background: linear-gradient(90deg, #7651c9, #b08a58) !important;
+    box-shadow: 0 0 8px rgba(176, 138, 88, 0.45) !important;
+  }
+
+  #root .mobile-bottom-nav > a.active svg {
+    color: #7651c9 !important;
+  }
+}

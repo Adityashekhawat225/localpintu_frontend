@@ -1,5 +1,5 @@
 .contact-us-page {
-  --contact-primary: #ff6600;
+  --contact-primary: #7651c9;
   --contact-dark: #081224;
   --contact-dark-2: #10243f;
   --contact-text: #111827;
@@ -61,7 +61,7 @@
 }
 
 .contact-concierge__foot p > span {
-  color: #d8cbdc !important;
+  color: #e6e2ec !important;
   opacity: 1;
 }
 
@@ -165,7 +165,7 @@
 
 .contact-hero__label {
   padding: 10px 16px;
-  color: #ffe2cc;
+  color: #f3f1f7;
   background: rgba(255, 102, 0, 0.2);
   box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.1);
 }
@@ -193,7 +193,7 @@
   margin-top: 26px;
   padding: 11px 18px;
   border-radius: 999px;
-  color: #ffe0c8;
+  color: #f3f1f7;
   background: rgba(255, 255, 255, 0.1);
   border: 1px solid rgba(255, 255, 255, 0.1);
   backdrop-filter: blur(10px);

@@ -24,12 +24,19 @@
 .location-mode-options button strong,
 .location-mode-options button small { display: block; }
 .location-mode-options button small { margin-top: 3px; color: #667085; }
-.location-mode-options button em { margin-left: auto; padding: 5px 8px; border-radius: 999px; color: #667085; background: #f2f4f7; font-size: 9px; font-style: normal; font-weight: 800; white-space: nowrap; }
-.location-mode-options button.active { border-color: #3155d9; background: #eef2ff; box-shadow: 0 0 0 3px rgba(49,85,217,.1); transform: translateY(-1px); }
+.location-mode-options button em { width: 21px; height: 21px; display: grid; flex: 0 0 21px; place-items: center; margin-left: auto; border: 1px solid #d9dce4; border-radius: 50%; color: transparent; background: #fff; font-size: 11px; font-style: normal; font-weight: 900; }
+.location-mode-options button.active { border-color: #7651c9; background: #eef2ff; box-shadow: 0 0 0 3px rgba(49,85,217,.1); transform: translateY(-1px); }
 .location-mode-options button.active > svg,
-.location-mode-options button.active strong { color: #3155d9; }
-.location-mode-options button.active em { color: #fff; background: #3155d9; }
-.location-mode-content { animation: location-mode-in .28s ease both; }
+.location-mode-options button.active strong { color: #7651c9; }
+.location-mode-options button.active em { border-color: #7651c9; color: #fff; background: #7651c9; }
+.location-mode-content { margin-top: 16px; padding: 17px; border: 1px solid #e7e2ed; border-radius: 17px; background: linear-gradient(145deg,#fcfbfe,#f7f5fa); animation: location-mode-in .28s ease both; }
+.location-mode-step { display: flex; align-items: center; gap: 11px; margin-bottom: 14px; }
+.location-mode-step>span { display: grid; min-width: 48px; height: 25px; place-items: center; padding: 0 8px; border: 1px solid #e5dbee; border-radius: 999px; color: #7651a4; background: #f1eafa; font-size: 8px; font-weight: 900; letter-spacing: .07em; }
+.location-mode-step>div { display: grid; gap: 3px; }
+.location-mode-step strong { color: #302a37; font-size: 13px; }
+.location-mode-step small { color: #777080; font-size: 10px; line-height: 1.45; }
+.location-mode-content>.location-picker { display: grid; gap: 13px; padding: 0!important; border: 0!important; border-radius: 0!important; background: transparent!important; box-shadow: none!important; }
+.checkout-location-card .location-selects { grid-template-columns: repeat(3,minmax(0,1fr)); }
 .location-result { position: relative; overflow: hidden; }
 .location-result div { display: grid; gap: 2px; }
 .location-result small { color: #047857; font-size: 9px; font-weight: 850; letter-spacing: .08em; text-transform: uppercase; }
@@ -38,6 +45,6 @@
 @keyframes location-mode-in { from { opacity: 0; transform: translateY(7px); } to { opacity: 1; transform: translateY(0); } }
 .location-privacy-note { display: flex; align-items: center; gap: 7px; margin: 14px 0 0; color: #667085; font-size: 11px; }
 .location-privacy-note svg { color: #059669; }
-@media (max-width: 650px) { .location-mode-options { grid-template-columns: 1fr; }.location-mode-options button { min-height: 76px; }.location-mode-options button em { font-size: 8px; } }
+@media (max-width: 650px) { .location-mode-options { grid-template-columns: 1fr; }.location-mode-options button { min-height: 70px; }.location-mode-content { margin-top: 13px; padding: 13px; }.location-mode-step { align-items: flex-start; }.checkout-location-card .location-selects { grid-template-columns: 1fr; } }
 .location-address-field{display:grid;gap:7px}.location-address-field>span{color:#475467;font-size:11px;font-weight:800}.location-address-field textarea{width:100%;min-height:92px;padding:12px;border:1px solid #d9e0ea;border-radius:12px;outline:0;resize:vertical}.location-address-field textarea:focus{border-color:#818cf8;box-shadow:0 0 0 4px rgba(99,102,241,.1)}.location-confirm-loading{display:flex;align-items:center;justify-content:center;gap:5px}.location-confirm-loading i{width:6px;height:6px;border-radius:50%;background:currentColor;animation:search-dot 1s ease-in-out infinite}.location-confirm-loading i:nth-child(2){animation-delay:.14s}.location-confirm-loading i:nth-child(3){animation-delay:.28s}
 .location-confirm-button{width:100%;min-height:44px;border:0;border-radius:11px;color:#fff;background:var(--lux-gradient);font-weight:800}.checkout-visit-card{scroll-margin-top:110px}@media(max-width:650px){.checkout-page{padding-bottom:150px}.location-address-field,.location-address-field textarea{min-width:0;max-width:100%}}

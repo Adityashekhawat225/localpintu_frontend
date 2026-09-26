@@ -1,0 +1,61 @@
+.home-plans{position:relative;overflow:hidden;padding:clamp(58px,7vw,92px) 24px 42px;background:radial-gradient(ellipse at 12% 0,rgba(142,111,185,.12),transparent 34%),linear-gradient(180deg,#f7f5f9 0%,#f1edf5 100%);color:#292531}
+.home-plans:before{position:absolute;top:0;right:8%;left:8%;height:1px;background:linear-gradient(90deg,transparent,rgba(107,76,142,.22),transparent);content:""}
+.home-plans__inner{position:relative;width:min(1180px,100%);margin:auto}
+.home-plans__heading{display:flex;align-items:flex-end;justify-content:space-between;gap:28px;margin-bottom:30px}
+.home-plans__heading>div{max-width:690px}
+.home-plans__heading>div>span{display:inline-flex;align-items:center;gap:7px;color:#74529a;font-size:9px;font-weight:900;letter-spacing:.14em;text-transform:uppercase}
+.home-plans__heading>div>span svg{font-size:13px}
+.home-plans__heading h2{margin:12px 0 9px;color:#282330;font-size:clamp(29px,3.6vw,44px);font-weight:740;letter-spacing:-.055em;line-height:1.08}
+.home-plans__heading h2 em{color:#74529a;font-family:Georgia,"Times New Roman",serif;font-weight:500}
+.home-plans__heading p{max-width:590px;margin:0;color:#746d7b;font-size:12px;line-height:1.75}
+.home-plans__heading>a{display:inline-flex;flex:0 0 auto;align-items:center;gap:8px;padding:11px 14px;border:1px solid rgba(104,78,132,.18);border-radius:999px;color:#544565;background:rgba(255,255,255,.72);box-shadow:0 5px 15px rgba(42,31,55,.045);font-size:10px;font-weight:800;text-decoration:none;transition:transform .18s,border-color .18s,background .18s}
+.home-plans__heading>a:hover{transform:translateY(-2px);border-color:rgba(104,78,132,.36);background:#fff}
+.home-plans__heading>a svg{color:#74529a}
+.home-plans__grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:17px}
+.home-plan-card{min-width:0;overflow:hidden;border:1px solid rgba(255,255,255,.92);border-radius:19px;background:linear-gradient(155deg,#fff,#fcfbfd);box-shadow:0 13px 34px rgba(38,29,49,.075),inset 0 1px 0 #fff;animation:home-plan-arrive .45s both;animation-delay:calc(var(--home-plan-index,0)*45ms);transition:transform .25s,box-shadow .25s,border-color .25s}
+.home-plan-card:hover{transform:translateY(-4px);border-color:rgba(126,93,165,.22);box-shadow:0 22px 48px rgba(38,29,49,.13),inset 0 1px 0 #fff}
+.home-plan-card__visual{position:relative;display:block;height:190px;overflow:hidden;background:linear-gradient(140deg,#e8e1ee,#f4f0f7);color:#fff;text-decoration:none}
+.home-plan-card__visual>img{width:100%;height:100%;display:block;object-fit:cover;transition:transform .55s cubic-bezier(.2,.7,.2,1)}
+.home-plan-card:hover .home-plan-card__visual>img{transform:scale(1.045)}
+.home-plan-card__image-shade{position:absolute;inset:35% 0 0;background:linear-gradient(180deg,transparent,rgba(24,19,29,.58));pointer-events:none}
+.home-plan-card__visual>small{position:absolute;bottom:13px;left:14px;display:inline-flex;align-items:center;gap:6px;color:#fff;font-size:9px;font-weight:780;text-shadow:0 1px 5px rgba(0,0,0,.35)}
+.home-plan-card__visual>small svg{font-size:12px}
+.home-plan-card__visual>b{position:absolute;top:13px;right:13px;padding:6px 9px;border:1px solid rgba(255,255,255,.28);border-radius:999px;color:#fff;background:rgba(37,30,45,.68);box-shadow:0 4px 12px rgba(20,14,28,.14);font-size:8px;font-weight:850;letter-spacing:.04em;backdrop-filter:blur(10px)}
+.home-plan-card__body{padding:16px 17px 15px}
+.home-plan-card__meta{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;color:#857c8d;font-size:9px;font-weight:700}
+.home-plan-card__meta>span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.home-plan-card__meta>i{display:inline-flex;flex:0 0 auto;align-items:center;gap:4px;color:#70518c;font-size:9px;font-style:normal;font-weight:800}
+.home-plan-card__meta>i svg{color:#9b7b4f;font-size:10px}
+.home-plan-card h3{margin:0 0 6px;font-size:16px;font-weight:760;letter-spacing:-.025em;line-height:1.3}
+.home-plan-card h3 a{color:#2d2735;text-decoration:none}
+.home-plan-card h3 a:hover{color:#67468e}
+.home-plan-card__body>p{display:-webkit-box;min-height:36px;overflow:hidden;margin:0;color:#756e7c;font-size:10px;line-height:1.65;-webkit-box-orient:vertical;-webkit-line-clamp:2}
+.home-plan-card__proof{display:flex;flex-wrap:wrap;gap:7px 13px;margin-top:13px;padding-bottom:13px;border-bottom:1px solid #efecf2}
+.home-plan-card__proof>span{display:inline-flex;align-items:center;gap:5px;color:#6b6473;font-size:8px;font-weight:700}
+.home-plan-card__proof svg{color:#775b96;font-size:11px}
+.home-plan-card__footer{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-top:12px}
+.home-plan-card__footer>div{display:flex;min-width:0;align-items:baseline;flex-wrap:wrap;gap:3px 7px}
+.home-plan-card__footer small{flex-basis:100%;color:#827a89;font-size:8px;font-weight:750;letter-spacing:.05em;text-transform:uppercase}
+.home-plan-card__footer strong{color:#2b2531;font-size:19px;font-weight:820;letter-spacing:-.045em}
+.home-plan-card__footer del{color:#99919f;font-size:10px}
+.home-plan-card__footer button{display:inline-flex;min-height:38px;flex:0 0 auto;align-items:center;justify-content:center;gap:7px;padding:0 12px;border:1px solid #654486;border-radius:11px;color:#fff;background:linear-gradient(130deg,#69468e,#4f3769);box-shadow:0 7px 16px rgba(77,51,101,.2);font-size:9px;font-weight:850;cursor:pointer;transition:transform .18s,box-shadow .18s,filter .18s}
+.home-plan-card__footer button:hover{transform:translateY(-1px);filter:brightness(1.06);box-shadow:0 10px 20px rgba(77,51,101,.27)}
+.home-plan-card__footer button svg{font-size:14px}
+.home-plan-card__footer button.is-added{border-color:#dcd4e4;color:#544565;background:#f5f1f8;box-shadow:none}
+.home-plans__trust{display:flex;justify-content:center;flex-wrap:wrap;gap:12px 34px;margin-top:27px;padding-top:17px;border-top:1px solid rgba(102,82,121,.12)}
+.home-plans__trust>span{display:inline-flex;align-items:center;gap:7px;color:#716a79;font-size:9px;font-weight:750}
+.home-plans__trust svg{color:#795c98;font-size:13px}
+.home-plans__empty{display:grid;min-height:190px;place-content:center;justify-items:center;gap:8px;border:1px solid rgba(255,255,255,.9);border-radius:18px;background:rgba(255,255,255,.72);color:#716a79;text-align:center}
+.home-plans__empty>svg{color:#795c98;font-size:22px}
+.home-plans__empty strong{color:#342e3c;font-size:13px}
+.home-plans__empty span{font-size:10px}
+.home-plan-skeleton{height:365px;overflow:hidden;padding:0 16px 18px;border:1px solid rgba(255,255,255,.8);border-radius:19px;background:linear-gradient(100deg,#ede9f1 25%,#fff 42%,#ede9f1 60%);background-size:300%;animation:home-plan-shimmer 1.35s infinite}
+.home-plan-skeleton i{display:block;height:190px;margin:0 -16px 18px;background:rgba(213,204,221,.52)}
+.home-plan-skeleton span{display:block;height:12px;margin:13px 0;border-radius:10px;background:rgba(194,183,207,.48)}
+.home-plan-skeleton span:last-child{width:62%}
+@keyframes home-plan-arrive{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+@keyframes home-plan-shimmer{to{background-position:-150%}}
+@media(max-width:900px){.home-plans{padding:58px 20px 34px}.home-plans__grid{grid-template-columns:repeat(2,minmax(0,1fr))}.home-plan-card__visual{height:180px}}
+@media(max-width:600px){.home-plans{padding:46px 18px 29px}.home-plans__heading{align-items:flex-start;flex-direction:column;gap:15px;margin-bottom:21px}.home-plans__heading h2{font-size:30px}.home-plans__heading p{font-size:11px}.home-plans__grid{grid-template-columns:1fr;gap:13px}.home-plan-card{display:grid;grid-template-columns:minmax(110px,.78fr) minmax(0,1.22fr);border-radius:16px}.home-plan-card__visual{height:100%;min-height:218px}.home-plan-card__visual>small{bottom:10px;left:10px;font-size:8px}.home-plan-card__visual>b{top:9px;right:9px;font-size:7px}.home-plan-card__body{padding:13px 12px}.home-plan-card__meta{font-size:8px}.home-plan-card h3{font-size:14px}.home-plan-card__body>p{min-height:0;font-size:9px}.home-plan-card__proof{gap:5px;margin-top:10px;padding-bottom:10px}.home-plan-card__proof>span{font-size:7px}.home-plan-card__footer{align-items:flex-end;flex-direction:column;gap:9px;padding-top:10px}.home-plan-card__footer>div{width:100%}.home-plan-card__footer button{width:100%;min-height:35px}.home-plans__trust{justify-content:flex-start;gap:10px 18px}.home-plans__trust>span{font-size:8px}.home-plan-skeleton{height:230px}.home-plan-skeleton i{height:120px}}
+@media(max-width:380px){.home-plan-card{grid-template-columns:100px minmax(0,1fr)}.home-plan-card__visual{min-height:230px}.home-plan-card__body{padding:11px 10px}.home-plan-card__footer strong{font-size:17px}}
+@media(prefers-reduced-motion:reduce){.home-plan-card,.home-plan-skeleton{animation:none!important}.home-plan-card,.home-plan-card__visual>img,.home-plan-card__footer button{transition:none!important}}

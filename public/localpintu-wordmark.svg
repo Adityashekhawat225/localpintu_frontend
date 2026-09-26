@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 310 66" fill="none" role="img" aria-labelledby="title desc">
+  <title id="title">LocalPintu</title>
+  <desc id="desc">LocalPintu in a clean plum and violet wordmark.</desc>
+  <defs>
+    <linearGradient id="gold" x1="135" y1="54" x2="267" y2="62" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#d9bd8c"/>
+      <stop offset="1" stop-color="#a77e49"/>
+    </linearGradient>
+  </defs>
+  <text x="7" y="48" font-family="Manrope, Inter, Arial, sans-serif" font-size="39" font-weight="800" letter-spacing="-1.5">
+    <tspan fill="#35213f">Local</tspan><tspan fill="#7651c9">Pintu</tspan>
+  </text>
+  <path d="M130 57c34 7 83 6 132-2" stroke="url(#gold)" stroke-width="3" stroke-linecap="round"/>
+</svg>

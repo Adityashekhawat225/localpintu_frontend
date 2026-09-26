@@ -3,14 +3,14 @@ import { Link } from "react-router-dom";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Navigation, Pagination, Autoplay } from "swiper/modules";
 import { motion } from "../../utils/motionLite";
-import { FiArrowRight, FiBookOpen, FiCalendar, FiClock } from "react-icons/fi";
+import { FiArrowRight, FiClock } from "react-icons/fi";
 import { getLatestBlogs } from "../../services/api";
 import { blogPublishDate, blogReadingTime, blogVisual } from "../../utils/premiumAssets";
 import { cardMotion, imageMotion, sectionReveal } from "../../utils/animations";
 import "swiper/css";
 import "swiper/css/navigation";
 import "swiper/css/pagination";
-import "../../styles/Home/LatestBlogs.css";
+import "../../styles/Home/lowerHomeRefresh.css";
 
 const LatestBlogs = () => {
   const [blogs, setBlogs] = useState([]);
@@ -29,49 +29,46 @@ const LatestBlogs = () => {
   }, []);
 
   return (
-    <motion.section className="latestBlogs" {...sectionReveal} layout aria-labelledby="latest-blogs-title">
-      <div className="latestBlogs__glow" aria-hidden="true" />
-      <div className="latestBlogs__container">
-        <motion.div className="latestBlogs__heading" {...sectionReveal}>
+    <motion.section className="home-journal" {...sectionReveal} layout aria-labelledby="latest-blogs-title">
+      <div className="home-lower-shell">
+        <motion.div className="home-lower-heading" {...sectionReveal}>
           <div>
-            <span className="latestBlogs__eyebrow"><FiBookOpen aria-hidden="true" /> Latest from the journal</span>
-            <h2 id="latest-blogs-title">Fresh ideas for a <em>better cared-for home.</em></h2>
-            <p>Expert advice, practical maintenance guides and smarter ways to keep every corner of your home working beautifully.</p>
+            <span className="home-lower-kicker">The LocalPintu journal</span>
+            <h2 id="latest-blogs-title">Small reads. Smarter home care.</h2>
+            <p>Useful tips and fresh ideas, for the place you love.</p>
           </div>
-          <Link to="/blogs" className="latestBlogs__all">Explore all stories <FiArrowRight aria-hidden="true" /></Link>
+          <Link to="/blogs" className="home-lower-link">All stories <FiArrowRight aria-hidden="true" /></Link>
         </motion.div>
 
-        {loading && <div className="latestBlogs__skeletons" aria-label="Loading latest blogs">{Array.from({ length: 3 }, (_, index) => <div className="latestBlogs__skeleton" key={index}><i /><span /><span /><small /></div>)}</div>}
-        {!loading && error && <div className="latest-blog-status latest-blog-status--error">{error}</div>}
-        {!loading && !error && blogs.length === 0 && <div className="latest-blog-status">No blogs are available yet.</div>}
+        {loading && <div className="home-journal__loading" aria-label="Loading latest blogs">{Array.from({ length: 3 }, (_, index) => <div key={index}><i /><span /><span /></div>)}</div>}
+        {!loading && error && <div className="home-journal__status" role="status">{error}</div>}
+        {!loading && !error && blogs.length === 0 && <div className="home-journal__status">New home-care stories are on their way.</div>}
 
         {!loading && !error && blogs.length > 0 && (
           <Swiper
-            className="latestBlogs__slider"
+            className="home-journal__slider"
             modules={[Navigation, Pagination, Autoplay]}
             navigation
             pagination={{ clickable: true }}
             autoplay={{ delay: 4500, disableOnInteraction: false, pauseOnMouseEnter: true }}
             spaceBetween={20}
-            breakpoints={{ 0: { slidesPerView: 1 }, 680: { slidesPerView: 2 }, 1100: { slidesPerView: 3 } }}
+            breakpoints={{ 0: { slidesPerView: 1.12, spaceBetween: 14 }, 680: { slidesPerView: 2, spaceBetween: 20 }, 1100: { slidesPerView: 3, spaceBetween: 24 } }}
           >
             {blogs.map((blog, index) => (
               <SwiperSlide key={blog._id || blog.slug}>
-                <motion.article className="blogCard" {...cardMotion}>
-                  <Link className="blogImage" to={`/blogs/${blog.slug}`} aria-label={`Read ${blog.title}`}>
+                <motion.article className="home-journal-card" {...cardMotion}>
+                  <Link className="home-journal-card__image" to={`/blogs/${blog.slug}`} aria-label={`Read ${blog.title}`}>
                     <motion.img src={blogVisual(blog, index)} alt={blog.title} loading="lazy" {...imageMotion} />
-                    <span className="blogImage__wash" aria-hidden="true" />
-                    <span className="blogImage__index">{String(index + 1).padStart(2, "0")}</span>
-                    <span className="blogCategory">{blog.category || "Home care"}</span>
+                    <span>{blog.category || "Home care"}</span>
                   </Link>
-                  <div className="blogContent">
-                    <div className="blog-meta">
-                      <span><FiCalendar aria-hidden="true" /> {blogPublishDate(blog)}</span>
+                  <div className="home-journal-card__body">
+                    <div className="home-journal-card__meta">
+                      <span>{blogPublishDate(blog)}</span>
                       <span><FiClock aria-hidden="true" /> {blogReadingTime(blog)}</span>
                     </div>
                     <h3><Link to={`/blogs/${blog.slug}`}>{blog.title}</Link></h3>
                     <p>{blog.excerpt}</p>
-                    <Link to={`/blogs/${blog.slug}`} className="blog-link">Read article <span><FiArrowRight aria-hidden="true" /></span></Link>
+                    <Link to={`/blogs/${blog.slug}`} className="home-journal-card__link">Read story <FiArrowRight aria-hidden="true" /></Link>
                   </div>
                 </motion.article>
               </SwiperSlide>

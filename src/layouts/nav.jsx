@@ -1,5 +1,5 @@
 import "../styles/Home/nav.css";
-import logo from "../assets/images/main_logo.optimized.webp";
+const logo = "/localpintu-wordmark.svg";
 import "../styles/mobileApp.css";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
@@ -8,7 +8,7 @@ import { useAuth } from "../context/AuthContext";
 import { useCart } from "../context/CartContext";
 import { useSiteSettings } from "../context/SiteSettingsContext";
 import { AnimatePresence, motion } from "../utils/animations";
-import { FiArrowRight, FiBriefcase, FiChevronDown, FiClock, FiGrid, FiHeadphones, FiHome, FiMapPin, FiMenu, FiPhone, FiSearch, FiShoppingBag, FiUser, FiX } from "react-icons/fi";
+import { FiArrowRight, FiBriefcase, FiChevronDown, FiClock, FiCrosshair, FiGrid, FiHeadphones, FiHome, FiMapPin, FiMenu, FiPhone, FiSearch, FiShoppingBag, FiUser, FiX } from "react-icons/fi";
 import { getApplianceServices, getServiceCategories } from "../services/api";
 import { serviceVisual } from "../utils/premiumAssets";
 
@@ -57,7 +57,6 @@ const Nav = () => {
   const [placeholderIndex, setPlaceholderIndex] = useState(0);
   const [servicesLoading, setServicesLoading] = useState(true);
   const [locationOpen, setLocationOpen] = useState(false);
-  const [locationDraft, setLocationDraft] = useState(null);
   const profileMenuRef = useRef(null);
   const servicesCloseTimerRef = useRef(null);
   const searchTypingTimerRef = useRef(null);
@@ -66,7 +65,7 @@ const Nav = () => {
   const { isAuthenticated, customer } = useAuth();
   const { count } = useCart();
   const site = useSiteSettings();
-  const { selectedState, selectedCity, selectedArea, selectedPincode, serviceAvailable, loadingLocation, locationError, refreshLocation, saveExactAddress } = useLocationPreference();
+  const { selectedState, selectedCity, selectedArea, selectedPincode, serviceAvailable, loadingLocation, locationError, refreshLocation } = useLocationPreference();
   const isServicesEnabled = Boolean(serviceAvailable);
   const locationLabel = selectedArea?.exactAddress || [selectedArea?.name, selectedPincode?.code, selectedCity?.name, selectedState?.name].filter(Boolean).join(", ") || "Choose your location";
   const mobileLocationLabel = selectedArea?.exactAddress || [selectedArea?.name, selectedPincode?.code, selectedCity?.name, selectedState?.name].filter(Boolean).join(", ") || "Set location";
@@ -203,7 +202,7 @@ const Nav = () => {
       <div className="premium-utility discovery-bar">
         {site.announcementText ? <div className="site-announcement" style={{ padding: "7px 14px", color: "#fff", background: "var(--lp-gradient)", textAlign: "center", fontSize: 10, fontWeight: 750 }}>{site.announcementText}</div> : null}
         <div className="utility-inner discovery-inner">
-          <button type="button" className="discovery-location" aria-label={`Current service area: ${locationLabel}`} onClick={() => { setLocationDraft(null); setLocationOpen(true); }}>
+          <button type="button" className="discovery-location" aria-label={`Current service area: ${locationLabel}`} onClick={() => setLocationOpen(true)}>
             <span className="discovery-location__icon"><FiMapPin /></span>
             <span className="discovery-location__copy"><small>Your service area</small><strong><span className="location-label-desktop">{locationLabel}</span><span className="location-label-mobile">{mobileLocationLabel}</span></strong></span>
             <i className={isServicesEnabled ? "is-available" : "is-unavailable"}><span />{isServicesEnabled ? "Available" : "Check"}</i>
@@ -220,7 +219,7 @@ const Nav = () => {
       </div>
 
       <nav className="premium-navbar" aria-label="Primary navigation">
-        <Link to="/" className="premium-logo" onClick={closeMenu}><span className="logo-mark"><img src={site.logoUrl || logo} alt={`${site.businessName} logo`} width="376" height="377" decoding="async" onError={(event)=>{event.currentTarget.onerror=null;event.currentTarget.src=logo;}} /></span><span className="premium-logo-copy"><strong>LOCAL<span>PINTU</span></strong><small>Premium home care</small></span></Link>
+        <Link to="/" className="premium-logo" onClick={closeMenu}><img className="brand-lockup" src={logo} alt={`${site.businessName} logo`} width="310" height="66" decoding="async" /></Link>
 
         <ul className="premium-links">
           {primaryLinks.slice(0, 2).map((item) => <li key={item.to}><Link className={isActive(item) ? "is-active" : ""} to={item.to}>{item.label}{isActive(item) && <motion.i layoutId="desktop-nav-active" />}</Link></li>)}
@@ -240,9 +239,9 @@ const Nav = () => {
       </nav>
 
       <AnimatePresence>
-        {menuOpen && <><motion.button className="drawer-backdrop" aria-label="Close navigation menu" onClick={closeMenu} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} /><motion.aside className="premium-drawer" initial={{ x: "100%" }} animate={{ x: 0 }} exit={{ x: "100%" }} transition={{ type: "spring", stiffness: 340, damping: 34 }}><button className="drawer-close" type="button" onClick={closeMenu} aria-label="Close menu" title="Close menu"><FiX /><span>Close</span></button><div className="drawer-head"><div><span>LOCALPINTU</span><small>Premium home care</small></div></div><div className="drawer-location" aria-label={`Current service location: ${locationLabel}`}><FiMapPin /><div><small>Your service location</small><strong>{locationLabel}</strong></div></div><div className="drawer-links">{primaryLinks.slice(0, 2).map((item) => { const Icon = item.icon; return <Link className={isActive(item) ? "is-active" : ""} key={item.to} to={item.to} onClick={closeMenu}><Icon />{item.label}<FiArrowRight aria-hidden="true" /></Link>; })}<button className="drawer-services-toggle" onClick={() => setServicesOpen((value) => !value)}><FiGrid />Services<FiChevronDown className={servicesOpen ? "rotate" : ""} /></button><AnimatePresence>{servicesOpen && <motion.div className="drawer-services" initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }}>{serviceMenu}</motion.div>}</AnimatePresence>{primaryLinks.slice(2).map((item) => { const Icon = item.icon; return item.requiresService && !isServicesEnabled ? null : <Link className={isActive(item) ? "is-active" : ""} key={item.to} to={item.to} onClick={closeMenu}><Icon />{item.label}<FiArrowRight aria-hidden="true" /></Link>; })}</div><div className="drawer-footer">{isAuthenticated ? <><Link to="/profile" onClick={closeMenu}><FiUser /> My profile</Link><Link to="/orders" onClick={closeMenu}><FiBriefcase /> My orders</Link></> : <Link className="drawer-cta" to="/login" onClick={closeMenu}>Log in or register <FiArrowRight aria-hidden="true" /></Link>}<a href={site.phoneHref}><FiPhone /> Need help? Call us</a></div></motion.aside></>}
+        {menuOpen && <><motion.button className="drawer-backdrop" aria-label="Close navigation menu" onClick={closeMenu} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} /><motion.aside className="premium-drawer" initial={{ x: "100%" }} animate={{ x: 0 }} exit={{ x: "100%" }} transition={{ type: "spring", stiffness: 340, damping: 34 }}><button className="drawer-close" type="button" onClick={closeMenu} aria-label="Close menu" title="Close menu"><FiX /><span>Close</span></button><div className="drawer-head"><div><span>LOCALPINTU</span><small>Your neighbourhood expert</small></div></div><div className="drawer-location" aria-label={`Current service location: ${locationLabel}`}><FiMapPin /><div><small>Your service location</small><strong>{locationLabel}</strong></div></div><div className="drawer-links">{primaryLinks.slice(0, 2).map((item) => { const Icon = item.icon; return <Link className={isActive(item) ? "is-active" : ""} key={item.to} to={item.to} onClick={closeMenu}><Icon />{item.label}<FiArrowRight aria-hidden="true" /></Link>; })}<button className="drawer-services-toggle" onClick={() => setServicesOpen((value) => !value)}><FiGrid />Services<FiChevronDown className={servicesOpen ? "rotate" : ""} /></button><AnimatePresence>{servicesOpen && <motion.div className="drawer-services" initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }}>{serviceMenu}</motion.div>}</AnimatePresence>{primaryLinks.slice(2).map((item) => { const Icon = item.icon; return item.requiresService && !isServicesEnabled ? null : <Link className={isActive(item) ? "is-active" : ""} key={item.to} to={item.to} onClick={closeMenu}><Icon />{item.label}<FiArrowRight aria-hidden="true" /></Link>; })}</div><div className="drawer-footer">{isAuthenticated ? <><Link to="/profile" onClick={closeMenu}><FiUser /> My profile</Link><Link to="/orders" onClick={closeMenu}><FiBriefcase /> My orders</Link></> : <Link className="drawer-cta" to="/login" onClick={closeMenu}>Log in or register <FiArrowRight aria-hidden="true" /></Link>}<a href={site.phoneHref}><FiPhone /> Need help? Call us</a></div></motion.aside></>}
       </AnimatePresence>
-      <AnimatePresence>{locationOpen && <motion.div className="nav-location-backdrop" onClick={() => setLocationOpen(false)} initial={{opacity:0}} animate={{opacity:1}} exit={{opacity:0}}><motion.section className="nav-location-dialog" role="dialog" aria-modal="true" aria-labelledby="nav-location-title" onClick={(event) => event.stopPropagation()} initial={{opacity:0,y:18,scale:.97}} animate={{opacity:1,y:0,scale:1}} exit={{opacity:0,y:12,scale:.98}}><header><h2 id="nav-location-title">Location</h2><button type="button" aria-label="Close location" onClick={() => setLocationOpen(false)}><FiX /></button></header><textarea className="nav-location-address" aria-label="Exact service address" value={locationDraft ?? locationLabel} onChange={(event) => setLocationDraft(event.target.value)} placeholder="House number, road, colony, city, pincode" /><button type="button" className="nav-save-location" disabled={!(locationDraft ?? locationLabel).trim()} onClick={async() => { try { await saveExactAddress(locationDraft ?? locationLabel); setLocationDraft(null); setLocationOpen(false); } catch { /* error is shown inside the dialog */ } }}>Save Address</button><button type="button" className="nav-use-location" disabled={loadingLocation} onClick={() => { setLocationDraft(null); refreshLocation(); }}><FiMapPin />{loadingLocation?"Getting your precise location...":"Use Current Location"}</button>{locationError?<p>{locationError}</p>:null}</motion.section></motion.div>}</AnimatePresence>
+      <AnimatePresence>{locationOpen && <motion.div className="nav-location-backdrop" onClick={() => setLocationOpen(false)} initial={{opacity:0}} animate={{opacity:1}} exit={{opacity:0}}><motion.section className={`nav-location-dialog${loadingLocation ? " is-loading" : ""}`} role="dialog" aria-modal="true" aria-labelledby="nav-location-title" onClick={(event) => event.stopPropagation()} initial={{opacity:0,y:18,scale:.97}} animate={{opacity:1,y:0,scale:1}} exit={{opacity:0,y:12,scale:.98}}>{loadingLocation ? <div className="nav-location-loading" role="status" aria-label="Finding your location"><span aria-hidden="true"><i /><i /><i /></span><small>Finding your location</small></div> : <><header><div><small>Your service area</small><h2 id="nav-location-title">Location</h2></div><button type="button" aria-label="Close location" onClick={() => setLocationOpen(false)}><FiX /></button></header><div className="nav-location-summary"><FiMapPin /><span><small>Current address</small><strong>{locationLabel}</strong></span></div><button type="button" className="nav-use-location" onClick={refreshLocation}><span className="nav-use-location__icon" aria-hidden="true"><FiCrosshair /></span><span>Use current location</span><FiArrowRight className="nav-use-location__arrow" /></button>{locationError?<p role="alert">{locationError}</p>:null}</>}</motion.section></motion.div>}</AnimatePresence>
     </motion.header>
   );
 };

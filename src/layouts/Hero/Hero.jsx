@@ -1,19 +1,14 @@
-﻿import { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "../../utils/motionLite";
-import { FiArrowRight, FiCalendar, FiCheckCircle, FiMapPin, FiPlay, FiSearch, FiShield, FiStar, FiUserCheck, FiX } from "react-icons/fi";
+import { FiArrowRight, FiCalendar, FiCheckCircle, FiPlay, FiSearch, FiShield, FiStar, FiUserCheck, FiX } from "react-icons/fi";
 import { Link } from "react-router-dom";
-import poster from "../../assets/premium/responsive/hero-premium-branded-1200.webp";
-import hero640Avif from "../../assets/premium/responsive/hero-premium-branded-640.avif";
-import hero960Avif from "../../assets/premium/responsive/hero-premium-branded-960.avif";
-import hero1200Avif from "../../assets/premium/responsive/hero-premium-branded-1200.avif";
-import hero640Webp from "../../assets/premium/responsive/hero-premium-branded-640.webp";
-import hero960Webp from "../../assets/premium/responsive/hero-premium-branded-960.webp";
+import ServiceSpotlight from "../../components/ServiceSpotlight";
+import homeRepairPhoto from "../../assets/premium/webp/service-electrician.webp";
+import applianceRepairPhoto from "../../assets/premium/webp/service-appliance.webp";
 import applianceCategorySprite from "../../assets/service-catalog/generated/appliance-category-sprite-mini.webp";
 import homeServiceCardSprite from "../../assets/service-catalog/generated/home-service-card-sprite-mini.webp";
 import homeRepairCategorySprite from "../../assets/service-catalog/generated/home-repair-category-sprite-mini.webp";
-import { useLocationPreference } from "../../hooks/useLocationPreference";
 import { getApplianceServices, getServiceCategories } from "../../services/api";
-import { useSiteSettings } from "../../context/SiteSettingsContext";
 import "../../styles/Home/hero.css";
 import "../../styles/Home/trendingSubservices.css";
 import "../../styles/Home/premiumTrustbar.css";
@@ -47,13 +42,10 @@ const allServiceArtwork = (item) => {
 
 export default function Hero() {
   const reduceMotion = useReducedMotion();
-  const location = useLocationPreference();
-  const site = useSiteSettings();
   const [showHow, setShowHow] = useState(false);
   const [showAllServices, setShowAllServices] = useState(false);
   const [allServices, setAllServices] = useState([]);
   const [allServicesLoading, setAllServicesLoading] = useState(false);
-  const locationLabel = location.selectedArea?.exactAddress || [location.selectedArea?.name, location.selectedPincode?.code, location.selectedCity?.name, location.selectedState?.name].filter(Boolean).join(", ");
 
   useEffect(() => {
     document.body.classList.toggle("hero-modal-open", showHow || showAllServices);
@@ -83,37 +75,30 @@ export default function Hero() {
   };
 
   return (
-    <section className="marketplace-hero" aria-labelledby="marketplace-hero-title">
-      <div className="marketplace-hero__shell">
-        <motion.div className="marketplace-hero__copy" initial={reduceMotion ? false : { opacity: 0, y: 22 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}>
-          <span className="marketplace-hero__eyebrow"><FiShield /> {site.heroEyebrow}</span>
-          <h1 id="marketplace-hero-title">{site.heroTitle} <em>{site.heroHighlight}</em></h1>
-          <p>{site.heroDescription}</p>
-
-          <div className="marketplace-location" role="status" aria-live="polite" aria-label={`Current service location: ${locationLabel || location.locationError || "Location unavailable"}`}>
-            <span><FiMapPin /></span>
-            <div><small>{location.loadingLocation ? "Detecting your location" : "Service location"}</small><strong>{locationLabel || location.locationError || "Choose your area to get started"}</strong></div>
-            {location.serviceAvailable && <FiCheckCircle />}
-          </div>
-
-          <div className="marketplace-service-box">
-            <div className="marketplace-service-box__head"><strong>Trending services</strong><button type="button" onClick={openAllServices}>View all <FiArrowRight /></button></div>
-            <div className="marketplace-service-grid">
-              {trendingServices.map(({ title, sprite = applianceCategorySprite, spriteIndex, columns = 4, rows = 2, to }) => <Link key={title} to={to} title={title}><span className="trending-service-art"><img className="trending-service-sprite" src={sprite} alt="" style={{ "--trending-sprite-column": spriteIndex % columns, "--trending-sprite-row": Math.floor(spriteIndex / columns), "--trending-sprite-columns": columns, "--trending-sprite-rows": rows }} /></span><small>{title}</small></Link>)}
+    <section className="home-discovery" aria-labelledby="marketplace-hero-title">
+      <div className="home-discovery__layout">
+        <div className="home-discovery__services">
+          <span className="home-discovery__eyebrow">Your home. Our neighbourhood.</span>
+          <h1 id="marketplace-hero-title">Expert care for <br />your everyday home.</h1>
+          <p className="home-discovery__intro">Good people. Skilled hands. Right at your doorstep.</p>
+          <div className="home-service-picker" id="home-services">
+            <div className="home-service-picker__heading"><h2>What can we help with?</h2><button type="button" onClick={openAllServices}>View all <FiArrowRight /></button></div>
+            <div className="home-service-picker__grid">
+              {trendingServices.map(({ title, sprite = applianceCategorySprite, spriteIndex, columns = 4, rows = 2, to }) => <Link key={title} to={to}><span className="home-service-art"><span style={{ backgroundImage: `url(${sprite})`, backgroundSize: `${columns * 100}% ${rows * 100}%`, backgroundPosition: `${(spriteIndex % columns) * 100 / (columns - 1)}% ${Math.floor(spriteIndex / columns) * 100 / (rows - 1)}%` }} /></span><span>{title}</span></Link>)}
             </div>
+            <Link className="home-service-picker__more" to="/applications/home-repair"><span><FiShield /> Electrician, plumber &amp; home repairs</span><FiArrowRight /></Link>
           </div>
-        </motion.div>
-
-        <motion.div className="marketplace-hero__visual" initial={reduceMotion ? false : { opacity: 0, x: 24 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.75, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}>
-          {site.heroImageUrl ? <img src={site.heroImageUrl} alt={`${site.businessName} home service`} fetchPriority="high" decoding="async" /> : <picture><source type="image/avif" srcSet={`${hero640Avif} 640w, ${hero960Avif} 960w, ${hero1200Avif} 1200w`} sizes="(max-width: 760px) 100vw, 55vw" /><source type="image/webp" srcSet={`${hero640Webp} 640w, ${hero960Webp} 960w, ${poster} 1200w`} sizes="(max-width: 760px) 100vw, 55vw" /><img src={poster} alt="LocalPintu professional servicing an air conditioner in a modern home" title="Verified LocalPintu AC service professional" fetchPriority="high" decoding="async" width="1200" height="900" /></picture>}
-          <div className="marketplace-hero__image-shade" />
-          <span className="marketplace-hero__image-label">Care that feels professional</span>
-          <div className="marketplace-rating"><span><FiStar /></span><div><strong>4.9 / 5</strong><small>Customer-rated service</small></div></div>
-          <div className="marketplace-promise"><FiShield /><span><strong>Verified professionals</strong><small>Background checked & skilled</small></span></div>
-          <button className="marketplace-how" type="button" onClick={() => setShowHow(true)}><span><FiPlay /></span>How LocalPintu works</button>
-        </motion.div>
+          <button className="home-how-link" type="button" onClick={() => setShowHow(true)}><FiPlay /> New here? See how LocalPintu works <FiArrowRight /></button>
+        </div>
+        <div className="home-discovery__editorial">
+          <ServiceSpotlight />
+          <div className="home-discovery__photos">
+            <Link to="/applications/home-repair"><img src={homeRepairPhoto} alt="Home repair professional fixing an electrical panel" width="1600" height="900" loading="lazy" /><span>Home Repair <FiArrowRight /></span></Link>
+            <Link to="/applications/appliance-repair"><img src={applianceRepairPhoto} alt="Appliance repair professional servicing a washing machine" width="1600" height="900" loading="lazy" /><span>Appliance Repair <FiArrowRight /></span></Link>
+          </div>
+        </div>
       </div>
-      <div className="marketplace-trustbar"><span><FiShield /> Verified professionals</span><span><FiCheckCircle /> Clear service plans</span><span><FiCalendar /> Convenient time slots</span><span><FiStar /> Service support</span></div>
+      <div className="home-confidence"><span><FiShield /> Verified professionals</span><span><FiCheckCircle /> Clear service plans</span><span><FiCalendar /> Convenient time slots</span><span><FiStar /> Local service support</span></div>
 
       <AnimatePresence>
         {showAllServices && <motion.div className="all-services-modal" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} role="dialog" aria-modal="true" aria-labelledby="all-services-title" onMouseDown={(event) => { if (event.target === event.currentTarget) setShowAllServices(false); }}>

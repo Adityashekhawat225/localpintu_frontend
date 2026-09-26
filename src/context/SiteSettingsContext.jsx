@@ -19,7 +19,7 @@ export function SiteSettingsProvider({ children }) {
   const [settings, setSettings] = useState(SITE_DEFAULTS);
   useEffect(() => { let alive = true; getSiteSettings().then((value) => { if (alive) setSettings({ ...SITE_DEFAULTS, ...value }); }).catch(() => {}); return () => { alive = false; }; }, []);
   const value = useMemo(() => ({ ...settings, phoneHref: `tel:${settings.phoneDial || SITE_DEFAULTS.phoneDial}`, emailHref: `mailto:${settings.email || SITE_DEFAULTS.email}`, fullAddress: [settings.addressLine1, settings.addressLine2].filter(Boolean).join(", ") }), [settings]);
-  return <SiteSettingsContext.Provider value={value}><div style={{ "--lp-primary": value.primaryColor, "--lp-secondary": value.secondaryColor, "--lp-secondary-active": value.secondaryColor, "--lp-gradient": `linear-gradient(135deg, ${value.primaryColor}, ${value.secondaryColor})` }}>{children}</div></SiteSettingsContext.Provider>;
+  return <SiteSettingsContext.Provider value={value}><div className="customer-storefront" style={{ "--lp-primary": value.primaryColor, "--lp-secondary": value.secondaryColor, "--lp-secondary-active": value.secondaryColor, "--lp-gradient": `linear-gradient(135deg, ${value.primaryColor}, ${value.secondaryColor})` }}>{children}</div></SiteSettingsContext.Provider>;
 }
 export const useSiteSettings = () => useContext(SiteSettingsContext);
 

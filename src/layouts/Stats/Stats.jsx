@@ -1,14 +1,15 @@
 import { useEffect, useState } from "react";
 import { FaBlog, FaCheckCircle, FaLayerGroup, FaTools } from "react-icons/fa";
-import { FiArrowUpRight, FiCheck, FiShield } from "react-icons/fi";
+import { Link } from "react-router-dom";
+import { FiArrowRight } from "react-icons/fi";
 import { getApplianceServices, getBlogs, getServicePlans } from "../../services/api";
-import "../../styles/Home/Stats.css";
+import "../../styles/Home/lowerHomeRefresh.css";
 
 const cardMeta = [
-  { icon: <FaTools />, title: "Active Services", desc: "Professional services currently available in the LocalPintu catalogue.", accent: "blue" },
-  { icon: <FaLayerGroup />, title: "Service Plans", desc: "Flexible service options created for different homes and budgets.", accent: "violet" },
-  { icon: <FaCheckCircle />, title: "Upfront Prices", desc: "Published plans with clear, customer-visible pricing before booking.", accent: "emerald" },
-  { icon: <FaBlog />, title: "Expert Guides", desc: "Practical home-care advice written to help your appliances last longer.", accent: "amber" },
+  { icon: <FaTools />, title: "Services to explore", desc: "Care for more of your home." },
+  { icon: <FaLayerGroup />, title: "Service plans", desc: "Find an option that fits." },
+  { icon: <FaCheckCircle />, title: "Plans with prices", desc: "Compare before you book." },
+  { icon: <FaBlog />, title: "Home-care guides", desc: "A little everyday know-how." },
 ];
 
 export default function Stats() {
@@ -33,43 +34,28 @@ export default function Stats() {
   }, []);
 
   return (
-    <section className="stats-section" aria-labelledby="marketplace-title">
-      <div className="stats-section__orb stats-section__orb--one" aria-hidden="true" />
-      <div className="stats-section__orb stats-section__orb--two" aria-hidden="true" />
-      <div className="stats-shell">
-        <div className="stats-heading" data-reveal="up">
-          <span><FiShield aria-hidden="true" /> Live LocalPintu marketplace</span>
-          <h2 id="marketplace-title">Everything your home needs, <em>in one trusted place.</em></h2>
-          <p>One thoughtfully curated platform for expert repairs, transparent service plans and practical home-care guidance.</p>
+    <section className="home-catalogue" aria-labelledby="marketplace-title">
+      <div className="home-lower-shell">
+        <div className="home-lower-heading">
+          <div>
+            <span className="home-lower-kicker">A little more peace of mind</span>
+            <h2 id="marketplace-title">Good care. Plenty of choice.</h2>
+            <p>Explore our services, compare plans and make yourself at home.</p>
+          </div>
+          <Link className="home-lower-link" to="/applications">Explore services <FiArrowRight aria-hidden="true" /></Link>
         </div>
-
-        <div className="stats-container">
+        <div className="home-catalogue__grid" aria-busy={loading}>
           {loading
-            ? Array.from({ length: 4 }, (_, index) => <div className="stats-card stats-card--skeleton" key={index} />)
-            : stats.map((item, index) => (
-              <article
-                key={item.title}
-                className={`stats-card stats-card--${item.accent}`}
-                data-reveal="up"
-                style={{ "--reveal-delay": `${index * 90}ms` }}
-              >
-                <div className="stats-card__top">
-                  <div className="stats-icon">{item.icon}</div>
-                  <span className="stats-card__live"><i /> Live</span>
-                </div>
-                <div className="stats-card__value"><strong>{item.number}</strong><FiArrowUpRight aria-hidden="true" /></div>
+            ? Array.from({ length: 4 }, (_, index) => <div className="home-catalogue__loading" key={index} aria-hidden="true" />)
+            : stats.map((item) => (
+              <article key={item.title} className="home-catalogue__item">
+                <div className="home-catalogue__number"><span aria-hidden="true">{item.icon}</span><strong>{item.number}</strong></div>
                 <h3>{item.title}</h3>
                 <p>{item.desc}</p>
-                <div className="stats-card__foot"><FiCheck aria-hidden="true" /> Verified from our live catalogue</div>
               </article>
             ))}
         </div>
-
-        <div className="stats-trust" data-reveal="up">
-          <div><FiShield aria-hidden="true" /><span><strong>Quality-first marketplace</strong>Every listing is managed through LocalPintu</span></div>
-          <span className="stats-trust__divider" aria-hidden="true" />
-          <p>No hidden surprises. Just dependable home care, whenever you need it.</p>
-        </div>
+        {!loading && stats.length > 0 && <p className="home-catalogue__note">Based on our current service catalogue.</p>}
       </div>
     </section>
   );

@@ -34,7 +34,7 @@
   color: #ffffff;
   background:
     radial-gradient(circle at 78% 28%, rgba(255, 255, 255, 0.3), transparent 18%),
-    linear-gradient(135deg, #1d4ed8 0%, #2563eb 48%, #0f172a 100%);
+    linear-gradient(135deg, #6441b0 0%, #7651c9 48%, #0f172a 100%);
 }
 
 .booking-service-header::before {
@@ -73,7 +73,7 @@
   width: 82px;
   height: 82px;
   place-items: center;
-  color: #1d4ed8;
+  color: #6441b0;
   font-size: 34px;
   background: #ffffff;
   border-radius: 24px;
@@ -152,7 +152,7 @@
 
 .booking-field label svg {
   flex: 0 0 auto;
-  color: #1d4ed8;
+  color: #6441b0;
   font-size: 15px;
 }
 
@@ -202,7 +202,7 @@
 .booking-field input:focus,
 .booking-field select:focus,
 .booking-field textarea:focus {
-  border-color: #2563eb;
+  border-color: #7651c9;
   box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.15), 0 14px 34px rgba(37, 99, 235, 0.12);
   transform: translateY(-2px);
 }
@@ -225,7 +225,7 @@
   border: 0;
   border-radius: 18px;
   cursor: pointer;
-  background: linear-gradient(135deg, #1d4ed8 0%, #2563eb 55%, #0f172a 100%);
+  background: linear-gradient(135deg, #6441b0 0%, #7651c9 55%, #0f172a 100%);
   box-shadow: 0 20px 42px rgba(29, 78, 216, 0.35);
   transition: all 0.4s ease;
 }
@@ -265,7 +265,7 @@
   height: 58px;
   margin: 0 auto 16px;
   place-items: center;
-  color: #1d4ed8;
+  color: #6441b0;
   font-size: 24px;
   background: #eff6ff;
   border-radius: 18px;
@@ -390,7 +390,7 @@
   padding: 14px 16px;
   border-radius: 14px;
   background: #eff6ff;
-  color: #1d4ed8;
+  color: #6441b0;
   font-weight: 700;
 }
 
@@ -514,7 +514,7 @@
   gap: 8px;
   border-radius: 12px;
   padding: 12px 16px;
-  background: #2563eb;
+  background: #7651c9;
   color: #fff;
   font-weight: 800;
   text-decoration: none;
@@ -601,7 +601,7 @@
 
 .booking-result-icon.spinning {
   animation: spin 1s linear infinite;
-  color: #2563eb;
+  color: #7651c9;
 }
 
 @keyframes spin {
@@ -627,7 +627,7 @@
   width: 12px;
   height: 12px;
   border-radius: 50%;
-  background: #2563eb;
+  background: #7651c9;
   animation: bounce 1.4s ease-in-out infinite both;
 }
 
@@ -648,15 +648,15 @@
 }
 
 /* Premium customer promise shown immediately after checkout */
-.booking-arrival-page{position:relative;overflow:hidden;padding:34px 18px;background:radial-gradient(circle at 20% 15%,rgba(212,174,113,.22),transparent 32%),radial-gradient(circle at 82% 88%,rgba(88,52,97,.18),transparent 34%),linear-gradient(145deg,#f8f2e9,#fdfbf8 48%,#f3e9dc)}
+.booking-arrival-page{position:relative;overflow:hidden;padding:34px 18px;background:radial-gradient(circle at 20% 15%,rgba(212,174,113,.22),transparent 32%),radial-gradient(circle at 82% 88%,rgba(88,52,97,.18),transparent 34%),linear-gradient(145deg,#f8f2e9,#fafafa 48%,#f3e9dc)}
 .booking-arrival-glow{position:absolute;width:360px;height:360px;border-radius:50%;filter:blur(12px);opacity:.5;animation:arrival-float 8s ease-in-out infinite;pointer-events:none}.booking-arrival-glow--one{top:-210px;right:-100px;border:1px solid rgba(177,132,76,.32);box-shadow:inset 0 0 80px rgba(214,175,115,.18)}.booking-arrival-glow--two{bottom:-240px;left:-120px;border:1px solid rgba(84,49,92,.2);animation-delay:-4s}
-.booking-arrival-card{position:relative;width:min(100%,720px);overflow:hidden;padding:46px clamp(24px,5vw,54px);border:1px solid rgba(176,138,88,.28);background:linear-gradient(155deg,rgba(255,255,255,.98),rgba(253,248,241,.96));box-shadow:0 34px 90px rgba(49,29,54,.17),inset 0 1px 0 #fff}
-.booking-arrival-card:before{position:absolute;top:0;left:50%;width:190px;height:3px;border-radius:0 0 20px 20px;background:linear-gradient(90deg,transparent,#b18450,transparent);content:"";transform:translateX(-50%)}
-.booking-arrival-check{position:relative;width:92px;height:92px;margin:0 auto 22px}.booking-arrival-check>span{position:absolute;z-index:2;inset:12px;display:grid;place-items:center;border:1px solid rgba(255,255,255,.72);border-radius:50%;color:#fff;background:linear-gradient(145deg,#4e3156,#805b68 58%,#b18450);box-shadow:0 15px 35px rgba(69,42,75,.25),inset 0 1px 0 rgba(255,255,255,.35);font-size:25px;animation:arrival-check-in .75s cubic-bezier(.22,1,.36,1) both}.booking-arrival-check>i{position:absolute;inset:5px;border:1px solid rgba(177,132,80,.25);border-radius:50%;animation:arrival-ring 2.8s ease-out infinite}.booking-arrival-check>i:nth-of-type(2){animation-delay:.75s}.booking-arrival-check>i:nth-of-type(3){animation-delay:1.5s}
-.booking-result-card>.booking-arrival-kicker{display:inline-flex;align-items:center;gap:7px;color:#9a6b37;font-size:9px;font-weight:900;letter-spacing:.16em;text-transform:uppercase}.booking-arrival-card h1{margin:12px 0 10px;color:#2e1d33;font-size:clamp(30px,5vw,46px);letter-spacing:-.045em;line-height:1.05}.booking-arrival-intro{max-width:530px;margin:0 auto;color:#776d79;font-size:13px;line-height:1.75}
-.booking-arrival-promise{position:relative;display:grid;grid-template-columns:auto 1fr;align-items:center;gap:17px;margin:30px 0 18px;padding:23px 25px;overflow:hidden;border:1px solid rgba(177,132,80,.24);border-radius:22px;background:linear-gradient(120deg,rgba(226,203,168,.28),rgba(255,255,255,.84));text-align:left;box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 14px 34px rgba(70,43,76,.08)}.booking-arrival-clock{position:relative;display:grid;width:58px;height:58px;place-items:center;border-radius:18px;color:#4f3157;background:#fff;box-shadow:0 10px 25px rgba(56,34,62,.12);font-size:22px}.booking-arrival-clock>span{position:absolute;inset:-5px;border:1px solid rgba(177,132,80,.28);border-radius:22px;animation:arrival-clock-pulse 2s ease-in-out infinite}.booking-arrival-promise>div:nth-child(2){display:grid}.booking-arrival-promise small{color:#9b6e3d;font-size:8px;font-weight:900;letter-spacing:.12em;text-transform:uppercase}.booking-arrival-promise strong{margin-top:3px;color:#302036;font-size:25px;letter-spacing:-.03em}.booking-arrival-promise p{margin:5px 0 0;color:#817683;font-size:10px}.booking-arrival-route{position:absolute;right:18px;bottom:13px;width:105px;height:36px;opacity:.22}.booking-arrival-route>i{position:absolute;right:0;bottom:4px;left:0;border-top:1px dashed #513158}.booking-arrival-route>span{position:absolute;bottom:-6px;left:0;display:grid;width:28px;height:28px;place-items:center;border-radius:50%;color:#fff;background:#513158;animation:arrival-travel 4s ease-in-out infinite}.booking-arrival-route>b{position:absolute;right:0;bottom:0;width:9px;height:9px;border:2px solid #a87742;border-radius:50%}
-.booking-arrival-trust{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:18px}.booking-arrival-trust>span{display:flex!important;min-height:48px;align-items:center!important;justify-content:center;gap:7px;padding:8px!important;border:1px solid rgba(82,50,89,.08);border-radius:13px;color:#6e6170!important;background:rgba(255,255,255,.65)!important;font-size:8px!important}.booking-arrival-trust svg{color:#a87742}.booking-arrival-trust b{font-weight:800}
-.booking-arrival-reference{margin:17px 0 23px;border:1px solid rgba(82,50,89,.08);background:rgba(248,244,239,.86)}.booking-arrival-reference>small{color:#9b6e3d;font-size:8px;font-weight:900;letter-spacing:.1em;text-transform:uppercase}.booking-arrival-reference>strong{color:#302036;font-size:22px}.booking-arrival-reference>span{color:#958a97;font-size:8px}.booking-arrival-reference.is-loading{padding:18px;border-radius:18px;color:#8c7f8e;font-size:10px;animation:arrival-loading 1.3s ease-in-out infinite}.booking-arrival-actions a{min-width:150px;justify-content:center;border:1px solid #4e3156;border-radius:14px;background:linear-gradient(135deg,#402747,#654268);box-shadow:0 11px 24px rgba(56,34,62,.16);transition:transform .25s ease,box-shadow .25s ease}.booking-arrival-actions a+ a{border-color:rgba(78,49,86,.14);color:#4e3156;background:#fff;box-shadow:none}.booking-arrival-actions a:hover{transform:translateY(-3px);box-shadow:0 15px 29px rgba(56,34,62,.22)}
+.booking-arrival-card{position:relative;width:min(100%,720px);overflow:hidden;padding:46px clamp(24px,5vw,54px);border:1px solid rgba(118,81,201,.28);background:linear-gradient(155deg,rgba(255,255,255,.98),rgba(253,248,241,.96));box-shadow:0 34px 90px rgba(49,29,54,.17),inset 0 1px 0 #fff}
+.booking-arrival-card:before{position:absolute;top:0;left:50%;width:190px;height:3px;border-radius:0 0 20px 20px;background:linear-gradient(90deg,transparent,#7651c9,transparent);content:"";transform:translateX(-50%)}
+.booking-arrival-check{position:relative;width:92px;height:92px;margin:0 auto 22px}.booking-arrival-check>span{position:absolute;z-index:2;inset:12px;display:grid;place-items:center;border:1px solid rgba(255,255,255,.72);border-radius:50%;color:#fff;background:linear-gradient(145deg,#343039,#805b68 58%,#7651c9);box-shadow:0 15px 35px rgba(69,42,75,.25),inset 0 1px 0 rgba(255,255,255,.35);font-size:25px;animation:arrival-check-in .75s cubic-bezier(.22,1,.36,1) both}.booking-arrival-check>i{position:absolute;inset:5px;border:1px solid rgba(177,132,80,.25);border-radius:50%;animation:arrival-ring 2.8s ease-out infinite}.booking-arrival-check>i:nth-of-type(2){animation-delay:.75s}.booking-arrival-check>i:nth-of-type(3){animation-delay:1.5s}
+.booking-result-card>.booking-arrival-kicker{display:inline-flex;align-items:center;gap:7px;color:#9a6b37;font-size:9px;font-weight:900;letter-spacing:.16em;text-transform:uppercase}.booking-arrival-card h1{margin:12px 0 10px;color:#2e1d33;font-size:clamp(30px,5vw,46px);letter-spacing:-.045em;line-height:1.05}.booking-arrival-intro{max-width:530px;margin:0 auto;color:#737078;font-size:13px;line-height:1.75}
+.booking-arrival-promise{position:relative;display:grid;grid-template-columns:auto 1fr;align-items:center;gap:17px;margin:30px 0 18px;padding:23px 25px;overflow:hidden;border:1px solid rgba(177,132,80,.24);border-radius:22px;background:linear-gradient(120deg,rgba(226,203,168,.28),rgba(255,255,255,.84));text-align:left;box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 14px 34px rgba(70,43,76,.08)}.booking-arrival-clock{position:relative;display:grid;width:58px;height:58px;place-items:center;border-radius:18px;color:#4f3157;background:#fff;box-shadow:0 10px 25px rgba(56,34,62,.12);font-size:22px}.booking-arrival-clock>span{position:absolute;inset:-5px;border:1px solid rgba(177,132,80,.28);border-radius:22px;animation:arrival-clock-pulse 2s ease-in-out infinite}.booking-arrival-promise>div:nth-child(2){display:grid}.booking-arrival-promise small{color:#7651c9;font-size:8px;font-weight:900;letter-spacing:.12em;text-transform:uppercase}.booking-arrival-promise strong{margin-top:3px;color:#343039;font-size:25px;letter-spacing:-.03em}.booking-arrival-promise p{margin:5px 0 0;color:#817683;font-size:10px}.booking-arrival-route{position:absolute;right:18px;bottom:13px;width:105px;height:36px;opacity:.22}.booking-arrival-route>i{position:absolute;right:0;bottom:4px;left:0;border-top:1px dashed #343039}.booking-arrival-route>span{position:absolute;bottom:-6px;left:0;display:grid;width:28px;height:28px;place-items:center;border-radius:50%;color:#fff;background:#343039;animation:arrival-travel 4s ease-in-out infinite}.booking-arrival-route>b{position:absolute;right:0;bottom:0;width:9px;height:9px;border:2px solid #7651c9;border-radius:50%}
+.booking-arrival-trust{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:18px}.booking-arrival-trust>span{display:flex!important;min-height:48px;align-items:center!important;justify-content:center;gap:7px;padding:8px!important;border:1px solid rgba(82,50,89,.08);border-radius:13px;color:#6e6170!important;background:rgba(255,255,255,.65)!important;font-size:8px!important}.booking-arrival-trust svg{color:#7651c9}.booking-arrival-trust b{font-weight:800}
+.booking-arrival-reference{margin:17px 0 23px;border:1px solid rgba(82,50,89,.08);background:rgba(248,244,239,.86)}.booking-arrival-reference>small{color:#7651c9;font-size:8px;font-weight:900;letter-spacing:.1em;text-transform:uppercase}.booking-arrival-reference>strong{color:#343039;font-size:22px}.booking-arrival-reference>span{color:#958a97;font-size:8px}.booking-arrival-reference.is-loading{padding:18px;border-radius:18px;color:#8c7f8e;font-size:10px;animation:arrival-loading 1.3s ease-in-out infinite}.booking-arrival-actions a{min-width:150px;justify-content:center;border:1px solid #343039;border-radius:14px;background:linear-gradient(135deg,#402747,#654268);box-shadow:0 11px 24px rgba(56,34,62,.16);transition:transform .25s ease,box-shadow .25s ease}.booking-arrival-actions a+ a{border-color:rgba(78,49,86,.14);color:#343039;background:#fff;box-shadow:none}.booking-arrival-actions a:hover{transform:translateY(-3px);box-shadow:0 15px 29px rgba(56,34,62,.22)}
 @keyframes arrival-check-in{0%{opacity:0;transform:scale(.35) rotate(-20deg)}70%{transform:scale(1.08) rotate(3deg)}100%{opacity:1;transform:scale(1)}}@keyframes arrival-ring{0%{opacity:.7;transform:scale(.72)}75%,100%{opacity:0;transform:scale(1.3)}}@keyframes arrival-clock-pulse{50%{opacity:.45;transform:scale(1.08)}}@keyframes arrival-travel{0%,10%{left:0;transform:rotate(0)}50%,60%{left:76px;transform:rotate(4deg)}100%{left:0;transform:rotate(0)}}@keyframes arrival-float{50%{transform:translate3d(18px,-16px,0) scale(1.05)}}@keyframes arrival-loading{50%{opacity:.55}}
 @media(max-width:600px){.booking-arrival-card{padding:36px 18px}.booking-arrival-promise{grid-template-columns:auto 1fr;padding:19px 16px}.booking-arrival-route{display:none}.booking-arrival-trust{grid-template-columns:1fr}.booking-arrival-trust>span{min-height:40px}.booking-arrival-actions{display:grid}.booking-arrival-actions a{width:100%}}
 

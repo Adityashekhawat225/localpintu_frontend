@@ -1,8 +1,8 @@
 import "../styles/luxurySystem.css";
 import { useEffect, useMemo, useState } from "react";
 import { Link, useParams } from "react-router-dom";
-import { FiArrowLeft, FiArrowUpRight, FiCalendar, FiCheck, FiCheckCircle, FiClock, FiClipboard, FiCreditCard, FiMail, FiMapPin, FiPhone, FiShield, FiStar, FiTool, FiUser } from "react-icons/fi";
-import { getBookingById, getMyBookings } from "../services/api";
+import { FiArrowLeft, FiArrowUpRight, FiCalendar, FiCheck, FiCheckCircle, FiClock, FiClipboard, FiCreditCard, FiMail, FiMapPin, FiPhone, FiShield, FiStar, FiTool, FiUser, FiX } from "react-icons/fi";
+import { cancelMyBooking, getBookingById, getMyBookings } from "../services/api";
 import { serviceVisual } from "../utils/premiumAssets";
 import Nav from "../layouts/nav";
 import Footer from "../layouts/Footer";
@@ -30,6 +30,7 @@ const BookingDetails = () => {
   const [live, setLive] = useState(null);
   const [devOtp, setDevOtp] = useState(null);
   const [now, setNow] = useState(() => Date.now());
+  const [cancelling, setCancelling] = useState(false);
 
   useEffect(() => {
     let alive = true;
@@ -60,13 +61,18 @@ const BookingDetails = () => {
     return () => { alive = false; socket?.disconnect(); };
   }, [bookingId]);
 
-  useEffect(() => { if (!devOtp) return undefined; const intervalId = setInterval(() => setNow(Date.now()), 1000); return () => clearInterval(intervalId); }, [devOtp]);
+  useEffect(() => { const intervalId = setInterval(() => setNow(Date.now()), 1000); return () => clearInterval(intervalId); }, []);
   const otpRemaining = devOtp ? devOtp.expiresAt - now : 0;
   const expiryDisplay = otpRemaining > 0 ? `${Math.floor(otpRemaining / 60000)}m ${Math.floor((otpRemaining % 60000) / 1000)}s` : "";
   const currentStep = booking?.status === "Cancelled" ? -1 : Math.max(0, statusOrder.indexOf(booking?.status));
   const serviceTitle = readLabel(booking?.applianceServiceId);
   const isPaid = booking?.paymentStatus === "Paid";
   const payable = booking?.paymentSummary?.payable ?? booking?.paymentSummary?.totalAmount ?? booking?.servicePlanId?.offerPrice ?? booking?.servicePlanId?.price;
+  const cancellationEndsAt = new Date(booking?.createdAt || 0).getTime() + 5 * 60 * 1000;
+  const cancellationRemaining = Math.max(0, cancellationEndsAt - now);
+  const canCancel = ["Pending", "Confirmed", "Assigned"].includes(booking?.status) && cancellationRemaining > 0;
+  const cancellationTime = `${Math.floor(cancellationRemaining / 60000)}:${String(Math.floor((cancellationRemaining % 60000) / 1000)).padStart(2, "0")}`;
+  const cancelBooking = async () => { if (!window.confirm("Cancel this service request? This action cannot be undone.")) return; setCancelling(true); try { const updated = await cancelMyBooking(booking._id); setBooking(updated); sessionStorage.removeItem("localpintu-orders-v1"); toast.success("Booking cancelled", { description: "Any technician lead-credit refund is now available for admin review." }); } catch (requestError) { toast.error(requestError.message || "Booking could not be cancelled."); } finally { setCancelling(false); } };
 
   return <><Nav /><main className="booking-details-page booking-detail-premium">
     <div className="booking-detail-topbar"><Link to="/orders"><FiArrowLeft /> Back to bookings</Link>{loading && booking ? <span>Refreshing details…</span> : null}</div>
@@ -77,6 +83,8 @@ const BookingDetails = () => {
         <div className="booking-detail-premium-media"><img src={serviceVisual({ ...booking.applianceServiceId, image: booking.servicePlanId?.image })} alt={serviceTitle} /><span><FiShield /> LocalPintu protected booking</span></div>
         <div className="booking-detail-premium-copy"><div className="booking-detail-title-row"><span className="booking-detail-reference"><FiClipboard /> {booking.bookingNumber}</span><strong className={`booking-detail-status status-${String(booking.status).toLowerCase().replaceAll(" ", "-")}`}>{booking.status}</strong></div><h1>{serviceTitle}</h1><p>{readLabel(booking.servicePlanId)} · {readLabel(booking.childServiceId)}</p><div className="booking-detail-visit"><div><FiCalendar /><span><small>Scheduled date</small><strong>{formatDate(booking.bookingDate)}</strong></span></div><div><FiClock /><span><small>Arrival window</small><strong>{booking.timeSlot}</strong></span></div></div></div>
       </header>
+
+      {canCancel ? <section className="booking-cancel-action"><span><FiClock /><span><strong>Changed your mind?</strong><small>Cancel within {cancellationTime}. After 5 minutes, please contact support.</small></span></span><button type="button" onClick={cancelBooking} disabled={cancelling}><FiX /> {cancelling ? "Cancelling…" : "Cancel booking"}</button></section> : null}
 
       {booking.status === "Cancelled" ? <div className="booking-cancelled-note">This booking has been cancelled. Contact support if you need help arranging another visit.</div> : <section className="booking-progress" aria-label="Booking progress">{statusOrder.map((status, index) => <div className={index <= currentStep ? "is-complete" : ""} key={status}><i>{index < currentStep ? <FiCheck /> : index + 1}</i><span>{status === "Waiting For OTP Verification" ? "Verify" : status}</span></div>)}</section>}
 

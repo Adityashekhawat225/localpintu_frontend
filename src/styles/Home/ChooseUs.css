@@ -102,7 +102,7 @@
   min-width: 55px;
   border-radius: 50%;
   background: #f2f6ff;
-  color: #2563eb;
+  color: #7651c9;
   display: grid;
   place-items: center;
   font-size: 22px;
@@ -140,7 +140,7 @@
 }
 
 .choose-bottom-box svg {
-  color: #2563eb;
+  color: #7651c9;
   font-size: 28px;
 }
 
@@ -174,7 +174,7 @@
 }
 
 .choose-features svg {
-  color: #2563eb;
+  color: #7651c9;
   font-size: 30px;
 }
 
