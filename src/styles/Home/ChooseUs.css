@@ -57,7 +57,7 @@
 
 .choose-overlay h2 span {
   display: block;
-  color: #ff8c00;
+  color: var(--lp-brand-color, #e87532);
 }
 
 .choose-overlay p {

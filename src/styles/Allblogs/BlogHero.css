@@ -2,7 +2,7 @@
 @media(max-width:940px){.blogHero__content{grid-template-columns:1fr}.blogHero__copy{max-width:760px}.blogHero__visual{min-height:560px}.blogHero__issue{left:18px}}@media(max-width:600px){.blogHero{padding:56px 16px 68px}.blogHero__copy h1{font-size:clamp(41px,13vw,58px)}.blogHero__visual{min-height:430px}.blogHero__image{inset:0;border-radius:24px}.blogHero__issue{top:14px;left:14px;width:88px;height:103px}.blogHero__note{right:13px;bottom:13px;left:13px}.blogHero__actions a{width:100%}}@media(prefers-reduced-motion:reduce){.blogHero__actions a{transition:none}}
 /* 2026 branded journal palette */
 .blogHero{padding:clamp(52px,6vw,78px) 24px 64px;background:linear-gradient(180deg,#fafafa,#f3f1f7)}
-.blogHero__mesh{background:radial-gradient(circle at 12% 22%,rgba(112,72,117,.12),transparent 27%),radial-gradient(circle at 90% 68%,rgba(187,132,70,.11),transparent 28%),linear-gradient(rgba(60,34,69,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(60,34,69,.025) 1px,transparent 1px);background-size:auto,auto,48px 48px,48px 48px}
+.blogHero__mesh{background:radial-gradient(circle at 12% 22%,rgba(112,72,117,.12),transparent 27%),radial-gradient(circle at 90% 68%,color-mix(in srgb, var(--lp-brand-color, #e87532) 11.0%, transparent),transparent 28%),linear-gradient(rgba(60,34,69,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(60,34,69,.025) 1px,transparent 1px);background-size:auto,auto,48px 48px,48px 48px}
 .blogHero__content{width:min(1180px,100%);gap:clamp(40px,6vw,76px)}
 .blogHero__badge{border-color:rgba(60,34,69,.13);background:rgba(255,253,250,.82);color:#7651c9;box-shadow:0 8px 24px rgba(60,34,69,.06)}
 .blogHero__copy h1{color:#28282e;font-size:clamp(43px,5.3vw,68px)}
@@ -15,7 +15,7 @@
 .blogHero__visual{min-height:520px}
 .blogHero__image{inset:0 22px 0 0;border-radius:28px;background:#28282e;box-shadow:0 28px 70px rgba(60,34,69,.18)}
 .blogHero__note{background:rgba(54,30,60,.78)}
-.blogHero__note i{background:#7651c9;box-shadow:0 0 0 5px rgba(213,160,93,.16)}
+.blogHero__note i{background:#7651c9;box-shadow:0 0 0 5px color-mix(in srgb, var(--lp-brand-color, #e87532) 16.0%, transparent)}
 .blogHero__issue{border-color:#e6e2ec;background:rgba(255,253,250,.95);box-shadow:0 16px 40px rgba(60,34,69,.13)}
 .blogHero__issue small{color:#6441b0}.blogHero__issue strong{color:#28282e}
 .allBlogs{padding:clamp(66px,7vw,92px) 24px;background:linear-gradient(180deg,#ffffff,#fafafa)}

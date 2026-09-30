@@ -85,8 +85,8 @@
   border: none;
   background: linear-gradient(
     135deg,
-    #ff8c00,
-    #ff6a00
+    var(--lp-brand-color, #e87532),
+    var(--lp-brand-color, #e87532)
   );
   color: #fff;
 }

@@ -11,7 +11,7 @@
   min-height: 100vh;
   padding: 28px 0 42px;
   color: var(--contact-text);
-  background: radial-gradient(circle at 9% 7%, rgba(255, 102, 0, 0.08), transparent 26%),
+  background: radial-gradient(circle at 9% 7%, color-mix(in srgb, var(--lp-brand-color, #e87532) 8.0%, transparent), transparent 26%),
     linear-gradient(180deg, #ffffff 0%, #f7faff 48%, #ffffff 100%);
   overflow-x: hidden;
 }
@@ -84,7 +84,7 @@
   overflow: hidden;
   border-radius: 30px;
   border: 1px solid rgba(255, 255, 255, 0.12);
-  background: radial-gradient(circle at 80% 20%, rgba(255, 102, 0, 0.28), transparent 24%),
+  background: radial-gradient(circle at 80% 20%, color-mix(in srgb, var(--lp-brand-color, #e87532) 28.0%, transparent), transparent 24%),
     radial-gradient(circle at 20% 88%, rgba(58, 121, 255, 0.2), transparent 32%),
     linear-gradient(128deg, #081224 0%, #0b1d35 51%, #102a4b 100%);
   box-shadow: var(--contact-shadow);
@@ -101,7 +101,7 @@
 .contact-hero::before {
   inset: 0;
   opacity: 0.38;
-  background-image: radial-gradient(rgba(255, 102, 0, 0.8) 1.2px, transparent 1.2px),
+  background-image: radial-gradient(color-mix(in srgb, var(--lp-brand-color, #e87532) 80.0%, transparent) 1.2px, transparent 1.2px),
     radial-gradient(rgba(255, 255, 255, 0.45) 1px, transparent 1px);
   background-position: 0 0, 18px 18px;
   background-size: 36px 36px, 42px 42px;
@@ -166,7 +166,7 @@
 .contact-hero__label {
   padding: 10px 16px;
   color: #f3f1f7;
-  background: rgba(255, 102, 0, 0.2);
+  background: color-mix(in srgb, var(--lp-brand-color, #e87532) 20.0%, transparent);
   box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.1);
 }
 
@@ -212,7 +212,7 @@
   width: min(88%, 430px);
   aspect-ratio: 1;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(255, 102, 0, 0.34), rgba(255, 102, 0, 0.14) 35%, transparent 69%);
+  background: radial-gradient(circle, color-mix(in srgb, var(--lp-brand-color, #e87532) 34.0%, transparent), color-mix(in srgb, var(--lp-brand-color, #e87532) 14.0%, transparent) 35%, transparent 69%);
   filter: blur(12px);
   animation: contactGlowPulse 3.6s ease-in-out infinite;
 }
@@ -265,7 +265,7 @@
   margin-bottom: 11px;
   padding: 8px 12px;
   color: var(--contact-primary);
-  background: rgba(255, 102, 0, 0.1);
+  background: color-mix(in srgb, var(--lp-brand-color, #e87532) 10.0%, transparent);
 }
 
 .contact-details-card h2,
@@ -306,7 +306,7 @@
   overflow-wrap: anywhere;
   border: 1px solid rgba(8, 18, 36, 0.07);
   border-radius: 20px;
-  background: linear-gradient(135deg, rgba(255, 102, 0, 0.055), transparent 32%),
+  background: linear-gradient(135deg, color-mix(in srgb, var(--lp-brand-color, #e87532) 5.5%, transparent), transparent 32%),
     linear-gradient(180deg, #ffffff 0%, #f9fbff 100%);
   transition: all 0.4s ease;
 }
@@ -324,7 +324,7 @@
   width: 52px;
   height: 52px;
   border-radius: 16px;
-  background: rgba(255, 102, 0, 0.12);
+  background: color-mix(in srgb, var(--lp-brand-color, #e87532) 12.0%, transparent);
 }
 
 .contact-info-item svg,
@@ -362,7 +362,7 @@
   align-items: center;
   gap: 16px;
   padding: 22px 24px;
-  background: radial-gradient(circle at top right, rgba(255, 102, 0, 0.15), transparent 36%),
+  background: radial-gradient(circle at top right, color-mix(in srgb, var(--lp-brand-color, #e87532) 15.0%, transparent), transparent 36%),
     linear-gradient(135deg, #fff8f2 0%, #ffffff 72%);
 }
 
@@ -388,7 +388,7 @@
 
 .contact-form-card {
   align-self: start;
-  background: linear-gradient(135deg, rgba(255, 102, 0, 0.045), transparent 30%), #ffffff;
+  background: linear-gradient(135deg, color-mix(in srgb, var(--lp-brand-color, #e87532) 4.5%, transparent), transparent 30%), #ffffff;
 }
 
 .contact-form {
@@ -436,7 +436,7 @@
 .contact-form textarea:focus {
   border-color: var(--contact-primary);
   background: #ffffff;
-  box-shadow: 0 0 0 4px rgba(255, 102, 0, 0.13);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--lp-brand-color, #e87532) 13.0%, transparent);
 }
 
 .contact-form textarea {
@@ -518,7 +518,7 @@
   margin-top: 30px;
   border-radius: 28px;
   padding: 18px;
-  background: radial-gradient(circle at 8% 20%, rgba(255, 102, 0, 0.2), transparent 26%),
+  background: radial-gradient(circle at 8% 20%, color-mix(in srgb, var(--lp-brand-color, #e87532) 20.0%, transparent), transparent 26%),
     linear-gradient(135deg, var(--contact-dark) 0%, var(--contact-dark-2) 100%);
   box-shadow: var(--contact-shadow);
 }
@@ -542,8 +542,8 @@
   height: 48px;
   margin: 0 auto 14px;
   border-radius: 17px;
-  background: rgba(255, 102, 0, 0.14);
-  box-shadow: inset 0 0 0 1px rgba(255, 102, 0, 0.18);
+  background: color-mix(in srgb, var(--lp-brand-color, #e87532) 14.0%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--lp-brand-color, #e87532) 18.0%, transparent);
 }
 
 .contact-feature-card h3 {
@@ -715,4 +715,4 @@
 }
 .contact-card, .contact-details-card, .contact-form-card, .contact-feature-card { transition: transform 220ms cubic-bezier(.22,1,.36,1), box-shadow 220ms ease; }
 .contact-feature-card:hover { transform: translateY(-4px); box-shadow: 0 18px 34px rgba(13, 27, 62, .12); }
-.contact-form input:focus, .contact-form textarea:focus { box-shadow: 0 0 0 4px rgba(255, 122, 0, .12); }
+.contact-form input:focus, .contact-form textarea:focus { box-shadow: 0 0 0 4px color-mix(in srgb, var(--lp-brand-color, #e87532) 12.0%, transparent); }

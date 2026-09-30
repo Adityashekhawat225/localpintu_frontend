@@ -6,7 +6,7 @@
   padding: clamp(24px, 6vh, 70px) 18px;
   background:
     radial-gradient(circle at 11% 9%, rgba(80, 52, 92, .085), transparent 27%),
-    radial-gradient(circle at 87% 86%, rgba(188, 143, 80, .095), transparent 29%),
+    radial-gradient(circle at 87% 86%, color-mix(in srgb, var(--lp-brand-color, #e87532) 9.5%, transparent), transparent 29%),
     linear-gradient(145deg, #faf7f3 0%, #f2ebe4 100%) !important;
 }
 .customer-login-page::before,
@@ -15,7 +15,7 @@
   z-index: -1;
   width: 380px;
   height: 380px;
-  border: 1px solid rgba(169, 128, 73, .10);
+  border: 1px solid color-mix(in srgb, var(--lp-brand-color, #e87532) 10.0%, transparent);
   border-radius: 50%;
   content: "";
 }
@@ -42,19 +42,19 @@
   width: 52px;
   height: 52px;
   padding: 4px;
-  border: 1px solid rgba(199, 154, 91, .24);
+  border: 1px solid color-mix(in srgb, var(--lp-brand-color, #e87532) 24.0%, transparent);
   border-radius: 16px;
   background: linear-gradient(145deg, #fff, #f2e3cf);
   box-shadow: 0 13px 28px rgba(32,32,36, .18), inset 0 1px 0 #fff;
 }
 .customer-login-card .auth-brand > span img { display:block; width:100%; height:100%; object-fit:contain; border-radius: 11px; }
 .customer-login-card .auth-brand strong { color:#343039; font-size: 17px; letter-spacing: -.02em; }
-.customer-login-card .auth-brand small { color: #9b6c32; font-weight: 900; letter-spacing: .16em; }
+.customer-login-card .auth-brand small { color: var(--lp-brand-color, #e87532); font-weight: 900; letter-spacing: .16em; }
 .customer-login-card h1 { margin-bottom: 9px; color: #242428 !important; font-size: clamp(33px, 4.2vw, 40px); font-weight:800; letter-spacing:-.045em; line-height:1.1; }
 .customer-login-card .auth-subtitle { margin-bottom: 28px; color: #77697a; font-size: 13px; line-height:1.55; }
 .customer-login-card .auth-input-field { gap: 9px; }
 .customer-login-card .auth-input-field > span { color: #49384f; font-size: 10px; font-weight:900; letter-spacing: .09em; text-transform:uppercase; }
-.customer-login-card .auth-input-field > div > svg { left: 17px; color: #ad814a; font-size: 18px; }
+.customer-login-card .auth-input-field > div > svg { left: 17px; color: var(--lp-brand-color, #e87532); font-size: 18px; }
 .customer-login-card .auth-input-field input {
   min-height: 58px !important;
   padding: 0 18px 0 48px !important;
@@ -66,14 +66,14 @@
   transition: border-color .2s ease, box-shadow .2s ease, background .2s ease;
 }
 .customer-login-card .auth-input-field input::placeholder { color: #a19aa4; }
-.customer-login-card .auth-input-field input:focus { border-color: #b98d55 !important; background: #fff !important; box-shadow: 0 0 0 4px rgba(180, 138, 88, .14) !important; }
+.customer-login-card .auth-input-field input:focus { border-color: var(--lp-brand-color, #e87532) !important; background: #fff !important; box-shadow: 0 0 0 4px color-mix(in srgb, var(--lp-brand-color, #e87532) 14.0%, transparent) !important; }
 .customer-login-card form .customer-login-submit {
   position:relative;
   overflow:hidden;
   min-height: 56px !important;
   margin-top: 3px;
   border-radius: 15px !important;
-  background: linear-gradient(105deg, #40294b 0%, #684775 66%, #a97945 145%) !important;
+  background: linear-gradient(105deg, #40294b 0%, #684775 66%, var(--lp-brand-color, #e87532) 145%) !important;
   box-shadow: 0 12px 22px rgba(32,32,36, .22), inset 0 1px 0 rgba(255,255,255,.20) !important;
   font-size: 14px;
   transition: transform .2s ease, box-shadow .2s ease;
@@ -83,7 +83,7 @@
 .customer-login-card .auth-new-account { margin-top: 24px; padding-top: 21px; border-top-color: #eadccc; }
 .customer-login-card .auth-new-account a { color: #49304f; }
 .customer-login-card .auth-trust { margin-top: 17px; color: #827384; }
-.customer-login-card .auth-trust svg { color: #b48649; font-size: 13px; }
+.customer-login-card .auth-trust svg { color: var(--lp-brand-color, #e87532); font-size: 13px; }
 .customer-login-card .auth-error { margin: 0 0 18px; border: 1px solid #fecdd3; }
 
 @media (max-width: 540px) {

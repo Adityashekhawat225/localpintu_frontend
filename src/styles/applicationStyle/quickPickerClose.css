@@ -21,7 +21,7 @@
 
 .quick-picker-close:hover {
   color: #fff;
-  background: linear-gradient(135deg, #343039, #9f7548);
+  background: linear-gradient(135deg, #343039, var(--lp-brand-color, #e87532));
   box-shadow: 0 12px 28px rgba(32,32,36, 0.24);
   transform: translateY(-2px) scale(1.06);
 }

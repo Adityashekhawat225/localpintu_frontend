@@ -96,8 +96,8 @@ input {
 /* Premium interaction and accessibility polish */
 body { color: #172033; -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
 button, a, input, select, textarea { -webkit-tap-highlight-color: transparent; }
-:focus-visible { outline: 3px solid rgba(255, 122, 0, 0.3); outline-offset: 3px; }
-::selection { background: rgba(255, 122, 0, 0.2); color: #0d1b3e; }
+:focus-visible { outline: 3px solid color-mix(in srgb, var(--lp-brand-color, #e87532) 30.0%, transparent); outline-offset: 3px; }
+::selection { background: color-mix(in srgb, var(--lp-brand-color, #e87532) 20.0%, transparent); color: #0d1b3e; }
 ::-webkit-scrollbar { width: 10px; height: 10px; }
 ::-webkit-scrollbar-track { background: #f4f6fa; }
 ::-webkit-scrollbar-thumb { background: #c6d0df; border: 3px solid #f4f6fa; border-radius: 999px; }

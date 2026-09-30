@@ -80,13 +80,13 @@ const VideoSection = () => {
 
         <figure className="care-film__player">
           {videoError ? (
-            <img className="care-film__media" src="/media/localpintu-care-film-poster.webp" alt="A local service professional and a homeowner, alongside a cleaning expert" width="960" height="600" loading="lazy" />
+            <img className="care-film__media" src="/media/localpintu-care-film-poster.webp?v=orange-20260930" alt="Male plumbing professional repairing a kitchen sink" width="960" height="600" loading="lazy" />
           ) : (
             <video
               className="care-film__media"
               ref={videoRef}
-              src="/media/localpintu-care-film.mp4"
-              poster="/media/localpintu-care-film-poster.webp"
+              src="/media/localpintu-care-film.mp4?v=orange-20260930"
+              poster="/media/localpintu-care-film-poster.webp?v=orange-20260930"
               width="960"
               height="600"
               muted

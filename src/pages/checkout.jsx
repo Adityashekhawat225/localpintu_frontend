@@ -10,6 +10,7 @@ import { useAuth } from "../context/AuthContext";
 import { useLocationPreference } from "../hooks/useLocationPreference";
 import { usePriceBreakdown } from "../hooks/usePricingSettings";
 import { createBooking, createRazorpayOrder, getSlotAvailability, initiatePayuPayment, updateProfile, verifyRazorpayPayment } from "../services/api";
+import { bookingSuccessUrl } from "../utils/bookingSuccessUrl";
 import { toast } from "../utils/toast";
 import "../styles/commerce.css";
 import "../styles/locationCheckout.css";
@@ -27,6 +28,13 @@ export default function CheckoutPage() {
   const [editingName, setEditingName] = useState(!savedCustomerName);
   const [nameError, setNameError] = useState("");
   const [locationMode, setLocationMode] = useState("current");
+  const [detectionRequested, setDetectionRequested] = useState(false);
+  const detectCurrentLocation = () => {
+    setLocationMode("current");
+    setDetectionRequested(true);
+    location.refreshLocation();
+  };
+  const currentLocationDetected = detectionRequested && !location.loadingLocation && !location.locationError && location.serviceAvailable && Boolean(location.coordinates);
   const visitSectionRef = useRef(null);
   const [scrollToVisit, setScrollToVisit] = useState(false);
   const [method, setMethod] = useState("razorpay"), [busy, setBusy] = useState(false), [error, setError] = useState(""), [availability, setAvailability] = useState([]);
@@ -68,7 +76,12 @@ export default function CheckoutPage() {
     try {
       sessionStorage.setItem(`localpintu-booking-confirmation:${confirmedBooking._id}`, JSON.stringify(confirmedBooking));
     } catch { /* The confirmation route can still load the booking from the API. */ }
-    navigate(`/booking-success/${encodeURIComponent(confirmedBooking._id)}`, {
+    const finalItem = cart.items.at(-1);
+    navigate(bookingSuccessUrl(confirmedBooking._id, {
+      category: finalItem?.categoryTitle,
+      subService: finalItem?.childTitle,
+      plan: finalItem?.planTitle,
+    }), {
       replace: true,
       flushSync: true,
       state: { bookingCount: created.length },
@@ -86,7 +99,8 @@ export default function CheckoutPage() {
       for (const [index, item] of cart.items.entries()) {
         const productItems = index === 0 ? { pricingItems: { planIds: [item.planId], productIds: cart.productItems.map((product) => product.productId) } } : {};
         const coordinates = locationMode === "current" && location.coordinates ? { latitude: location.coordinates.latitude, longitude: location.coordinates.longitude, capturedAt: new Date().toISOString() } : undefined;
-        created.push(await createBooking({ ...productItems, paymentMethod: method === "cod" ? "Cash on Service (COD)" : method === "payu" ? "PayU" : "Razorpay", stateId: location.selectedStateId, cityId: location.selectedCityId, areaId: location.selectedAreaId, applianceServiceId: item.serviceId, serviceCategoryId: item.categoryId, childServiceId: item.childId, servicePlanId: item.planId, quantity: item.quantity, bookingDate: form.bookingDate, timeSlot: form.timeSlot, customerLocation: coordinates, customerLocationLink: serviceLocationLink, customer: { name: bookingName, mobileNumber: customer.mobileNumber, email: customer.email, address: serviceAddress, pincode: pin, problemDescription: `${item.planTitle} requested through checkout.` } }));
+        const createdBooking = await createBooking({ ...productItems, paymentMethod: method === "cod" ? "Cash on Service (COD)" : method === "payu" ? "PayU" : "Razorpay", stateId: location.selectedStateId, cityId: location.selectedCityId, areaId: location.selectedAreaId, applianceServiceId: item.serviceId, serviceCategoryId: item.categoryId, childServiceId: item.childId, servicePlanId: item.planId, quantity: item.quantity, bookingDate: form.bookingDate, timeSlot: form.timeSlot, customerLocation: coordinates, customerLocationLink: serviceLocationLink, customer: { name: bookingName, mobileNumber: customer.mobileNumber, email: customer.email, address: serviceAddress, pincode: pin, problemDescription: `${item.planTitle} requested through checkout.` } });
+        created.push({ ...createdBooking, applianceServiceId: { title: item.serviceTitle }, serviceCategoryId: { title: item.categoryTitle }, childServiceId: { title: item.childTitle }, servicePlanId: { title: item.planTitle } });
       }
       if (method === "cod") return done(created);
       const ids = created.map((booking) => booking._id);
@@ -101,13 +115,21 @@ export default function CheckoutPage() {
     <article className="checkout-card checkout-location-card">
       <div className="checkout-title"><FiMapPin/><div><h2>Choose your service location</h2><p>Step 1: Select how to set your location. Then confirm your exact address.</p></div></div>
       <div className="location-mode-options" role="group" aria-label="Choose how to set your service location">
-        <button type="button" aria-pressed={locationMode === "current"} className={locationMode === "current" ? "active" : ""} onClick={() => { setLocationMode("current"); location.refreshLocation(); }}><FiNavigation/><span><strong>Use current location</strong><small>Detect service area with GPS</small></span><em aria-hidden="true">{locationMode === "current" ? "✓" : ""}</em></button>
+        <div className="current-location-option">
+          <button type="button" aria-pressed={locationMode === "current"} className={locationMode === "current" ? "active" : ""} disabled={location.loadingLocation} onClick={detectCurrentLocation}><FiNavigation/><span><strong>Use current location</strong><small>Detect service area with GPS</small></span><em aria-hidden="true">{locationMode === "current" ? "\u2713" : ""}</em></button>
+          {locationMode === "current" && <div className="current-location-feedback" role="status" aria-live="polite">
+            {location.loadingLocation ? <span className="current-location-detecting"><span className="location-confirm-loading" aria-hidden="true"><i/><i/><i/></span>Detecting location...</span>
+              : currentLocationDetected ? <span className="current-location-success"><FiCheckCircle aria-hidden="true"/>Your current location detected</span>
+                : <button type="button" className="location-detect-again" onClick={detectCurrentLocation}>Detect again</button>}
+          </div>}
+        </div>
         <button type="button" aria-pressed={locationMode === "manual"} className={locationMode === "manual" ? "active" : ""} onClick={() => setLocationMode("manual")}><FiEdit3/><span><strong>Enter address manually</strong><small>Choose state, city and pincode</small></span><em aria-hidden="true">{locationMode === "manual" ? "✓" : ""}</em></button>
       </div>
+      {locationMode === "current" && location.locationError && !location.loadingLocation && <p className="field-error" role="alert">{location.locationError}</p>}
       <div className="location-mode-content" key={locationMode}>
         {locationMode === "manual" ? <><div className="location-mode-step"><span>STEP 2</span><div><strong>Add your service address</strong><small>Choose the area first, then enter your house or street details.</small></div></div><LocationPicker address={form.address} onAddressChange={(address) => setForm((current) => ({ ...current, address }))} requireAddress hideDetection confirmLabel="Confirm address" onConfirmed={() => setScrollToVisit(true)}/></>
-          : location.serviceAvailable ? <><div className="location-mode-step"><span>STEP 2</span><div><strong>Confirm the exact address</strong><small>GPS found your area. Add house or street details for the visit.</small></div></div><div className="detected-address location-result"><FiCheckCircle/><div><small>Service area found</small><strong>{location.selectedArea?.name}, {location.selectedCity?.name} — {location.selectedPincode?.code}</strong><p>{location.selectedState?.name} · Service is available here</p></div><button type="button" onClick={location.refreshLocation}>Detect again</button></div><label className="location-address-field"><span>House/flat, building, street and landmark</span><textarea placeholder="Enter house number, street and landmark" value={form.address} onChange={(event) => setForm((current) => ({ ...current, address: event.target.value }))} required/></label></>
-            : <LocationPicker/>}
+          : location.serviceAvailable ? <><div className="location-mode-step"><span>STEP 2</span><div><strong>Confirm the exact address</strong><small>GPS found your area. Add house or street details for the visit.</small></div></div><label className="location-address-field"><span>House/flat, building, street and landmark</span><textarea placeholder="Enter house number, street and landmark" value={form.address} onChange={(event) => setForm((current) => ({ ...current, address: event.target.value }))} required/></label></>
+            : <LocationPicker hideDetection/>}
       </div>
     </article>
     <article className="checkout-card checkout-visit-card" ref={visitSectionRef}><div className="checkout-title"><FiCalendar/><div><h2>Choose your visit</h2><p>Only available upcoming time slots are shown.</p></div></div><div className="checkout-fields"><label><span><FiCalendar/>Date</span><input type="date" min={new Date().toISOString().slice(0, 10)} value={form.bookingDate} onChange={(event) => setForm({ ...form, bookingDate: event.target.value, timeSlot: "" })} required/></label><label><span><FiClock/>Time</span><select value={form.timeSlot} onChange={(event) => setForm({ ...form, timeSlot: event.target.value })} required><option value="">Select a time slot</option>{visibleSlots.map((slot) => { const row = availability.find((item) => item.timeSlot === slot); return <option key={slot} value={slot} disabled={!row?.available}>{slot}{row?.available === false ? " — Fully booked" : ""}</option>; })}</select></label></div></article>

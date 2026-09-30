@@ -11,7 +11,7 @@
   overflow: hidden;
   border-radius: 32px;
   background:
-    radial-gradient(circle at 82% 24%, rgba(255, 102, 0, 0.26), transparent 24%),
+    radial-gradient(circle at 82% 24%, color-mix(in srgb, var(--lp-brand-color, #e87532) 26.0%, transparent), transparent 24%),
     radial-gradient(circle at 18% 88%, rgba(30, 94, 255, 0.22), transparent 30%),
     linear-gradient(135deg, #020817 0%, #04122b 48%, #081c45 100%);
   box-shadow: 0 30px 80px rgba(2, 8, 23, 0.24);
@@ -29,7 +29,7 @@
   inset: 0;
   background:
     linear-gradient(115deg, rgba(255, 255, 255, 0.12), transparent 22%),
-    radial-gradient(circle at 52% 46%, rgba(255, 102, 0, 0.09), transparent 30%);
+    radial-gradient(circle at 52% 46%, color-mix(in srgb, var(--lp-brand-color, #e87532) 9.0%, transparent), transparent 30%);
   pointer-events: none;
   z-index: -1;
 }
@@ -83,7 +83,7 @@
   height: 90px;
   left: 44%;
   bottom: 44px;
-  background: rgba(255, 102, 0, 0.08);
+  background: color-mix(in srgb, var(--lp-brand-color, #e87532) 8.0%, transparent);
   animation: applianceGlowPulse 4s ease-in-out infinite;
 }
 
@@ -100,7 +100,7 @@
   padding: 10px 16px;
   border-radius: 999px;
   color: #f3f1f7;
-  background: rgba(255, 102, 0, 0.18);
+  background: color-mix(in srgb, var(--lp-brand-color, #e87532) 18.0%, transparent);
   box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.12);
   font-size: 0.78rem;
   font-weight: 800;
@@ -162,7 +162,7 @@
   width: min(88%, 430px);
   aspect-ratio: 1;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(255, 102, 0, 0.36), rgba(255, 102, 0, 0.14) 38%, transparent 70%);
+  background: radial-gradient(circle, color-mix(in srgb, var(--lp-brand-color, #e87532) 36.0%, transparent), color-mix(in srgb, var(--lp-brand-color, #e87532) 14.0%, transparent) 38%, transparent 70%);
   filter: blur(14px);
   animation: applianceGlowPulse 3.6s ease-in-out infinite;
 }

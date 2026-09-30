@@ -5,7 +5,6 @@ import {
   FaMapMarkerAlt, FaPhoneAlt, FaYoutube,
 } from "react-icons/fa";
 import { FiArrowRight } from "react-icons/fi";
-const mainlogo = "/localpintu-wordmark.svg";
 import { getApplianceServices } from "../services/api";
 import { useSiteSettings } from "../context/SiteSettingsContext";
 import "../styles/Home/lowerHomeRefresh.css";
@@ -43,9 +42,6 @@ export default function Footer() {
     <footer className="site-footer">
       <div className="home-lower-shell">
         <div className="site-footer__top">
-          <Link to="/" className="site-footer__brand">
-            <img className="brand-lockup" src={mainlogo} alt={`${site.businessName} logo`} width="180" height="39" loading="lazy" decoding="async" />
-          </Link>
           <Link to="/#home-services" className="home-lower-link">Find your next service <FiArrowRight aria-hidden="true" /></Link>
         </div>
 

@@ -1,18 +1,18 @@
 import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { FiArrowLeft, FiArrowRight, FiPause, FiPlay } from "react-icons/fi";
-import acPhoto from "../assets/spotlight/appliance-expert.webp";
 import electricianPhoto from "../assets/spotlight/electrician.webp";
-import plumbingPhoto from "../assets/spotlight/plumbing-visit.webp";
-import cleaningPhoto from "../assets/spotlight/cleaning-expert.webp";
-import paintingPhoto from "../assets/spotlight/painting-visit.webp";
+import acPhoto from "../assets/blog-premium/air-conditioner-repair-services-start-from-199.webp";
+import plumbingPhoto from "../assets/premium/webp/service-plumbing.webp";
+import applianceCarePhoto from "../assets/blog-premium/localpintu-appliance-editorial.optimized.webp";
+import paintingPhoto from "../assets/spotlight/painting-worker-male.webp";
 
 const slides = [
-  { label: "AC & appliance care", title: "A little care.\nMore comfort.", text: "Give your everyday essentials the care they deserve.", action: "Explore AC services", to: "/applications/appliance-repair?category=ac-repair-services", image: acPhoto, alt: "Female appliance professional with a service toolkit beside an air conditioner", tone: "violet" },
+  { label: "AC & appliance care", title: "A little care.\nMore comfort.", text: "Give your everyday essentials the care they deserve.", action: "Explore AC services", to: "/applications/appliance-repair?category=ac-repair-services", image: acPhoto, alt: "Male AC technician repairing a clearly visible wall-mounted air conditioner", tone: "violet" },
   { label: "Electrical services", title: "Small fixes.\nBrighter days.", text: "Expert help for the switches, lights and wiring at home.", action: "Find an electrician", to: "/applications/home-repair?category=electrician", image: electricianPhoto, alt: "Electrician working on a home electrical panel", tone: "blue" },
-  { label: "Plumbing & repairs", title: "Less dripping.\nMore living.", text: "Get everyday plumbing problems off your to-do list.", action: "Explore plumbing", to: "/applications/home-repair?category=plumber", image: plumbingPhoto, alt: "Male plumber inspecting a kitchen tap with a female customer", tone: "mint" },
-  { label: "Home cleaning", title: "Fresh spaces.\nHappy faces.", text: "Make room for a cleaner, calmer home with expert help.", action: "Explore cleaning", to: "/applications/cleaning-services", image: cleaningPhoto, alt: "Female cleaning professional caring for a bright kitchen", tone: "violet" },
-  { label: "Painting & care", title: "New colour.\nNew beginnings.", text: "Give your favourite spaces a fresh look with local experts.", action: "Explore painting", to: "/applications/home-repair?category=painter", image: paintingPhoto, alt: "Male painter and female homeowner choosing a wall colour", tone: "blue" },
+  { label: "Plumbing & repairs", title: "Less dripping.\nMore living.", text: "Get everyday plumbing problems off your to-do list.", action: "Explore plumbing", to: "/applications/home-repair?category=plumber", image: plumbingPhoto, alt: "Male plumber repairing a kitchen sink", tone: "mint" },
+  { label: "Washing machine care", title: "Laundry days.\nBack on track.", text: "Get reliable help to keep your washing machine running smoothly.", action: "Explore washing machine repair", to: "/applications/appliance-repair/washing-machine", image: applianceCarePhoto, alt: "Male appliance technician repairing a washing machine", tone: "violet" },
+  { label: "Painting & care", title: "New colour.\nNew beginnings.", text: "Give your favourite spaces a fresh look with local experts.", action: "Explore painting", to: "/applications/home-repair?category=painter", image: paintingPhoto, alt: "Male painter with a paint roller and colour samples", tone: "blue" },
 ];
 
 export default function ServiceSpotlight() {
@@ -68,7 +68,7 @@ export default function ServiceSpotlight() {
     }} onTouchCancel={() => { touchStart.current = null; }}>
     <div className="spotlight-window" aria-live={paused || focused ? "polite" : "off"}>
       {slides.map((slide, index) => <article key={slide.label} className={`spotlight-slide spotlight-slide--${slide.tone}`} hidden={index !== active} aria-roledescription="slide" aria-label={`${index + 1} of ${slides.length}`}>
-        <div className="spotlight-copy"><span>{slide.label}</span><h2>{slide.title}</h2><p>{slide.text}</p><Link to={slide.to}>{slide.action} <FiArrowRight /></Link></div>
+        <div className="spotlight-copy"><span>{slide.label}</span><h2>{slide.title.split("\n")[0]}<em>{slide.title.split("\n")[1]}</em></h2><p>{slide.text}</p><Link to={slide.to}>{slide.action} <FiArrowRight /></Link></div>
         <img src={slide.image} alt={slide.alt} width="600" height="800" fetchPriority={index === 0 ? "high" : "low"} loading="eager" decoding="async" />
       </article>)}
     </div>
