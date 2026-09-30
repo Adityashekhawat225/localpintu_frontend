@@ -1,0 +1,642 @@
+[
+  {
+    "id": 3,
+    "file": "src/assets/premium/webp/hero-ac-branded.webp",
+    "edited": "artifacts/navy-clothing/edited/Frontend/src/assets/premium/webp/hero-ac-branded.webp",
+    "backup": "artifacts/navy-clothing/originals/Frontend/src/assets/premium/webp/hero-ac-branded.webp",
+    "width": 1600,
+    "height": 900,
+    "changed": 76888,
+    "outsideChanges": 0
+  },
+  {
+    "id": 6,
+    "file": "src/assets/premium/webp/hero-premium-v3-branded.webp",
+    "edited": "artifacts/navy-clothing/edited/Frontend/src/assets/premium/webp/hero-premium-v3-branded.webp",
+    "backup": "artifacts/navy-clothing/originals/Frontend/src/assets/premium/webp/hero-premium-v3-branded.webp",
+    "width": 1920,
+    "height": 1080,
+    "changed": 174328,
+    "outsideChanges": 0
+  },
+  {
+    "id": 7,
+    "file": "src/assets/premium/webp/service-appliance-branded.webp",
+    "edited": "artifacts/navy-clothing/edited/Frontend/src/assets/premium/webp/service-appliance-branded.webp",
+    "backup": "artifacts/navy-clothing/originals/Frontend/src/assets/premium/webp/service-appliance-branded.webp",
+    "width": 1600,
+    "height": 900,
+    "changed": 241021,
+    "outsideChanges": 0
+  },
+  {
+    "id": 9,
+    "file": "src/assets/premium/webp/service-electrician-branded.webp",
+    "edited": "artifacts/navy-clothing/edited/Frontend/src/assets/premium/webp/service-electrician-branded.webp",
+    "backup": "artifacts/navy-clothing/originals/Frontend/src/assets/premium/webp/service-electrician-branded.webp",
+    "width": 1600,
+    "height": 900,
+    "changed": 137927,
+    "outsideChanges": 0
+  },
+  {
+    "id": 11,
+    "file": "src/assets/premium/webp/service-plumbing-branded.webp",
+    "edited": "artifacts/navy-clothing/edited/Frontend/src/assets/premium/webp/service-plumbing-branded.webp",
+    "backup": "artifacts/navy-clothing/originals/Frontend/src/assets/premium/webp/service-plumbing-branded.webp",
+    "width": 1600,
+    "height": 900,
+    "changed": 161635,
+    "outsideChanges": 0
+  },
+  {
+    "id": 33,
+    "file": "src/assets/blog-premium/localpintu-appliance-editorial.optimized.webp",
+    "edited": "artifacts/navy-clothing/edited/Frontend/src/assets/blog-premium/localpintu-appliance-editorial.optimized.webp",
+    "backup": "artifacts/navy-clothing/originals/Frontend/src/assets/blog-premium/localpintu-appliance-editorial.optimized.webp",
+    "width": 1586,
+    "height": 992,
+    "changed": 241283,
+    "outsideChanges": 0
+  },
+  {
+    "id": 34,
+    "file": "src/assets/blog-premium/localpintu-cleaning-editorial.optimized.webp",
+    "edited": "artifacts/navy-clothing/edited/Frontend/src/assets/blog-premium/localpintu-cleaning-editorial.optimized.webp",
+    "backup": "artifacts/navy-clothing/originals/Frontend/src/assets/blog-premium/localpintu-cleaning-editorial.optimized.webp",
+    "width": 1586,
+    "height": 992,
+    "changed": 206708,
+    "outsideChanges": 0
+  },
+  {
+    "id": 35,
+    "file": "src/assets/blog-premium/localpintu-journal-hero.optimized.webp",
+    "edited": "artifacts/navy-clothing/edited/Frontend/src/assets/blog-premium/localpintu-journal-hero.optimized.webp",
+    "backup": "artifacts/navy-clothing/originals/Frontend/src/assets/blog-premium/localpintu-journal-hero.optimized.webp",
+    "width": 1572,
+    "height": 1001,
+    "changed": 233847,
+    "outsideChanges": 0
+  },
+  {
+    "id": 55,
+    "file": "src/assets/blog-premium/branded/ac-gas-filling.webp",
+    "edited": "artifacts/navy-clothing/edited/Frontend/src/assets/blog-premium/branded/ac-gas-filling.webp",
+    "backup": "artifacts/navy-clothing/originals/Frontend/src/assets/blog-premium/branded/ac-gas-filling.webp",
+    "width": 1600,
+    "height": 1000,
+    "changed": 186874,
+    "outsideChanges": 0
+  },
+  {
+    "id": 56,
+    "file": "src/assets/blog-premium/branded/affordable-freezer-repair-in-vaishali-nagar-jaipur.webp",
+    "edited": "artifacts/navy-clothing/edited/Frontend/src/assets/blog-premium/branded/affordable-freezer-repair-in-vaishali-nagar-jaipur.webp",
+    "backup": "artifacts/navy-clothing/originals/Frontend/src/assets/blog-premium/branded/affordable-freezer-repair-in-vaishali-nagar-jaipur.webp",
+    "width": 1600,
+    "height": 1000,
+    "changed": 151667,
+    "outsideChanges": 0
+  },
+  {
+    "id": 57,
+    "file": "src/assets/blog-premium/branded/air-conditioner-repair-services-start-from-199.webp",
+    "edited": "artifacts/navy-clothing/edited/Frontend/src/assets/blog-premium/branded/air-conditioner-repair-services-start-from-199.webp",
+    "backup": "artifacts/navy-clothing/originals/Frontend/src/assets/blog-premium/branded/air-conditioner-repair-services-start-from-199.webp",
+    "width": 1600,
+    "height": 1000,
+    "changed": 67274,
+    "outsideChanges": 0
+  },
+  {
+    "id": 58,
+    "file": "src/assets/blog-premium/branded/amc-service.webp",
+    "edited": "artifacts/navy-clothing/edited/Frontend/src/assets/blog-premium/branded/amc-service.webp",
+    "backup": "artifacts/navy-clothing/originals/Frontend/src/assets/blog-premium/branded/amc-service.webp",
+    "width": 1600,
+    "height": 1000,
+    "changed": 215735,
+    "outsideChanges": 0
+  },
+  {
+    "id": 59,
+    "file": "src/assets/blog-premium/branded/appliance-repair-services-in-jaipur.webp",
+    "edited": "artifacts/navy-clothing/edited/Frontend/src/assets/blog-premium/branded/appliance-repair-services-in-jaipur.webp",
+    "backup": "artifacts/navy-clothing/originals/Frontend/src/assets/blog-premium/branded/appliance-repair-services-in-jaipur.webp",
+    "width": 1600,
+    "height": 1000,
+    "changed": 79854,
+    "outsideChanges": 0
+  },
+  {
+    "id": 60,
+    "file": "src/assets/blog-premium/branded/best-ac-repair-and-service-in-jaipur.webp",
+    "edited": "artifacts/navy-clothing/edited/Frontend/src/assets/blog-premium/branded/best-ac-repair-and-service-in-jaipur.webp",
+    "backup": "artifacts/navy-clothing/originals/Frontend/src/assets/blog-premium/branded/best-ac-repair-and-service-in-jaipur.webp",
+    "width": 1600,
+    "height": 1000,
+    "changed": 45542,
+    "outsideChanges": 0
+  },
+  {
+    "id": 61,
+    "file": "src/assets/blog-premium/branded/best-emergency-refrigerator-repair-in-mansarovar-jaipur.webp",
+    "edited": "artifacts/navy-clothing/edited/Frontend/src/assets/blog-premium/branded/best-emergency-refrigerator-repair-in-mansarovar-jaipur.webp",
+    "backup": "artifacts/navy-clothing/originals/Frontend/src/assets/blog-premium/branded/best-emergency-refrigerator-repair-in-mansarovar-jaipur.webp",
+    "width": 1600,
+    "height": 1000,
+    "changed": 98528,
+    "outsideChanges": 0
+  },
+  {
+    "id": 62,
+    "file": "src/assets/blog-premium/branded/best-kitchen-chimney-repair-service-in-jaipur.webp",
+    "edited": "artifacts/navy-clothing/edited/Frontend/src/assets/blog-premium/branded/best-kitchen-chimney-repair-service-in-jaipur.webp",
+    "backup": "artifacts/navy-clothing/originals/Frontend/src/assets/blog-premium/branded/best-kitchen-chimney-repair-service-in-jaipur.webp",
+    "width": 1600,
+    "height": 1000,
+    "changed": 138244,
+    "outsideChanges": 0
+  },
+  {
+    "id": 63,
+    "file": "src/assets/blog-premium/branded/best-microwave-oven-repair-in-khatipura-jaipur.webp",
+    "edited": "artifacts/navy-clothing/edited/Frontend/src/assets/blog-premium/branded/best-microwave-oven-repair-in-khatipura-jaipur.webp",
+    "backup": "artifacts/navy-clothing/originals/Frontend/src/assets/blog-premium/branded/best-microwave-oven-repair-in-khatipura-jaipur.webp",
+    "width": 1600,
+    "height": 1000,
+    "changed": 189032,
+    "outsideChanges": 0
+  },
+  {
+    "id": 64,
+    "file": "src/assets/blog-premium/branded/best-refrigerator-repair-in-mansarovar-jaipur.webp",
+    "edited": "artifacts/navy-clothing/edited/Frontend/src/assets/blog-premium/branded/best-refrigerator-repair-in-mansarovar-jaipur.webp",
+    "backup": "artifacts/navy-clothing/originals/Frontend/src/assets/blog-premium/branded/best-refrigerator-repair-in-mansarovar-jaipur.webp",
+    "width": 1600,
+    "height": 1000,
+    "changed": 104748,
+    "outsideChanges": 0
+  },
+  {
+    "id": 65,
+    "file": "src/assets/blog-premium/branded/best-washing-machine-repair-service-in-jaipur.webp",
+    "edited": "artifacts/navy-clothing/edited/Frontend/src/assets/blog-premium/branded/best-washing-machine-repair-service-in-jaipur.webp",
+    "backup": "artifacts/navy-clothing/originals/Frontend/src/assets/blog-premium/branded/best-washing-machine-repair-service-in-jaipur.webp",
+    "width": 1600,
+    "height": 1000,
+    "changed": 192026,
+    "outsideChanges": 0
+  },
+  {
+    "id": 66,
+    "file": "src/assets/blog-premium/branded/best-water-purifier-repair-service-in-jaipur.webp",
+    "edited": "artifacts/navy-clothing/edited/Frontend/src/assets/blog-premium/branded/best-water-purifier-repair-service-in-jaipur.webp",
+    "backup": "artifacts/navy-clothing/originals/Frontend/src/assets/blog-premium/branded/best-water-purifier-repair-service-in-jaipur.webp",
+    "width": 1600,
+    "height": 1000,
+    "changed": 191502,
+    "outsideChanges": 0
+  },
+  {
+    "id": 67,
+    "file": "src/assets/blog-premium/branded/chimney-installation-service.webp",
+    "edited": "artifacts/navy-clothing/edited/Frontend/src/assets/blog-premium/branded/chimney-installation-service.webp",
+    "backup": "artifacts/navy-clothing/originals/Frontend/src/assets/blog-premium/branded/chimney-installation-service.webp",
+    "width": 1600,
+    "height": 1000,
+    "changed": 83843,
+    "outsideChanges": 0
+  },
+  {
+    "id": 68,
+    "file": "src/assets/blog-premium/branded/door-step-geyser-repair-and-installation-service.webp",
+    "edited": "artifacts/navy-clothing/edited/Frontend/src/assets/blog-premium/branded/door-step-geyser-repair-and-installation-service.webp",
+    "backup": "artifacts/navy-clothing/originals/Frontend/src/assets/blog-premium/branded/door-step-geyser-repair-and-installation-service.webp",
+    "width": 1600,
+    "height": 1000,
+    "changed": 71176,
+    "outsideChanges": 0
+  },
+  {
+    "id": 69,
+    "file": "src/assets/blog-premium/branded/electrician-service-in-jaipur.webp",
+    "edited": "artifacts/navy-clothing/edited/Frontend/src/assets/blog-premium/branded/electrician-service-in-jaipur.webp",
+    "backup": "artifacts/navy-clothing/originals/Frontend/src/assets/blog-premium/branded/electrician-service-in-jaipur.webp",
+    "width": 1600,
+    "height": 1000,
+    "changed": 201806,
+    "outsideChanges": 0
+  },
+  {
+    "id": 70,
+    "file": "src/assets/blog-premium/branded/fridge-cooling-repair-service.webp",
+    "edited": "artifacts/navy-clothing/edited/Frontend/src/assets/blog-premium/branded/fridge-cooling-repair-service.webp",
+    "backup": "artifacts/navy-clothing/originals/Frontend/src/assets/blog-premium/branded/fridge-cooling-repair-service.webp",
+    "width": 1600,
+    "height": 1000,
+    "changed": 268090,
+    "outsideChanges": 0
+  },
+  {
+    "id": 71,
+    "file": "src/assets/blog-premium/branded/furniture-repair-and-service-in-jaipur.webp",
+    "edited": "artifacts/navy-clothing/edited/Frontend/src/assets/blog-premium/branded/furniture-repair-and-service-in-jaipur.webp",
+    "backup": "artifacts/navy-clothing/originals/Frontend/src/assets/blog-premium/branded/furniture-repair-and-service-in-jaipur.webp",
+    "width": 1600,
+    "height": 1000,
+    "changed": 246488,
+    "outsideChanges": 0
+  },
+  {
+    "id": 72,
+    "file": "src/assets/blog-premium/branded/geyser-not-heating-repair.webp",
+    "edited": "artifacts/navy-clothing/edited/Frontend/src/assets/blog-premium/branded/geyser-not-heating-repair.webp",
+    "backup": "artifacts/navy-clothing/originals/Frontend/src/assets/blog-premium/branded/geyser-not-heating-repair.webp",
+    "width": 1600,
+    "height": 1000,
+    "changed": 220744,
+    "outsideChanges": 0
+  },
+  {
+    "id": 73,
+    "file": "src/assets/blog-premium/branded/geyser-repair-service-in-khatipura-jaipur.webp",
+    "edited": "artifacts/navy-clothing/edited/Frontend/src/assets/blog-premium/branded/geyser-repair-service-in-khatipura-jaipur.webp",
+    "backup": "artifacts/navy-clothing/originals/Frontend/src/assets/blog-premium/branded/geyser-repair-service-in-khatipura-jaipur.webp",
+    "width": 1600,
+    "height": 1000,
+    "changed": 206070,
+    "outsideChanges": 0
+  },
+  {
+    "id": 74,
+    "file": "src/assets/blog-premium/branded/microwave-oven-repair-and-service-in-murlipura-jaipur.webp",
+    "edited": "artifacts/navy-clothing/edited/Frontend/src/assets/blog-premium/branded/microwave-oven-repair-and-service-in-murlipura-jaipur.webp",
+    "backup": "artifacts/navy-clothing/originals/Frontend/src/assets/blog-premium/branded/microwave-oven-repair-and-service-in-murlipura-jaipur.webp",
+    "width": 1600,
+    "height": 1000,
+    "changed": 192777,
+    "outsideChanges": 0
+  },
+  {
+    "id": 75,
+    "file": "src/assets/blog-premium/branded/microwave-oven-repair-service-in-jaipur.webp",
+    "edited": "artifacts/navy-clothing/edited/Frontend/src/assets/blog-premium/branded/microwave-oven-repair-service-in-jaipur.webp",
+    "backup": "artifacts/navy-clothing/originals/Frontend/src/assets/blog-premium/branded/microwave-oven-repair-service-in-jaipur.webp",
+    "width": 1600,
+    "height": 1000,
+    "changed": 237646,
+    "outsideChanges": 0
+  },
+  {
+    "id": 76,
+    "file": "src/assets/blog-premium/branded/microwave-oven-service-in-malviya-nagar.webp",
+    "edited": "artifacts/navy-clothing/edited/Frontend/src/assets/blog-premium/branded/microwave-oven-service-in-malviya-nagar.webp",
+    "backup": "artifacts/navy-clothing/originals/Frontend/src/assets/blog-premium/branded/microwave-oven-service-in-malviya-nagar.webp",
+    "width": 1600,
+    "height": 1000,
+    "changed": 175629,
+    "outsideChanges": 0
+  },
+  {
+    "id": 77,
+    "file": "src/assets/blog-premium/branded/microwave-repair-and-service-in-jhotwara-jaipur.webp",
+    "edited": "artifacts/navy-clothing/edited/Frontend/src/assets/blog-premium/branded/microwave-repair-and-service-in-jhotwara-jaipur.webp",
+    "backup": "artifacts/navy-clothing/originals/Frontend/src/assets/blog-premium/branded/microwave-repair-and-service-in-jhotwara-jaipur.webp",
+    "width": 1600,
+    "height": 1000,
+    "changed": 240900,
+    "outsideChanges": 0
+  },
+  {
+    "id": 78,
+    "file": "src/assets/blog-premium/branded/microwave-repair-and-service-in-raja-park-jaipur.webp",
+    "edited": "artifacts/navy-clothing/edited/Frontend/src/assets/blog-premium/branded/microwave-repair-and-service-in-raja-park-jaipur.webp",
+    "backup": "artifacts/navy-clothing/originals/Frontend/src/assets/blog-premium/branded/microwave-repair-and-service-in-raja-park-jaipur.webp",
+    "width": 1600,
+    "height": 1000,
+    "changed": 180868,
+    "outsideChanges": 0
+  },
+  {
+    "id": 79,
+    "file": "src/assets/blog-premium/branded/microwave-repair-and-service-in-vaishali-nagar-jaipur.webp",
+    "edited": "artifacts/navy-clothing/edited/Frontend/src/assets/blog-premium/branded/microwave-repair-and-service-in-vaishali-nagar-jaipur.webp",
+    "backup": "artifacts/navy-clothing/originals/Frontend/src/assets/blog-premium/branded/microwave-repair-and-service-in-vaishali-nagar-jaipur.webp",
+    "width": 1600,
+    "height": 1000,
+    "changed": 267271,
+    "outsideChanges": 0
+  },
+  {
+    "id": 80,
+    "file": "src/assets/blog-premium/branded/microwave-repair-in-patrakar-colony-jaipur.webp",
+    "edited": "artifacts/navy-clothing/edited/Frontend/src/assets/blog-premium/branded/microwave-repair-in-patrakar-colony-jaipur.webp",
+    "backup": "artifacts/navy-clothing/originals/Frontend/src/assets/blog-premium/branded/microwave-repair-in-patrakar-colony-jaipur.webp",
+    "width": 1600,
+    "height": 1000,
+    "changed": 200843,
+    "outsideChanges": 0
+  },
+  {
+    "id": 81,
+    "file": "src/assets/blog-premium/branded/microwave-repair-service-near-me-mansarovar-jaipur.webp",
+    "edited": "artifacts/navy-clothing/edited/Frontend/src/assets/blog-premium/branded/microwave-repair-service-near-me-mansarovar-jaipur.webp",
+    "backup": "artifacts/navy-clothing/originals/Frontend/src/assets/blog-premium/branded/microwave-repair-service-near-me-mansarovar-jaipur.webp",
+    "width": 1600,
+    "height": 1000,
+    "changed": 190855,
+    "outsideChanges": 0
+  },
+  {
+    "id": 82,
+    "file": "src/assets/blog-premium/branded/microwave-service-center-near-me-in-mansarovar-jaipur.webp",
+    "edited": "artifacts/navy-clothing/edited/Frontend/src/assets/blog-premium/branded/microwave-service-center-near-me-in-mansarovar-jaipur.webp",
+    "backup": "artifacts/navy-clothing/originals/Frontend/src/assets/blog-premium/branded/microwave-service-center-near-me-in-mansarovar-jaipur.webp",
+    "width": 1600,
+    "height": 1000,
+    "changed": 154598,
+    "outsideChanges": 0
+  },
+  {
+    "id": 83,
+    "file": "src/assets/blog-premium/branded/refrigerator-repair-and-service-in-mansarovar-jaipur.webp",
+    "edited": "artifacts/navy-clothing/edited/Frontend/src/assets/blog-premium/branded/refrigerator-repair-and-service-in-mansarovar-jaipur.webp",
+    "backup": "artifacts/navy-clothing/originals/Frontend/src/assets/blog-premium/branded/refrigerator-repair-and-service-in-mansarovar-jaipur.webp",
+    "width": 1600,
+    "height": 1000,
+    "changed": 143250,
+    "outsideChanges": 0
+  },
+  {
+    "id": 84,
+    "file": "src/assets/blog-premium/branded/refrigerator-repair-and-services-in-malviya-nagar.webp",
+    "edited": "artifacts/navy-clothing/edited/Frontend/src/assets/blog-premium/branded/refrigerator-repair-and-services-in-malviya-nagar.webp",
+    "backup": "artifacts/navy-clothing/originals/Frontend/src/assets/blog-premium/branded/refrigerator-repair-and-services-in-malviya-nagar.webp",
+    "width": 1600,
+    "height": 1000,
+    "changed": 260856,
+    "outsideChanges": 0
+  },
+  {
+    "id": 85,
+    "file": "src/assets/blog-premium/branded/refrigerator-service-centre-near-me-mansarovar-jaipur.webp",
+    "edited": "artifacts/navy-clothing/edited/Frontend/src/assets/blog-premium/branded/refrigerator-service-centre-near-me-mansarovar-jaipur.webp",
+    "backup": "artifacts/navy-clothing/originals/Frontend/src/assets/blog-premium/branded/refrigerator-service-centre-near-me-mansarovar-jaipur.webp",
+    "width": 1600,
+    "height": 1000,
+    "changed": 305430,
+    "outsideChanges": 0
+  },
+  {
+    "id": 86,
+    "file": "src/assets/blog-premium/branded/ro-filter-replacement-service.webp",
+    "edited": "artifacts/navy-clothing/edited/Frontend/src/assets/blog-premium/branded/ro-filter-replacement-service.webp",
+    "backup": "artifacts/navy-clothing/originals/Frontend/src/assets/blog-premium/branded/ro-filter-replacement-service.webp",
+    "width": 1600,
+    "height": 1000,
+    "changed": 162596,
+    "outsideChanges": 0
+  },
+  {
+    "id": 87,
+    "file": "src/assets/blog-premium/branded/ro-installation.webp",
+    "edited": "artifacts/navy-clothing/edited/Frontend/src/assets/blog-premium/branded/ro-installation.webp",
+    "backup": "artifacts/navy-clothing/originals/Frontend/src/assets/blog-premium/branded/ro-installation.webp",
+    "width": 1600,
+    "height": 1000,
+    "changed": 227675,
+    "outsideChanges": 0
+  },
+  {
+    "id": 88,
+    "file": "src/assets/blog-premium/branded/top-carpenter-services-in-jaipur.webp",
+    "edited": "artifacts/navy-clothing/edited/Frontend/src/assets/blog-premium/branded/top-carpenter-services-in-jaipur.webp",
+    "backup": "artifacts/navy-clothing/originals/Frontend/src/assets/blog-premium/branded/top-carpenter-services-in-jaipur.webp",
+    "width": 1600,
+    "height": 1000,
+    "changed": 376891,
+    "outsideChanges": 0
+  },
+  {
+    "id": 89,
+    "file": "src/assets/service-catalog/carpentry.optimized.webp",
+    "edited": "artifacts/navy-clothing/edited/Frontend/src/assets/service-catalog/carpentry.optimized.webp",
+    "backup": "artifacts/navy-clothing/originals/Frontend/src/assets/service-catalog/carpentry.optimized.webp",
+    "width": 900,
+    "height": 563,
+    "changed": 26519,
+    "outsideChanges": 0
+  },
+  {
+    "id": 90,
+    "file": "src/assets/service-catalog/cleaning.optimized.webp",
+    "edited": "artifacts/navy-clothing/edited/Frontend/src/assets/service-catalog/cleaning.optimized.webp",
+    "backup": "artifacts/navy-clothing/originals/Frontend/src/assets/service-catalog/cleaning.optimized.webp",
+    "width": 900,
+    "height": 563,
+    "changed": 13388,
+    "outsideChanges": 0
+  },
+  {
+    "id": 91,
+    "file": "src/assets/service-catalog/home-repair.optimized.webp",
+    "edited": "artifacts/navy-clothing/edited/Frontend/src/assets/service-catalog/home-repair.optimized.webp",
+    "backup": "artifacts/navy-clothing/originals/Frontend/src/assets/service-catalog/home-repair.optimized.webp",
+    "width": 900,
+    "height": 563,
+    "changed": 27642,
+    "outsideChanges": 0
+  },
+  {
+    "id": 92,
+    "file": "src/assets/service-catalog/interiors.optimized.webp",
+    "edited": "artifacts/navy-clothing/edited/Frontend/src/assets/service-catalog/interiors.optimized.webp",
+    "backup": "artifacts/navy-clothing/originals/Frontend/src/assets/service-catalog/interiors.optimized.webp",
+    "width": 900,
+    "height": 563,
+    "changed": 44333,
+    "outsideChanges": 0
+  },
+  {
+    "id": 93,
+    "file": "src/assets/service-catalog/moving.optimized.webp",
+    "edited": "artifacts/navy-clothing/edited/Frontend/src/assets/service-catalog/moving.optimized.webp",
+    "backup": "artifacts/navy-clothing/originals/Frontend/src/assets/service-catalog/moving.optimized.webp",
+    "width": 900,
+    "height": 563,
+    "changed": 16767,
+    "outsideChanges": 0
+  },
+  {
+    "id": 94,
+    "file": "src/assets/service-catalog/painting-branded.webp",
+    "edited": "artifacts/navy-clothing/edited/Frontend/src/assets/service-catalog/painting-branded.webp",
+    "backup": "artifacts/navy-clothing/originals/Frontend/src/assets/service-catalog/painting-branded.webp",
+    "width": 900,
+    "height": 563,
+    "changed": 30799,
+    "outsideChanges": 0
+  },
+  {
+    "id": 96,
+    "file": "src/assets/service-catalog/pest-control-branded.webp",
+    "edited": "artifacts/navy-clothing/edited/Frontend/src/assets/service-catalog/pest-control-branded.webp",
+    "backup": "artifacts/navy-clothing/originals/Frontend/src/assets/service-catalog/pest-control-branded.webp",
+    "width": 900,
+    "height": 563,
+    "changed": 40586,
+    "outsideChanges": 0
+  },
+  {
+    "id": 102,
+    "file": "src/assets/service-catalog/generated/home-service-action-sprite-v2.png",
+    "edited": "artifacts/navy-clothing/edited/Frontend/src/assets/service-catalog/generated/home-service-action-sprite-v2.png",
+    "backup": "artifacts/navy-clothing/originals/Frontend/src/assets/service-catalog/generated/home-service-action-sprite-v2.png",
+    "width": 1536,
+    "height": 1024,
+    "changed": 170923,
+    "outsideChanges": 0
+  },
+  {
+    "id": 106,
+    "file": "src/assets/about-premium/about-service-story-v2.optimized.webp",
+    "edited": "artifacts/navy-clothing/edited/Frontend/src/assets/about-premium/about-service-story-v2.optimized.webp",
+    "backup": "artifacts/navy-clothing/originals/Frontend/src/assets/about-premium/about-service-story-v2.optimized.webp",
+    "width": 1536,
+    "height": 1024,
+    "changed": 153125,
+    "outsideChanges": 0
+  },
+  {
+    "id": 108,
+    "file": "src/assets/about-premium/about-team-hero-v2.optimized.webp",
+    "edited": "artifacts/navy-clothing/edited/Frontend/src/assets/about-premium/about-team-hero-v2.optimized.webp",
+    "backup": "artifacts/navy-clothing/originals/Frontend/src/assets/about-premium/about-team-hero-v2.optimized.webp",
+    "width": 1734,
+    "height": 907,
+    "changed": 207357,
+    "outsideChanges": 0
+  },
+  {
+    "id": 131,
+    "file": "../Backend/public/catalog/generated/air-conditioner-purple.png",
+    "edited": "artifacts/navy-clothing/edited/Backend/public/catalog/generated/air-conditioner-purple.png",
+    "backup": "artifacts/navy-clothing/originals/Backend/public/catalog/generated/air-conditioner-purple.png",
+    "width": 1254,
+    "height": 1254,
+    "changed": 132476,
+    "outsideChanges": 0
+  },
+  {
+    "id": 133,
+    "file": "../Backend/public/catalog/generated/carpenter-purple.png",
+    "edited": "artifacts/navy-clothing/edited/Backend/public/catalog/generated/carpenter-purple.png",
+    "backup": "artifacts/navy-clothing/originals/Backend/public/catalog/generated/carpenter-purple.png",
+    "width": 1254,
+    "height": 1254,
+    "changed": 158036,
+    "outsideChanges": 0
+  },
+  {
+    "id": 135,
+    "file": "../Backend/public/catalog/generated/electrician-purple.png",
+    "edited": "artifacts/navy-clothing/edited/Backend/public/catalog/generated/electrician-purple.png",
+    "backup": "artifacts/navy-clothing/originals/Backend/public/catalog/generated/electrician-purple.png",
+    "width": 1254,
+    "height": 1254,
+    "changed": 169749,
+    "outsideChanges": 0
+  },
+  {
+    "id": 136,
+    "file": "../Backend/public/catalog/generated/geyser-purple.png",
+    "edited": "artifacts/navy-clothing/edited/Backend/public/catalog/generated/geyser-purple.png",
+    "backup": "artifacts/navy-clothing/originals/Backend/public/catalog/generated/geyser-purple.png",
+    "width": 1254,
+    "height": 1254,
+    "changed": 157890,
+    "outsideChanges": 0
+  },
+  {
+    "id": 137,
+    "file": "../Backend/public/catalog/generated/kitchen-chimney-purple.png",
+    "edited": "artifacts/navy-clothing/edited/Backend/public/catalog/generated/kitchen-chimney-purple.png",
+    "backup": "artifacts/navy-clothing/originals/Backend/public/catalog/generated/kitchen-chimney-purple.png",
+    "width": 1254,
+    "height": 1254,
+    "changed": 170981,
+    "outsideChanges": 0
+  },
+  {
+    "id": 138,
+    "file": "../Backend/public/catalog/generated/microwave-purple.png",
+    "edited": "artifacts/navy-clothing/edited/Backend/public/catalog/generated/microwave-purple.png",
+    "backup": "artifacts/navy-clothing/originals/Backend/public/catalog/generated/microwave-purple.png",
+    "width": 1254,
+    "height": 1254,
+    "changed": 211894,
+    "outsideChanges": 0
+  },
+  {
+    "id": 140,
+    "file": "../Backend/public/catalog/generated/painter-purple.png",
+    "edited": "artifacts/navy-clothing/edited/Backend/public/catalog/generated/painter-purple.png",
+    "backup": "artifacts/navy-clothing/originals/Backend/public/catalog/generated/painter-purple.png",
+    "width": 1254,
+    "height": 1254,
+    "changed": 99749,
+    "outsideChanges": 0
+  },
+  {
+    "id": 142,
+    "file": "../Backend/public/catalog/generated/plumber-purple.png",
+    "edited": "artifacts/navy-clothing/edited/Backend/public/catalog/generated/plumber-purple.png",
+    "backup": "artifacts/navy-clothing/originals/Backend/public/catalog/generated/plumber-purple.png",
+    "width": 1254,
+    "height": 1254,
+    "changed": 174192,
+    "outsideChanges": 0
+  },
+  {
+    "id": 143,
+    "file": "../Backend/public/catalog/generated/refrigerator-purple.png",
+    "edited": "artifacts/navy-clothing/edited/Backend/public/catalog/generated/refrigerator-purple.png",
+    "backup": "artifacts/navy-clothing/originals/Backend/public/catalog/generated/refrigerator-purple.png",
+    "width": 1254,
+    "height": 1254,
+    "changed": 162177,
+    "outsideChanges": 0
+  },
+  {
+    "id": 144,
+    "file": "../Backend/public/catalog/generated/tv-computer-purple.png",
+    "edited": "artifacts/navy-clothing/edited/Backend/public/catalog/generated/tv-computer-purple.png",
+    "backup": "artifacts/navy-clothing/originals/Backend/public/catalog/generated/tv-computer-purple.png",
+    "width": 1254,
+    "height": 1254,
+    "changed": 164061,
+    "outsideChanges": 0
+  },
+  {
+    "id": 145,
+    "file": "../Backend/public/catalog/generated/washing-machine-purple.png",
+    "edited": "artifacts/navy-clothing/edited/Backend/public/catalog/generated/washing-machine-purple.png",
+    "backup": "artifacts/navy-clothing/originals/Backend/public/catalog/generated/washing-machine-purple.png",
+    "width": 1254,
+    "height": 1254,
+    "changed": 96091,
+    "outsideChanges": 0
+  },
+  {
+    "id": 146,
+    "file": "../Backend/public/catalog/generated/water-purifier-purple.png",
+    "edited": "artifacts/navy-clothing/edited/Backend/public/catalog/generated/water-purifier-purple.png",
+    "backup": "artifacts/navy-clothing/originals/Backend/public/catalog/generated/water-purifier-purple.png",
+    "width": 1254,
+    "height": 1254,
+    "changed": 188626,
+    "outsideChanges": 0
+  }
+]

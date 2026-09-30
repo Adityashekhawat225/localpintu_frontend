@@ -1,0 +1,7 @@
+Tool: built-in image_gen (edit).
+Input: Frontend/public/localpintu-logo-light-accent.png
+Master: Frontend/public/localpintu-logo-refined.png
+Web asset: Frontend/public/localpintu-logo-refined.webp (256px, quality 90)
+
+Prompt:
+Edit target: attached LocalPintu mascot logo. Improve this existing logo into a crisp high-resolution professional flat illustration on genuinely transparent background. Preserve recognizable friendly smiling technician, white safety helmet, thumbs-up pose, circular frame, LP on apron, and stacked exact text LOCAL above PINTU. Clean smooth outlines and simplified details legible at 64px, carefully drawn hands and face. Recolor apron and main outlines deep plum #493650 with violet #8666c5 secondary, champagne #dbc29b accents and warm ivory text; preserve natural skin colors. Remove garish orange and harsh black edging, replace with elegant plum outlines. Maintain centered square composition with minimal transparent padding, entire logo visible, no extra text or objects or mockup. Exact text: LP, LOCAL, PINTU.

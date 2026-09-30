@@ -1,0 +1,1 @@
+var e=e=>String(e||``).normalize(`NFKD`).replace(/[\u0300-\u036f]/g,``).toLowerCase().trim().replace(/[^a-z0-9]+/g,`-`).replace(/^-+|-+$/g,``),t=(t,{category:n,subService:r,plan:i}={})=>{let a=encodeURIComponent(String(t||``)),o=[n,r,i].map(e);return o.every(Boolean)?`/booking-success/${o.map(encodeURIComponent).join(`/`)}/${a}`:`/booking-success/${a}`};export{t};

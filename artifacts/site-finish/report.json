@@ -1,0 +1,165 @@
+{
+  "results": [
+    {
+      "path": "/",
+      "width": 390,
+      "scroll": 390,
+      "height": 4758,
+      "title": "Expert care for your everyday home.",
+      "canvas": "rgb(245, 243, 250)",
+      "accent": "#7651c9"
+    },
+    {
+      "path": "/about",
+      "width": 390,
+      "scroll": 390,
+      "height": 5799,
+      "title": "Home care built on skill, honesty and trust.",
+      "canvas": "rgb(245, 243, 250)",
+      "accent": "#7651c9"
+    },
+    {
+      "path": "/contact",
+      "width": 390,
+      "scroll": 390,
+      "height": 4865,
+      "title": "One place for every service question.",
+      "canvas": "rgb(245, 243, 250)",
+      "accent": "#7651c9"
+    },
+    {
+      "path": "/blogs",
+      "width": 390,
+      "scroll": 390,
+      "height": 21787,
+      "title": "Smarter ideas for a better cared-for home.",
+      "canvas": "rgba(0, 0, 0, 0)",
+      "accent": "#7651c9"
+    },
+    {
+      "path": "/faqs",
+      "width": 390,
+      "scroll": 390,
+      "height": 4202,
+      "title": "Answers, before you need to ask.",
+      "canvas": "rgb(245, 243, 250)",
+      "accent": "#7651c9"
+    },
+    {
+      "path": "/privacy-policy",
+      "width": 390,
+      "scroll": 390,
+      "height": 5116,
+      "title": "Privacy Policy",
+      "canvas": "rgb(245, 243, 250)",
+      "accent": "#7651c9"
+    },
+    {
+      "path": "/cart",
+      "width": 390,
+      "scroll": 390,
+      "height": 1859,
+      "title": "Review your selected care",
+      "canvas": "rgb(245, 243, 250)",
+      "accent": "#7651c9"
+    },
+    {
+      "path": "/login",
+      "width": 390,
+      "scroll": 390,
+      "height": 922,
+      "title": "Continue with mobile",
+      "canvas": "rgb(245, 243, 250)",
+      "accent": "#7651c9"
+    },
+    {
+      "path": "/applications/appliance-repair",
+      "width": 390,
+      "scroll": 390,
+      "height": 2041,
+      "canvas": "rgb(245, 243, 250)",
+      "accent": "#7651c9"
+    },
+    {
+      "path": "/",
+      "width": 1440,
+      "scroll": 1440,
+      "height": 3971,
+      "title": "Expert care for your everyday home.",
+      "canvas": "rgb(245, 243, 250)",
+      "accent": "#7651c9"
+    },
+    {
+      "path": "/about",
+      "width": 1440,
+      "scroll": 1440,
+      "height": 3306,
+      "title": "Home care built on skill, honesty and trust.",
+      "canvas": "rgb(245, 243, 250)",
+      "accent": "#7651c9"
+    },
+    {
+      "path": "/contact",
+      "width": 1440,
+      "scroll": 1440,
+      "height": 2464,
+      "title": "One place for every service question.",
+      "canvas": "rgb(245, 243, 250)",
+      "accent": "#7651c9"
+    },
+    {
+      "path": "/blogs",
+      "width": 1440,
+      "scroll": 1440,
+      "height": 9070,
+      "title": "Smarter ideas for a better cared-for home.",
+      "canvas": "rgba(0, 0, 0, 0)",
+      "accent": "#7651c9"
+    },
+    {
+      "path": "/faqs",
+      "width": 1440,
+      "scroll": 1440,
+      "height": 2860,
+      "title": "Answers, before you need to ask.",
+      "canvas": "rgb(245, 243, 250)",
+      "accent": "#7651c9"
+    },
+    {
+      "path": "/privacy-policy",
+      "width": 1440,
+      "scroll": 1440,
+      "height": 3245,
+      "title": "Privacy Policy",
+      "canvas": "rgb(245, 243, 250)",
+      "accent": "#7651c9"
+    },
+    {
+      "path": "/cart",
+      "width": 1440,
+      "scroll": 1440,
+      "height": 1428,
+      "title": "Review your selected care",
+      "canvas": "rgb(245, 243, 250)",
+      "accent": "#7651c9"
+    },
+    {
+      "path": "/login",
+      "width": 1440,
+      "scroll": 1440,
+      "height": 1000,
+      "title": "Continue with mobile",
+      "canvas": "rgb(245, 243, 250)",
+      "accent": "#7651c9"
+    },
+    {
+      "path": "/applications/appliance-repair",
+      "width": 1440,
+      "scroll": 1440,
+      "height": 1446,
+      "canvas": "rgb(245, 243, 250)",
+      "accent": "#7651c9"
+    }
+  ],
+  "errors": []
+}

@@ -1,0 +1,5 @@
+﻿import puppeteer from 'puppeteer-core';import assert from 'node:assert/strict';
+const wait=ms=>new Promise(r=>setTimeout(r,ms));const b=await puppeteer.launch({executablePath:'C:/Program Files/Google/Chrome/Application/chrome.exe',headless:true,args:['--no-sandbox','--disable-gpu']});
+try{const p=await b.newPage();await p.setViewport({width:1440,height:1000});await p.goto('http://127.0.0.1:5173/',{waitUntil:'networkidle2'});await p.waitForFunction(()=>getComputedStyle(document.querySelector('#app-loader')).visibility==='hidden');const current=()=>p.$eval('.spotlight-slide:not([hidden])',e=>e.getAttribute('aria-label'));
+await p.hover('.service-spotlight');const before=await current();await wait(3500);assert.equal(await current(),before);await p.mouse.move(1,1);await wait(3500);assert.notEqual(await current(),before);
+await p.keyboard.press('Tab');await p.$eval('[aria-label="Next highlight"]',e=>e.focus());const focused=await current();await wait(3500);assert.equal(await current(),focused);console.log('PASS desktop hover/resume and keyboard focus pause');}finally{await b.close();}
