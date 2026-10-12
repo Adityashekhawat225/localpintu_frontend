@@ -9,6 +9,7 @@ import {
 } from "../services/api";
 import { LocationContext } from "./locationPreferenceContext";
 import { useAuth } from "./AuthContext";
+import { pendingCheckoutLocation } from "../utils/checkoutDraft";
 
 const STORAGE_KEY = "localpintu-location";
 // Increment this whenever persisted location semantics change. Version 8 drops
@@ -409,11 +410,27 @@ export function LocationProvider({ children }) {
   useEffect(() => {
     if (previousAccountKey.current === accountKey) return;
     previousAccountKey.current = accountKey;
+    const checkoutLocation = pendingCheckoutLocation(accountKey);
+    if (checkoutLocation?.version === STORAGE_VERSION) {
+      requestId.current += 1;
+      requestInFlight.current = false;
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(checkoutLocation));
+      autoDetectAttempted.current = true;
+      const timer = window.setTimeout(() => {
+        setLocation(checkoutLocation);
+        setLoadingLocation(false);
+        setLocationError("");
+      }, 0);
+      return () => window.clearTimeout(timer);
+    }
     localStorage.removeItem(STORAGE_KEY);
-    setLocation(null);
-    setLocationError("Choose your area or use Detect location to check service availability.");
     autoDetectAttempted.current = true;
-    detectLocation(false);
+    const timer = window.setTimeout(() => {
+      setLocation(null);
+      setLocationError("Choose your area or use Detect location to check service availability.");
+      detectLocation(false);
+    }, 0);
+    return () => window.clearTimeout(timer);
   }, [accountKey, detectLocation]);
 
   const selectManualLocation = useCallback(

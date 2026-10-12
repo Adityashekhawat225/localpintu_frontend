@@ -1,7 +1,7 @@
 import "../styles/luxurySystem.css";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useEffectEvent, useMemo, useRef, useState } from "react";
 import { FiArrowLeft, FiCalendar, FiCheckCircle, FiClock, FiEdit3, FiLock, FiMapPin, FiNavigation, FiShield, FiSmartphone, FiUser } from "react-icons/fi";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import Nav from "../layouts/nav";
 import Footer from "../layouts/Footer";
 import LocationPicker from "../components/LocationPicker";
@@ -10,6 +10,7 @@ import { useAuth } from "../context/AuthContext";
 import { useLocationPreference } from "../hooks/useLocationPreference";
 import { usePriceBreakdown } from "../hooks/usePricingSettings";
 import { createBooking, createRazorpayOrder, getSlotAvailability, initiatePayuPayment, updateProfile, verifyRazorpayPayment } from "../services/api";
+import { checkoutCartKey, readCheckoutDraft, saveCheckoutDraft, clearCheckoutDraft } from "../utils/checkoutDraft";
 import { bookingSuccessUrl } from "../utils/bookingSuccessUrl";
 import { toast } from "../utils/toast";
 import "../styles/commerce.css";
@@ -22,12 +23,19 @@ const isPastSlot = (date, slot) => { if (!date) return false; const selected = n
 const loadRazorpay = () => new Promise((resolve, reject) => { if (window.Razorpay) return resolve(); const script = document.createElement("script"); script.src = "https://checkout.razorpay.com/v1/checkout.js"; script.onload = resolve; script.onerror = () => reject(new Error("Razorpay checkout could not load.")); document.head.append(script); });
 
 export default function CheckoutPage() {
-  const cart = useCart(), { customer, logout, setCustomer } = useAuth(), location = useLocationPreference(), navigate = useNavigate();
+  const cart = useCart(), { customer, isAuthenticated, logout, setCustomer } = useAuth(), location = useLocationPreference(), navigate = useNavigate();
+  const route = useLocation();
+  const cartKey = checkoutCartKey(cart.items, cart.productItems);
+  const [draft] = useState(() => readCheckoutDraft(cartKey));
+  const resumeRef = useRef(Boolean(draft?.pending && new URLSearchParams(route.search).get("resume") === "1"));
+  const submitting = useRef(false);
+  const pendingLogin = useRef(Boolean(draft?.pending));
+  const [availabilityKey, setAvailabilityKey] = useState("");
   const savedCustomerName = customer?.fullName && customer.fullName !== "Customer" ? customer.fullName : "";
-  const [form, setForm] = useState({ customerName: savedCustomerName, bookingDate: "", timeSlot: "", address: customer?.address || "", pincode: customer?.pincode || "", locationLink: "" });
-  const [editingName, setEditingName] = useState(!savedCustomerName);
+  const [form, setForm] = useState(() => draft?.form || { customerName: savedCustomerName, bookingDate: "", timeSlot: "", address: customer?.address || "", pincode: customer?.pincode || "", locationLink: "" });
+  const [editingName, setEditingName] = useState(!(draft?.form?.customerName || savedCustomerName));
   const [nameError, setNameError] = useState("");
-  const [locationMode, setLocationMode] = useState("current");
+  const [locationMode, setLocationMode] = useState(draft?.locationMode || "current");
   const [detectionRequested, setDetectionRequested] = useState(false);
   const detectCurrentLocation = () => {
     setLocationMode("current");
@@ -37,7 +45,7 @@ export default function CheckoutPage() {
   const currentLocationDetected = detectionRequested && !location.loadingLocation && !location.locationError && location.serviceAvailable && Boolean(location.coordinates);
   const visitSectionRef = useRef(null);
   const [scrollToVisit, setScrollToVisit] = useState(false);
-  const [method, setMethod] = useState("razorpay"), [busy, setBusy] = useState(false), [error, setError] = useState(""), [availability, setAvailability] = useState([]);
+  const [method, setMethod] = useState(draft?.method || "razorpay"), [busy, setBusy] = useState(false), [error, setError] = useState(""), [availability, setAvailability] = useState([]);
   const pin = location.selectedPincode?.code || form.pincode;
   const detectedAddress = [
     location.selectedArea?.exactAddress || location.selectedArea?.name,
@@ -49,17 +57,18 @@ export default function CheckoutPage() {
   const serviceLocationLink = locationMode === "manual" ? form.locationLink.trim() : "";
   const serviceIds = useMemo(() => [...new Set(cart.items.map((item) => item.childId).filter(Boolean))], [cart.items]);
   const pricing = usePriceBreakdown(cart.serviceSubtotal, cart.productSubtotal, 0, cart.servicePlatformFee);
+  const currentAvailabilityKey = JSON.stringify([form.bookingDate, serviceIds, location.selectedAreaId]);
   const canLoadAvailability = Boolean(form.bookingDate && serviceIds.length && location.selectedAreaId);
-  const selectedSlot = (canLoadAvailability ? availability : []).find((item) => item.timeSlot === form.timeSlot);
+  const selectedSlot = (canLoadAvailability && availabilityKey === currentAvailabilityKey ? availability : []).find((item) => item.timeSlot === form.timeSlot);
   const visibleSlots = slots.filter((slot) => !isPastSlot(form.bookingDate, slot));
   const valid = Boolean(cart.items.length && location.serviceAvailable && form.bookingDate && form.timeSlot && !isPastSlot(form.bookingDate, form.timeSlot) && selectedSlot?.available && form.address.trim().length > 0 && /^\d{6}$/.test(pin));
 
   useEffect(() => {
     if (!canLoadAvailability) return undefined;
     let active = true;
-    getSlotAvailability({ bookingDate: form.bookingDate, childServiceIds: serviceIds.join(","), areaId: location.selectedAreaId }).then((rows) => { if (active) setAvailability(rows); }).catch(() => { if (active) setAvailability([]); });
+    getSlotAvailability({ bookingDate: form.bookingDate, childServiceIds: serviceIds.join(","), areaId: location.selectedAreaId }).then((rows) => { if (active) { setAvailability(rows); setAvailabilityKey(currentAvailabilityKey); } }).catch(() => { if (active) { setAvailability([]); setAvailabilityKey(currentAvailabilityKey); } });
     return () => { active = false; };
-  }, [canLoadAvailability, serviceIds, form.bookingDate, location.selectedAreaId]);
+  }, [canLoadAvailability, serviceIds, form.bookingDate, location.selectedAreaId, currentAvailabilityKey]);
 
   useEffect(() => {
     if (!scrollToVisit || locationMode !== "manual" || !location.serviceAvailable) return;
@@ -69,6 +78,10 @@ export default function CheckoutPage() {
     }));
     return () => cancelAnimationFrame(frame);
   }, [scrollToVisit, locationMode, location.serviceAvailable, location.selectedPincodeId]);
+
+  useEffect(() => {
+    if (cart.items.length) saveCheckoutDraft({ cartKey, form, locationMode, method, pending: pendingLogin.current });
+  }, [cartKey, form, locationMode, method, cart.items.length]);
 
   const done = (created) => {
     const confirmedBooking = created.at(-1);
@@ -86,16 +99,26 @@ export default function CheckoutPage() {
       flushSync: true,
       state: { bookingCount: created.length },
     });
+    clearCheckoutDraft();
+    pendingLogin.current = false;
     cart.clearCart();
   };
   const submit = async (event) => {
-    event.preventDefault();
+    event?.preventDefault();
     if (form.customerName.trim().length < 2) { const message = "Please enter your name before confirming the booking."; setEditingName(true); setNameError(message); toast.error("Name required", { description: message }); return; }
-    if (!valid || busy) return; setBusy(true); setError(""); setNameError("");
+    if (!valid || busy || submitting.current) return;
+    if (!isAuthenticated) {
+      pendingLogin.current = true;
+      saveCheckoutDraft({ cartKey, form, locationMode, method, pending: true });
+      navigate("/login?returnTo=%2Fcheckout%3Fresume%3D1");
+      return;
+    }
+    submitting.current = true;
+    setBusy(true); setError(""); setNameError("");
+    const created = [];
     try {
       const bookingName = form.customerName.trim();
       if (bookingName !== customer.fullName) setCustomer(await updateProfile({ fullName: bookingName }));
-      const created = [];
       for (const [index, item] of cart.items.entries()) {
         const productItems = index === 0 ? { pricingItems: { planIds: [item.planId], productIds: cart.productItems.map((product) => product.productId) } } : {};
         const coordinates = locationMode === "current" && location.coordinates ? { latitude: location.coordinates.latitude, longitude: location.coordinates.longitude, capturedAt: new Date().toISOString() } : undefined;
@@ -105,9 +128,25 @@ export default function CheckoutPage() {
       if (method === "cod") return done(created);
       const ids = created.map((booking) => booking._id);
       if (method === "payu") { const payment = await initiatePayuPayment(ids), paymentForm = document.createElement("form"); paymentForm.method = "POST"; paymentForm.action = payment.action; Object.entries(payment.fields).forEach(([name, value]) => { const input = document.createElement("input"); input.type = "hidden"; input.name = name; input.value = value; paymentForm.append(input); }); document.body.append(paymentForm); paymentForm.submit(); return; }
-      const order = await createRazorpayOrder(ids); await loadRazorpay(); new window.Razorpay({ key: order.key, amount: order.amount, currency: "INR", name: "LocalPintu", order_id: order.orderId, prefill: order.prefill, handler: async (response) => { try { await verifyRazorpayPayment({ paymentId: order.paymentId, ...response }); done(created); } catch (requestError) { setError(requestError.message); } finally { setBusy(false); } }, modal: { ondismiss: () => setBusy(false) } }).open();
-    } catch (requestError) { if (requestError.status === 401) { await logout(); navigate("/login?returnTo=%2Fcheckout"); } else setError(requestError.message || "Unable to continue"); setBusy(false); }
+      const order = await createRazorpayOrder(ids); await loadRazorpay(); new window.Razorpay({ key: order.key, amount: order.amount, currency: "INR", name: "LocalPintu", order_id: order.orderId, prefill: order.prefill, handler: async (response) => { try { await verifyRazorpayPayment({ paymentId: order.paymentId, ...response }); done(created); } catch (requestError) { setError(requestError.message); } finally { submitting.current = false; setBusy(false); } }, modal: { ondismiss: () => { submitting.current = false; setBusy(false); } } }).open();
+    } catch (requestError) { if (requestError.status === 401) { pendingLogin.current = created.length === 0; saveCheckoutDraft({ cartKey, form, locationMode, method, pending: pendingLogin.current }); await logout().catch(() => {}); navigate(pendingLogin.current ? "/login?returnTo=%2Fcheckout%3Fresume%3D1" : "/login?returnTo=%2Fcheckout"); } else setError(requestError.message || "Unable to continue"); submitting.current = false; setBusy(false); }
   };
+
+  const resumeCheckout = useEffectEvent(() => {
+    if (!resumeRef.current || !isAuthenticated || !customer || availabilityKey !== currentAvailabilityKey) return;
+    resumeRef.current = false;
+    pendingLogin.current = false;
+    saveCheckoutDraft({ cartKey, form, locationMode, method, pending: false });
+    if (!valid) {
+      setError("Your booking details are saved. Please check the selected slot and service location before continuing.");
+      return;
+    }
+    void submit();
+  });
+  useEffect(() => {
+    const timer = window.setTimeout(() => resumeCheckout(), 0);
+    return () => window.clearTimeout(timer);
+  }, [isAuthenticated, customer, availabilityKey, currentAvailabilityKey]);
 
   if (!cart.items.length) return <><Nav/><main className="commerce-page"><section className="lux-state"><FiCheckCircle/><h2>Your cart is empty</h2><Link className="primary-action" to="/applications">Explore services</Link></section></main><Footer/></>;
   return <><Nav/><main className="commerce-page checkout-page"><Link className="checkout-back" to="/cart"><FiArrowLeft/>Back to cart</Link><header className="commerce-hero compact"><span>Private & secure checkout</span><h1>Book with confidence</h1><p>Each service is matched with a technician qualified for that exact work.</p></header><form className="checkout-layout" onSubmit={submit} noValidate><section className="checkout-main">
