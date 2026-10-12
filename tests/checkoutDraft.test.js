@@ -1,6 +1,6 @@
 import { beforeEach, test } from 'node:test';
 import assert from 'node:assert/strict';
-import { checkoutCartKey, readCheckoutDraft, saveCheckoutDraft, pendingCheckoutLocation, clearCheckoutDraft } from '../src/utils/checkoutDraft.js';
+import { checkoutCartKey, readCheckoutDraft, saveCheckoutDraft, pendingCheckoutLocation, clearCheckoutDraft, readCheckoutPayment, saveCheckoutPayment, clearCheckoutPayment } from '../src/utils/checkoutDraft.js';
 
 const storage = () => {
   const values = new Map();
@@ -8,6 +8,15 @@ const storage = () => {
 };
 const items = [{ planId: 'plan', quantity: 1 }];
 const cartKey = checkoutCartKey(items, []);
+test('payment retries reuse only the matching customer and checkout, then clear on success', () => {
+  globalThis.sessionStorage = storage();
+  const bookings = [{ _id: 'pending-booking' }];
+  saveCheckoutPayment('customer-a-checkout', bookings);
+  assert.deepEqual(readCheckoutPayment('customer-a-checkout'), bookings);
+  assert.deepEqual(readCheckoutPayment('customer-b-checkout'), []);
+  clearCheckoutPayment();
+  assert.deepEqual(readCheckoutPayment('customer-a-checkout'), []);
+});
 beforeEach(() => {
   globalThis.sessionStorage = storage();
   globalThis.localStorage = storage();

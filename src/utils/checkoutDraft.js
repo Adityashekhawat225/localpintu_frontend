@@ -26,3 +26,17 @@ export function pendingCheckoutLocation(ownerKey) {
 export function clearCheckoutDraft() {
   try { sessionStorage.removeItem(KEY); } catch { /* Storage may be unavailable. */ }
 }
+
+const PAYMENT_KEY = "localpintu-checkout-payment-v1";
+export function readCheckoutPayment(key) {
+  try {
+    const attempt = JSON.parse(sessionStorage.getItem(PAYMENT_KEY));
+    return attempt?.key === key && Array.isArray(attempt.bookings) ? attempt.bookings : [];
+  } catch { return []; }
+}
+export function saveCheckoutPayment(key, bookings) {
+  try { sessionStorage.setItem(PAYMENT_KEY, JSON.stringify({ key, bookings })); } catch { /* Current checkout remains available. */ }
+}
+export function clearCheckoutPayment() {
+  try { sessionStorage.removeItem(PAYMENT_KEY); } catch { /* Storage may be unavailable. */ }
+}

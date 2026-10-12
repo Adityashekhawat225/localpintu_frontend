@@ -9,8 +9,8 @@ import { useCart } from "../context/CartContext";
 import { useAuth } from "../context/AuthContext";
 import { useLocationPreference } from "../hooks/useLocationPreference";
 import { usePriceBreakdown } from "../hooks/usePricingSettings";
-import { createBooking, createRazorpayOrder, getSlotAvailability, initiatePayuPayment, updateProfile, verifyRazorpayPayment } from "../services/api";
-import { checkoutCartKey, readCheckoutDraft, saveCheckoutDraft, clearCheckoutDraft } from "../utils/checkoutDraft";
+import { createBooking, createRazorpayOrder, getBookingById, getSlotAvailability, initiatePayuPayment, updateProfile, verifyRazorpayPayment } from "../services/api";
+import { checkoutCartKey, readCheckoutDraft, saveCheckoutDraft, clearCheckoutDraft, readCheckoutPayment, saveCheckoutPayment, clearCheckoutPayment } from "../utils/checkoutDraft";
 import { bookingSuccessUrl } from "../utils/bookingSuccessUrl";
 import { toast } from "../utils/toast";
 import "../styles/commerce.css";
@@ -83,6 +83,17 @@ export default function CheckoutPage() {
     if (cart.items.length) saveCheckoutDraft({ cartKey, form, locationMode, method, pending: pendingLogin.current });
   }, [cartKey, form, locationMode, method, cart.items.length]);
 
+  useEffect(() => {
+    const returnedFromPayment = (event) => {
+      if (!event.persisted) return;
+      submitting.current = false;
+      setBusy(false);
+      setError("Payment is not confirmed here. Retry your saved booking or check My orders if your account was debited.");
+    };
+    window.addEventListener("pageshow", returnedFromPayment);
+    return () => window.removeEventListener("pageshow", returnedFromPayment);
+  }, []);
+
   const done = (created) => {
     const confirmedBooking = created.at(-1);
     if (!confirmedBooking?._id) throw new Error("Booking was created but its confirmation reference is missing.");
@@ -100,6 +111,7 @@ export default function CheckoutPage() {
       state: { bookingCount: created.length },
     });
     clearCheckoutDraft();
+    clearCheckoutPayment();
     pendingLogin.current = false;
     cart.clearCart();
   };
@@ -116,19 +128,32 @@ export default function CheckoutPage() {
     submitting.current = true;
     setBusy(true); setError(""); setNameError("");
     const created = [];
+    const paymentKey = JSON.stringify([customer._id, cartKey, form, location.selectedAreaId, serviceAddress, pin, locationMode, method]);
     try {
       const bookingName = form.customerName.trim();
       if (bookingName !== customer.fullName) setCustomer(await updateProfile({ fullName: bookingName }));
+      if (method !== "cod") {
+        const existing = readCheckoutPayment(paymentKey);
+        if (existing.length) {
+          const current = await Promise.all(existing.map((booking) => getBookingById(booking._id)));
+          if (current.some((booking) => !booking)) throw new Error("The previous payment booking could not be loaded. Check My orders before retrying.");
+          if (current.length === cart.items.length && current.every((booking) => booking.paymentStatus === "Paid")) return done(current);
+          if (current.some((booking) => booking.status !== "Payment Pending" || booking.paymentStatus === "Paid")) throw new Error("This booking has already changed. Please check My orders before making another payment.");
+          created.push(...current);
+        }
+      }
       for (const [index, item] of cart.items.entries()) {
+        if (index < created.length) continue;
         const productItems = index === 0 ? { pricingItems: { planIds: [item.planId], productIds: cart.productItems.map((product) => product.productId) } } : {};
         const coordinates = locationMode === "current" && location.coordinates ? { latitude: location.coordinates.latitude, longitude: location.coordinates.longitude, capturedAt: new Date().toISOString() } : undefined;
         const createdBooking = await createBooking({ ...productItems, paymentMethod: method === "cod" ? "Cash on Service (COD)" : method === "payu" ? "PayU" : "Razorpay", stateId: location.selectedStateId, cityId: location.selectedCityId, areaId: location.selectedAreaId, applianceServiceId: item.serviceId, serviceCategoryId: item.categoryId, childServiceId: item.childId, servicePlanId: item.planId, quantity: item.quantity, bookingDate: form.bookingDate, timeSlot: form.timeSlot, customerLocation: coordinates, customerLocationLink: serviceLocationLink, customer: { name: bookingName, mobileNumber: customer.mobileNumber, email: customer.email, address: serviceAddress, pincode: pin, problemDescription: `${item.planTitle} requested through checkout.` } });
         created.push({ ...createdBooking, applianceServiceId: { title: item.serviceTitle }, serviceCategoryId: { title: item.categoryTitle }, childServiceId: { title: item.childTitle }, servicePlanId: { title: item.planTitle } });
+        if (method !== "cod") saveCheckoutPayment(paymentKey, created);
       }
       if (method === "cod") return done(created);
       const ids = created.map((booking) => booking._id);
       if (method === "payu") { const payment = await initiatePayuPayment(ids), paymentForm = document.createElement("form"); paymentForm.method = "POST"; paymentForm.action = payment.action; Object.entries(payment.fields).forEach(([name, value]) => { const input = document.createElement("input"); input.type = "hidden"; input.name = name; input.value = value; paymentForm.append(input); }); document.body.append(paymentForm); paymentForm.submit(); return; }
-      const order = await createRazorpayOrder(ids); await loadRazorpay(); new window.Razorpay({ key: order.key, amount: order.amount, currency: "INR", name: "LocalPintu", order_id: order.orderId, prefill: order.prefill, handler: async (response) => { try { await verifyRazorpayPayment({ paymentId: order.paymentId, ...response }); done(created); } catch (requestError) { setError(requestError.message); } finally { submitting.current = false; setBusy(false); } }, modal: { ondismiss: () => { submitting.current = false; setBusy(false); } } }).open();
+      const order = await createRazorpayOrder(ids); await loadRazorpay(); new window.Razorpay({ key: order.key, amount: order.amount, currency: "INR", name: "LocalPintu", order_id: order.orderId, prefill: order.prefill, handler: async (response) => { try { await verifyRazorpayPayment({ paymentId: order.paymentId, ...response }); done(created); } catch (requestError) { setError(requestError.message); } finally { submitting.current = false; setBusy(false); } }, modal: { ondismiss: () => { submitting.current = false; setBusy(false); setError("Payment was not confirmed. Your booking is awaiting payment; retry here or check My orders if your account was debited."); } } }).open();
     } catch (requestError) { if (requestError.status === 401) { pendingLogin.current = created.length === 0; saveCheckoutDraft({ cartKey, form, locationMode, method, pending: pendingLogin.current }); await logout().catch(() => {}); navigate(pendingLogin.current ? "/login?returnTo=%2Fcheckout%3Fresume%3D1" : "/login?returnTo=%2Fcheckout"); } else setError(requestError.message || "Unable to continue"); submitting.current = false; setBusy(false); }
   };
 
