@@ -17,3 +17,44 @@
 @media(min-width:941px){.premium-header{padding-bottom:10px;background:linear-gradient(180deg,rgba(244,247,255,.94),rgba(255,255,255,.54) 74%,transparent)}.premium-header:after{position:absolute;z-index:-1;top:34px;right:8%;left:8%;height:70px;background:radial-gradient(circle at 24% 10%,rgba(99,102,241,.14),transparent 28%),radial-gradient(circle at 78% 5%,rgba(139,92,246,.12),transparent 25%);filter:blur(24px);pointer-events:none;content:""}.premium-navbar{width:min(calc(100% - 32px),1510px);height:76px;margin:10px auto 0;padding:0 14px 0 12px;border:1px solid rgba(255,255,255,.9);border-radius:22px;background:linear-gradient(115deg,rgba(255,255,255,.96),rgba(249,250,255,.86));box-shadow:0 16px 45px rgba(27,38,71,.11),inset 0 1px 0 #fff}.is-scrolled .premium-navbar{width:min(calc(100% - 48px),1460px);height:66px;margin-top:8px;border-color:rgba(213,219,234,.82);border-radius:19px;background:rgba(255,255,255,.95);box-shadow:0 20px 55px rgba(23,34,67,.15),inset 0 1px 0 #fff}.premium-logo{padding-right:18px;border-right:1px solid rgba(213,219,234,.76)}.logo-mark{background:radial-gradient(circle at 30% 20%,#fff,#f1f2ff);box-shadow:0 10px 28px rgba(67,56,202,.15),inset 0 1px 0 #fff}.premium-links{padding:5px;border:1px solid rgba(222,226,238,.76);border-radius:15px;background:rgba(246,247,252,.76);box-shadow:inset 0 1px 2px rgba(15,23,42,.03)}.premium-links a,.premium-links button,.nav-disabled{min-height:37px}.premium-links a:hover,.premium-links button:hover{background:rgba(255,255,255,.96);box-shadow:0 6px 16px rgba(49,46,129,.09),inset 0 0 0 1px rgba(99,102,241,.09);transform:translateY(-1px)}.premium-links a.is-active,.premium-links button.is-active{background:linear-gradient(135deg,#fff,#eef2ff);box-shadow:0 6px 18px rgba(79,70,229,.11),inset 0 0 0 1px rgba(99,102,241,.13)}.premium-actions{padding-left:10px;border-left:1px solid rgba(213,219,234,.76)}}
 .premium-dropdown{padding:12px;border-color:rgba(201,208,225,.72);background:linear-gradient(145deg,rgba(255,255,255,.99),rgba(247,248,255,.98));box-shadow:0 32px 90px rgba(20,29,59,.21),0 8px 24px rgba(79,70,229,.09),inset 0 1px 0 #fff}.premium-service-list>a:not(.service-menu-all):before{width:6px;height:6px;flex:0 0 auto;border:2px solid #c7d2fe;border-radius:50%;background:#fff;content:"";transition:.18s}.premium-service-list>a:not(.service-menu-all):hover:before{border-color:#6366f1;background:#6366f1;box-shadow:0 0 0 4px rgba(99,102,241,.1)}.premium-service-list>a:not(.service-menu-all)>span{flex:1}.premium-cta,.premium-service-list .service-menu-all{position:relative;isolation:isolate;overflow:hidden}.premium-cta:before,.premium-service-list .service-menu-all:before{position:absolute;z-index:-1;top:-80%;bottom:-80%;left:-35%;width:28%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.5),transparent);content:"";transform:rotate(18deg);transition:left .55s cubic-bezier(.22,1,.36,1)}.premium-cta:hover:before,.premium-service-list .service-menu-all:hover:before{left:115%}.nav-call,.premium-cart,.profile-menu>button,.premium-menu-button{background:linear-gradient(145deg,#fff,#f7f8fc);box-shadow:0 8px 22px rgba(18,27,54,.08),inset 0 1px 0 #fff}.nav-call:hover,.premium-cart:hover,.profile-menu>button:hover,.premium-menu-button:hover{box-shadow:0 12px 25px rgba(67,56,202,.13),0 0 0 4px rgba(99,102,241,.06);transform:translateY(-1px)}.premium-cta{background:radial-gradient(circle at 15% 0,rgba(255,255,255,.3),transparent 30%),linear-gradient(135deg,#2449d4,#5637d9 52%,#812fce);box-shadow:0 13px 29px rgba(70,55,205,.32),inset 0 1px 0 rgba(255,255,255,.28)}.profile-dropdown{background:linear-gradient(150deg,#fff,#f7f8ff);box-shadow:0 28px 70px rgba(20,29,59,.19),inset 0 1px 0 #fff}.premium-cart span{box-shadow:0 5px 12px rgba(225,29,72,.34)}
 @media(max-width:940px){.premium-navbar{background:linear-gradient(120deg,rgba(255,255,255,.97),rgba(248,249,255,.94));box-shadow:0 12px 35px rgba(21,31,61,.11)}.premium-drawer{background:radial-gradient(circle at 100% 0,rgba(139,92,246,.13),transparent 26%),radial-gradient(circle at 0 35%,rgba(99,102,241,.1),transparent 30%),linear-gradient(155deg,#fff,#f7f8ff)}.drawer-location{border-color:rgba(199,210,254,.72);background:linear-gradient(135deg,#fff,#f2f4ff);box-shadow:0 12px 30px rgba(49,46,129,.09)}.drawer-links>a,.drawer-services-toggle{border:1px solid transparent}.drawer-links>a:hover,.drawer-links>a.is-active,.drawer-services-toggle:hover{border-color:rgba(199,210,254,.68);background:linear-gradient(90deg,#eef2ff,#f7f5ff);box-shadow:0 7px 18px rgba(79,70,229,.08)}}
+
+/* Warm orange tint for the website header, without changing its layout. */
+#root header.premium-header {
+  background: #fff5eb !important;
+  border-bottom: 1px solid rgba(232,117,50,.18) !important;
+}
+#root header.premium-header .premium-navbar,
+#root header.premium-header.is-scrolled .premium-navbar {
+  background: linear-gradient(105deg,#fff0df 0%,#fff8f0 48%,#ffead6 100%) !important;
+  border-color: rgba(232,117,50,.20) !important;
+  box-shadow: 0 8px 24px rgba(181,87,30,.07) !important;
+}
+#root header.premium-header .premium-logo,
+#root header.premium-header .premium-actions {
+  border-color: rgba(232,117,50,.22) !important;
+}
+#root header.premium-header :is(.nav-call,.premium-cart,.premium-menu-button,.profile-menu>button) {
+  background: #fff8f0 !important;
+  border-color: rgba(232,117,50,.26) !important;
+  box-shadow: 0 4px 12px rgba(181,87,30,.06) !important;
+}
+#root header.premium-header .premium-links :is(a,button):hover,
+#root header.premium-header .premium-links :is(a,button).is-active {
+  background: #ffe3c9 !important;
+  color: #a74312 !important;
+}
+@media(min-width:721px) {
+  #root header.premium-header .discovery-bar {
+    background: linear-gradient(105deg,#ffead7,#fff5e9 60%,#ffe5cc) !important;
+    border-bottom: 1px solid rgba(232,117,50,.16) !important;
+  }
+  #root header.premium-header .discovery-search {
+    border-color: rgba(232,117,50,.28) !important;
+    background: rgba(255,255,255,.88) !important;
+    box-shadow: 0 3px 12px rgba(181,87,30,.04) !important;
+  }
+  #root header.premium-header .discovery-location__icon {
+    background: #ffdfc2 !important;
+    color: #bb4c14 !important;
+  }
+}
