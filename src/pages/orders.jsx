@@ -4,19 +4,13 @@ import { FiArrowUpRight, FiCalendar, FiCheckCircle, FiClock, FiClipboard, FiCred
 import { Link } from "react-router-dom";
 import Nav from "../layouts/nav";
 import Footer from "../layouts/Footer";
+import Recomplaints from "../components/Recomplaints";
 import { EmptyState, ErrorState } from "../components/AsyncStates";
 import { getMyBookings } from "../services/api";
 import { serviceVisual } from "../utils/premiumAssets";
 import "../styles/commerce.css";
 
-const CACHE_KEY = "localpintu-orders-v1";
-const readCache = () => {
-  try {
-    const cached = JSON.parse(sessionStorage.getItem(CACHE_KEY) || "null");
-    return cached && Date.now() - cached.savedAt < 300000 && Array.isArray(cached.items) ? cached.items : [];
-  } catch { return []; }
-};
-const formatDate = (value) => new Intl.DateTimeFormat("en-IN", { day: "numeric", month: "short", year: "numeric" }).format(new Date(value));
+const formatDate = (value) => value && Number.isFinite(new Date(value).getTime()) ? new Intl.DateTimeFormat("en-IN", { day: "numeric", month: "short", year: "numeric" }).format(new Date(value)) : "Date to be confirmed";
 const money = (value) => `₹${Number(value || 0).toLocaleString("en-IN")}`;
 const statusClass = (status) => `status-${String(status || "pending").toLowerCase().replaceAll(" ", "-")}`;
 const statusFilters = ["All", "Active", "Completed", "Cancelled"];
@@ -33,7 +27,7 @@ function OrdersSkeleton() {
 }
 
 export default function OrdersPage() {
-  const [initialItems] = useState(() => readCache());
+  const [initialItems] = useState([]);
   const [items, setItems] = useState(initialItems);
   const [loading, setLoading] = useState(!initialItems.length);
   const [refreshing, setRefreshing] = useState(Boolean(initialItems.length));
@@ -47,7 +41,7 @@ export default function OrdersPage() {
     try {
       const nextItems = await getMyBookings();
       setItems(nextItems);
-      sessionStorage.setItem(CACHE_KEY, JSON.stringify({ items: nextItems, savedAt: Date.now() }));
+
     } catch (requestError) {
       setError(requestError.message);
     } finally {
@@ -79,7 +73,7 @@ useEffect(() => {
   return <><Nav /><main className="commerce-page orders-premium-page">
     <header className="orders-premium-hero">
       <div><span className="orders-premium-kicker"><FiShield /> Your service history</span><h1>Bookings, beautifully organised.</h1><p>Track upcoming visits, technician updates and completed home services from one calm workspace.</p></div>
-      <div className="orders-summary"><article><small>Total bookings</small><strong>{counts.total}</strong><span>All service requests</span></article><article><small>Currently active</small><strong>{counts.active}</strong><span>Visits in progress</span></article><article><small>Completed</small><strong>{counts.completed}</strong><span>Successfully delivered</span></article></div>
+      <div className="orders-summary"><article><small>Total bookings</small><strong>{loading ? "..." : counts.total}</strong><span>All service requests</span></article><article><small>Currently active</small><strong>{loading ? "..." : counts.active}</strong><span>Visits in progress</span></article><article><small>Completed</small><strong>{loading ? "..." : counts.completed}</strong><span>Successfully delivered</span></article></div>
     </header>
 
     <section className="orders-controls" aria-label="Booking filters">
@@ -100,6 +94,7 @@ useEffect(() => {
         </Link>;
       })}
     </section>}
+    {!loading && <Recomplaints bookings={items} onCreated={() => load({ quiet: true })} />}
     {!loading && filtered.length > 0 ? <div className="orders-assurance"><FiCheckCircle /><span><strong>Need help with a booking?</strong> Our care team is available every day from 8 AM to 9 PM.</span><Link to="/contact">Contact support <FiArrowUpRight /></Link></div> : null}
   </main><Footer /></>;
 }
