@@ -16,7 +16,6 @@ import { toast } from "../utils/toast";
 import "../styles/commerce.css";
 import "../styles/locationCheckout.css";
 
-const slots = ["08:00 AM - 10:00 AM", "10:00 AM - 12:00 PM", "12:00 PM - 02:00 PM", "02:00 PM - 04:00 PM", "04:00 PM - 06:00 PM"];
 const money = (value) => new Intl.NumberFormat("en-IN", { style: "currency", currency: "INR", maximumFractionDigits: 0 }).format(Number(value || 0));
 const slotStart = (slot) => { const match = String(slot).match(/^(\d{2}):(\d{2})\s*(AM|PM)/i); if (!match) return 0; let hour = Number(match[1]) % 12; if (match[3].toUpperCase() === "PM") hour += 12; return hour * 60 + Number(match[2]); };
 const isPastSlot = (date, slot) => { if (!date) return false; const selected = new Date(`${date}T00:00:00`), now = new Date(); if (selected.toDateString() !== now.toDateString()) return selected < new Date(now.getFullYear(), now.getMonth(), now.getDate()); return slotStart(slot) <= now.getHours() * 60 + now.getMinutes(); };
@@ -60,7 +59,7 @@ export default function CheckoutPage() {
   const currentAvailabilityKey = JSON.stringify([form.bookingDate, serviceIds, location.selectedAreaId]);
   const canLoadAvailability = Boolean(form.bookingDate && serviceIds.length && location.selectedAreaId);
   const selectedSlot = (canLoadAvailability && availabilityKey === currentAvailabilityKey ? availability : []).find((item) => item.timeSlot === form.timeSlot);
-  const visibleSlots = slots.filter((slot) => !isPastSlot(form.bookingDate, slot));
+  const visibleSlots = (availabilityKey === currentAvailabilityKey ? availability : []).map(row => row.timeSlot).filter((slot) => !isPastSlot(form.bookingDate, slot));
   const valid = Boolean(cart.items.length && location.serviceAvailable && form.bookingDate && form.timeSlot && !isPastSlot(form.bookingDate, form.timeSlot) && selectedSlot?.available && form.address.trim().length > 0 && /^\d{6}$/.test(pin));
 
   useEffect(() => {
