@@ -1,3 +1,4 @@
+import { trackPendingConversions } from "../utils/googleAdsConversion";
 import "../styles/luxurySystem.css";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { FiArrowUpRight, FiCalendar, FiCheckCircle, FiClock, FiClipboard, FiCreditCard, FiMapPin, FiRefreshCw, FiSearch, FiShield } from "react-icons/fi";
@@ -41,6 +42,7 @@ export default function OrdersPage() {
     try {
       const nextItems = await getMyBookings();
       setItems(nextItems);
+      trackPendingConversions(nextItems);
 
     } catch (requestError) {
       setError(requestError.message);

@@ -1,3 +1,4 @@
+import { trackBookingConversion, rememberConversionBookings } from "../utils/googleAdsConversion";
 import "../styles/luxurySystem.css";
 import { useEffect, useEffectEvent, useMemo, useRef, useState } from "react";
 import { FiArrowLeft, FiCalendar, FiCheckCircle, FiClock, FiEdit3, FiLock, FiMapPin, FiNavigation, FiShield, FiSmartphone, FiUser } from "react-icons/fi";
@@ -99,6 +100,8 @@ export default function CheckoutPage() {
     try {
       sessionStorage.setItem(`localpintu-booking-confirmation:${confirmedBooking._id}`, JSON.stringify(confirmedBooking));
     } catch { /* The confirmation route can still load the booking from the API. */ }
+    // A cart can create several bookings. Verify and track each, not just the final confirmation.
+    created.forEach(item => { getBookingById(item._id).then(trackBookingConversion).catch(() => {}); });
     const finalItem = cart.items.at(-1);
     navigate(bookingSuccessUrl(confirmedBooking._id, {
       category: finalItem?.categoryTitle,
@@ -149,6 +152,7 @@ export default function CheckoutPage() {
         created.push({ ...createdBooking, applianceServiceId: { title: item.serviceTitle }, serviceCategoryId: { title: item.categoryTitle }, childServiceId: { title: item.childTitle }, servicePlanId: { title: item.planTitle } });
         if (method !== "cod") saveCheckoutPayment(paymentKey, created);
       }
+      rememberConversionBookings(created);
       if (method === "cod") return done(created);
       const ids = created.map((booking) => booking._id);
       if (method === "payu") { const payment = await initiatePayuPayment(ids), paymentForm = document.createElement("form"); paymentForm.method = "POST"; paymentForm.action = payment.action; Object.entries(payment.fields).forEach(([name, value]) => { const input = document.createElement("input"); input.type = "hidden"; input.name = name; input.value = value; paymentForm.append(input); }); document.body.append(paymentForm); paymentForm.submit(); return; }

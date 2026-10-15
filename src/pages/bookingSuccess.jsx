@@ -2,6 +2,7 @@ import "../styles/luxurySystem.css";
 import { useEffect, useState } from "react";
 import { Link, useLocation, useNavigate, useParams } from "react-router-dom";
 import { FaCheck, FaClipboardList, FaClock, FaHome, FaShieldAlt, FaTools } from "react-icons/fa";
+import { trackBookingConversion } from "../utils/googleAdsConversion";
 import { getBookingById } from "../services/api";
 import { bookingSuccessUrl } from "../utils/bookingSuccessUrl";
 import "../styles/booking/bookingService.css";
@@ -32,7 +33,7 @@ const BookingSuccess = () => {
   useEffect(() => {
     let alive = true;
     getBookingById(bookingId)
-      .then((nextBooking) => { if (alive) setBooking(nextBooking); })
+      .then((nextBooking) => { if (alive) { setBooking(nextBooking); try { trackBookingConversion(nextBooking); } catch { /* Ads must not interrupt booking confirmation. */ } } })
       .catch(() => {
         if (alive) setError("Your booking is confirmed. The reference number will be available in My Bookings.");
       })
