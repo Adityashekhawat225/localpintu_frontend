@@ -3,7 +3,7 @@ import { createContext, useContext, useEffect, useMemo, useState } from "react";
 import { getSiteSettings } from "../services/api";
 
 export const SITE_DEFAULTS = {
-  logoUrl: "",
+  logoUrl: "/localpintu-brand-v3.webp",
   primaryColor: "#e87532", secondaryColor: "#e87532", announcementText: "",
   heroEyebrow: "Trusted home services, thoughtfully delivered", heroTitle: "Everything your home needs,", heroHighlight: "handled by experts.", heroDescription: "Repairs and essential home care with verified professionals, clear service plans and convenient doorstep visits.", heroImageUrl: "",
   businessName: "LocalPintu", phoneDisplay: "+91 70233 20977", phoneDial: "+917023320977",

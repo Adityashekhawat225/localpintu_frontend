@@ -12,7 +12,7 @@ export default defineConfig({
       name: "share-image-origin",
       transformIndexHtml(html) {
         const origin = new URL(process.env.DEPLOY_PRIME_URL || process.env.URL || process.env.VITE_SITE_URL || "https://localpintu.com").origin;
-        return html.replaceAll("https://localpintu.com/localpintu-share-logo-v2.png", `${origin}/localpintu-share-logo-v2.png`);
+        return html.replaceAll("https://localpintu.com/localpintu-brand-v3.png", `${origin}/localpintu-brand-v3.png`);
       },
     },
     react(),

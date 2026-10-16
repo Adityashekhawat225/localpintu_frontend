@@ -1,5 +1,5 @@
 ﻿import "../styles/Home/nav.css";
-const logo = "/localpintu-logo-e87532.png";
+const logo = "/localpintu-brand-v3.webp";
 import "../styles/mobileApp.css";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
@@ -219,7 +219,7 @@ const Nav = () => {
       </div>
 
       <nav className="premium-navbar" aria-label="Primary navigation">
-        <Link to="/" className="premium-logo" onClick={closeMenu}><img className="brand-lockup" src={site.logoUrl && !site.logoUrl.endsWith("/localpintu-logo.png") ? site.logoUrl : logo} alt={`${site.businessName} logo`} width="96" height="96" decoding="async" /></Link>
+        <Link to="/" className="premium-logo" onClick={closeMenu}><img className="brand-lockup" src={logo} alt={`${site.businessName} logo`} width="96" height="96" fetchPriority="high" loading="eager" /></Link>
         <button type="button" className="discovery-location navbar-location-mobile" aria-label={`Current service area: ${locationLabel}`} onClick={() => setLocationOpen(true)}>
           <span className="discovery-location__icon"><FiMapPin /></span>
           <span className="discovery-location__copy"><small>Your service area</small><strong>{mobileLocationLabel}</strong></span>
