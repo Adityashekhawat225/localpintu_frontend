@@ -2,39 +2,17 @@ import "../styles/luxurySystem.css";
 import { blogPublishDate, blogReadingTime, blogVisual } from "../utils/premiumAssets";
 import { useEffect, useMemo, useState } from "react";
 import { Link, useParams } from "react-router-dom";
-import { Helmet } from "react-helmet-async";
-import { FiArrowLeft, FiArrowRight, FiBookOpen, FiCalendar, FiCheck, FiClock, FiGrid, FiShield, FiTool } from "react-icons/fi";
+import BlogContent from "../components/BlogContent";
+import { blogBlocks, readBlogSnapshot } from "../utils/blogContent";
+import BlogSeo from "../components/BlogSeo";
+import { articleParagraphs, buildBlogSeo } from "../utils/blogSeo";
+import { FiArrowRight, FiBookOpen, FiCalendar, FiCheck, FiClock, FiGrid, FiShield, FiTool } from "react-icons/fi";
 import Nav from "../layouts/nav";
 import Footer from "../layouts/Footer";
 import ServicePlanImage from "../components/ServicePlanImage";
 import { getApplianceServices, getBlogBySlug, getBlogs, getChildServices, getServiceCategories, getServicePlans } from "../services/api";
 import { usePricingSettings } from "../hooks/usePricingSettings";
 import "../styles/Allblogs/AllBlogs.css";
-
-const fallbackArticle = (blog) => {
-  const topic = `${blog?.slug || ""} ${blog?.title || ""}`.toLowerCase();
-  if (/(freezer|refrigerator|fridge)/.test(topic)) return [
-    "A freezer that stops cooling properly can put stored food at risk and increase electricity consumption. In Vaishali Nagar, common causes range from blocked airflow and worn door seals to thermostat, relay or compressor faults. A structured inspection helps identify the real issue before any part is replaced.",
-    "Start by checking the temperature setting, power supply and the space around the appliance. The freezer should have enough ventilation, the door should close firmly and food packages should not block internal air vents. If frost is covering the rear panel, the defrost system may need professional attention.",
-    "Warning signs include continuous compressor noise, repeated clicking, water leakage, excessive ice formation, a warm cabinet wall or food taking unusually long to freeze. These symptoms are useful clues, but several components can create similar behaviour, so diagnosis should come before repair estimates.",
-    "A trained technician typically checks the door gasket, condenser condition, evaporator airflow, thermostat or sensor readings, start relay and compressor performance. Refrigerant pressure should only be tested when the earlier checks indicate a sealed-system or gas-related problem.",
-    "Repair cost depends on the failed component and freezer model. Cleaning, alignment or minor electrical fixes are usually simpler, while fan motors, control boards, compressors and sealed-system work require more time and specialised tools. Ask for a clear diagnosis and itemised estimate before approving replacement parts.",
-    "Avoid repeatedly switching the appliance on and off, chipping ice with sharp tools or allowing untrained handling of refrigerant lines. These shortcuts can damage the evaporator, create an electrical risk or turn a manageable fault into an expensive repair.",
-    "After service, verify that the door seals evenly, unusual noise has reduced and the cabinet begins reaching its target temperature. Cooling stabilisation can take several hours, so monitor performance without opening the door frequently.",
-    "Preventive care is straightforward: clean accessible condenser areas, leave ventilation space, avoid overloading, inspect the gasket regularly and respond early to changes in sound or cooling. Timely maintenance generally protects both food safety and appliance efficiency."
-  ];
-  return [
-    blog?.excerpt || "Professional home care begins with understanding the symptom before choosing a repair.",
-    "Begin with simple safety and usage checks, then note when the issue started and whether performance has changed gradually or suddenly. Clear observations help a professional diagnose the problem efficiently.",
-    "Avoid replacing parts based only on symptoms. A verified technician can inspect the appliance, explain the cause and provide a transparent service recommendation before work begins.",
-    "Regular maintenance, correct usage and early attention to warning signs can prevent larger faults and extend the useful life of household equipment."
-  ];
-};
-
-const cleanParagraphs = (blog) => {
-  const paragraphs = String(blog?.content || "").split(/\n+/).map((paragraph) => paragraph.trim()).filter(Boolean);
-  return paragraphs.length >= 3 ? paragraphs : fallbackArticle(blog);
-};
 
 const serviceForArticle = (blog) => {
   const topic = `${blog?.slug || ""} ${blog?.title || ""} ${blog?.category || ""}`.toLowerCase();
@@ -101,32 +79,36 @@ const relatedPlansForBlog = (blog, catalog) => {
 const BlogDetails = () => {
   const { blogSlug } = useParams();
   const { settings: pricingSettings } = usePricingSettings();
-  const [blog, setBlog] = useState(null);
+  const [snapshot] = useState(() => readBlogSnapshot(blogSlug));
+  const [blog, setBlog] = useState(snapshot?.blog || null);
   const [blogs, setBlogs] = useState([]);
   const [catalog, setCatalog] = useState(null);
-  const [loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState(!snapshot?.blog);
   const [error, setError] = useState("");
 
   useEffect(() => {
     let alive = true;
-    Promise.all([getBlogBySlug(blogSlug), getBlogs().catch(() => []), getApplianceServices().catch(() => []), getServiceCategories().catch(() => []), getChildServices().catch(() => []), getServicePlans().catch(() => [])])
-      .then(([next, allBlogs, services, categories, childServices, plans]) => { if (alive) { setBlog(next); setBlogs(allBlogs); setCatalog({ services, categories, childServices, plans }); } })
-      .catch(() => { if (alive) setError("Unable to load this blog right now."); })
+    getBlogBySlug(blogSlug)
+      .then((next) => { if (alive) setBlog(next); })
+      .catch((requestError) => { if (alive) { if (requestError.status === 404) setBlog(null); else if (!snapshot?.blog) setError("Unable to load this blog right now."); } })
       .finally(() => { if (alive) setLoading(false); });
+    // Optional recommendations must not delay the article or its metadata.
+    getBlogs().then((items) => { if (alive) setBlogs(items); }).catch(() => {});
+    Promise.all([getApplianceServices(), getServiceCategories(), getChildServices(), getServicePlans()])
+      .then(([services, categories, childServices, plans]) => { if (alive) setCatalog({ services, categories, childServices, plans }); })
+      .catch(() => {});
     return () => { alive = false; };
-  }, [blogSlug]);
+  }, [blogSlug, snapshot]);
 
-  const paragraphs = useMemo(() => cleanParagraphs(blog), [blog]);
+  const sections = blogBlocks(blog?.content).filter(block => block.type === "heading");
+  const paragraphs = useMemo(() => articleParagraphs(blog), [blog]);
   const related = useMemo(() => blogs.filter((item) => item.slug !== blogSlug).sort((a, b) => relatedScore(blog, b) - relatedScore(blog, a)).slice(0, 3), [blogs, blog, blogSlug]);
   const takeaways = paragraphs.slice(0, 3).map((text) => text.length > 105 ? `${text.slice(0, 102)}…` : text);
-  const siteUrl = (import.meta.env.VITE_SITE_URL || "https://localpintu.com").replace(/\/$/, "");
-  const articleUrl = `${siteUrl}/blogs/${blogSlug}`;
-  const articleSchema = blog ? { "@context":"https://schema.org", "@type":"BlogPosting", headline:blog.title, description:blog.excerpt, image:[blogVisual(blog)], datePublished:blog.createdAt, dateModified:blog.updatedAt || blog.createdAt, mainEntityOfPage:{"@type":"WebPage","@id":articleUrl}, author:{"@type":"Organization",name:"LocalPintu Editorial Team",url:`${siteUrl}/about`}, publisher:{"@type":"Organization",name:"LocalPintu",logo:{"@type":"ImageObject",url:`${siteUrl}/localpintu-brand-v3.png`}}, articleSection:blog.category || "Home care", keywords:[blog.title, blog.category || "Home care", "Jaipur home services", "LocalPintu expert guide"].join(", "), wordCount:paragraphs.join(" ").split(/\s+/).length, timeRequired:`PT${parseInt(blogReadingTime(blog),10)||5}M`, inLanguage:"en-IN" } : null;
+  const seo = blog ? buildBlogSeo(blog, blogVisual(blog)) : null;
   const orderedBlogs = useMemo(() => [...blogs].sort((a, b) => new Date(b.createdAt || 0) - new Date(a.createdAt || 0)), [blogs]);
   const articleIndex = orderedBlogs.findIndex((item) => item.slug === blogSlug);
   const previousArticle = articleIndex >= 0 ? orderedBlogs[articleIndex + 1] : null;
   const nextArticle = articleIndex > 0 ? orderedBlogs[articleIndex - 1] : null;
-  const articleKeywords = blog ? [blog.title, blog.category || "home care", "Jaipur home services", "appliance maintenance", "LocalPintu expert guide"] : [];
   const relatedService = useMemo(() => serviceForArticle(blog), [blog]);
   const relatedPlans = useMemo(() => relatedPlansForBlog(blog, catalog), [blog, catalog]);
   const articleFaqs = blog ? [
@@ -134,45 +116,46 @@ const BlogDetails = () => {
     { question: "When is professional diagnosis recommended?", answer: "Professional diagnosis is recommended when basic safe checks do not resolve the issue, the fault returns, a component needs opening, or electrical, gas, refrigerant and sealed-system work may be involved." },
     { question: "How can I avoid unnecessary replacement costs?", answer: "Ask for the diagnosed cause and an itemised estimate before approving parts. Similar symptoms can come from different components, so testing should happen before replacement." }
   ] : [];
-  const articleSchemas = blog ? [articleSchema, { "@context":"https://schema.org", "@type":"ImageObject", contentUrl:blogVisual(blog), url:blogVisual(blog), name:blog.title, caption:`${blog.title} — LocalPintu expert guide`, description:blog.excerpt, representativeOfPage:true }, { "@context":"https://schema.org", "@type":"BreadcrumbList", itemListElement:[{ "@type":"ListItem", position:1, name:"Home", item:siteUrl },{ "@type":"ListItem", position:2, name:"Blogs", item:`${siteUrl}/blogs` },{ "@type":"ListItem", position:3, name:blog.title, item:articleUrl }] }, { "@context":"https://schema.org", "@type":"FAQPage", mainEntity:articleFaqs.map((item) => ({ "@type":"Question", name:item.question, acceptedAnswer:{ "@type":"Answer", text:item.answer } })) }] : [];
 
   return (
     <>
+      <BlogSeo seo={seo} missing={!loading && !error && !blog} error={error} />
       <Nav />
       <main className="blog-detail-page">
         {loading && <div className="blog-detail-state"><FiBookOpen /><p>Preparing your expert guide...</p></div>}
         {!loading && error && <div className="blog-detail-state blog-detail-state--error"><p>{error}</p></div>}
         {!loading && !error && !blog && <div className="blog-detail-state blog-detail-state--error"><p>This blog was not found.</p><Link to="/blogs">Browse all guides</Link></div>}
-        {!loading && !error && blog && <><Helmet>
-          <title>{`${blog.title} | LocalPintu`}</title><meta name="description" content={blog.excerpt}/><meta name="keywords" content={articleKeywords.join(", ")}/><link rel="canonical" href={articleUrl}/>
-          <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1"/><meta name="author" content={blog.author?.name || "LocalPintu Editorial Team"}/><meta name="article:reading_time" content={blogReadingTime(blog)}/><meta name="news_keywords" content={articleKeywords.join(", ")}/>{articleKeywords.slice(1).map((keyword)=><meta property="article:tag" content={keyword} key={keyword}/>)}<meta property="og:type" content="article"/><meta property="og:title" content={blog.title}/><meta property="og:description" content={blog.excerpt}/><meta property="og:url" content={articleUrl}/><meta property="og:image" content={blogVisual(blog)}/><meta property="article:published_time" content={blog.createdAt}/><meta property="article:modified_time" content={blog.updatedAt || blog.createdAt}/><meta property="article:section" content={blog.category || "Home care"}/><meta name="twitter:card" content="summary_large_image"/><meta name="twitter:title" content={blog.title}/><meta name="twitter:description" content={blog.excerpt}/><meta name="twitter:image" content={blogVisual(blog)}/><script type="application/ld+json">{JSON.stringify(articleSchemas)}</script>
-        </Helmet>
+        {!loading && !error && blog && <>
+
           <article className="blog-detail-article">
             <header className="blog-detail-header">
-              <Link className="blog-detail-back" to="/blogs"><FiArrowLeft /> Back to journal</Link>
+              <nav aria-label="Breadcrumb"><Link to="/">Home</Link> / <Link className="blog-detail-back" to="/blogs">Journal</Link> / <span>{blog.title}</span></nav>
               <span className="blog-detail-category">{blog.category || "Home care"}</span>
               <h1>{blog.title}</h1>
               <p>{blog.excerpt}</p>
-              <div className="blog-detail-meta"><span><FiCalendar /> <time dateTime={blog.createdAt}>{blogPublishDate(blog)}</time></span><span><FiClock /> {blogReadingTime(blog)}</span><span><FiShield /> Expert reviewed</span></div><div className="blog-detail-assurance"><span><strong>Local insight</strong><small>Vaishali Nagar service context</small></span><span><strong>Diagnosis first</strong><small>Cause before replacement</small></span><span><strong>Safer decisions</strong><small>Repair and maintenance guidance</small></span></div>
+              <div className="blog-detail-meta"><span><FiCalendar /> <time dateTime={seo.published}>{blogPublishDate(blog)}</time></span><span><FiClock /> {seo.minutes} min read</span>{seo.modified && seo.modified !== seo.published && <span>Updated <time dateTime={seo.modified}>{blogPublishDate({ createdAt: seo.modified })}</time></span>}<span><FiShield /> By <Link to="/about">{seo.author.name}</Link></span></div><div className="blog-detail-assurance"><span><strong>Local insight</strong><small>Jaipur home-care guidance</small></span><span><strong>Diagnosis first</strong><small>Cause before replacement</small></span><span><strong>Safer decisions</strong><small>Repair and maintenance guidance</small></span></div>
             </header>
 
-            <figure className="blog-detail-cover"><img src={blogVisual(blog)} alt={`${blog.title} — LocalPintu expert guide`} title={blog.title} decoding="async" width="1200" height="675" /><figcaption><FiTool /> {blog.title} — practical advice from LocalPintu home-care professionals</figcaption></figure>
+            <figure className="blog-detail-cover"><img src={blogVisual(blog)} alt={`${blog.title} — LocalPintu expert guide`} title={blog.title} fetchPriority="high" loading="eager" decoding="async" width="1200" height="675" /><figcaption><FiTool /> {blog.title} — practical advice from LocalPintu home-care professionals</figcaption></figure>
 
             <div className="blog-detail-layout">
               <aside className="blog-detail-aside">
-                <div className="blog-detail-toc"><small>In this guide</small><a href="#overview">Overview</a><a href="#expert-notes">Expert notes</a><a href="#next-step">Next step</a></div>
+                <div className="blog-detail-toc"><small>In this guide</small><a href="#overview">Overview</a>{sections.map(section => <a key={section.id} href={`#${section.id}`}>{section.text}</a>)}{!sections.length && paragraphs.length > 2 && <a href="#expert-notes">Expert notes</a>}<a href="#next-step">Next step</a></div>
                 <div className="blog-detail-help"><FiShield /><strong>Need professional help?</strong><p>Choose a verified expert and convenient doorstep slot.</p><Link to={relatedService.to}>{relatedService.label} <FiArrowRight /></Link></div>
                 {relatedPlans.length > 0 && <section className="blog-related-plans" aria-labelledby="related-plans-title"><span>Recommended for this guide</span><h2 id="related-plans-title">Related service plans</h2>{relatedPlans.map(({ plan, child, category, service }, index) => <Link className="blog-related-plan" key={plan._id} to={`/applications/${service.slug}/${category.slug}/${child.slug}/${plan.slug}`}><ServicePlanImage plan={plan} index={index} alt="" loading="lazy" /><div><small>{child.title}</small><strong>{plan.title}</strong><b>{money(pricingSettings.pricingDisplayMode === "total_only" ? (plan.customerPrice ?? plan.offerPrice ?? plan.price) : (plan.offerPrice ?? plan.price))}</b></div><FiArrowRight /></Link>)}</section>}
               </aside>
 
               <div className="blog-detail-body">
+                {sections.length ? <section id="overview"><BlogContent content={blog.content} /></section> : <>
                 <section id="overview"><span className="blog-detail-section-label">01 · Overview</span>{paragraphs.slice(0, 2).map((paragraph, index) => index === 0 ? <p className="blog-detail-lead" key={paragraph}>{paragraph}</p> : <p key={paragraph}>{paragraph}</p>)}</section>
 
                 {takeaways.length > 0 && <div className="blog-detail-takeaways"><div><FiCheck /><span><small>Quick reference</small><strong>What to remember</strong></span></div><ul>{takeaways.map((item) => <li key={item}><FiCheck /> {item}</li>)}</ul></div>}
 
-                <section id="expert-notes"><span className="blog-detail-section-label">02 · Expert notes</span><h2>Small checks that make a meaningful difference</h2>{paragraphs.slice(2, 5).map((paragraph) => <p key={paragraph}>{paragraph}</p>)}{paragraphs.length < 3 && <p>Regular observation, timely maintenance and choosing the right professional can prevent a small issue from becoming an expensive repair.</p>}</section>
+                {paragraphs.length > 2 && <section id="expert-notes"><span className="blog-detail-section-label">02 · Expert notes</span><h2>Small checks that make a meaningful difference</h2>{paragraphs.slice(2, 5).map((paragraph) => <p key={paragraph}>{paragraph}</p>)}</section>}
 
                 {paragraphs.length > 5 && <section><h2>More practical guidance</h2>{paragraphs.slice(5).map((paragraph) => <p key={paragraph}>{paragraph}</p>)}</section>}
+
+                </>}
 
                                 <section className="blog-detail-faq" aria-labelledby="article-faq-title"><span className="blog-detail-section-label">Common questions</span><h2 id="article-faq-title">Questions homeowners also ask</h2>{articleFaqs.map((item)=><details key={item.question}><summary>{item.question}</summary><p>{item.answer}</p></details>)}</section>
 

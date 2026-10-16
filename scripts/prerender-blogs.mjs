@@ -1,0 +1,80 @@
+import { readFile, writeFile, mkdir } from "node:fs/promises";
+import { resolve, join } from "node:path";
+import { fileURLToPath } from "node:url";
+import { loadEnv } from "vite";
+import { buildBlogSeo, serializeSchema, INDEX_ARTICLE } from "../src/utils/blogSeo.js";
+import { blogBlocks, inlineParts } from "../src/utils/blogContent.js";
+
+export const escapeHtml = value => String(value ?? "").replace(/[&<>"']/g, char => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[char]));
+export const renderInline = text => inlineParts(text).map(part => part.href ? `<a href="${escapeHtml(part.href)}">${escapeHtml(part.text)}</a>` : escapeHtml(part.text)).join("");
+export const renderBody = content => blogBlocks(content).map(block => block.type === "heading" ? `<h${block.level} id="${block.id}">${renderInline(block.text)}</h${block.level}>` : `<p>${renderInline(block.text)}</p>`).join("\n");
+const tag = (name, content, property = false) => content ? `<meta ${property ? "property" : "name"}="${name}" content="${escapeHtml(content)}" data-rh="true">` : "";
+export function snapshotHtml(template, seo, body, data) {
+  const head = `<title data-rh="true">${escapeHtml(seo.title)}</title>
+<link rel="canonical" href="${escapeHtml(seo.canonical)}" data-rh="true">
+${tag("description", seo.description)}${tag("robots", INDEX_ARTICLE)}
+${tag("og:type", data.blog ? "article" : "website", true)}${tag("og:title", seo.title, true)}${tag("og:description", seo.description, true)}${tag("og:url", seo.canonical, true)}${tag("og:image", seo.imageUrl, true)}${tag("og:site_name", "LocalPintu", true)}
+${tag("article:published_time", seo.published, true)}${tag("article:modified_time", seo.modified, true)}
+${tag("twitter:card", "summary_large_image")}${tag("twitter:title", seo.title)}${tag("twitter:description", seo.description)}${tag("twitter:image", seo.imageUrl)}
+<script type="application/ld+json" data-rh="true">${serializeSchema(seo.schemas)}</script>
+<style>#app-loader{display:none!important}.blog-snapshot{max-width:900px;margin:auto;padding:24px;font:17px/1.7 system-ui,sans-serif;color:#262326;background:#fff}.blog-snapshot a{color:#914319;text-decoration:underline}.blog-snapshot img{display:block;max-width:100%;height:auto}.blog-snapshot h1{font-size:clamp(28px,5vw,44px);line-height:1.2}.blog-snapshot h2{line-height:1.3;margin-top:32px}.blog-snapshot nav{margin-bottom:20px}.blog-snapshot li{margin:12px 0}</style>`;
+  return template.replace(/<title\b[^>]*>[\s\S]*?<\/title>/gi, "")
+    .replace(/<(?:meta|link)\b[^>]*data-rh="true"[^>]*>/gi, "")
+    .replace("</head>", `${head}</head>`)
+    .replace('<div id="root"></div>', `<div id="root" data-blog-snapshot="true"><main class="blog-snapshot">${body}</main></div>`)
+    .replace("</body>", `<script type="application/json" id="blog-snapshot-data">${serializeSchema(data)}</script></body>`);
+}
+const publicFields = blog => Object.fromEntries(["_id", "slug", "title", "excerpt", "content", "image", "category", "metaTitle", "metaDescription", "focusKeyword", "secondaryKeywords", "createdAt", "updatedAt", "publishedAt"].filter(key => blog[key] !== undefined).map(key => [key, blog[key]]));
+export async function buildBlogSnapshots() {
+  const root = fileURLToPath(new URL("..", import.meta.url));
+  const env = { ...loadEnv("production", root, "VITE_"), ...process.env };
+  const site = (env.VITE_SITE_URL || "https://localpintu.com").replace(/\/$/, "");
+  const api = (env.VITE_API_BASE_URL || "https://api.localpintu.com/api").replace(/\/$/, "");
+  const dist = join(root, "dist");
+  const template = await readFile(join(dist, "index.html"), "utf8");
+  if (!template.includes('<div id="root"></div>')) throw new Error("Blog snapshot: app root was not found");
+  const get = async path => {
+    let error;
+    for (let attempt = 0; attempt < 2; attempt++) {
+      try {
+        const response = await fetch(`${api}${path}`, { signal: AbortSignal.timeout(20000) });
+        if (!response.ok) throw new Error(`Blog snapshot ${path}: HTTP ${response.status}`);
+        return await response.json();
+      } catch (cause) { error = cause; }
+    }
+    throw error;
+  };
+  const listing = await get("/blogs");
+  if (!Array.isArray(listing.blogs)) throw new Error("Blog snapshot: invalid public listing");
+  const entries = listing.blogs.filter(blog => blog.isActive !== false && blog.slug);
+  const articles = [];
+  let cursor = 0;
+  await Promise.all(Array.from({ length: Math.min(4, entries.length) }, async () => {
+    while (cursor < entries.length) {
+      const entry = entries[cursor++];
+      if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(entry.slug)) throw new Error(`Unsafe blog slug: ${entry.slug}`);
+      const { blog } = await get(`/blogs/slug/${encodeURIComponent(entry.slug)}`);
+      if (!blog || blog.slug !== entry.slug || blog.isActive === false) throw new Error(`Blog changed during build: ${entry.slug}`);
+      articles.push(publicFields(blog));
+    }
+  }));
+  articles.sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
+  for (const blog of articles) {
+    const seo = buildBlogSeo(blog, blog.image, site);
+    const related = articles.filter(item => item.slug !== blog.slug && item.category === blog.category).slice(0, 3);
+    const body = `<nav aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/blogs">Journal</a></nav><article><h1>${escapeHtml(blog.title)}</h1><p>${escapeHtml(blog.excerpt)}</p><p>By <a href="/about">${escapeHtml(seo.author.name)}</a>${seo.published ? ` &#183; <time datetime="${seo.published}">${escapeHtml(seo.published.slice(0, 10))}</time>` : ""} &#183; ${seo.minutes} min read</p>${seo.imageUrl ? `<img src="${escapeHtml(seo.imageUrl)}" alt="${escapeHtml(blog.title)}" width="1200" height="675" fetchpriority="high">` : ""}${renderBody(blog.content || blog.excerpt)}</article><nav aria-label="Related guides"><h2>Related guides</h2><ul>${related.map(item => `<li><a href="/blogs/${item.slug}">${escapeHtml(item.title)}</a></li>`).join("")}</ul><a href="/blogs">All home-care guides</a> &#183; <a href="/applications/appliance-repair">Appliance repair services</a></nav>`;
+    const dir = join(dist, "blogs", blog.slug); await mkdir(dir, { recursive: true });
+    await writeFile(join(dir, "index.html"), snapshotHtml(template, seo, body, { slug: blog.slug, blog }));
+  }
+  const blogs = articles.map(({ content, ...blog }) => blog);
+  const canonical = `${site}/blogs`;
+  const seo = { title: "Home Care & Appliance Repair Guides | LocalPintu Journal", description: "Practical washing machine, AC, refrigerator and home-care guides for Jaipur households.", canonical, imageUrl: `${site}/localpintu-brand-v3.png`, schemas: [{ "@context": "https://schema.org", "@type": "CollectionPage", url: canonical, name: "LocalPintu Home Care Journal", mainEntity: { "@type": "ItemList", itemListElement: blogs.map((blog, index) => ({ "@type": "ListItem", position: index + 1, name: blog.title, url: `${site}/blogs/${blog.slug}` })) } }] };
+  await mkdir(join(dist, "blogs"), { recursive: true });
+  await writeFile(join(dist, "blogs", "index.html"), snapshotHtml(template, seo, `<nav><a href="/">Home</a></nav><h1>Home care and appliance repair guides</h1><ul>${blogs.map(blog => `<li><h2><a href="/blogs/${blog.slug}">${escapeHtml(blog.title)}</a></h2><p>${escapeHtml(blog.excerpt)}</p></li>`).join("")}</ul>`, { slug: "/blogs", blogs }));
+  const xml = `<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${articles.map(blog => { const seo = buildBlogSeo(blog, blog.image, site); return `<url><loc>${escapeHtml(seo.canonical)}</loc>${seo.modified ? `<lastmod>${seo.modified}</lastmod>` : ""}</url>`; }).join("")}</urlset>`;
+  await writeFile(join(dist, "blog-sitemap.xml"), xml);
+  const robots = await readFile(join(dist, "robots.txt"), "utf8");
+  await writeFile(join(dist, "robots.txt"), `${robots}\nSitemap: ${site}/blog-sitemap.xml\n`);
+  console.log(`Blog snapshots: ${articles.length} articles, journal and blog sitemap generated. API failure aborts deployment instead of publishing incomplete snapshots.`);
+}
+if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) await buildBlogSnapshots();

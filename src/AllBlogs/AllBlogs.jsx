@@ -1,3 +1,7 @@
+import { Helmet } from "react-helmet-async";
+import { readBlogSnapshot } from "../utils/blogContent";
+import { BLOG_SITE, serializeSchema } from "../utils/blogSeo";
+import { useBlogDocumentHead } from "../hooks/useBlogDocumentHead";
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { FiArrowRight, FiBookOpen, FiCalendar, FiClock } from "react-icons/fi";
@@ -6,8 +10,10 @@ import { blogPublishDate, blogReadingTime, blogVisual } from "../utils/premiumAs
 import "../styles/Allblogs/AllBlogs.css";
 
 const AllBlogs = () => {
-  const [blogs, setBlogs] = useState([]);
-  const [loading, setLoading] = useState(true);
+  useBlogDocumentHead();
+  const [snapshot] = useState(() => readBlogSnapshot("/blogs"));
+  const [blogs, setBlogs] = useState(snapshot?.blogs || []);
+  const [loading, setLoading] = useState(!snapshot?.blogs);
   const [error, setError] = useState("");
 
   useEffect(() => {
@@ -15,17 +21,24 @@ const AllBlogs = () => {
     getBlogs()
       .then((items) => alive && setBlogs(items))
       .catch(() => {
-        if (alive) setError("Unable to load the journal right now. Please try again later.");
+        if (alive && !snapshot?.blogs) setError("Unable to load the journal right now. Please try again later.");
       })
       .finally(() => alive && setLoading(false));
     return () => { alive = false; };
-  }, []);
+  }, [snapshot]);
 
   const featured = blogs[0];
   const articles = blogs.slice(1);
 
   return (
     <section className="allBlogs" id="all-articles" aria-labelledby="all-blogs-title">
+      {!loading && !error && blogs.length > 0 && <Helmet><script type="application/ld+json">{serializeSchema({
+        "@context": "https://schema.org", "@type": "CollectionPage", "@id": BLOG_SITE + "/blogs#collection",
+        url: BLOG_SITE + "/blogs", name: "LocalPintu Home Care Journal",
+        mainEntity: { "@type": "ItemList", itemListElement: blogs.map((blog, index) => ({
+          "@type": "ListItem", position: index + 1, name: blog.title, url: BLOG_SITE + "/blogs/" + encodeURIComponent(blog.slug),
+        })) },
+      })}</script></Helmet>}
       <div className="allBlogs__container">
         <header className="allBlogs__heading" data-reveal="up">
           <div><span><FiBookOpen /> Browse the journal</span><h2 id="all-blogs-title">Ideas, guides and <em>expert know-how.</em></h2><p>Explore practical stories created to make home care simpler, safer and more rewarding.</p></div>

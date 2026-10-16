@@ -6,11 +6,13 @@
     "scripts": {
         "dev": "vite",
         "dev:live": "vite --mode live",
-        "build": "node scripts/generate-home-css.mjs && node scripts/generate-sitemap.mjs && vite build",
+        "build": "node scripts/generate-home-css.mjs && node scripts/generate-sitemap.mjs && vite build && node scripts/prerender-blogs.mjs",
         "lint": "eslint .",
         "preview": "vite preview",
         "seo:sitemap": "node scripts/generate-sitemap.mjs",
-        "seo:audit": "node scripts/audit-seo.mjs"
+        "seo:audit": "node scripts/audit-seo.mjs",
+        "seo:audit:blogs": "node scripts/audit-blog-seo.mjs",
+        "test:blog-seo": "node scripts/test-blog-seo.mjs"
     },
     "dependencies": {
         "framer-motion": "^12.42.2",

@@ -27,7 +27,7 @@ const root=document.getElementById("root");const application=(
 );
 
 
-if(root.hasChildNodes())hydrateRoot(root,application);else createRoot(root).render(application);
+if(root.hasChildNodes() && !root.hasAttribute("data-blog-snapshot"))hydrateRoot(root,application);else createRoot(root).render(application);
 
 
 
