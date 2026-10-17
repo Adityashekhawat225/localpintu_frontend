@@ -223,7 +223,8 @@ export const cancelMyBooking = async (id, reason = "Cancelled by customer") =>
   (await apiClient.patch(`/bookings/${encodeURIComponent(id)}/cancel`, { reason })).data.booking;
 
 const slotRequests = new Map();
-export const getSlotAvailability = (params) => {
+export const getSlotAvailability = (selection) => {
+  const params = { ...selection, view: "checkout" };
   const key = buildUrl("/bookings/slot-availability", params);
   if (slotRequests.has(key)) return slotRequests.get(key);
   // Reuse concurrent reads only. Always revalidate after login or a new visit.

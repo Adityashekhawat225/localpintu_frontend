@@ -6,7 +6,7 @@ export default function ServicePlanImage({ plan, index = null, ...props }) {
   const fallback = serviceVisual({ ...plan, image: null, icon: null });
   const saved = planImages[plan._id];
   // Use the exact published artwork only while its Admin version matches.
-  const localImage = !plan.image && saved?.version === plan.updatedAt ? saved?.src : null;
+  const localImage = saved?.version && saved.version === plan.updatedAt ? saved.src : null;
   const remote = !plan.image && plan._id
     ? `${API_BASE}/service-plans/${encodeURIComponent(plan._id)}/image?format=webp&v=${encodeURIComponent(plan.updatedAt || "")}`
     : serviceVisual(plan, index);

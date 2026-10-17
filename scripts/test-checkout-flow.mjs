@@ -26,7 +26,8 @@ for(const scenario of (process.argv.slice(2).length ? process.argv.slice(2) : ['
    if(url.pathname.endsWith('/slot-availability')) { slotRequests++; if((scenario==='slotretry' && slotRequests===1) || (scenario==='resumeretry' && verified && !resumeFailed && (resumeFailed=true))) { status=500; body={message:'Temporary availability failure'}; } else body={slots:[{timeSlot:slot,available:!(scenario==='unavailable'&&verified)}]}; }
    if(url.pathname.endsWith('/verify-otp')){verified=true;body={token:'mock',customer};}
    if(url.pathname.endsWith('/bookings')&&request.method()==='POST'){
-    if(scenario==='expired'&&!expired){expired=true;status=401;body={message:'Session expired'};}
+    if(scenario==='unavailable'){ status=409;body={message:'This time slot is fully booked. Please choose another slot.'}; }
+    else if(scenario==='expired'&&!expired){expired=true;status=401;body={message:'Session expired'};}
     else {writes.push(JSON.parse(request.postData()));body={booking:{_id:'booking',bookingNumber:'TEST-1',status:'Payment Pending',paymentStatus:'Pending',...writes.at(-1)}};}
    }
    if(url.pathname.endsWith('/razorpay/order'))body={key:'mock',orderId:'order',paymentId:'payment',amount:19900};
@@ -58,7 +59,7 @@ for(const scenario of (process.argv.slice(2).length ? process.argv.slice(2) : ['
   await page.waitForSelector('input[autocomplete="one-time-code"]');
   await page.type('input[autocomplete="one-time-code"]','123456');await page.$eval('.customer-login-submit',el=>el.click());
  }
- if(scenario==='resumeretry') { await page.waitForSelector('.checkout-visit-card [role=alert] button'); await page.$eval('.checkout-visit-card [role=alert] button',el=>el.click()); }
+
  if(scenario==='unavailable'){
   await page.waitForSelector('.checkout-error');assert.equal(writes.length,0);
   assert.equal(await page.$eval('input[type="date"]',el=>el.value),date);
@@ -89,7 +90,7 @@ for(const scenario of (process.argv.slice(2).length ? process.argv.slice(2) : ['
    await page.evaluate(()=>window.paymentOptions.handler({razorpay_order_id:'order',razorpay_payment_id:'payment',razorpay_signature:'mock'}));
   }
   await page.waitForFunction(()=>location.pathname.includes('success')).catch(async error => { console.log('FAILED',scenario,'writes',writes.length,'slots',slotRequests,await page.evaluate(()=>document.body.innerText)); throw error; });
-  assert.equal(writes.length,1);assert.equal(writes[0].bookingDate,date);assert.equal(writes[0].timeSlot,slot);assert.equal(writes[0].areaId,'area');assert.ok(writes[0].customer.address.startsWith('House 42'));
+  assert.equal(writes.length,1);if(scenario==='resumeretry')assert.equal(slotRequests,1,'OTP continuation must not fetch slots again');assert.equal(writes[0].bookingDate,date);assert.equal(writes[0].timeSlot,slot);assert.equal(writes[0].areaId,'area');assert.ok(writes[0].customer.address.startsWith('House 42'));
   assert.equal(await page.evaluate(()=>sessionStorage.getItem('localpintu-checkout-draft-v1')),null);
  }
  console.log('PASS',scenario);await page.close();

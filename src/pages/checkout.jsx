@@ -64,14 +64,16 @@ export default function CheckoutPage() {
   const canLoadAvailability = Boolean(form.bookingDate && serviceIds.length && location.selectedAreaId);
   const selectedSlot = (canLoadAvailability && availabilityKey === currentAvailabilityKey ? availability : []).find((item) => item.timeSlot === form.timeSlot);
   const visibleSlots = (availabilityKey === currentAvailabilityKey ? availability : []).map(row => row.timeSlot).filter((slot) => !isPastSlot(form.bookingDate, slot));
-  const valid = Boolean(cart.items.length && location.serviceAvailable && form.bookingDate && form.timeSlot && !isPastSlot(form.bookingDate, form.timeSlot) && selectedSlot?.available && form.address.trim().length > 0 && /^\d{6}$/.test(pin));
+  const detailsValid = Boolean(cart.items.length && location.serviceAvailable && form.bookingDate && form.timeSlot && !isPastSlot(form.bookingDate, form.timeSlot) && form.address.trim().length > 0 && /^\d{6}$/.test(pin));
+
+  const valid = detailsValid && Boolean(selectedSlot?.available);
 
   useEffect(() => {
-    if (!canLoadAvailability) return undefined;
+    if (resuming || !canLoadAvailability) return undefined;
     let active = true;
     getSlotAvailability({ bookingDate: form.bookingDate, childServiceIds: serviceIds.join(","), areaId: location.selectedAreaId }).then((rows) => { if (active) { setAvailability(rows); setAvailabilityError(""); setAvailabilityKey(currentAvailabilityKey); } }).catch(() => { if (active) { setAvailability([]); setAvailabilityError("Time slots could not load. Please try again."); setAvailabilityKey(currentAvailabilityKey); setResuming(false); } });
     return () => { active = false; };
-  }, [canLoadAvailability, serviceIds, form.bookingDate, location.selectedAreaId, currentAvailabilityKey, slotAttempt]);
+  }, [canLoadAvailability, serviceIds, form.bookingDate, location.selectedAreaId, currentAvailabilityKey, slotAttempt, resuming]);
 
   useEffect(() => {
     if (!scrollToVisit || locationMode !== "manual" || !location.serviceAvailable) return;
@@ -120,10 +122,10 @@ export default function CheckoutPage() {
     pendingLogin.current = false;
     cart.clearCart();
   };
-  const submit = async (event) => {
+  const submit = async (event, resumeSaved = false) => {
     event?.preventDefault();
     if (form.customerName.trim().length < 2) { const message = "Please enter your name before confirming the booking."; setEditingName(true); setNameError(message); toast.error("Name required", { description: message }); return; }
-    if (!valid || busy || submitting.current) return;
+    if (!(resumeSaved ? detailsValid : valid) || busy || submitting.current) return;
     if (!isAuthenticated) {
       pendingLogin.current = true;
       saveCheckoutDraft({ cartKey, form, locationMode, method, pending: true });
@@ -164,16 +166,16 @@ export default function CheckoutPage() {
   };
 
   const resumeCheckout = useEffectEvent(async () => {
-    if (!resumeRef.current || !isAuthenticated || !customer || !canLoadAvailability || location.loadingLocation || !location.serviceAvailable || availabilityKey !== currentAvailabilityKey || availabilityError) return;
+    if (!resumeRef.current || !isAuthenticated || !customer || !canLoadAvailability || location.loadingLocation || !location.serviceAvailable) return;
     resumeRef.current = false;
     pendingLogin.current = false;
     saveCheckoutDraft({ cartKey, form, locationMode, method, pending: false });
-    if (!valid) {
+    if (!detailsValid) {
       setResuming(false);
       setError("Your booking details are saved. Please check the selected slot and service location before continuing.");
       return;
     }
-    await submit();
+    await submit(undefined, true);
     setResuming(false);
   });
   useEffect(() => {
