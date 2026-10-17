@@ -222,8 +222,17 @@ export const getMyBookings = async () =>
 export const cancelMyBooking = async (id, reason = "Cancelled by customer") =>
   (await apiClient.patch(`/bookings/${encodeURIComponent(id)}/cancel`, { reason })).data.booking;
 
-export const getSlotAvailability = async (params) =>
-  (await apiClient.get("/bookings/slot-availability", { params })).data.slots || [];
+const slotRequests = new Map();
+export const getSlotAvailability = (params) => {
+  const key = buildUrl("/bookings/slot-availability", params);
+  if (slotRequests.has(key)) return slotRequests.get(key);
+  // Reuse concurrent reads only. Always revalidate after login or a new visit.
+  const pending = request("GET", "/bookings/slot-availability", undefined, { params }, false)
+    .then(response => response.data.slots || [])
+    .finally(() => slotRequests.delete(key));
+  slotRequests.set(key, pending);
+  return pending;
+};
 
 /* ==================================
    TECHNICIAN API
