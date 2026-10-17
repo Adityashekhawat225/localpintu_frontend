@@ -39,3 +39,18 @@ assert.ok(html.includes('<h2 id="section-0">Safe checks</h2>'));
 assert.ok(!html.includes('</script><script>alert(1)</script>'));
 assert.ok(html.includes('id="blog-snapshot-data"'));
 console.log('PASS: crawlable snapshots, safe structured headings/links, canonical replacement and escaped inline data');
+
+const { relatedPlansForBlog, serviceForArticle } = await import('../src/utils/blogRelations.js');
+const catalog = {
+  services: [{ _id: 's', slug: 'appliance-repair', title: 'Appliance Repair' }],
+  categories: [{ _id: 'c', serviceId: { _id: 's' }, title: 'Washing machine', slug: 'washing-machine' }],
+  childServices: [{ _id: 'ch', categoryId: 'c', title: 'Front load' }],
+  plans: [{ _id: 'p', childServiceId: 'ch', title: 'Check-up' }],
+};
+assert.equal(relatedPlansForBlog({ slug: 'washing-machine-not-draining' }, catalog).length, 1);
+assert.equal(relatedPlansForBlog({ slug: 'amc-service' }, catalog).length, 1);
+assert.equal(relatedPlansForBlog({ slug: 'water-purifier-repair' }, catalog).length, 0);
+assert.equal(serviceForArticle({ slug: 'ac-service-vs-repair-jaipur' }).to, '/applications/appliance-repair?category=ac-repair-services');
+assert.equal(relatedPlansForBlog({ slug: 'washing-machine-not-draining' }, { ...catalog, categories: [{ ...catalog.categories[0], isActive: false }] }).length, 0);
+assert.equal(relatedPlansForBlog({ slug: 'washing-machine-not-draining' }, { ...catalog, childServices: [] }).length, 0);
+console.log('PASS: relevant plans, AMC guides, populated relations and inactive/missing hierarchy exclusion');

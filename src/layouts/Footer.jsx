@@ -1,9 +1,10 @@
 ﻿import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import {
-  FaClock, FaEnvelope, FaFacebookF, FaInstagram, FaLinkedinIn,
+  FaClock, FaEnvelope, FaFacebookF, FaInstagram,
   FaMapMarkerAlt, FaPhoneAlt, FaYoutube,
 } from "react-icons/fa";
+import { FaXTwitter } from "react-icons/fa6";
 import { FiArrowRight } from "react-icons/fi";
 import { getApplianceServices } from "../services/api";
 import { useSiteSettings } from "../context/SiteSettingsContext";
@@ -26,8 +27,8 @@ export default function Footer() {
   const [services, setServices] = useState([]);
   const site = useSiteSettings();
   const socialLinks = [
-    ["Facebook", site.facebookUrl, FaFacebookF], ["Instagram", site.instagramUrl, FaInstagram],
-    ["YouTube", site.youtubeUrl, FaYoutube], ["LinkedIn", site.linkedinUrl, FaLinkedinIn],
+    ["Facebook", "https://www.facebook.com/pintuattends", FaFacebookF], ["Instagram", "https://www.instagram.com/pintuattends/", FaInstagram],
+    ["YouTube", "https://www.youtube.com/@pintuattends", FaYoutube], ["X", "https://x.com/pintuattends", FaXTwitter],
   ].filter(([, url]) => Boolean(url));
 
   useEffect(() => {

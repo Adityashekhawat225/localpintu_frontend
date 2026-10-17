@@ -30,7 +30,7 @@ const cachedGet=(path,config)=>{
   const key=buildUrl(path,config?.params),cached=publicGetCache.get(key);
   if(cached&&Date.now()-cached.time<PUBLIC_GET_TTL)return Promise.resolve(cached.response);
   if(publicGetInFlight.has(key))return publicGetInFlight.get(key);
-  const pending=request("GET",path,undefined,config).then(response=>{publicGetCache.set(key,{time:Date.now(),response});return response}).finally(()=>publicGetInFlight.delete(key));
+  const pending=request("GET",path,undefined,config,!/^\/(?:blogs|appliance-services|service-categories|child-services|service-plans)(?:\/|$)/.test(path)).then(response=>{publicGetCache.set(key,{time:Date.now(),response});return response}).finally(()=>publicGetInFlight.delete(key));
   publicGetInFlight.set(key,pending);
   return pending;
 };
@@ -83,7 +83,7 @@ export const getServicePlans = async () =>
   // Keep the catalogue response lightweight. ServicePlanImage loads each
   // existing Admin image from the dedicated image endpoint and retains its
   // bundled fallback if that image is unavailable.
-  activeOnly(unwrap(await apiClient.get("/service-plans", { params: { refresh: Date.now() } }), "servicePlans"));
+  activeOnly(unwrap(await apiClient.get("/service-plans"), "servicePlans"));
 
 export const getServicePlan = async (id) =>
   (await apiClient.get(`/service-plans/${encodeURIComponent(id)}`)).data.servicePlan;

@@ -5,6 +5,8 @@ import { loadEnv } from "vite";
 import { buildBlogSeo, serializeSchema, INDEX_ARTICLE } from "../src/utils/blogSeo.js";
 import { blogBlocks, inlineParts } from "../src/utils/blogContent.js";
 
+import { serviceForArticle, relatedScore } from "../src/utils/blogRelations.js";
+
 export const escapeHtml = value => String(value ?? "").replace(/[&<>"']/g, char => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[char]));
 export const renderInline = text => inlineParts(text).map(part => part.href ? `<a href="${escapeHtml(part.href)}">${escapeHtml(part.text)}</a>` : escapeHtml(part.text)).join("");
 export const renderBody = content => blogBlocks(content).map(block => block.type === "heading" ? `<h${block.level} id="${block.id}">${renderInline(block.text)}</h${block.level}>` : `<p>${renderInline(block.text)}</p>`).join("\n");
@@ -47,6 +49,7 @@ export async function buildBlogSnapshots() {
   const listing = await get("/blogs");
   if (!Array.isArray(listing.blogs)) throw new Error("Blog snapshot: invalid public listing");
   const entries = listing.blogs.filter(blog => blog.isActive !== false && blog.slug);
+  const curatedImages = JSON.parse(await readFile(join(root, "src/data/blogImages.json"), "utf8"));
   const articles = [];
   let cursor = 0;
   await Promise.all(Array.from({ length: Math.min(4, entries.length) }, async () => {
@@ -55,14 +58,15 @@ export async function buildBlogSnapshots() {
       if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(entry.slug)) throw new Error(`Unsafe blog slug: ${entry.slug}`);
       const { blog } = await get(`/blogs/slug/${encodeURIComponent(entry.slug)}`);
       if (!blog || blog.slug !== entry.slug || blog.isActive === false) throw new Error(`Blog changed during build: ${entry.slug}`);
-      articles.push(publicFields(blog));
+      articles.push(publicFields({ ...blog, image: curatedImages[blog.slug] || blog.image }));
     }
   }));
   articles.sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
   for (const blog of articles) {
     const seo = buildBlogSeo(blog, blog.image, site);
-    const related = articles.filter(item => item.slug !== blog.slug && item.category === blog.category).slice(0, 3);
-    const body = `<nav aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/blogs">Journal</a></nav><article><h1>${escapeHtml(blog.title)}</h1><p>${escapeHtml(blog.excerpt)}</p><p>By <a href="/about">${escapeHtml(seo.author.name)}</a>${seo.published ? ` &#183; <time datetime="${seo.published}">${escapeHtml(seo.published.slice(0, 10))}</time>` : ""} &#183; ${seo.minutes} min read</p>${seo.imageUrl ? `<img src="${escapeHtml(seo.imageUrl)}" alt="${escapeHtml(blog.title)}" width="1200" height="675" fetchpriority="high">` : ""}${renderBody(blog.content || blog.excerpt)}</article><nav aria-label="Related guides"><h2>Related guides</h2><ul>${related.map(item => `<li><a href="/blogs/${item.slug}">${escapeHtml(item.title)}</a></li>`).join("")}</ul><a href="/blogs">All home-care guides</a> &#183; <a href="/applications/appliance-repair">Appliance repair services</a></nav>`;
+    const related = articles.filter(item => item.slug !== blog.slug && relatedScore(blog, item) > 2).sort((a,b) => relatedScore(blog,b) - relatedScore(blog,a)).slice(0,3);
+    const service = serviceForArticle(blog);
+    const body = `<nav aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/blogs">Journal</a></nav><article><h1>${escapeHtml(blog.title)}</h1><p>${escapeHtml(blog.excerpt)}</p><p>By <a href="/about">${escapeHtml(seo.author.name)}</a>${seo.published ? ` &#183; <time datetime="${seo.published}">${escapeHtml(seo.published.slice(0, 10))}</time>` : ""} &#183; ${seo.minutes} min read</p>${seo.imageUrl ? `<img src="${escapeHtml(seo.imageUrl)}" alt="${escapeHtml(blog.title)}" width="1200" height="675" fetchpriority="high">` : ""}${renderBody(blog.content || blog.excerpt)}<section><h2>Professional help in Jaipur</h2><p>${escapeHtml(service.text)} <a href="${escapeHtml(service.to)}">${escapeHtml(service.label)}</a>. For booking advice, call <a href="tel:+917023320977">+91 70233 20977</a>.</p></section></article><nav aria-label="Related guides"><h2>Related guides</h2><ul>${related.map(item => `<li><a href="/blogs/${item.slug}">${escapeHtml(item.title)}</a></li>`).join("")}</ul><a href="/blogs">All home-care guides</a> &#183; <a href="/applications/appliance-repair">Appliance repair services</a></nav>`;
     const dir = join(dist, "blogs", blog.slug); await mkdir(dir, { recursive: true });
     await writeFile(join(dir, "index.html"), snapshotHtml(template, seo, body, { slug: blog.slug, blog }));
   }

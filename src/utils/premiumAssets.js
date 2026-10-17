@@ -1,3 +1,4 @@
+import curatedBlogImages from "../data/blogImages.json";
 import ac from "../assets/premium/webp/hero-ac-branded.webp";
 import electrician from "../assets/premium/webp/service-electrician-branded.webp";
 import plumbing from "../assets/premium/webp/service-plumbing-branded.webp";
@@ -12,6 +13,7 @@ import pestControl from "../assets/service-catalog/pest-control-branded.webp";
 import painting from "../assets/service-catalog/painting-branded.webp";
 import carpentry from "../assets/service-catalog/carpentry.optimized.webp";
 import moving from "../assets/service-catalog/moving.optimized.webp";
+import { API_ORIGIN } from "../services/apiConfig";
 
 const blogImages = import.meta.glob("../assets/blog-premium/*.webp", { eager: true, import: "default", query: "?url" });
 const brandedBlogImages = import.meta.glob("../assets/blog-premium/branded/*.webp", { eager: true, import: "default", query: "?url" });
@@ -94,12 +96,21 @@ export function serviceVisual(item, index = null) {
 
 export function blogVisual(item) {
   const slug = String(item?.slug || "").trim().toLowerCase();
+  if (curatedBlogImages[slug]) return curatedBlogImages[slug];
   const brandedImage = brandedBlogImages[`../assets/blog-premium/branded/${slug}.webp`];
   if (brandedImage) return brandedImage;
   const uniqueImage = blogImages[`../assets/blog-premium/${slug}.webp`];
   if (uniqueImage) return uniqueImage;
   if (editorialBlogImages[slug]) return editorialBlogImages[slug];
-  return item?.image || editorial;
+  const image = item?.image;
+  if (image && typeof window !== "undefined" && window.location.protocol === "https:") {
+    try {
+      const imageUrl = new URL(image, API_ORIGIN);
+      if (imageUrl.hostname === new URL(API_ORIGIN).hostname) imageUrl.protocol = "https:";
+      return imageUrl.href;
+    } catch { /* use the supplied image URL below */ }
+  }
+  return image || editorial;
 }
 
 export function blogReadingTime(item) {

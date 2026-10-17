@@ -12,7 +12,11 @@ export function CartProvider({ children }) {
   const [productItems, setProductItems] = useState(() => read(PRODUCT_KEY));
   useEffect(() => {
     let active = true;
-    const refresh = () => getFreshServicePlans().then((plans) => {
+    const refresh = () => {
+      // An empty service cart has no prices to refresh. Avoid a second full
+      // catalogue download competing with the article's recommendations.
+      if (!read(SERVICE_KEY).length) return;
+      return getFreshServicePlans().then((plans) => {
       if (!active) return;
       const currentById = new Map(plans.map((plan) => [String(plan._id), plan]));
       setItems((current) => {
@@ -24,7 +28,8 @@ export function CartProvider({ children }) {
         persist(SERVICE_KEY, next);
         return next;
       });
-    }).catch(() => {});
+      }).catch(() => {});
+    };
     const refreshWhenVisible = () => { if (document.visibilityState !== "hidden") refresh(); };
     refresh();
     window.addEventListener("focus", refresh);
