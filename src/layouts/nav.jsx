@@ -161,7 +161,6 @@ const Nav = () => {
 
     // Preload search data before the customer begins typing. Service matches
     // appear as soon as the first response arrives; categories fill in after.
-    setSearchLoading(true);
     loadServices().then((services) => {
       if (!alive) return;
       const activeServices = services.filter(active);
