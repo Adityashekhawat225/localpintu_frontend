@@ -41,9 +41,10 @@ for(const scenario of (process.argv.slice(2).length ? process.argv.slice(2) : ['
  });
  await page.goto('http://127.0.0.1:5173/checkout',{waitUntil:'networkidle2'});
  await page.waitForSelector('.checkout-layout');
+ if(scenario==='missingname') { await page.$eval('.checkout-summary .primary-action',el=>el.click()); await page.waitForFunction(()=>[...document.querySelectorAll('[data-sonner-toast]')].some(el=>el.textContent.includes('Enter your name first'))); assert.equal(writes.length,0); console.log('PASS missing name shows Sonner toast'); await page.close(); continue; }
  if(!['authenticated','expired'].includes(scenario))await page.type('input[autocomplete="name"]','Preview Customer');
  if(scenario==='manual')await page.evaluate(()=>[...document.querySelectorAll('.location-mode-options button')].find(el=>el.textContent.includes('Enter address manually')).click());
- await page.type('textarea','House 42');
+ if(scenario!=='gpsaddress')await page.type('textarea','House 42');
  await page.$eval('input[type="date"]',(el,value)=>{Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,'value').set.call(el,value);el.dispatchEvent(new Event('input',{bubbles:true}));el.dispatchEvent(new Event('change',{bubbles:true}));},date);
  if(scenario==='slotretry') { await page.waitForSelector('.checkout-visit-card [role=alert] button'); await page.$eval('.checkout-visit-card [role=alert] button',el=>el.click()); }
  await page.waitForFunction(slot=>[...document.querySelectorAll('select option')].some(el=>el.value===slot&&!el.disabled),{},slot);
@@ -90,7 +91,7 @@ for(const scenario of (process.argv.slice(2).length ? process.argv.slice(2) : ['
    await page.evaluate(()=>window.paymentOptions.handler({razorpay_order_id:'order',razorpay_payment_id:'payment',razorpay_signature:'mock'}));
   }
   await page.waitForFunction(()=>location.pathname.includes('success')).catch(async error => { console.log('FAILED',scenario,'writes',writes.length,'slots',slotRequests,await page.evaluate(()=>document.body.innerText)); throw error; });
-  assert.equal(writes.length,1);if(scenario==='resumeretry')assert.equal(slotRequests,1,'OTP continuation must not fetch slots again');assert.equal(writes[0].bookingDate,date);assert.equal(writes[0].timeSlot,slot);assert.equal(writes[0].areaId,'area');assert.ok(writes[0].customer.address.startsWith('House 42'));
+  assert.equal(writes.length,1);if(scenario==='resumeretry')assert.equal(slotRequests,1,'OTP continuation must not fetch slots again');assert.equal(writes[0].bookingDate,date);assert.equal(writes[0].timeSlot,slot);assert.equal(writes[0].areaId,'area');assert.ok(writes[0].customer.address.startsWith(scenario==='gpsaddress'?'Test area':'House 42'));
   assert.equal(await page.evaluate(()=>sessionStorage.getItem('localpintu-checkout-draft-v1')),null);
  }
  console.log('PASS',scenario);await page.close();
