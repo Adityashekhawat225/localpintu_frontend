@@ -23,7 +23,9 @@ for(const scenario of (process.argv.slice(2).length ? process.argv.slice(2) : ['
   if(url.pathname.startsWith('/api/')) {
    let status=200;let body={services:[],serviceCategories:[],childServices:[],servicePlans:[],products:[],offers:[],states:[],cities:[],areas:[],pincodes:[],data:{},customer};
    if(request.method()==='OPTIONS')return request.respond({status:204,headers:{'Access-Control-Allow-Origin':'*','Access-Control-Allow-Headers':'authorization,content-type','Access-Control-Allow-Methods':'GET,POST,PUT'}});
+   if(url.pathname.endsWith('/slot-settings'))body={enabledSlots:[slot]};
    if(url.pathname.endsWith('/slot-availability')) { slotRequests++; if((scenario==='slotretry' && slotRequests===1) || (scenario==='resumeretry' && verified && !resumeFailed && (resumeFailed=true))) { status=500; body={message:'Temporary availability failure'}; } else body={slots:[{timeSlot:slot,available:!(scenario==='unavailable'&&verified)}]}; }
+   if(url.pathname.endsWith('/slot-availability') && scenario==='instant')return setTimeout(()=>request.respond({status:200,contentType:'application/json',headers:{'Access-Control-Allow-Origin':'*'},body:JSON.stringify(body)}).catch(()=>{}),3000);
    if(url.pathname.endsWith('/verify-otp')){verified=true;body={token:'mock',customer};}
    if(url.pathname.endsWith('/bookings')&&request.method()==='POST'){
     if(scenario==='unavailable'){ status=409;body={message:'This time slot is fully booked. Please choose another slot.'}; }
@@ -46,9 +48,11 @@ for(const scenario of (process.argv.slice(2).length ? process.argv.slice(2) : ['
  if(scenario==='manual')await page.evaluate(()=>[...document.querySelectorAll('.location-mode-options button')].find(el=>el.textContent.includes('Enter address manually')).click());
  if(scenario!=='gpsaddress')await page.type('textarea','House 42');
  await page.$eval('input[type="date"]',(el,value)=>{Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,'value').set.call(el,value);el.dispatchEvent(new Event('input',{bubbles:true}));el.dispatchEvent(new Event('change',{bubbles:true}));},date);
- if(scenario==='slotretry') { await page.waitForSelector('.checkout-visit-card [role=alert] button'); await page.$eval('.checkout-visit-card [role=alert] button',el=>el.click()); }
+ if(scenario==='slotretry') { /* Timing options are already prefetched; no retry click is necessary. */ }
+ if(scenario==='instant') { await page.waitForFunction(slot=>{const select=document.querySelector('.checkout-visit-card select');return select&&!select.disabled&&[...select.options].some(option=>option.value===slot);},{timeout:1000},slot); }
  await page.waitForFunction(slot=>[...document.querySelectorAll('select option')].some(el=>el.value===slot&&!el.disabled),{},slot);
  await page.select('.checkout-visit-card select',slot);
+ if(['razorpay','dismiss','payuback'].includes(scenario))await page.$eval('.payment-option',el=>el.click());
  if(scenario==='payuback')await page.evaluate(()=>[...document.querySelectorAll('.payment-option')].find(el=>el.textContent.includes('PayU')).click());
  else if(!['razorpay','dismiss'].includes(scenario))await page.evaluate(()=>[...document.querySelectorAll('.payment-option')].find(el=>el.textContent.includes('Cash on Service')).click());
  await page.waitForFunction(()=>!document.querySelector('.checkout-summary .primary-action').disabled);

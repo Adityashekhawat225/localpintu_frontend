@@ -113,7 +113,7 @@ function QuickCartSummary({ cart, inline = false, hiddenOnMobile = false }) {
 
 function useServiceData(load) {
   const [data, setData] = useState(null), [loading, setLoading] = useState(true), [error, setError] = useState("");
-  useEffect(() => { let alive = true; async function run() { setLoading(true); setError(""); try { const result = await load(); if (alive) setData(result); } catch { if (alive) setError("Unable to load this service information right now."); } finally { if (alive) setLoading(false); } } const refreshWhenVisible = () => { if (document.visibilityState !== "hidden") run(); }; run(); window.addEventListener("focus", run); document.addEventListener("visibilitychange", refreshWhenVisible); return () => { alive = false; window.removeEventListener("focus", run); document.removeEventListener("visibilitychange", refreshWhenVisible); }; }, [load]);
+  useEffect(() => { let alive = true, loaded = false; async function run() { if (!loaded) setLoading(true); setError(""); try { const result = await load(); if (alive) { loaded = true; setData(result); } } catch { if (alive && !loaded) setError("Unable to load this service information right now."); } finally { if (alive) setLoading(false); } } const refreshWhenVisible = () => { if (document.visibilityState !== "hidden") run(); }; run(); window.addEventListener("focus", run); document.addEventListener("visibilitychange", refreshWhenVisible); return () => { alive = false; window.removeEventListener("focus", run); document.removeEventListener("visibilitychange", refreshWhenVisible); }; }, [load]);
   return { data, loading, error };
 }
 

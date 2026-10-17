@@ -1,6 +1,6 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
 import { toast } from "../utils/toast";
-import { getFreshServicePlans } from "../services/api";
+import { getFreshServicePlans, getCheckoutSlotSettings } from "../services/api";
 const CartContext = createContext(null);
 const SERVICE_KEY = "localpintu-cart-v1";
 const PRODUCT_KEY = "localpintu-product-cart-v1";
@@ -11,6 +11,7 @@ export function CartProvider({ children }) {
   const [items, setItems] = useState(() => read(SERVICE_KEY));
   const [productItems, setProductItems] = useState(() => read(PRODUCT_KEY));
   useEffect(() => {
+    void getCheckoutSlotSettings().catch(() => {});
     let active = true;
     const refresh = () => {
       // An empty service cart has no prices to refresh. Avoid a second full

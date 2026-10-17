@@ -1,16 +1,17 @@
 import { trackBookingConversion, rememberConversionBookings } from "../utils/googleAdsConversion";
 import "../styles/luxurySystem.css";
 import { useEffect, useEffectEvent, useMemo, useRef, useState } from "react";
-import { FiArrowLeft, FiCalendar, FiCheckCircle, FiClock, FiEdit3, FiLock, FiMapPin, FiNavigation, FiShield, FiSmartphone, FiUser } from "react-icons/fi";
+import { FiArrowLeft, FiCalendar, FiCheckCircle, FiClock, FiEdit3, FiLock, FiMapPin, FiNavigation, FiUser } from "react-icons/fi";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import Nav from "../layouts/nav";
 import Footer from "../layouts/Footer";
+import CheckoutPaymentOptions from "../components/CheckoutPaymentOptions";
 import LocationPicker from "../components/LocationPicker";
 import { useCart } from "../context/CartContext";
 import { useAuth } from "../context/AuthContext";
 import { useLocationPreference } from "../hooks/useLocationPreference";
 import { usePriceBreakdown } from "../hooks/usePricingSettings";
-import { createBooking, createRazorpayOrder, getBookingById, getSlotAvailability, initiatePayuPayment, updateProfile, verifyRazorpayPayment } from "../services/api";
+import { createBooking, createRazorpayOrder, getBookingById, getSlotAvailability, getCheckoutSlotSettings, readCheckoutSlotSettings, initiatePayuPayment, updateProfile, verifyRazorpayPayment } from "../services/api";
 import { checkoutCartKey, readCheckoutDraft, saveCheckoutDraft, clearCheckoutDraft, readCheckoutPayment, saveCheckoutPayment, clearCheckoutPayment } from "../utils/checkoutDraft";
 import { bookingSuccessUrl } from "../utils/bookingSuccessUrl";
 import { toast } from "../utils/toast";
@@ -31,6 +32,8 @@ export default function CheckoutPage() {
   const [resuming, setResuming] = useState(Boolean(draft?.pending && new URLSearchParams(route.search).get("resume") === "1"));
   const [availabilityError, setAvailabilityError] = useState("");
   const [slotAttempt, setSlotAttempt] = useState(0);
+  const [slotSettings, setSlotSettings] = useState(readCheckoutSlotSettings);
+  useEffect(() => { let active = true; getCheckoutSlotSettings().then(value => { if (active) setSlotSettings(value); }).catch(() => {}); return () => { active = false; }; }, []);
   const submitting = useRef(false);
   const pendingLogin = useRef(Boolean(draft?.pending));
   const [availabilityKey, setAvailabilityKey] = useState("");
@@ -48,7 +51,7 @@ export default function CheckoutPage() {
   const currentLocationDetected = detectionRequested && !location.loadingLocation && !location.locationError && location.serviceAvailable && Boolean(location.coordinates);
   const visitSectionRef = useRef(null);
   const [scrollToVisit, setScrollToVisit] = useState(false);
-  const [method, setMethod] = useState(draft?.method || "razorpay"), [busy, setBusy] = useState(false), [error, setError] = useState(""), [availability, setAvailability] = useState([]);
+  const [method, setMethod] = useState(draft?.method || "cod"), [busy, setBusy] = useState(false), [error, setError] = useState(""), [availability, setAvailability] = useState([]);
   const pin = location.selectedPincode?.code || form.pincode;
   const detectedAddress = [
     location.selectedArea?.exactAddress || location.selectedArea?.name,
@@ -62,8 +65,9 @@ export default function CheckoutPage() {
   const pricing = usePriceBreakdown(cart.serviceSubtotal, cart.productSubtotal, 0, cart.servicePlatformFee);
   const currentAvailabilityKey = JSON.stringify([form.bookingDate, serviceIds, location.selectedAreaId]);
   const canLoadAvailability = Boolean(form.bookingDate && serviceIds.length && location.selectedAreaId);
-  const selectedSlot = (canLoadAvailability && availabilityKey === currentAvailabilityKey ? availability : []).find((item) => item.timeSlot === form.timeSlot);
-  const visibleSlots = (availabilityKey === currentAvailabilityKey ? availability : []).map(row => row.timeSlot).filter((slot) => !isPastSlot(form.bookingDate, slot));
+  const currentSlots = availabilityKey === currentAvailabilityKey && !availabilityError ? availability : (slotSettings?.enabledSlots || []).map(timeSlot => ({ timeSlot, available: true }));
+  const selectedSlot = canLoadAvailability ? currentSlots.find(item => item.timeSlot === form.timeSlot) : null;
+  const visibleSlots = currentSlots.map(row => row.timeSlot).filter(slot => !isPastSlot(form.bookingDate, slot));
   const detailsValid = Boolean(cart.items.length && location.serviceAvailable && form.bookingDate && form.timeSlot && !isPastSlot(form.bookingDate, form.timeSlot) && serviceAddress.trim().length > 0 && /^\d{6}$/.test(pin));
 
   const valid = detailsValid && Boolean(selectedSlot?.available);
@@ -208,6 +212,6 @@ export default function CheckoutPage() {
             : <LocationPicker hideDetection/>}
       </div>
     </article>
-    <article className="checkout-card checkout-visit-card" ref={visitSectionRef}><div className="checkout-title"><FiCalendar/><div><h2>Choose your visit</h2><p>Only available upcoming time slots are shown.</p></div></div><div className="checkout-fields"><label><span><FiCalendar/>Date</span><input type="date" min={new Date().toISOString().slice(0, 10)} value={form.bookingDate} onChange={(event) => setForm({ ...form, bookingDate: event.target.value, timeSlot: "" })} required/></label><label><span><FiClock/>Time</span><select disabled={!canLoadAvailability || availabilityKey !== currentAvailabilityKey || Boolean(availabilityError)} value={form.timeSlot} onChange={(event) => setForm({ ...form, timeSlot: event.target.value })} required><option value="">{canLoadAvailability && availabilityKey !== currentAvailabilityKey ? "Loading available slots..." : "Select a time slot"}</option>{visibleSlots.map((slot) => { const row = availability.find((item) => item.timeSlot === slot); return <option key={slot} value={slot} disabled={!row?.available}>{slot}{row?.available === false ? " — Fully booked" : ""}</option>; })}</select>{availabilityError && availabilityKey === currentAvailabilityKey && <span role="alert">{availabilityError} <button type="button" onClick={() => { setAvailabilityKey(""); setAvailabilityError(""); setSlotAttempt(value => value + 1); }}>Retry slots</button></span>}{canLoadAvailability && availabilityKey === currentAvailabilityKey && !availabilityError && !visibleSlots.length && <small>No upcoming slots for this date. Choose another date.</small>}</label></div></article>
-    {error && <p className="checkout-error">{error}</p>}</section><aside className="price-card checkout-summary"><span>Your order</span>{cart.items.map((item) => <div className="checkout-line" key={item.planId}><p>{item.planTitle}<small>{item.childTitle}</small></p><strong>{money(pricing.pricingDisplayMode === "total_only" ? (item.customerPrice ?? item.offerPrice ?? item.price) : (item.offerPrice ?? item.price))}</strong></div>)}<div className="payment-luxury"><div className="payment-luxury__head"><FiShield/><div><strong>Choose payment</strong><small>Encrypted, secure and trusted</small></div></div>{[["razorpay", "Razorpay", "UPI · Cards · Netbanking", "Instant online payment"], ["payu", "PayU", "UPI · Cards · Netbanking", "Pay with PayU securely"], ["cod", "Cash on Service", "Pay after the professional arrives", "No online payment needed"]].map(([id, title, sub, note]) => <button type="button" onClick={() => setMethod(id)} className={`payment-option ${method === id ? "selected" : ""}`} key={id}><FiSmartphone/><span><strong>{title}</strong><small>{sub}</small></span><i>{method === id ? "✓" : ""}</i><em>{note}</em></button>)}</div>{pricing.pricingDisplayMode !== "total_only" && <><div className="price-row"><p>Service charges</p><strong>{money(pricing.subtotal)}</strong></div>{pricing.platformFee > 0 && <div className="price-row"><p>Platform fee</p><strong>{money(pricing.platformFee)}</strong></div>}<div className="price-row"><p>GST ({pricing.gstPercentage}%)</p><strong>{money(pricing.gstAmount)}</strong></div></>}<div className="grand-total"><p>{method === "cod" ? "Pay at visit" : "Total payable"}</p><strong>{money(pricing.totalAmount)}</strong></div>{pricing.pricingDisplayMode === "total_only" && <div className="included"><FiCheckCircle/> GST included in total payable</div>}<button className="primary-action" disabled={busy || (!valid && form.customerName.trim().length >= 2)}><FiLock/>{busy ? "Please wait…" : method === "cod" ? "Confirm cash-on-service booking" : `Continue securely with ${method === "payu" ? "PayU" : "Razorpay"}`}</button><small className="secure-copy">No card, UPI PIN or bank details are stored by LocalPintu.</small></aside></form></main><Footer/></>;
+    <article className="checkout-card checkout-visit-card" ref={visitSectionRef}><div className="checkout-title"><FiCalendar/><div><h2>Choose your visit</h2><p>Choose an upcoming slot. Availability is confirmed when you book.</p></div></div><div className="checkout-fields"><label><span><FiCalendar/>Date</span><input type="date" min={new Date().toISOString().slice(0, 10)} value={form.bookingDate} onChange={(event) => setForm({ ...form, bookingDate: event.target.value, timeSlot: "" })} required/></label><label><span><FiClock/>Time</span><select disabled={!canLoadAvailability || !currentSlots.length} value={form.timeSlot} onChange={(event) => setForm({ ...form, timeSlot: event.target.value })} required><option value="">Select a time slot</option>{visibleSlots.map((slot) => { const row = currentSlots.find((item) => item.timeSlot === slot); return <option key={slot} value={slot} disabled={!row?.available}>{slot}{row?.available === false ? " — Fully booked" : ""}</option>; })}</select>{availabilityError && !slotSettings && availabilityKey === currentAvailabilityKey && <span role="alert">{availabilityError} <button type="button" onClick={() => { setAvailabilityKey(""); setAvailabilityError(""); setSlotAttempt(value => value + 1); }}>Retry slots</button></span>}{canLoadAvailability && availabilityKey === currentAvailabilityKey && !availabilityError && !visibleSlots.length && <small>No upcoming slots for this date. Choose another date.</small>}</label></div></article>
+    {error && <p className="checkout-error">{error}</p>}</section><aside className="price-card checkout-summary"><span>Your order</span>{cart.items.map((item) => <div className="checkout-line" key={item.planId}><p>{item.planTitle}<small>{item.childTitle}</small></p><strong>{money(pricing.pricingDisplayMode === "total_only" ? (item.customerPrice ?? item.offerPrice ?? item.price) : (item.offerPrice ?? item.price))}</strong></div>)}<CheckoutPaymentOptions method={method} onChange={setMethod}/>{pricing.pricingDisplayMode !== "total_only" && <><div className="price-row"><p>Service charges</p><strong>{money(pricing.subtotal)}</strong></div>{pricing.platformFee > 0 && <div className="price-row"><p>Platform fee</p><strong>{money(pricing.platformFee)}</strong></div>}<div className="price-row"><p>GST ({pricing.gstPercentage}%)</p><strong>{money(pricing.gstAmount)}</strong></div></>}<div className="grand-total"><p>{method === "cod" ? "Pay at visit" : "Total payable"}</p><strong>{money(pricing.totalAmount)}</strong></div>{pricing.pricingDisplayMode === "total_only" && <div className="included"><FiCheckCircle/> GST included in total payable</div>}<button className="primary-action" disabled={busy || (!valid && form.customerName.trim().length >= 2)}><FiLock/>{busy ? "Please wait…" : method === "cod" ? "Confirm cash-on-service booking" : `Continue securely with ${method === "payu" ? "PayU" : "Razorpay"}`}</button><small className="secure-copy">No card, UPI PIN or bank details are stored by LocalPintu.</small></aside></form></main><Footer/></>;
 }

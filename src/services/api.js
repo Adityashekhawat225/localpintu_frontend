@@ -74,22 +74,22 @@ export const getTrendingServices = async () =>
   activeOnly(unwrap(await apiClient.get("/appliance-services/trending"), "services"));
 
 export const getServiceCategories = async () =>
-  getFreshCatalog("/service-categories", "serviceCategories");
+  activeOnly(unwrap(await apiClient.get("/service-categories", { params: { view: "storefront" } }), "serviceCategories"));
 
 export const getChildServices = async () =>
-  getFreshCatalog("/child-services", "childServices");
+  activeOnly(unwrap(await apiClient.get("/child-services", { params: { view: "storefront" } }), "childServices"));
 
 export const getServicePlans = async () =>
   // Keep the catalogue response lightweight. ServicePlanImage loads each
   // existing Admin image from the dedicated image endpoint and retains its
   // bundled fallback if that image is unavailable.
-  activeOnly(unwrap(await apiClient.get("/service-plans"), "servicePlans"));
+  activeOnly(unwrap(await apiClient.get("/service-plans", { params: { view: "storefront" } }), "servicePlans"));
 
 export const getServicePlan = async (id) =>
   (await apiClient.get(`/service-plans/${encodeURIComponent(id)}`)).data.servicePlan;
 
 export const getFreshServicePlans = async () =>
-  activeOnly(unwrap(await apiClient.get("/service-plans", { params: { refresh: Date.now() } }), "servicePlans"));
+  activeOnly(unwrap(await apiClient.get("/service-plans", { params: { view: "storefront", refresh: Date.now() } }), "servicePlans"));
 
 export const getProducts = async (params = {}) =>
   activeOnly(unwrap(await apiClient.get("/products", { params }), "products"));
@@ -222,6 +222,23 @@ export const getMyBookings = async () =>
 export const cancelMyBooking = async (id, reason = "Cancelled by customer") =>
   (await apiClient.patch(`/bookings/${encodeURIComponent(id)}/cancel`, { reason })).data.booking;
 
+const SLOT_CONFIG_KEY = "localpintu-slot-settings:" + API_BASE;
+let slotConfigPending;
+export function readCheckoutSlotSettings() {
+  try {
+    const saved = JSON.parse(sessionStorage.getItem(SLOT_CONFIG_KEY));
+    return Date.now() - saved.savedAt < 5 * 60 * 1000 && Array.isArray(saved.value?.enabledSlots) ? saved.value : null;
+  } catch { return null; }
+}
+export function getCheckoutSlotSettings() {
+  if (slotConfigPending) return slotConfigPending;
+  slotConfigPending = request("GET", "/bookings/slot-settings", undefined, {}, false).then(response => {
+    if (!Array.isArray(response.data.enabledSlots)) throw new Error("Slot settings unavailable");
+    try { sessionStorage.setItem(SLOT_CONFIG_KEY, JSON.stringify({ savedAt: Date.now(), value: response.data })); } catch { /* Optional cache. */ }
+    return response.data;
+  }).finally(() => { slotConfigPending = null; });
+  return slotConfigPending;
+}
 const slotRequests = new Map();
 export const getSlotAvailability = (selection) => {
   const params = { ...selection, view: "checkout" };
