@@ -9,6 +9,8 @@ const withoutEmbeddedImage = (item) => String(item?.image || "").startsWith("dat
 const persist = (key, value) => { try { localStorage.setItem(key, JSON.stringify(Array.isArray(value) ? value.map(withoutEmbeddedImage) : value)); } catch { /* Cart must keep working when browser storage is full/unavailable. */ } };
 export function CartProvider({ children }) {
   const [items, setItems] = useState(() => read(SERVICE_KEY));
+  const [pricesReady, setPricesReady] = useState(() => !read(SERVICE_KEY).length);
+  const [pricesError, setPricesError] = useState("");
   const [productItems, setProductItems] = useState(() => read(PRODUCT_KEY));
   useEffect(() => {
     void getCheckoutSlotSettings().catch(() => {});
@@ -29,7 +31,9 @@ export function CartProvider({ children }) {
         persist(SERVICE_KEY, next);
         return next;
       });
-      }).catch(() => {});
+      setPricesReady(true);
+      setPricesError("");
+      }).catch(() => { if (active) setPricesError("Unable to refresh service prices."); });
     };
     const refreshWhenVisible = () => { if (document.visibilityState !== "hidden") refresh(); };
     refresh();
@@ -47,7 +51,7 @@ export function CartProvider({ children }) {
   const servicePlatformFee = useMemo(() => items.reduce((sum, item) => sum + Number(item.platformFee ?? 5) * Math.max(1, Number(item.quantity || 1)), 0), [items]);
   const productSubtotal = useMemo(() => productItems.reduce((sum, item) => sum + Number(item.price ?? 0), 0), [productItems]);
   const count = useMemo(() => items.reduce((sum, item) => sum + Math.max(1, Number(item.quantity || 1)), 0) + productItems.length, [items, productItems]);
-  const value = useMemo(() => ({ items, productItems, count, serviceSubtotal, servicePlatformFee, productSubtotal, subtotal: serviceSubtotal + productSubtotal, addItem, removeItem, updateItemQuantity, addProduct, removeProduct, clearCart }), [items, productItems, count, serviceSubtotal, servicePlatformFee, productSubtotal, addItem, removeItem, updateItemQuantity, addProduct, removeProduct, clearCart]);
+  const value = useMemo(() => ({ pricesReady, pricesError, items, productItems, count, serviceSubtotal, servicePlatformFee, productSubtotal, subtotal: serviceSubtotal + productSubtotal, addItem, removeItem, updateItemQuantity, addProduct, removeProduct, clearCart }), [pricesReady, pricesError, items, productItems, count, serviceSubtotal, servicePlatformFee, productSubtotal, addItem, removeItem, updateItemQuantity, addProduct, removeProduct, clearCart]);
   return <CartContext.Provider value={value}>{children}</CartContext.Provider>;
 }
 // eslint-disable-next-line react-refresh/only-export-components
