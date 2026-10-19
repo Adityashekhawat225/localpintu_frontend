@@ -143,7 +143,10 @@ export default function CheckoutPage() {
     const paymentKey = JSON.stringify([customer._id, cartKey, form, location.selectedAreaId, serviceAddress, pin, locationMode, method]);
     try {
       const bookingName = form.customerName.trim();
-      if (bookingName !== customer.fullName) setCustomer(await updateProfile({ fullName: bookingName }));
+      // The booking payload already contains the entered name. Profile sync must not delay confirmation.
+      if (bookingName !== customer.fullName) {
+        void updateProfile({ fullName: bookingName }).then(setCustomer).catch(() => {});
+      }
       if (method !== "cod") {
         const existing = readCheckoutPayment(paymentKey);
         if (existing.length) {

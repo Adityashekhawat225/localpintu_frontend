@@ -6,7 +6,7 @@ const slot='10:00 AM - 12:00 PM';
 const date=new Date(Date.now()+86400000).toISOString().slice(0,10);
 try {
 for(const scenario of (process.argv.slice(2).length ? process.argv.slice(2) : ['cod','manual','unavailable','razorpay','authenticated','expired','slotretry'])) {
- const page=await browser.newPage(); const writes=[]; let verified=false; let expired=false; let slotRequests=0; let resumeFailed=false;
+ const page=await browser.newPage(); const writes=[]; let verified=false; let expired=false; let slotRequests=0; let profileFinished=false; let resumeFailed=false;
  await page.evaluateOnNewDocument(({customer,scenario})=>{
   if(!sessionStorage.getItem('fixture')) {
    sessionStorage.setItem('fixture','1');
@@ -23,6 +23,7 @@ for(const scenario of (process.argv.slice(2).length ? process.argv.slice(2) : ['
   if(url.pathname.startsWith('/api/')) {
    let status=200;let body={services:[],serviceCategories:[],childServices:[],servicePlans:[],products:[],offers:[],states:[],cities:[],areas:[],pincodes:[],data:{},customer};
    if(request.method()==='OPTIONS')return request.respond({status:204,headers:{'Access-Control-Allow-Origin':'*','Access-Control-Allow-Headers':'authorization,content-type','Access-Control-Allow-Methods':'GET,POST,PUT'}});
+   if(url.pathname.endsWith('/profile') && request.method()!=='GET' && scenario==='slowprofile')return setTimeout(()=>{profileFinished=true;request.respond({status:200,contentType:'application/json',headers:{'Access-Control-Allow-Origin':'*'},body:JSON.stringify({customer})}).catch(()=>{});},10000);
    if(url.pathname.endsWith('/slot-settings'))body={enabledSlots:[slot]};
    if(url.pathname.endsWith('/slot-availability')) { slotRequests++; if((scenario==='slotretry' && slotRequests===1) || (scenario==='resumeretry' && verified && !resumeFailed && (resumeFailed=true))) { status=500; body={message:'Temporary availability failure'}; } else body={slots:[{timeSlot:slot,available:!(scenario==='unavailable'&&verified)}]}; }
    if(url.pathname.endsWith('/slot-availability') && scenario==='instant')return setTimeout(()=>request.respond({status:200,contentType:'application/json',headers:{'Access-Control-Allow-Origin':'*'},body:JSON.stringify(body)}).catch(()=>{}),3000);
@@ -44,7 +45,7 @@ for(const scenario of (process.argv.slice(2).length ? process.argv.slice(2) : ['
  await page.goto('http://127.0.0.1:5173/checkout',{waitUntil:'networkidle2'});
  await page.waitForSelector('.checkout-layout');
  if(scenario==='missingname') { await page.$eval('.checkout-summary .primary-action',el=>el.click()); await page.waitForFunction(()=>[...document.querySelectorAll('[data-sonner-toast]')].some(el=>el.textContent.includes('Enter your name first'))); assert.equal(writes.length,0); console.log('PASS missing name shows Sonner toast'); await page.close(); continue; }
- if(!['authenticated','expired'].includes(scenario))await page.type('input[autocomplete="name"]','Preview Customer');
+ if(!['authenticated','expired'].includes(scenario))await page.type('input[autocomplete="name"]',scenario==='slowprofile'?'Updated Customer':'Preview Customer');
  if(scenario==='manual')await page.evaluate(()=>[...document.querySelectorAll('.location-mode-options button')].find(el=>el.textContent.includes('Enter address manually')).click());
  if(scenario!=='gpsaddress')await page.type('textarea','House 42');
  await page.$eval('input[type="date"]',(el,value)=>{Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,'value').set.call(el,value);el.dispatchEvent(new Event('input',{bubbles:true}));el.dispatchEvent(new Event('change',{bubbles:true}));},date);
@@ -95,6 +96,7 @@ for(const scenario of (process.argv.slice(2).length ? process.argv.slice(2) : ['
    await page.evaluate(()=>window.paymentOptions.handler({razorpay_order_id:'order',razorpay_payment_id:'payment',razorpay_signature:'mock'}));
   }
   await page.waitForFunction(()=>location.pathname.includes('success')).catch(async error => { console.log('FAILED',scenario,'writes',writes.length,'slots',slotRequests,await page.evaluate(()=>document.body.innerText)); throw error; });
+  if(scenario==='slowprofile')assert.equal(profileFinished,false,'Booking must finish before slow profile sync');
   assert.equal(writes.length,1);if(scenario==='resumeretry')assert.equal(slotRequests,1,'OTP continuation must not fetch slots again');assert.equal(writes[0].bookingDate,date);assert.equal(writes[0].timeSlot,slot);assert.equal(writes[0].areaId,'area');assert.ok(writes[0].customer.address.startsWith(scenario==='gpsaddress'?'Test area':'House 42'));
   assert.equal(await page.evaluate(()=>sessionStorage.getItem('localpintu-checkout-draft-v1')),null);
  }
