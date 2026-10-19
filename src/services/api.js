@@ -27,11 +27,14 @@ const publicGetCache=new Map(),publicGetInFlight=new Map(),PUBLIC_GET_TTL=60*100
 const cachedGet=(path,config)=>{
   const isPublic=publicPrefixes.some(prefix=>path.startsWith(prefix));
   if(!isPublic)return request("GET",path,undefined,config);
-  const key=buildUrl(path,config?.params),cached=publicGetCache.get(key);
+  const key=buildUrl(path,config?.params);
+  if(!publicGetCache.has(key)){try{const saved=JSON.parse(sessionStorage.getItem("public-api:"+key)||"null");if(saved&&Date.now()-saved.time<300000)publicGetCache.set(key,saved);}catch{/* Storage is optional. */}}
+  const cached=publicGetCache.get(key);
   if(cached&&Date.now()-cached.time<PUBLIC_GET_TTL)return Promise.resolve(cached.response);
-  if(publicGetInFlight.has(key))return publicGetInFlight.get(key);
-  const pending=request("GET",path,undefined,config,!/^\/(?:blogs|appliance-services|service-categories|child-services|service-plans)(?:\/|$)/.test(path)).then(response=>{publicGetCache.set(key,{time:Date.now(),response});return response}).finally(()=>publicGetInFlight.delete(key));
+  if(publicGetInFlight.has(key))return cached&&Date.now()-cached.time<300000?Promise.resolve(cached.response):publicGetInFlight.get(key);
+  const pending=request("GET",path,undefined,config,!/^\/(?:pricing-settings|blogs|appliance-services|service-categories|child-services|service-plans)(?:\/|$)/.test(path)).then(response=>{const entry={time:Date.now(),response};publicGetCache.set(key,entry);try{sessionStorage.setItem("public-api:"+key,JSON.stringify(entry))}catch{/* Storage is optional. */}return response}).catch(error=>{if(cached&&Date.now()-cached.time<300000)return cached.response;throw error}).finally(()=>publicGetInFlight.delete(key));
   publicGetInFlight.set(key,pending);
+  if(cached&&Date.now()-cached.time<300000){void pending.catch(()=>{});return Promise.resolve(cached.response);}
   return pending;
 };
 const apiClient={get:cachedGet,post:(path,data,config)=>request("POST",path,data,config),put:(path,data,config)=>request("PUT",path,data,config),patch:(path,data,config)=>request("PATCH",path,data,config),delete:(path,config)=>request("DELETE",path,undefined,config)};
@@ -60,13 +63,17 @@ const applianceServiceFallback = [
 ============================ */
 
 export const getPricingSettings = async () =>
-  (await apiClient.get("/pricing-settings", { params: { refresh: Date.now() } })).data.data;
+  (await apiClient.get("/pricing-settings", { params: { view: "pricing" } })).data.data;
 
-export const getSiteSettings = getPricingSettings;
+export const readPricingSettings = () => { try {const entry=publicGetCache.get(buildUrl("/pricing-settings",{view:"pricing"})) || JSON.parse(sessionStorage.getItem("public-api:"+buildUrl("/pricing-settings",{view:"pricing"}))||"null");return entry&&Date.now()-entry.time<300000?entry.response.data.data:null;}catch{return null;} };
+export const getSiteSettings = async () => {
+ const data=(await apiClient.get("/pricing-settings",{params:{view:"site"}})).data.data;
+ return Object.fromEntries(Object.entries(data||{}).map(([key,value])=>[key,typeof value==="string"&&value.startsWith("/api/pricing-settings/assets/")?new URL(value,API_BASE).href:value]));
+};
 
 export const getApplianceServices = async () =>
   Promise.race([
-    getFreshCatalog("/appliance-services", "services").then((services) => services.length ? services : applianceServiceFallback),
+    getFreshCatalog("/appliance-services", "services").then((services) => services.length ? services : applianceServiceFallback).catch(() => applianceServiceFallback),
     wait(1800).then(() => applianceServiceFallback),
   ]);
 
@@ -89,7 +96,7 @@ export const getServicePlan = async (id) =>
   (await apiClient.get(`/service-plans/${encodeURIComponent(id)}`)).data.servicePlan;
 
 export const getFreshServicePlans = async () =>
-  activeOnly(unwrap(await apiClient.get("/service-plans", { params: { view: "storefront", refresh: Date.now() } }), "servicePlans"));
+  activeOnly(unwrap(await apiClient.get("/service-plans", { params: { view: "storefront" } }), "servicePlans"));
 
 export const getProducts = async (params = {}) =>
   activeOnly(unwrap(await apiClient.get("/products", { params }), "products"));

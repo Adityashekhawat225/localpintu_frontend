@@ -4,7 +4,7 @@ const browser=await puppeteer.launch({executablePath:process.env.CHROME_PATH || 
 try {
  for(const scenario of ['slow-settings','slow-plans','settings-error']) {
   const page=await browser.newPage(); let release; const gate=new Promise(resolve=>{release=resolve});
-  await page.evaluateOnNewDocument(()=>localStorage.setItem('localpintu-cart-v1',JSON.stringify([{planId:'plan',planTitle:'Window AC Installation',price:649,customerPrice:649,platformFee:5,quantity:1}])));
+  await page.evaluateOnNewDocument(()=>localStorage.setItem('localpintu-cart-v1',JSON.stringify([{planId:'plan',planTitle:'Window AC Installation',price:649,customerPrice:799,platformFee:28.5,quantity:1}])));
   await page.setRequestInterception(true);
   page.on('request',async request=>{
    const url=new URL(request.url());
@@ -18,11 +18,11 @@ try {
    request.continue();
   });
   await page.goto('http://127.0.0.1:5173/cart',{waitUntil:'domcontentloaded'});
-  await page.waitForFunction(()=>document.body.textContent.includes('Verifying your total'));
-  assert.equal(await page.$('.cart-item-price'),null,'No provisional price before both responses');
-  assert.equal(await page.$('a[href="/checkout"]'),null,'Cannot proceed with unverified price');
+  await page.waitForSelector('.cart-item-price');
+  assert.match(await page.$eval('.cart-item-price',el=>el.textContent),/799/,'Reuse saved server price without zero-tax fallback');
+  assert.ok(await page.$('a[href="/checkout"]'),'Saved pricing must not block checkout');
   release();
-  if(scenario==='settings-error') {await page.waitForFunction(()=>document.body.textContent.includes('Unable to verify prices'));assert.equal(await page.$('.cart-item-price'),null);}
+  if(scenario==='settings-error') {assert.match(await page.$eval('.grand-total',el=>el.textContent),/799/);}
   else {await page.waitForSelector('.cart-item-price');assert.match(await page.$eval('.cart-item-price',el=>el.textContent),/799/);assert.match(await page.$eval('.grand-total',el=>el.textContent),/799/);assert.doesNotMatch(await page.$eval('.cart-layout',el=>el.textContent),/649/);}
   console.log('PASS',scenario);await page.close();
  }

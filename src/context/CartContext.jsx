@@ -19,6 +19,8 @@ export function CartProvider({ children }) {
       // An empty service cart has no prices to refresh. Avoid a second full
       // catalogue download competing with the article's recommendations.
       if (!read(SERVICE_KEY).length) return;
+      // OTP resume already has the selected plans; booking creation validates current prices.
+      if (window.location.pathname === "/checkout" && new URLSearchParams(window.location.search).get("resume") === "1") return;
       return getFreshServicePlans().then((plans) => {
       if (!active) return;
       const currentById = new Map(plans.map((plan) => [String(plan._id), plan]));
