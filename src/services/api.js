@@ -320,3 +320,6 @@ export const technicianLogout = async (token) =>
 export default apiClient;
 
 
+
+export const getFaultApproval = async id => (await apiClient.get(`/bookings/${encodeURIComponent(id)}/fault-approval`)).data;
+export const declineFaultApproval = async (id, requestId) => (await apiClient.post(`/bookings/${encodeURIComponent(id)}/fault-approval/decline`, { requestId })).data;

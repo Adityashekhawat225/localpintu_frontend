@@ -1,0 +1,43 @@
+{
+  "renderedCasesPassed": 17,
+  "matchingBeforeAfterH1Cases": 10,
+  "mobileWidths": [
+    {
+      "path": "/",
+      "body": 390,
+      "viewport": 390
+    },
+    {
+      "path": "/applications/appliance-repair?category=washing-machine",
+      "body": 390,
+      "viewport": 390
+    },
+    {
+      "path": "/blogs/ac-service-vs-repair-jaipur",
+      "body": 390,
+      "viewport": 390
+    },
+    {
+      "path": "SPA to /about",
+      "body": 390,
+      "viewport": 390
+    },
+    {
+      "path": "SPA to /blogs",
+      "body": 390,
+      "viewport": 390
+    },
+    {
+      "path": "SPA to /contact",
+      "body": 390,
+      "viewport": 390
+    }
+  ],
+  "productionBuild": "PASS",
+  "focusedSeoTests": "PASS",
+  "changedFileLint": "PASS",
+  "sourceScriptsLint": "FAIL: two pre-existing errors in BookingFaultApproval.jsx:6 and Recomplaints.jsx:12",
+  "deployment": "Not performed",
+  "analyticsFiring": "Not tested; requests blocked in isolated browser",
+  "bookingPaymentSubmission": "Not performed"
+}

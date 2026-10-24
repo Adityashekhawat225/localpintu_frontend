@@ -1,0 +1,4151 @@
+{
+  "checkedAt": "2026-10-24T06:11:19.487Z",
+  "base": "http://127.0.0.1:4176",
+  "analyticsRequestsBlockedForAudit": true,
+  "pages": [
+    {
+      "path": "/about",
+      "mobile": false,
+      "url": "http://127.0.0.1:4176/about",
+      "titles": [
+        "About LocalPintu | Trusted Home-Service Professionals in Jaipur"
+      ],
+      "descriptions": [
+        "Meet LocalPintu, Jaipur's home-care platform focused on verified professionals, transparent service plans and dependable doorstep support."
+      ],
+      "canonicals": [
+        "https://localpintu.com/about"
+      ],
+      "robots": [
+        {
+          "name": "robots",
+          "content": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+        },
+        {
+          "name": "googlebot",
+          "content": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+        },
+        {
+          "name": "bingbot",
+          "content": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+        }
+      ],
+      "h1": [
+        "Home care built on skill, honesty and trust."
+      ],
+      "headings": [
+        {
+          "tag": "H1",
+          "text": "Home care built on skill, honesty and trust."
+        },
+        {
+          "tag": "H2",
+          "text": "To make home services feel human again."
+        },
+        {
+          "tag": "H2",
+          "text": "The standards behind every service."
+        },
+        {
+          "tag": "H3",
+          "text": "People you can trust"
+        },
+        {
+          "tag": "H3",
+          "text": "Clarity at every step"
+        },
+        {
+          "tag": "H3",
+          "text": "Care beyond the repair"
+        },
+        {
+          "tag": "H2",
+          "text": "From “something's wrong” to all sorted."
+        },
+        {
+          "tag": "H3",
+          "text": "Choose your service"
+        },
+        {
+          "tag": "H3",
+          "text": "Pick a convenient time"
+        },
+        {
+          "tag": "H3",
+          "text": "Welcome your expert"
+        },
+        {
+          "tag": "H3",
+          "text": "Enjoy peace of mind"
+        },
+        {
+          "tag": "H2",
+          "text": "Your home deserves a dependable helping hand."
+        },
+        {
+          "tag": "H2",
+          "text": "Good care starts close to home."
+        },
+        {
+          "tag": "H3",
+          "text": "LocalPintu"
+        },
+        {
+          "tag": "H3",
+          "text": "Explore services"
+        },
+        {
+          "tag": "H3",
+          "text": "Here to help"
+        }
+      ],
+      "schemas": [
+        [
+          {
+            "@context": "https://schema.org",
+            "@type": "AboutPage",
+            "@id": "https://localpintu.com/about#webpage",
+            "url": "https://localpintu.com/about",
+            "name": "About LocalPintu | Trusted Home-Service Professionals in Jaipur",
+            "description": "Meet LocalPintu, Jaipur's home-care platform focused on verified professionals, transparent service plans and dependable doorstep support.",
+            "isPartOf": {
+              "@id": "https://localpintu.com/#website"
+            },
+            "about": {
+              "@id": "https://localpintu.com/#business"
+            },
+            "inLanguage": "en-IN"
+          }
+        ]
+      ],
+      "links": [
+        {
+          "href": "tel:+917023320977",
+          "text": "Need help?+91 70233 20977"
+        },
+        {
+          "href": "/",
+          "text": ""
+        },
+        {
+          "href": "/",
+          "text": "Home"
+        },
+        {
+          "href": "/about",
+          "text": "About"
+        },
+        {
+          "href": "/blogs",
+          "text": "Blog"
+        },
+        {
+          "href": "/contact",
+          "text": "Contact"
+        },
+        {
+          "href": "tel:+917023320977",
+          "text": ""
+        },
+        {
+          "href": "/cart",
+          "text": ""
+        },
+        {
+          "href": "/login",
+          "text": "Log in"
+        },
+        {
+          "href": "/applications",
+          "text": "Explore our services"
+        },
+        {
+          "href": "tel:+917023320977",
+          "text": "Talk to our team"
+        },
+        {
+          "href": "/applications",
+          "text": "Book your first service"
+        },
+        {
+          "href": "/applications",
+          "text": "Find a service"
+        },
+        {
+          "href": "/#home-services",
+          "text": "Find your next service"
+        },
+        {
+          "href": "https://www.facebook.com/pintuattends",
+          "text": ""
+        },
+        {
+          "href": "https://www.instagram.com/pintuattends/",
+          "text": ""
+        },
+        {
+          "href": "https://www.youtube.com/@pintuattends",
+          "text": ""
+        },
+        {
+          "href": "https://x.com/pintuattends",
+          "text": ""
+        },
+        {
+          "href": "/about",
+          "text": "About LocalPintu"
+        },
+        {
+          "href": "/#home-services",
+          "text": "All services"
+        },
+        {
+          "href": "/blogs",
+          "text": "Expert guides"
+        },
+        {
+          "href": "/faqs",
+          "text": "FAQs"
+        },
+        {
+          "href": "/contact",
+          "text": "Contact us"
+        },
+        {
+          "href": "/profile",
+          "text": "My account"
+        },
+        {
+          "href": "/orders",
+          "text": "My orders"
+        },
+        {
+          "href": "/privacy-policy",
+          "text": "Privacy Policy"
+        },
+        {
+          "href": "/terms-and-conditions",
+          "text": "Terms & Conditions"
+        },
+        {
+          "href": "/refund-policy",
+          "text": "Refund & Cancellation"
+        },
+        {
+          "href": "/applications/home-repair",
+          "text": "Home Repair"
+        },
+        {
+          "href": "/applications/appliance-repair",
+          "text": "Appliance Repair"
+        },
+        {
+          "href": "tel:+917023320977",
+          "text": "Call us+91 70233 20977"
+        },
+        {
+          "href": "mailto:info@localpintu.com",
+          "text": "Email usinfo@localpintu.com"
+        },
+        {
+          "href": "/privacy-policy",
+          "text": "Privacy"
+        },
+        {
+          "href": "/terms-and-conditions",
+          "text": "Terms"
+        },
+        {
+          "href": "/contact",
+          "text": "Help & support"
+        },
+        {
+          "href": "/",
+          "text": "Home"
+        },
+        {
+          "href": "/cart",
+          "text": "Cart"
+        },
+        {
+          "href": "/login?returnTo=%2Forders",
+          "text": "Bookings"
+        },
+        {
+          "href": "/login?returnTo=%2Fprofile",
+          "text": "Account"
+        }
+      ],
+      "viewport": "width=device-width, initial-scale=1.0",
+      "bodyWidth": 1355,
+      "viewportWidth": 1365,
+      "bodyTextLength": 2698,
+      "body": "YOUR SERVICE AREA\nChoose your location\nCHECK\nSearch Interior designer\nOPEN DAILY\n8 AM - 8 PM\nNEED HELP?\n+91 70233 20977\nHome\nAbout\nServices\nBlog\nContact\nLog in\nPROUDLY SERVING JAIPUR\nHome care built on skill, honesty and trust.\n\nLocalPintu brings dependable repair and maintenance professionals to your doorstep—making it simpler to care for the place that matters most.\n\nExplore our services\nTalk to our team\nVerified professionals\nTransparent service plans\nTrusted local care\nProfessional • Respectful • Reliable\nOUR PURPOSE\nMaking every home feel looked after\n25K+\n\nHappy customers\n\n100K+\n\nServices completed\n\n90 Days\n\nService warranty\n\n4.8/5\n\nCustomer rating\n\nHuman support\nHere when you need us\nWHY LOCALPINTU EXISTS\nTo make home services feel human again.\n\nFinding reliable help for everyday home repairs should not feel uncertain. LocalPintu was created to bring skilled professionals, clearer choices and attentive support together in one trusted place.\n\n“Every booking is an opportunity to earn a customer's trust—not just complete a task.”\nRamswaroop Jangir\nFOUNDER, LOCALPINTU\nWHAT GUIDES US\nThe standards behind every service.\n\nThoughtful principles that shape how we work, communicate and care for your home.\n\n01\nPeople you can trust\n\nSkilled professionals selected to deliver respectful, dependable service in your home.\n\n02\nClarity at every step\n\nStraightforward service plans and clear communication before the work begins.\n\n03\nCare beyond the repair\n\nWe focus on lasting solutions, thoughtful support and a home left better than we found it.\n\nTHE LOCALPINTU WAY\nFrom “something's wrong” to all sorted.\n\nA simple, transparent journey designed around your time and peace of mind.\n\nBook your first service\n01\nChoose your service\n\nFind the right care for your home.\n\n02\nPick a convenient time\n\nBook around your daily schedule.\n\n03\nWelcome your expert\n\nA professional handles the job.\n\n04\nEnjoy peace of mind\n\nQuality work with service support.\n\nCARE FOR EVERY CORNER\nYour home deserves a dependable helping hand.\n\nDiscover expert services designed for real homes and real life.\n\nFind a service\nFind your next service\nGood care starts close to home.\n\nFrom everyday fixes to a little extra care. Find local professionals and service plans that work for you.\n\nLocalPintu\nAbout LocalPintu\nAll services\nExpert guides\nFAQs\nContact us\nMy account\nMy orders\nPrivacy Policy\nTerms & Conditions\nRefund & Cancellation\nExplore services\nHome Repair\nAppliance Repair\nHere to help\nCall us\n+91 70233 20977\nEmail us\ninfo@localpintu.com\nFind us\nCoral Tower, Narendra Nagar, Sodala, Jaipur, Rajasthan ? 302019\nOpening hours\n8 AM - 8 PM\n\n© 2026 LocalPintu. All rights reserved.\n\nPrivacy\nTerms\nHelp & support",
+      "buttons": [
+        "Your service areaChoose your locationSet locationCheck",
+        "",
+        "Your service areaSet location",
+        "Services",
+        ""
+      ],
+      "analyticsScripts": [
+        "https://www.googletagmanager.com/gtm.js?id=GTM-NJFDVR6S",
+        "https://www.googletagmanager.com/gtag/js?id=AW-10929634653"
+      ]
+    },
+    {
+      "path": "/applications/appliance-repair",
+      "mobile": false,
+      "url": "http://127.0.0.1:4176/applications/appliance-repair",
+      "titles": [
+        "Appliance Repair in Jaipur | LocalPintu"
+      ],
+      "descriptions": [
+        "Explore AC, washing machine, refrigerator, geyser, microwave and RO service plans in Jaipur. Check your location and choose a LocalPintu booking option."
+      ],
+      "canonicals": [
+        "https://localpintu.com/applications/appliance-repair"
+      ],
+      "robots": [
+        {
+          "name": "robots",
+          "content": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+        },
+        {
+          "name": "googlebot",
+          "content": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+        },
+        {
+          "name": "bingbot",
+          "content": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+        }
+      ],
+      "h1": [],
+      "headings": [
+        {
+          "tag": "H2",
+          "text": "Good care starts close to home."
+        },
+        {
+          "tag": "H3",
+          "text": "LocalPintu"
+        },
+        {
+          "tag": "H3",
+          "text": "Explore services"
+        },
+        {
+          "tag": "H3",
+          "text": "Here to help"
+        }
+      ],
+      "schemas": [
+        [
+          {
+            "@context": "https://schema.org",
+            "@type": "WebPage",
+            "@id": "https://localpintu.com/applications/appliance-repair#webpage",
+            "url": "https://localpintu.com/applications/appliance-repair",
+            "name": "Appliance Repair in Jaipur | LocalPintu",
+            "description": "Explore AC, washing machine, refrigerator, geyser, microwave and RO service plans in Jaipur. Check your location and choose a LocalPintu booking option.",
+            "isPartOf": {
+              "@id": "https://localpintu.com/#website"
+            },
+            "about": {
+              "@id": "https://localpintu.com/#business"
+            },
+            "inLanguage": "en-IN"
+          },
+          {
+            "@context": "https://schema.org",
+            "@type": "Service",
+            "name": "Appliance Repair",
+            "description": "Explore AC, washing machine, refrigerator, geyser, microwave and RO service plans in Jaipur. Check your location and choose a LocalPintu booking option.",
+            "provider": {
+              "@id": "https://localpintu.com/#business"
+            },
+            "areaServed": {
+              "@type": "City",
+              "name": "Jaipur"
+            },
+            "url": "https://localpintu.com/applications/appliance-repair"
+          }
+        ]
+      ],
+      "links": [
+        {
+          "href": "tel:+917023320977",
+          "text": "Need help?+91 70233 20977"
+        },
+        {
+          "href": "/",
+          "text": ""
+        },
+        {
+          "href": "/",
+          "text": "Home"
+        },
+        {
+          "href": "/about",
+          "text": "About"
+        },
+        {
+          "href": "/blogs",
+          "text": "Blog"
+        },
+        {
+          "href": "/contact",
+          "text": "Contact"
+        },
+        {
+          "href": "tel:+917023320977",
+          "text": ""
+        },
+        {
+          "href": "/cart",
+          "text": ""
+        },
+        {
+          "href": "/login",
+          "text": "Log in"
+        },
+        {
+          "href": "/#home-services",
+          "text": "Find your next service"
+        },
+        {
+          "href": "https://www.facebook.com/pintuattends",
+          "text": ""
+        },
+        {
+          "href": "https://www.instagram.com/pintuattends/",
+          "text": ""
+        },
+        {
+          "href": "https://www.youtube.com/@pintuattends",
+          "text": ""
+        },
+        {
+          "href": "https://x.com/pintuattends",
+          "text": ""
+        },
+        {
+          "href": "/about",
+          "text": "About LocalPintu"
+        },
+        {
+          "href": "/#home-services",
+          "text": "All services"
+        },
+        {
+          "href": "/blogs",
+          "text": "Expert guides"
+        },
+        {
+          "href": "/faqs",
+          "text": "FAQs"
+        },
+        {
+          "href": "/contact",
+          "text": "Contact us"
+        },
+        {
+          "href": "/profile",
+          "text": "My account"
+        },
+        {
+          "href": "/orders",
+          "text": "My orders"
+        },
+        {
+          "href": "/privacy-policy",
+          "text": "Privacy Policy"
+        },
+        {
+          "href": "/terms-and-conditions",
+          "text": "Terms & Conditions"
+        },
+        {
+          "href": "/refund-policy",
+          "text": "Refund & Cancellation"
+        },
+        {
+          "href": "/applications/home-repair",
+          "text": "Home Repair"
+        },
+        {
+          "href": "/applications/appliance-repair",
+          "text": "Appliance Repair"
+        },
+        {
+          "href": "tel:+917023320977",
+          "text": "Call us+91 70233 20977"
+        },
+        {
+          "href": "mailto:info@localpintu.com",
+          "text": "Email usinfo@localpintu.com"
+        },
+        {
+          "href": "/privacy-policy",
+          "text": "Privacy"
+        },
+        {
+          "href": "/terms-and-conditions",
+          "text": "Terms"
+        },
+        {
+          "href": "/contact",
+          "text": "Help & support"
+        },
+        {
+          "href": "/",
+          "text": "Home"
+        },
+        {
+          "href": "/cart",
+          "text": "Cart"
+        },
+        {
+          "href": "/login?returnTo=%2Forders",
+          "text": "Bookings"
+        },
+        {
+          "href": "/login?returnTo=%2Fprofile",
+          "text": "Account"
+        }
+      ],
+      "viewport": "width=device-width, initial-scale=1.0",
+      "bodyWidth": 1355,
+      "viewportWidth": 1365,
+      "bodyTextLength": 1158,
+      "body": "YOUR SERVICE AREA\nChoose your location\nCHECK\nSearch Interior designer\nOPEN DAILY\n8 AM - 8 PM\nNEED HELP?\n+91 70233 20977\nHome\nAbout\nServices\nBlog\nContact\nLog in\nLocation permission is blocked. Allow location in browser settings, then try again.\nChoose your service location\n\nSelect an active city pincode to check service availability.\n\nDetect location & pincode\nAllow location to detect your area automatically.\nOpen browser site settings, set Location to Allow, then tap Try again.\nTry again\nSelect state\nRajasthan\nSelect city\nSelect active pincode\nUse this pincode\nFind your next service\nGood care starts close to home.\n\nFrom everyday fixes to a little extra care. Find local professionals and service plans that work for you.\n\nLocalPintu\nAbout LocalPintu\nAll services\nExpert guides\nFAQs\nContact us\nMy account\nMy orders\nPrivacy Policy\nTerms & Conditions\nRefund & Cancellation\nExplore services\nHome Repair\nAppliance Repair\nHere to help\nCall us\n+91 70233 20977\nEmail us\ninfo@localpintu.com\nFind us\nCoral Tower, Narendra Nagar, Sodala, Jaipur, Rajasthan ? 302019\nOpening hours\n8 AM - 8 PM\n\n© 2026 LocalPintu. All rights reserved.\n\nPrivacy\nTerms\nHelp & support",
+      "buttons": [
+        "Your service areaChoose your locationSet locationCheck",
+        "",
+        "Your service areaSet location",
+        "Services",
+        "",
+        "Detect location & pincode",
+        "Try again",
+        "Use this pincode"
+      ],
+      "analyticsScripts": [
+        "https://www.googletagmanager.com/gtm.js?id=GTM-NJFDVR6S",
+        "https://www.googletagmanager.com/gtag/js?id=AW-10929634653"
+      ]
+    },
+    {
+      "path": "/applications/appliance-repair?category=washing-machine",
+      "mobile": false,
+      "url": "http://127.0.0.1:4176/applications/appliance-repair?category=washing-machine",
+      "titles": [
+        "Appliance Repair in Jaipur | LocalPintu"
+      ],
+      "descriptions": [
+        "Explore AC, washing machine, refrigerator, geyser, microwave and RO service plans in Jaipur. Check your location and choose a LocalPintu booking option."
+      ],
+      "canonicals": [
+        "https://localpintu.com/applications/appliance-repair"
+      ],
+      "robots": [
+        {
+          "name": "robots",
+          "content": "noindex, follow"
+        },
+        {
+          "name": "googlebot",
+          "content": "noindex, follow"
+        },
+        {
+          "name": "bingbot",
+          "content": "noindex, follow"
+        }
+      ],
+      "h1": [],
+      "headings": [
+        {
+          "tag": "H2",
+          "text": "Good care starts close to home."
+        },
+        {
+          "tag": "H3",
+          "text": "LocalPintu"
+        },
+        {
+          "tag": "H3",
+          "text": "Explore services"
+        },
+        {
+          "tag": "H3",
+          "text": "Here to help"
+        }
+      ],
+      "schemas": [
+        [
+          {
+            "@context": "https://schema.org",
+            "@type": "WebPage",
+            "@id": "https://localpintu.com/applications/appliance-repair#webpage",
+            "url": "https://localpintu.com/applications/appliance-repair",
+            "name": "Appliance Repair in Jaipur | LocalPintu",
+            "description": "Explore AC, washing machine, refrigerator, geyser, microwave and RO service plans in Jaipur. Check your location and choose a LocalPintu booking option.",
+            "isPartOf": {
+              "@id": "https://localpintu.com/#website"
+            },
+            "about": {
+              "@id": "https://localpintu.com/#business"
+            },
+            "inLanguage": "en-IN"
+          },
+          {
+            "@context": "https://schema.org",
+            "@type": "Service",
+            "name": "Appliance Repair",
+            "description": "Explore AC, washing machine, refrigerator, geyser, microwave and RO service plans in Jaipur. Check your location and choose a LocalPintu booking option.",
+            "provider": {
+              "@id": "https://localpintu.com/#business"
+            },
+            "areaServed": {
+              "@type": "City",
+              "name": "Jaipur"
+            },
+            "url": "https://localpintu.com/applications/appliance-repair"
+          }
+        ]
+      ],
+      "links": [
+        {
+          "href": "tel:+917023320977",
+          "text": "Need help?+91 70233 20977"
+        },
+        {
+          "href": "/",
+          "text": ""
+        },
+        {
+          "href": "/",
+          "text": "Home"
+        },
+        {
+          "href": "/about",
+          "text": "About"
+        },
+        {
+          "href": "/blogs",
+          "text": "Blog"
+        },
+        {
+          "href": "/contact",
+          "text": "Contact"
+        },
+        {
+          "href": "tel:+917023320977",
+          "text": ""
+        },
+        {
+          "href": "/cart",
+          "text": ""
+        },
+        {
+          "href": "/login",
+          "text": "Log in"
+        },
+        {
+          "href": "/#home-services",
+          "text": "Find your next service"
+        },
+        {
+          "href": "https://www.facebook.com/pintuattends",
+          "text": ""
+        },
+        {
+          "href": "https://www.instagram.com/pintuattends/",
+          "text": ""
+        },
+        {
+          "href": "https://www.youtube.com/@pintuattends",
+          "text": ""
+        },
+        {
+          "href": "https://x.com/pintuattends",
+          "text": ""
+        },
+        {
+          "href": "/about",
+          "text": "About LocalPintu"
+        },
+        {
+          "href": "/#home-services",
+          "text": "All services"
+        },
+        {
+          "href": "/blogs",
+          "text": "Expert guides"
+        },
+        {
+          "href": "/faqs",
+          "text": "FAQs"
+        },
+        {
+          "href": "/contact",
+          "text": "Contact us"
+        },
+        {
+          "href": "/profile",
+          "text": "My account"
+        },
+        {
+          "href": "/orders",
+          "text": "My orders"
+        },
+        {
+          "href": "/privacy-policy",
+          "text": "Privacy Policy"
+        },
+        {
+          "href": "/terms-and-conditions",
+          "text": "Terms & Conditions"
+        },
+        {
+          "href": "/refund-policy",
+          "text": "Refund & Cancellation"
+        },
+        {
+          "href": "/applications/home-repair",
+          "text": "Home Repair"
+        },
+        {
+          "href": "/applications/appliance-repair",
+          "text": "Appliance Repair"
+        },
+        {
+          "href": "tel:+917023320977",
+          "text": "Call us+91 70233 20977"
+        },
+        {
+          "href": "mailto:info@localpintu.com",
+          "text": "Email usinfo@localpintu.com"
+        },
+        {
+          "href": "/privacy-policy",
+          "text": "Privacy"
+        },
+        {
+          "href": "/terms-and-conditions",
+          "text": "Terms"
+        },
+        {
+          "href": "/contact",
+          "text": "Help & support"
+        },
+        {
+          "href": "/",
+          "text": "Home"
+        },
+        {
+          "href": "/cart",
+          "text": "Cart"
+        },
+        {
+          "href": "/login?returnTo=%2Forders",
+          "text": "Bookings"
+        },
+        {
+          "href": "/login?returnTo=%2Fprofile",
+          "text": "Account"
+        }
+      ],
+      "viewport": "width=device-width, initial-scale=1.0",
+      "bodyWidth": 1355,
+      "viewportWidth": 1365,
+      "bodyTextLength": 1158,
+      "body": "YOUR SERVICE AREA\nChoose your location\nCHECK\nSearch Interior designer\nOPEN DAILY\n8 AM - 8 PM\nNEED HELP?\n+91 70233 20977\nHome\nAbout\nServices\nBlog\nContact\nLog in\nLocation permission is blocked. Allow location in browser settings, then try again.\nChoose your service location\n\nSelect an active city pincode to check service availability.\n\nDetect location & pincode\nAllow location to detect your area automatically.\nOpen browser site settings, set Location to Allow, then tap Try again.\nTry again\nSelect state\nRajasthan\nSelect city\nSelect active pincode\nUse this pincode\nFind your next service\nGood care starts close to home.\n\nFrom everyday fixes to a little extra care. Find local professionals and service plans that work for you.\n\nLocalPintu\nAbout LocalPintu\nAll services\nExpert guides\nFAQs\nContact us\nMy account\nMy orders\nPrivacy Policy\nTerms & Conditions\nRefund & Cancellation\nExplore services\nHome Repair\nAppliance Repair\nHere to help\nCall us\n+91 70233 20977\nEmail us\ninfo@localpintu.com\nFind us\nCoral Tower, Narendra Nagar, Sodala, Jaipur, Rajasthan ? 302019\nOpening hours\n8 AM - 8 PM\n\n© 2026 LocalPintu. All rights reserved.\n\nPrivacy\nTerms\nHelp & support",
+      "buttons": [
+        "Your service areaChoose your locationSet locationCheck",
+        "",
+        "Your service areaSet location",
+        "Services",
+        "",
+        "Detect location & pincode",
+        "Try again",
+        "Use this pincode"
+      ],
+      "analyticsScripts": [
+        "https://www.googletagmanager.com/gtm.js?id=GTM-NJFDVR6S",
+        "https://www.googletagmanager.com/gtag/js?id=AW-10929634653"
+      ]
+    },
+    {
+      "path": "/blogs",
+      "mobile": false,
+      "url": "http://127.0.0.1:4176/blogs",
+      "titles": [
+        "Home Care & Appliance Repair Guides | LocalPintu Journal"
+      ],
+      "descriptions": [
+        "Read expert-reviewed home maintenance, AC, refrigerator, washing-machine and appliance repair guides created for homeowners in Jaipur."
+      ],
+      "canonicals": [
+        "https://localpintu.com/blogs"
+      ],
+      "robots": [
+        {
+          "name": "robots",
+          "content": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+        },
+        {
+          "name": "googlebot",
+          "content": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+        },
+        {
+          "name": "bingbot",
+          "content": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+        }
+      ],
+      "h1": [
+        "Smarter ideas for a better cared-for home."
+      ],
+      "headings": [
+        {
+          "tag": "H1",
+          "text": "Smarter ideas for a better cared-for home."
+        },
+        {
+          "tag": "H2",
+          "text": "Ideas, guides and expert know-how."
+        },
+        {
+          "tag": "H3",
+          "text": "Wardrobe Door Not Closing? Carpenter Visit Checklist for Jaipur"
+        },
+        {
+          "tag": "H3",
+          "text": "RO Water Purifier Leaking? What to Tell Your Jaipur Technician"
+        },
+        {
+          "tag": "H3",
+          "text": "Geyser Installation in Jaipur: A Homeowner?s Booking Checklist"
+        },
+        {
+          "tag": "H3",
+          "text": "Moving Your AC in Jaipur? Uninstallation and Installation Checklist"
+        },
+        {
+          "tag": "H3",
+          "text": "Kitchen Chimney Cleaning in Jaipur: What to Book and Expect"
+        },
+        {
+          "tag": "H3",
+          "text": "Refrigerator Making Noise? What to Check Before Booking Repair"
+        },
+        {
+          "tag": "H3",
+          "text": "AC Service or AC Repair in Jaipur: Which Should You Book?"
+        },
+        {
+          "tag": "H3",
+          "text": "Front-Load Washing Machine Smells? Cleaning and Care Guide"
+        },
+        {
+          "tag": "H3",
+          "text": "Washing Machine Not Draining? A Safe Checklist for Jaipur Homes"
+        },
+        {
+          "tag": "H3",
+          "text": "Washing Machine Service Near You in Jaipur: Booking Checklist"
+        },
+        {
+          "tag": "H3",
+          "text": "RO Water Purifier Flow Is Low? Filter and Service Guide for Jaipur"
+        },
+        {
+          "tag": "H3",
+          "text": "Geyser Not Heating Water? Safe Checks for Jaipur Homes"
+        },
+        {
+          "tag": "H3",
+          "text": "Microwave Not Heating? Safe Checks and Repair Signs for Jaipur"
+        },
+        {
+          "tag": "H3",
+          "text": "Refrigerator Not Cooling Properly: A Jaipur Homeowner's Guide"
+        },
+        {
+          "tag": "H3",
+          "text": "AC Not Cooling in Jaipur? Safe Checks Before You Book a Repair"
+        },
+        {
+          "tag": "H3",
+          "text": "Washing Machine Maintenance in Jaipur: 8 Checks Before a Breakdown"
+        },
+        {
+          "tag": "H3",
+          "text": "RO Installation Service Jaipur"
+        },
+        {
+          "tag": "H3",
+          "text": "Door Step Geyser Repair and Installation Service"
+        },
+        {
+          "tag": "H3",
+          "text": "Electrician Service in Jaipur"
+        },
+        {
+          "tag": "H3",
+          "text": "Best Refrigerator Repair in Mansarovar Jaipur"
+        },
+        {
+          "tag": "H3",
+          "text": "Best Water Purifier Repair Service in Jaipur"
+        },
+        {
+          "tag": "H3",
+          "text": "Appliance Repair Services in Jaipur"
+        },
+        {
+          "tag": "H3",
+          "text": "Best Washing Machine Repair Service in Jaipur"
+        },
+        {
+          "tag": "H3",
+          "text": "Air Conditioner Repair Services Start From 199"
+        },
+        {
+          "tag": "H3",
+          "text": "AMC Service"
+        },
+        {
+          "tag": "H3",
+          "text": "Best Emergency Refrigerator Repair in Mansarovar Jaipur"
+        },
+        {
+          "tag": "H3",
+          "text": "Microwave Oven Repair Service in Jaipur"
+        },
+        {
+          "tag": "H3",
+          "text": "Microwave Repair in Patrakar Colony Jaipur"
+        },
+        {
+          "tag": "H3",
+          "text": "Geyser Not Heating Repair"
+        },
+        {
+          "tag": "H3",
+          "text": "Best Microwave Oven Repair in Khatipura Jaipur"
+        },
+        {
+          "tag": "H3",
+          "text": "Geyser Repair Service in Khatipura Jaipur"
+        },
+        {
+          "tag": "H3",
+          "text": "Best Kitchen Chimney Repair Service in Jaipur"
+        },
+        {
+          "tag": "H3",
+          "text": "Microwave Oven Service in Malviya Nagar"
+        },
+        {
+          "tag": "H3",
+          "text": "Best AC Repair and Service in Jaipur"
+        },
+        {
+          "tag": "H3",
+          "text": "Microwave Repair and Service in Jhotwara Jaipur"
+        },
+        {
+          "tag": "H3",
+          "text": "Microwave Oven Repair and Service in Murlipura Jaipur"
+        },
+        {
+          "tag": "H3",
+          "text": "Furniture Repair and Service in Jaipur"
+        },
+        {
+          "tag": "H3",
+          "text": "Microwave Repair and Service in Raja Park Jaipur"
+        },
+        {
+          "tag": "H3",
+          "text": "AC Gas Filling"
+        },
+        {
+          "tag": "H3",
+          "text": "Affordable Freezer Repair in Vaishali Nagar Jaipur"
+        },
+        {
+          "tag": "H3",
+          "text": "Fridge Cooling Repair Service"
+        },
+        {
+          "tag": "H3",
+          "text": "Chimney Installation Service"
+        },
+        {
+          "tag": "H3",
+          "text": "Microwave Repair Service Near Me Mansarovar Jaipur"
+        },
+        {
+          "tag": "H3",
+          "text": "Refrigerator Repair and Services in Malviya Nagar"
+        },
+        {
+          "tag": "H3",
+          "text": "Top Carpenter Services in Jaipur"
+        },
+        {
+          "tag": "H3",
+          "text": "Washing Machine Drum Repair"
+        },
+        {
+          "tag": "H3",
+          "text": "Window AC Repair Service in Jaipur"
+        },
+        {
+          "tag": "H3",
+          "text": "Refrigerator Service Centre Near Me Mansarovar Jaipur"
+        },
+        {
+          "tag": "H3",
+          "text": "Microwave Repair and Service in Vaishali Nagar Jaipur"
+        },
+        {
+          "tag": "H3",
+          "text": "Refrigerator Repair and Service in Mansarovar Jaipur"
+        },
+        {
+          "tag": "H3",
+          "text": "Microwave Service Center Near Me in Mansarovar Jaipur"
+        },
+        {
+          "tag": "H3",
+          "text": "RO Filter Replacement Service"
+        },
+        {
+          "tag": "H3",
+          "text": "Semi Automatic Washing Machine Repair Jaipur"
+        },
+        {
+          "tag": "H3",
+          "text": "RO Installation"
+        },
+        {
+          "tag": "H2",
+          "text": "Good care starts close to home."
+        },
+        {
+          "tag": "H3",
+          "text": "LocalPintu"
+        },
+        {
+          "tag": "H3",
+          "text": "Explore services"
+        },
+        {
+          "tag": "H3",
+          "text": "Here to help"
+        }
+      ],
+      "schemas": [
+        [
+          {
+            "@context": "https://schema.org",
+            "@type": "WebPage",
+            "@id": "https://localpintu.com/blogs#webpage",
+            "url": "https://localpintu.com/blogs",
+            "name": "Home Care & Appliance Repair Guides | LocalPintu Journal",
+            "description": "Read expert-reviewed home maintenance, AC, refrigerator, washing-machine and appliance repair guides created for homeowners in Jaipur.",
+            "isPartOf": {
+              "@id": "https://localpintu.com/#website"
+            },
+            "about": {
+              "@id": "https://localpintu.com/#business"
+            },
+            "inLanguage": "en-IN"
+          }
+        ],
+        {
+          "@context": "https://schema.org",
+          "@type": "CollectionPage",
+          "@id": "https://localpintu.com/blogs#collection",
+          "url": "https://localpintu.com/blogs",
+          "name": "LocalPintu Home Care Journal",
+          "mainEntity": {
+            "@type": "ItemList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Wardrobe Door Not Closing? Carpenter Visit Checklist for Jaipur",
+                "url": "https://localpintu.com/blogs/wardrobe-door-hinge-carpenter-jaipur"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "RO Water Purifier Leaking? What to Tell Your Jaipur Technician",
+                "url": "https://localpintu.com/blogs/ro-water-purifier-leaking-service-jaipur"
+              },
+              {
+                "@type": "ListItem",
+                "position": 3,
+                "name": "Geyser Installation in Jaipur: A Homeowner?s Booking Checklist",
+                "url": "https://localpintu.com/blogs/geyser-installation-checklist-jaipur"
+              },
+              {
+                "@type": "ListItem",
+                "position": 4,
+                "name": "Moving Your AC in Jaipur? Uninstallation and Installation Checklist",
+                "url": "https://localpintu.com/blogs/ac-shifting-installation-checklist-jaipur"
+              },
+              {
+                "@type": "ListItem",
+                "position": 5,
+                "name": "Kitchen Chimney Cleaning in Jaipur: What to Book and Expect",
+                "url": "https://localpintu.com/blogs/kitchen-chimney-cleaning-service-jaipur"
+              },
+              {
+                "@type": "ListItem",
+                "position": 6,
+                "name": "Refrigerator Making Noise? What to Check Before Booking Repair",
+                "url": "https://localpintu.com/blogs/refrigerator-making-noise-jaipur"
+              },
+              {
+                "@type": "ListItem",
+                "position": 7,
+                "name": "AC Service or AC Repair in Jaipur: Which Should You Book?",
+                "url": "https://localpintu.com/blogs/ac-service-vs-repair-jaipur"
+              },
+              {
+                "@type": "ListItem",
+                "position": 8,
+                "name": "Front-Load Washing Machine Smells? Cleaning and Care Guide",
+                "url": "https://localpintu.com/blogs/front-load-washing-machine-smell-cleaning-jaipur"
+              },
+              {
+                "@type": "ListItem",
+                "position": 9,
+                "name": "Washing Machine Not Draining? A Safe Checklist for Jaipur Homes",
+                "url": "https://localpintu.com/blogs/washing-machine-not-draining-jaipur"
+              },
+              {
+                "@type": "ListItem",
+                "position": 10,
+                "name": "Washing Machine Service Near You in Jaipur: Booking Checklist",
+                "url": "https://localpintu.com/blogs/washing-machine-service-near-you-jaipur-checklist"
+              },
+              {
+                "@type": "ListItem",
+                "position": 11,
+                "name": "RO Water Purifier Flow Is Low? Filter and Service Guide for Jaipur",
+                "url": "https://localpintu.com/blogs/ro-water-purifier-low-flow-guide-jaipur"
+              },
+              {
+                "@type": "ListItem",
+                "position": 12,
+                "name": "Geyser Not Heating Water? Safe Checks for Jaipur Homes",
+                "url": "https://localpintu.com/blogs/geyser-not-heating-water-safe-checks-jaipur"
+              },
+              {
+                "@type": "ListItem",
+                "position": 13,
+                "name": "Microwave Not Heating? Safe Checks and Repair Signs for Jaipur",
+                "url": "https://localpintu.com/blogs/microwave-not-heating-safe-checks-jaipur"
+              },
+              {
+                "@type": "ListItem",
+                "position": 14,
+                "name": "Refrigerator Not Cooling Properly: A Jaipur Homeowner's Guide",
+                "url": "https://localpintu.com/blogs/refrigerator-not-cooling-guide-jaipur"
+              },
+              {
+                "@type": "ListItem",
+                "position": 15,
+                "name": "AC Not Cooling in Jaipur? Safe Checks Before You Book a Repair",
+                "url": "https://localpintu.com/blogs/ac-not-cooling-safe-checks-jaipur"
+              },
+              {
+                "@type": "ListItem",
+                "position": 16,
+                "name": "Washing Machine Maintenance in Jaipur: 8 Checks Before a Breakdown",
+                "url": "https://localpintu.com/blogs/washing-machine-maintenance-guide-jaipur"
+              },
+              {
+                "@type": "ListItem",
+                "position": 17,
+                "name": "RO Installation Service Jaipur",
+                "url": "https://localpintu.com/blogs/ro-installation-service-jaipur"
+              },
+              {
+                "@type": "ListItem",
+                "position": 18,
+                "name": "Door Step Geyser Repair and Installation Service",
+                "url": "https://localpintu.com/blogs/door-step-geyser-repair-and-installation-service"
+              },
+              {
+                "@type": "ListItem",
+                "position": 19,
+                "name": "Electrician Service in Jaipur",
+                "url": "https://localpintu.com/blogs/electrician-service-in-jaipur"
+              },
+              {
+                "@type": "ListItem",
+                "position": 20,
+                "name": "Best Refrigerator Repair in Mansarovar Jaipur",
+                "url": "https://localpintu.com/blogs/best-refrigerator-repair-in-mansarovar-jaipur"
+              },
+              {
+                "@type": "ListItem",
+                "position": 21,
+                "name": "Best Water Purifier Repair Service in Jaipur",
+                "url": "https://localpintu.com/blogs/best-water-purifier-repair-service-in-jaipur"
+              },
+              {
+                "@type": "ListItem",
+                "position": 22,
+                "name": "Appliance Repair Services in Jaipur",
+                "url": "https://localpintu.com/blogs/appliance-repair-services-in-jaipur"
+              },
+              {
+                "@type": "ListItem",
+                "position": 23,
+                "name": "Best Washing Machine Repair Service in Jaipur",
+                "url": "https://localpintu.com/blogs/best-washing-machine-repair-service-in-jaipur"
+              },
+              {
+                "@type": "ListItem",
+                "position": 24,
+                "name": "Air Conditioner Repair Services Start From 199",
+                "url": "https://localpintu.com/blogs/air-conditioner-repair-services-start-from-199"
+              },
+              {
+                "@type": "ListItem",
+                "position": 25,
+                "name": "AMC Service",
+                "url": "https://localpintu.com/blogs/amc-service"
+              },
+              {
+                "@type": "ListItem",
+                "position": 26,
+                "name": "Best Emergency Refrigerator Repair in Mansarovar Jaipur",
+                "url": "https://localpintu.com/blogs/best-emergency-refrigerator-repair-in-mansarovar-jaipur"
+              },
+              {
+                "@type": "ListItem",
+                "position": 27,
+                "name": "Microwave Oven Repair Service in Jaipur",
+                "url": "https://localpintu.com/blogs/microwave-oven-repair-service-in-jaipur"
+              },
+              {
+                "@type": "ListItem",
+                "position": 28,
+                "name": "Microwave Repair in Patrakar Colony Jaipur",
+                "url": "https://localpintu.com/blogs/microwave-repair-in-patrakar-colony-jaipur"
+              },
+              {
+                "@type": "ListItem",
+                "position": 29,
+                "name": "Geyser Not Heating Repair",
+                "url": "https://localpintu.com/blogs/geyser-not-heating-repair"
+              },
+              {
+                "@type": "ListItem",
+                "position": 30,
+                "name": "Best Microwave Oven Repair in Khatipura Jaipur",
+                "url": "https://localpintu.com/blogs/best-microwave-oven-repair-in-khatipura-jaipur"
+              },
+              {
+                "@type": "ListItem",
+                "position": 31,
+                "name": "Geyser Repair Service in Khatipura Jaipur",
+                "url": "https://localpintu.com/blogs/geyser-repair-service-in-khatipura-jaipur"
+              },
+              {
+                "@type": "ListItem",
+                "position": 32,
+                "name": "Best Kitchen Chimney Repair Service in Jaipur",
+                "url": "https://localpintu.com/blogs/best-kitchen-chimney-repair-service-in-jaipur"
+              },
+              {
+                "@type": "ListItem",
+                "position": 33,
+                "name": "Microwave Oven Service in Malviya Nagar",
+                "url": "https://localpintu.com/blogs/microwave-oven-service-in-malviya-nagar"
+              },
+              {
+                "@type": "ListItem",
+                "position": 34,
+                "name": "Best AC Repair and Service in Jaipur",
+                "url": "https://localpintu.com/blogs/best-ac-repair-and-service-in-jaipur"
+              },
+              {
+                "@type": "ListItem",
+                "position": 35,
+                "name": "Microwave Repair and Service in Jhotwara Jaipur",
+                "url": "https://localpintu.com/blogs/microwave-repair-and-service-in-jhotwara-jaipur"
+              },
+              {
+                "@type": "ListItem",
+                "position": 36,
+                "name": "Microwave Oven Repair and Service in Murlipura Jaipur",
+                "url": "https://localpintu.com/blogs/microwave-oven-repair-and-service-in-murlipura-jaipur"
+              },
+              {
+                "@type": "ListItem",
+                "position": 37,
+                "name": "Furniture Repair and Service in Jaipur",
+                "url": "https://localpintu.com/blogs/furniture-repair-and-service-in-jaipur"
+              },
+              {
+                "@type": "ListItem",
+                "position": 38,
+                "name": "Microwave Repair and Service in Raja Park Jaipur",
+                "url": "https://localpintu.com/blogs/microwave-repair-and-service-in-raja-park-jaipur"
+              },
+              {
+                "@type": "ListItem",
+                "position": 39,
+                "name": "AC Gas Filling",
+                "url": "https://localpintu.com/blogs/ac-gas-filling"
+              },
+              {
+                "@type": "ListItem",
+                "position": 40,
+                "name": "Affordable Freezer Repair in Vaishali Nagar Jaipur",
+                "url": "https://localpintu.com/blogs/affordable-freezer-repair-in-vaishali-nagar-jaipur"
+              },
+              {
+                "@type": "ListItem",
+                "position": 41,
+                "name": "Fridge Cooling Repair Service",
+                "url": "https://localpintu.com/blogs/fridge-cooling-repair-service"
+              },
+              {
+                "@type": "ListItem",
+                "position": 42,
+                "name": "Chimney Installation Service",
+                "url": "https://localpintu.com/blogs/chimney-installation-service"
+              },
+              {
+                "@type": "ListItem",
+                "position": 43,
+                "name": "Microwave Repair Service Near Me Mansarovar Jaipur",
+                "url": "https://localpintu.com/blogs/microwave-repair-service-near-me-mansarovar-jaipur"
+              },
+              {
+                "@type": "ListItem",
+                "position": 44,
+                "name": "Refrigerator Repair and Services in Malviya Nagar",
+                "url": "https://localpintu.com/blogs/refrigerator-repair-and-services-in-malviya-nagar"
+              },
+              {
+                "@type": "ListItem",
+                "position": 45,
+                "name": "Top Carpenter Services in Jaipur",
+                "url": "https://localpintu.com/blogs/top-carpenter-services-in-jaipur"
+              },
+              {
+                "@type": "ListItem",
+                "position": 46,
+                "name": "Washing Machine Drum Repair",
+                "url": "https://localpintu.com/blogs/washing-machine-drum-repair"
+              },
+              {
+                "@type": "ListItem",
+                "position": 47,
+                "name": "Window AC Repair Service in Jaipur",
+                "url": "https://localpintu.com/blogs/window-ac-repair-service-in-jaipur"
+              },
+              {
+                "@type": "ListItem",
+                "position": 48,
+                "name": "Refrigerator Service Centre Near Me Mansarovar Jaipur",
+                "url": "https://localpintu.com/blogs/refrigerator-service-centre-near-me-mansarovar-jaipur"
+              },
+              {
+                "@type": "ListItem",
+                "position": 49,
+                "name": "Microwave Repair and Service in Vaishali Nagar Jaipur",
+                "url": "https://localpintu.com/blogs/microwave-repair-and-service-in-vaishali-nagar-jaipur"
+              },
+              {
+                "@type": "ListItem",
+                "position": 50,
+                "name": "Refrigerator Repair and Service in Mansarovar Jaipur",
+                "url": "https://localpintu.com/blogs/refrigerator-repair-and-service-in-mansarovar-jaipur"
+              },
+              {
+                "@type": "ListItem",
+                "position": 51,
+                "name": "Microwave Service Center Near Me in Mansarovar Jaipur",
+                "url": "https://localpintu.com/blogs/microwave-service-center-near-me-in-mansarovar-jaipur"
+              },
+              {
+                "@type": "ListItem",
+                "position": 52,
+                "name": "RO Filter Replacement Service",
+                "url": "https://localpintu.com/blogs/ro-filter-replacement-service"
+              },
+              {
+                "@type": "ListItem",
+                "position": 53,
+                "name": "Semi Automatic Washing Machine Repair Jaipur",
+                "url": "https://localpintu.com/blogs/semi-automatic-washing-machine-repair-jaipur"
+              },
+              {
+                "@type": "ListItem",
+                "position": 54,
+                "name": "RO Installation",
+                "url": "https://localpintu.com/blogs/ro-installation"
+              }
+            ]
+          }
+        }
+      ],
+      "links": [
+        {
+          "href": "tel:+917023320977",
+          "text": "Need help?+91 70233 20977"
+        },
+        {
+          "href": "/",
+          "text": ""
+        },
+        {
+          "href": "/",
+          "text": "Home"
+        },
+        {
+          "href": "/about",
+          "text": "About"
+        },
+        {
+          "href": "/blogs",
+          "text": "Blog"
+        },
+        {
+          "href": "/contact",
+          "text": "Contact"
+        },
+        {
+          "href": "tel:+917023320977",
+          "text": ""
+        },
+        {
+          "href": "/cart",
+          "text": ""
+        },
+        {
+          "href": "/login",
+          "text": "Log in"
+        },
+        {
+          "href": "#all-articles",
+          "text": "Explore latest stories"
+        },
+        {
+          "href": "/applications",
+          "text": "Find a service"
+        },
+        {
+          "href": "/blogs/wardrobe-door-hinge-carpenter-jaipur",
+          "text": "Featured story"
+        },
+        {
+          "href": "/blogs/wardrobe-door-hinge-carpenter-jaipur",
+          "text": "Wardrobe Door Not Closing? Carpenter Visit Checklist for Jaipur"
+        },
+        {
+          "href": "/blogs/wardrobe-door-hinge-carpenter-jaipur",
+          "text": "Read featured story"
+        },
+        {
+          "href": "/blogs/ro-water-purifier-leaking-service-jaipur",
+          "text": "Water Purifier Care02"
+        },
+        {
+          "href": "/blogs/ro-water-purifier-leaking-service-jaipur",
+          "text": "RO Water Purifier Leaking? What to Tell Your Jaipur Technician"
+        },
+        {
+          "href": "/blogs/ro-water-purifier-leaking-service-jaipur",
+          "text": "Read article"
+        },
+        {
+          "href": "/blogs/geyser-installation-checklist-jaipur",
+          "text": "Geyser Care03"
+        },
+        {
+          "href": "/blogs/geyser-installation-checklist-jaipur",
+          "text": "Geyser Installation in Jaipur: A Homeowner?s Booking Checklist"
+        },
+        {
+          "href": "/blogs/geyser-installation-checklist-jaipur",
+          "text": "Read article"
+        },
+        {
+          "href": "/blogs/ac-shifting-installation-checklist-jaipur",
+          "text": "AC Care04"
+        },
+        {
+          "href": "/blogs/ac-shifting-installation-checklist-jaipur",
+          "text": "Moving Your AC in Jaipur? Uninstallation and Installation Checklist"
+        },
+        {
+          "href": "/blogs/ac-shifting-installation-checklist-jaipur",
+          "text": "Read article"
+        },
+        {
+          "href": "/blogs/kitchen-chimney-cleaning-service-jaipur",
+          "text": "Kitchen Chimney Care05"
+        },
+        {
+          "href": "/blogs/kitchen-chimney-cleaning-service-jaipur",
+          "text": "Kitchen Chimney Cleaning in Jaipur: What to Book and Expect"
+        },
+        {
+          "href": "/blogs/kitchen-chimney-cleaning-service-jaipur",
+          "text": "Read article"
+        },
+        {
+          "href": "/blogs/refrigerator-making-noise-jaipur",
+          "text": "Refrigerator Care06"
+        },
+        {
+          "href": "/blogs/refrigerator-making-noise-jaipur",
+          "text": "Refrigerator Making Noise? What to Check Before Booking Repair"
+        },
+        {
+          "href": "/blogs/refrigerator-making-noise-jaipur",
+          "text": "Read article"
+        },
+        {
+          "href": "/blogs/ac-service-vs-repair-jaipur",
+          "text": "AC Care07"
+        },
+        {
+          "href": "/blogs/ac-service-vs-repair-jaipur",
+          "text": "AC Service or AC Repair in Jaipur: Which Should You Book?"
+        },
+        {
+          "href": "/blogs/ac-service-vs-repair-jaipur",
+          "text": "Read article"
+        },
+        {
+          "href": "/blogs/front-load-washing-machine-smell-cleaning-jaipur",
+          "text": "Washing Machine Care08"
+        },
+        {
+          "href": "/blogs/front-load-washing-machine-smell-cleaning-jaipur",
+          "text": "Front-Load Washing Machine Smells? Cleaning and Care Guide"
+        },
+        {
+          "href": "/blogs/front-load-washing-machine-smell-cleaning-jaipur",
+          "text": "Read article"
+        },
+        {
+          "href": "/blogs/washing-machine-not-draining-jaipur",
+          "text": "Washing Machine Care09"
+        },
+        {
+          "href": "/blogs/washing-machine-not-draining-jaipur",
+          "text": "Washing Machine Not Draining? A Safe Checklist for Jaipur Homes"
+        },
+        {
+          "href": "/blogs/washing-machine-not-draining-jaipur",
+          "text": "Read article"
+        },
+        {
+          "href": "/blogs/washing-machine-service-near-you-jaipur-checklist",
+          "text": "Washing Machine Care10"
+        },
+        {
+          "href": "/blogs/washing-machine-service-near-you-jaipur-checklist",
+          "text": "Washing Machine Service Near You in Jaipur: Booking Checklist"
+        },
+        {
+          "href": "/blogs/washing-machine-service-near-you-jaipur-checklist",
+          "text": "Read article"
+        },
+        {
+          "href": "/blogs/ro-water-purifier-low-flow-guide-jaipur",
+          "text": "Water Purifier Care11"
+        },
+        {
+          "href": "/blogs/ro-water-purifier-low-flow-guide-jaipur",
+          "text": "RO Water Purifier Flow Is Low? Filter and Service Guide for Jaipur"
+        },
+        {
+          "href": "/blogs/ro-water-purifier-low-flow-guide-jaipur",
+          "text": "Read article"
+        },
+        {
+          "href": "/blogs/geyser-not-heating-water-safe-checks-jaipur",
+          "text": "Geyser Care12"
+        },
+        {
+          "href": "/blogs/geyser-not-heating-water-safe-checks-jaipur",
+          "text": "Geyser Not Heating Water? Safe Checks for Jaipur Homes"
+        },
+        {
+          "href": "/blogs/geyser-not-heating-water-safe-checks-jaipur",
+          "text": "Read article"
+        },
+        {
+          "href": "/blogs/microwave-not-heating-safe-checks-jaipur",
+          "text": "Microwave Care13"
+        },
+        {
+          "href": "/blogs/microwave-not-heating-safe-checks-jaipur",
+          "text": "Microwave Not Heating? Safe Checks and Repair Signs for Jaipur"
+        },
+        {
+          "href": "/blogs/microwave-not-heating-safe-checks-jaipur",
+          "text": "Read article"
+        },
+        {
+          "href": "/blogs/refrigerator-not-cooling-guide-jaipur",
+          "text": "Refrigerator Care14"
+        },
+        {
+          "href": "/blogs/refrigerator-not-cooling-guide-jaipur",
+          "text": "Refrigerator Not Cooling Properly: A Jaipur Homeowner's Guide"
+        },
+        {
+          "href": "/blogs/refrigerator-not-cooling-guide-jaipur",
+          "text": "Read article"
+        },
+        {
+          "href": "/blogs/ac-not-cooling-safe-checks-jaipur",
+          "text": "Air Conditioner Care15"
+        },
+        {
+          "href": "/blogs/ac-not-cooling-safe-checks-jaipur",
+          "text": "AC Not Cooling in Jaipur? Safe Checks Before You Book a Repair"
+        },
+        {
+          "href": "/blogs/ac-not-cooling-safe-checks-jaipur",
+          "text": "Read article"
+        },
+        {
+          "href": "/blogs/washing-machine-maintenance-guide-jaipur",
+          "text": "Washing Machine Care16"
+        },
+        {
+          "href": "/blogs/washing-machine-maintenance-guide-jaipur",
+          "text": "Washing Machine Maintenance in Jaipur: 8 Checks Before a Breakdown"
+        },
+        {
+          "href": "/blogs/washing-machine-maintenance-guide-jaipur",
+          "text": "Read article"
+        },
+        {
+          "href": "/blogs/ro-installation-service-jaipur",
+          "text": "Appliance Repair17"
+        },
+        {
+          "href": "/blogs/ro-installation-service-jaipur",
+          "text": "RO Installation Service Jaipur"
+        },
+        {
+          "href": "/blogs/ro-installation-service-jaipur",
+          "text": "Read article"
+        },
+        {
+          "href": "/blogs/door-step-geyser-repair-and-installation-service",
+          "text": "Appliance Repair18"
+        },
+        {
+          "href": "/blogs/door-step-geyser-repair-and-installation-service",
+          "text": "Door Step Geyser Repair and Installation Service"
+        },
+        {
+          "href": "/blogs/door-step-geyser-repair-and-installation-service",
+          "text": "Read article"
+        },
+        {
+          "href": "/blogs/electrician-service-in-jaipur",
+          "text": "Appliance Repair19"
+        },
+        {
+          "href": "/blogs/electrician-service-in-jaipur",
+          "text": "Electrician Service in Jaipur"
+        },
+        {
+          "href": "/blogs/electrician-service-in-jaipur",
+          "text": "Read article"
+        },
+        {
+          "href": "/blogs/best-refrigerator-repair-in-mansarovar-jaipur",
+          "text": "Appliance Repair20"
+        },
+        {
+          "href": "/blogs/best-refrigerator-repair-in-mansarovar-jaipur",
+          "text": "Best Refrigerator Repair in Mansarovar Jaipur"
+        },
+        {
+          "href": "/blogs/best-refrigerator-repair-in-mansarovar-jaipur",
+          "text": "Read article"
+        },
+        {
+          "href": "/blogs/best-water-purifier-repair-service-in-jaipur",
+          "text": "Appliance Repair21"
+        },
+        {
+          "href": "/blogs/best-water-purifier-repair-service-in-jaipur",
+          "text": "Best Water Purifier Repair Service in Jaipur"
+        },
+        {
+          "href": "/blogs/best-water-purifier-repair-service-in-jaipur",
+          "text": "Read article"
+        },
+        {
+          "href": "/blogs/appliance-repair-services-in-jaipur",
+          "text": "Appliance Repair22"
+        },
+        {
+          "href": "/blogs/appliance-repair-services-in-jaipur",
+          "text": "Appliance Repair Services in Jaipur"
+        },
+        {
+          "href": "/blogs/appliance-repair-services-in-jaipur",
+          "text": "Read article"
+        },
+        {
+          "href": "/blogs/best-washing-machine-repair-service-in-jaipur",
+          "text": "Appliance Repair23"
+        },
+        {
+          "href": "/blogs/best-washing-machine-repair-service-in-jaipur",
+          "text": "Best Washing Machine Repair Service in Jaipur"
+        },
+        {
+          "href": "/blogs/best-washing-machine-repair-service-in-jaipur",
+          "text": "Read article"
+        },
+        {
+          "href": "/blogs/air-conditioner-repair-services-start-from-199",
+          "text": "Appliance Repair24"
+        },
+        {
+          "href": "/blogs/air-conditioner-repair-services-start-from-199",
+          "text": "Air Conditioner Repair Services Start From 199"
+        },
+        {
+          "href": "/blogs/air-conditioner-repair-services-start-from-199",
+          "text": "Read article"
+        },
+        {
+          "href": "/blogs/amc-service",
+          "text": "Appliance Repair25"
+        },
+        {
+          "href": "/blogs/amc-service",
+          "text": "AMC Service"
+        },
+        {
+          "href": "/blogs/amc-service",
+          "text": "Read article"
+        },
+        {
+          "href": "/blogs/best-emergency-refrigerator-repair-in-mansarovar-jaipur",
+          "text": "Appliance Repair26"
+        },
+        {
+          "href": "/blogs/best-emergency-refrigerator-repair-in-mansarovar-jaipur",
+          "text": "Best Emergency Refrigerator Repair in Mansarovar Jaipur"
+        },
+        {
+          "href": "/blogs/best-emergency-refrigerator-repair-in-mansarovar-jaipur",
+          "text": "Read article"
+        },
+        {
+          "href": "/blogs/microwave-oven-repair-service-in-jaipur",
+          "text": "Appliance Repair27"
+        },
+        {
+          "href": "/blogs/microwave-oven-repair-service-in-jaipur",
+          "text": "Microwave Oven Repair Service in Jaipur"
+        },
+        {
+          "href": "/blogs/microwave-oven-repair-service-in-jaipur",
+          "text": "Read article"
+        },
+        {
+          "href": "/blogs/microwave-repair-in-patrakar-colony-jaipur",
+          "text": "Appliance Repair28"
+        },
+        {
+          "href": "/blogs/microwave-repair-in-patrakar-colony-jaipur",
+          "text": "Microwave Repair in Patrakar Colony Jaipur"
+        },
+        {
+          "href": "/blogs/microwave-repair-in-patrakar-colony-jaipur",
+          "text": "Read article"
+        },
+        {
+          "href": "/blogs/geyser-not-heating-repair",
+          "text": "Appliance Repair29"
+        },
+        {
+          "href": "/blogs/geyser-not-heating-repair",
+          "text": "Geyser Not Heating Repair"
+        },
+        {
+          "href": "/blogs/geyser-not-heating-repair",
+          "text": "Read article"
+        },
+        {
+          "href": "/blogs/best-microwave-oven-repair-in-khatipura-jaipur",
+          "text": "Appliance Repair30"
+        },
+        {
+          "href": "/blogs/best-microwave-oven-repair-in-khatipura-jaipur",
+          "text": "Best Microwave Oven Repair in Khatipura Jaipur"
+        },
+        {
+          "href": "/blogs/best-microwave-oven-repair-in-khatipura-jaipur",
+          "text": "Read article"
+        },
+        {
+          "href": "/blogs/geyser-repair-service-in-khatipura-jaipur",
+          "text": "Appliance Repair31"
+        },
+        {
+          "href": "/blogs/geyser-repair-service-in-khatipura-jaipur",
+          "text": "Geyser Repair Service in Khatipura Jaipur"
+        },
+        {
+          "href": "/blogs/geyser-repair-service-in-khatipura-jaipur",
+          "text": "Read article"
+        },
+        {
+          "href": "/blogs/best-kitchen-chimney-repair-service-in-jaipur",
+          "text": "Appliance Repair32"
+        },
+        {
+          "href": "/blogs/best-kitchen-chimney-repair-service-in-jaipur",
+          "text": "Best Kitchen Chimney Repair Service in Jaipur"
+        },
+        {
+          "href": "/blogs/best-kitchen-chimney-repair-service-in-jaipur",
+          "text": "Read article"
+        },
+        {
+          "href": "/blogs/microwave-oven-service-in-malviya-nagar",
+          "text": "Appliance Repair33"
+        },
+        {
+          "href": "/blogs/microwave-oven-service-in-malviya-nagar",
+          "text": "Microwave Oven Service in Malviya Nagar"
+        },
+        {
+          "href": "/blogs/microwave-oven-service-in-malviya-nagar",
+          "text": "Read article"
+        },
+        {
+          "href": "/blogs/best-ac-repair-and-service-in-jaipur",
+          "text": "Appliance Repair34"
+        },
+        {
+          "href": "/blogs/best-ac-repair-and-service-in-jaipur",
+          "text": "Best AC Repair and Service in Jaipur"
+        },
+        {
+          "href": "/blogs/best-ac-repair-and-service-in-jaipur",
+          "text": "Read article"
+        },
+        {
+          "href": "/blogs/microwave-repair-and-service-in-jhotwara-jaipur",
+          "text": "Appliance Repair35"
+        },
+        {
+          "href": "/blogs/microwave-repair-and-service-in-jhotwara-jaipur",
+          "text": "Microwave Repair and Service in Jhotwara Jaipur"
+        },
+        {
+          "href": "/blogs/microwave-repair-and-service-in-jhotwara-jaipur",
+          "text": "Read article"
+        },
+        {
+          "href": "/blogs/microwave-oven-repair-and-service-in-murlipura-jaipur",
+          "text": "Appliance Repair36"
+        },
+        {
+          "href": "/blogs/microwave-oven-repair-and-service-in-murlipura-jaipur",
+          "text": "Microwave Oven Repair and Service in Murlipura Jaipur"
+        },
+        {
+          "href": "/blogs/microwave-oven-repair-and-service-in-murlipura-jaipur",
+          "text": "Read article"
+        },
+        {
+          "href": "/blogs/furniture-repair-and-service-in-jaipur",
+          "text": "Appliance Repair37"
+        },
+        {
+          "href": "/blogs/furniture-repair-and-service-in-jaipur",
+          "text": "Furniture Repair and Service in Jaipur"
+        },
+        {
+          "href": "/blogs/furniture-repair-and-service-in-jaipur",
+          "text": "Read article"
+        },
+        {
+          "href": "/blogs/microwave-repair-and-service-in-raja-park-jaipur",
+          "text": "Appliance Repair38"
+        },
+        {
+          "href": "/blogs/microwave-repair-and-service-in-raja-park-jaipur",
+          "text": "Microwave Repair and Service in Raja Park Jaipur"
+        },
+        {
+          "href": "/blogs/microwave-repair-and-service-in-raja-park-jaipur",
+          "text": "Read article"
+        },
+        {
+          "href": "/blogs/ac-gas-filling",
+          "text": "Appliance Repair39"
+        },
+        {
+          "href": "/blogs/ac-gas-filling",
+          "text": "AC Gas Filling"
+        },
+        {
+          "href": "/blogs/ac-gas-filling",
+          "text": "Read article"
+        },
+        {
+          "href": "/blogs/affordable-freezer-repair-in-vaishali-nagar-jaipur",
+          "text": "Appliance Repair40"
+        },
+        {
+          "href": "/blogs/affordable-freezer-repair-in-vaishali-nagar-jaipur",
+          "text": "Affordable Freezer Repair in Vaishali Nagar Jaipur"
+        },
+        {
+          "href": "/blogs/affordable-freezer-repair-in-vaishali-nagar-jaipur",
+          "text": "Read article"
+        },
+        {
+          "href": "/blogs/fridge-cooling-repair-service",
+          "text": "Appliance Repair41"
+        },
+        {
+          "href": "/blogs/fridge-cooling-repair-service",
+          "text": "Fridge Cooling Repair Service"
+        },
+        {
+          "href": "/blogs/fridge-cooling-repair-service",
+          "text": "Read article"
+        },
+        {
+          "href": "/blogs/chimney-installation-service",
+          "text": "Appliance Repair42"
+        },
+        {
+          "href": "/blogs/chimney-installation-service",
+          "text": "Chimney Installation Service"
+        },
+        {
+          "href": "/blogs/chimney-installation-service",
+          "text": "Read article"
+        },
+        {
+          "href": "/blogs/microwave-repair-service-near-me-mansarovar-jaipur",
+          "text": "Appliance Repair43"
+        },
+        {
+          "href": "/blogs/microwave-repair-service-near-me-mansarovar-jaipur",
+          "text": "Microwave Repair Service Near Me Mansarovar Jaipur"
+        },
+        {
+          "href": "/blogs/microwave-repair-service-near-me-mansarovar-jaipur",
+          "text": "Read article"
+        },
+        {
+          "href": "/blogs/refrigerator-repair-and-services-in-malviya-nagar",
+          "text": "Appliance Repair44"
+        },
+        {
+          "href": "/blogs/refrigerator-repair-and-services-in-malviya-nagar",
+          "text": "Refrigerator Repair and Services in Malviya Nagar"
+        },
+        {
+          "href": "/blogs/refrigerator-repair-and-services-in-malviya-nagar",
+          "text": "Read article"
+        },
+        {
+          "href": "/blogs/top-carpenter-services-in-jaipur",
+          "text": "Appliance Repair45"
+        },
+        {
+          "href": "/blogs/top-carpenter-services-in-jaipur",
+          "text": "Top Carpenter Services in Jaipur"
+        },
+        {
+          "href": "/blogs/top-carpenter-services-in-jaipur",
+          "text": "Read article"
+        },
+        {
+          "href": "/blogs/washing-machine-drum-repair",
+          "text": "Appliance Repair46"
+        },
+        {
+          "href": "/blogs/washing-machine-drum-repair",
+          "text": "Washing Machine Drum Repair"
+        },
+        {
+          "href": "/blogs/washing-machine-drum-repair",
+          "text": "Read article"
+        },
+        {
+          "href": "/blogs/window-ac-repair-service-in-jaipur",
+          "text": "Appliance Repair47"
+        },
+        {
+          "href": "/blogs/window-ac-repair-service-in-jaipur",
+          "text": "Window AC Repair Service in Jaipur"
+        },
+        {
+          "href": "/blogs/window-ac-repair-service-in-jaipur",
+          "text": "Read article"
+        },
+        {
+          "href": "/blogs/refrigerator-service-centre-near-me-mansarovar-jaipur",
+          "text": "Appliance Repair48"
+        },
+        {
+          "href": "/blogs/refrigerator-service-centre-near-me-mansarovar-jaipur",
+          "text": "Refrigerator Service Centre Near Me Mansarovar Jaipur"
+        },
+        {
+          "href": "/blogs/refrigerator-service-centre-near-me-mansarovar-jaipur",
+          "text": "Read article"
+        },
+        {
+          "href": "/blogs/microwave-repair-and-service-in-vaishali-nagar-jaipur",
+          "text": "Appliance Repair49"
+        },
+        {
+          "href": "/blogs/microwave-repair-and-service-in-vaishali-nagar-jaipur",
+          "text": "Microwave Repair and Service in Vaishali Nagar Jaipur"
+        },
+        {
+          "href": "/blogs/microwave-repair-and-service-in-vaishali-nagar-jaipur",
+          "text": "Read article"
+        },
+        {
+          "href": "/blogs/refrigerator-repair-and-service-in-mansarovar-jaipur",
+          "text": "Appliance Repair50"
+        },
+        {
+          "href": "/blogs/refrigerator-repair-and-service-in-mansarovar-jaipur",
+          "text": "Refrigerator Repair and Service in Mansarovar Jaipur"
+        },
+        {
+          "href": "/blogs/refrigerator-repair-and-service-in-mansarovar-jaipur",
+          "text": "Read article"
+        },
+        {
+          "href": "/blogs/microwave-service-center-near-me-in-mansarovar-jaipur",
+          "text": "Appliance Repair51"
+        },
+        {
+          "href": "/blogs/microwave-service-center-near-me-in-mansarovar-jaipur",
+          "text": "Microwave Service Center Near Me in Mansarovar Jaipur"
+        },
+        {
+          "href": "/blogs/microwave-service-center-near-me-in-mansarovar-jaipur",
+          "text": "Read article"
+        },
+        {
+          "href": "/blogs/ro-filter-replacement-service",
+          "text": "Appliance Repair52"
+        },
+        {
+          "href": "/blogs/ro-filter-replacement-service",
+          "text": "RO Filter Replacement Service"
+        },
+        {
+          "href": "/blogs/ro-filter-replacement-service",
+          "text": "Read article"
+        },
+        {
+          "href": "/blogs/semi-automatic-washing-machine-repair-jaipur",
+          "text": "Appliance Repair53"
+        },
+        {
+          "href": "/blogs/semi-automatic-washing-machine-repair-jaipur",
+          "text": "Semi Automatic Washing Machine Repair Jaipur"
+        },
+        {
+          "href": "/blogs/semi-automatic-washing-machine-repair-jaipur",
+          "text": "Read article"
+        },
+        {
+          "href": "/blogs/ro-installation",
+          "text": "Appliance Repair54"
+        },
+        {
+          "href": "/blogs/ro-installation",
+          "text": "RO Installation"
+        },
+        {
+          "href": "/blogs/ro-installation",
+          "text": "Read article"
+        },
+        {
+          "href": "/#home-services",
+          "text": "Find your next service"
+        },
+        {
+          "href": "https://www.facebook.com/pintuattends",
+          "text": ""
+        },
+        {
+          "href": "https://www.instagram.com/pintuattends/",
+          "text": ""
+        },
+        {
+          "href": "https://www.youtube.com/@pintuattends",
+          "text": ""
+        },
+        {
+          "href": "https://x.com/pintuattends",
+          "text": ""
+        },
+        {
+          "href": "/about",
+          "text": "About LocalPintu"
+        },
+        {
+          "href": "/#home-services",
+          "text": "All services"
+        },
+        {
+          "href": "/blogs",
+          "text": "Expert guides"
+        },
+        {
+          "href": "/faqs",
+          "text": "FAQs"
+        },
+        {
+          "href": "/contact",
+          "text": "Contact us"
+        },
+        {
+          "href": "/profile",
+          "text": "My account"
+        },
+        {
+          "href": "/orders",
+          "text": "My orders"
+        },
+        {
+          "href": "/privacy-policy",
+          "text": "Privacy Policy"
+        },
+        {
+          "href": "/terms-and-conditions",
+          "text": "Terms & Conditions"
+        },
+        {
+          "href": "/refund-policy",
+          "text": "Refund & Cancellation"
+        },
+        {
+          "href": "/applications/home-repair",
+          "text": "Home Repair"
+        },
+        {
+          "href": "/applications/appliance-repair",
+          "text": "Appliance Repair"
+        },
+        {
+          "href": "tel:+917023320977",
+          "text": "Call us+91 70233 20977"
+        },
+        {
+          "href": "mailto:info@localpintu.com",
+          "text": "Email usinfo@localpintu.com"
+        },
+        {
+          "href": "/privacy-policy",
+          "text": "Privacy"
+        },
+        {
+          "href": "/terms-and-conditions",
+          "text": "Terms"
+        },
+        {
+          "href": "/contact",
+          "text": "Help & support"
+        },
+        {
+          "href": "/",
+          "text": "Home"
+        },
+        {
+          "href": "/cart",
+          "text": "Cart"
+        },
+        {
+          "href": "/login?returnTo=%2Forders",
+          "text": "Bookings"
+        },
+        {
+          "href": "/login?returnTo=%2Fprofile",
+          "text": "Account"
+        }
+      ],
+      "viewport": "width=device-width, initial-scale=1.0",
+      "bodyWidth": 1355,
+      "viewportWidth": 1365,
+      "bodyTextLength": 11783,
+      "body": "YOUR SERVICE AREA\nChoose your location\nCHECK\nSearch Interior designer\nOPEN DAILY\n8 AM - 8 PM\nNEED HELP?\n+91 70233 20977\nHome\nAbout\nServices\nBlog\nContact\nLog in\nTHE LOCALPINTU JOURNAL\nSmarter ideas for a\nbetter cared-for home.\n\nPractical advice, expert repair insights and thoughtful maintenance guides—written to help every part of your home work beautifully.\n\nExplore latest stories\nFind a service\nExpert-led guidance\nAdvice you can trust\nFRESH PERSPECTIVE\nCare starts with knowing your home\nJOURNAL\n01\nHome care • 2026\nBROWSE THE JOURNAL\nIdeas, guides and expert know-how.\n\nExplore practical stories created to make home care simpler, safer and more rewarding.\n\n54\nPUBLISHED STORIES\nFEATURED STORY\nCARPENTRY AND FURNITURE CARE\n19 Oct 2026\n1 min read\nWardrobe Door Not Closing? Carpenter Visit Checklist for Jaipur\n\nA wardrobe door rubbing or not closing? Prepare for a carpenter visit in Jaipur with hinge, alignment and hardware details, plus questions about the repair.\n\nRead featured story\nMore from LocalPintu\n53 more stories\nWATER PURIFIER CARE\n02\n19 Oct 2026\n1 min read\nRO Water Purifier Leaking? What to Tell Your Jaipur Technician\n\nA leaking RO purifier needs the right diagnosis. Learn what to record, when to stop use and how to book a water purifier check-up in Jaipur.\n\nRead article\nGEYSER CARE\n03\n19 Oct 2026\n1 min read\nGeyser Installation in Jaipur: A Homeowner?s Booking Checklist\n\nPlan a geyser installation in Jaipur with the right appliance details, access checks and questions about plumbing, electrical work and additional materials.\n\nRead article\nAC CARE\n04\n19 Oct 2026\n1 min read\nMoving Your AC in Jaipur? Uninstallation and Installation Checklist\n\nMoving a split or window AC in Jaipur? Prepare for uninstallation, transport and installation, understand the scope and know what to check afterwards.\n\nRead article\nKITCHEN CHIMNEY CARE\n05\n19 Oct 2026\n1 min read\nKitchen Chimney Cleaning in Jaipur: What to Book and Expect\n\nBook the right chimney cleaning service in Jaipur. Understand basic and deep cleaning, filter care, visit preparation and checks after service.\n\nRead article\nREFRIGERATOR CARE\n06\n16 Oct 2026\n1 min read\nRefrigerator Making Noise? What to Check Before Booking Repair\n\nSeparate routine operating sounds from a new noise that needs attention, and prepare useful information for a refrigerator service visit.\n\nRead article\nAC CARE\n07\n16 Oct 2026\n1 min read\nAC Service or AC Repair in Jaipur: Which Should You Book?\n\nRoutine cleaning and fault diagnosis are different jobs. This guide helps you explain your AC problem and choose the relevant service visit.\n\nRead article\nWASHING MACHINE CARE\n08\n16 Oct 2026\n1 min read\nFront-Load Washing Machine Smells? Cleaning and Care Guide\n\nLearn how to approach a musty washer, follow model-specific cleaning instructions and recognise when a recurring smell needs service.\n\nRead article\nWASHING MACHINE CARE\n09\n16 Oct 2026\n1 min read\nWashing Machine Not Draining? A Safe Checklist for Jaipur Homes\n\nWater remaining after a wash does not automatically mean a broken pump. Use this checklist to describe the fault and arrange appropriate diagnosis.\n\nRead article\nWASHING MACHINE CARE\n10\n16 Oct 2026\n1 min read\nWashing Machine Service Near You in Jaipur: Booking Checklist\n\nA practical checklist for finding the right washing machine service, explaining the fault and reviewing a repair estimate in Jaipur.\n\nRead article\nWATER PURIFIER CARE\n11\n8 Oct 2026\n1 min read\nRO Water Purifier Flow Is Low? Filter and Service Guide for Jaipur\n\nLow RO output, unusual taste or frequent tank delays can have several causes. Learn safe external checks, filter-care basics and when Jaipur homes should arrange purifier service.\n\nRead article\nGEYSER CARE\n12\n8 Oct 2026\n1 min read\nGeyser Not Heating Water? Safe Checks for Jaipur Homes\n\nA geyser that gives no hot water, trips power or leaks needs careful handling. Use this safety-first guide to check external settings and know when to book a technician in Jaipur.\n\nRead article\nMICROWAVE CARE\n13\n8 Oct 2026\n1 min read\nMicrowave Not Heating? Safe Checks and Repair Signs for Jaipur\n\nA microwave that runs without heating may have a setting, door or internal component fault. Learn safe checks, what not to open and when to book a Jaipur microwave repair.\n\nRead article\nREFRIGERATOR CARE\n14\n8 Oct 2026\n1 min read\nRefrigerator Not Cooling Properly: A Jaipur Homeowner's Guide\n\nFind safe first checks for a refrigerator that is warm, noisy or forming excess frost. This Jaipur-focused guide explains warning signs and what to ask during repair diagnosis.\n\nRead article\nAIR CONDITIONER CARE\n15\n8 Oct 2026\n1 min read\nAC Not Cooling in Jaipur? Safe Checks Before You Book a Repair\n\nAn AC that runs without cooling may have an airflow, setting or component issue. Follow these safe checks for Jaipur homes and learn when an AC technician should diagnose the fault.\n\nRead article\nWASHING MACHINE CARE\n16\n8 Oct 2026\n1 min read\nWashing Machine Maintenance in Jaipur: 8 Checks Before a Breakdown\n\nUse this practical washing machine maintenance guide for Jaipur homes to spot drainage, vibration and wash-cycle issues early, care for the drum and know when to book a professional diagnosis.\n\nRead article\nAPPLIANCE REPAIR\n17\n18 Sept 2026\n1 min read\nRO Installation Service Jaipur\n\nRO Installation Service Jaipur\n\nRead article\nAPPLIANCE REPAIR\n18\n29 Jun 2026\n1 min read\nDoor Step Geyser Repair and Installation Service\n\nDoorstep geyser repair and installation by trained technicians.\n\nRead article\nAPPLIANCE REPAIR\n19\n29 Jun 2026\n1 min read\nElectrician Service in Jaipur\n\nProfessional electrician services for homes and offices in Jaipur.\n\nRead article\nAPPLIANCE REPAIR\n20\n29 Jun 2026\n1 min read\nBest Refrigerator Repair in Mansarovar Jaipur\n\nTrusted refrigerator repair experts in Mansarovar Jaipur.\n\nRead article\nAPPLIANCE REPAIR\n21\n29 Jun 2026\n1 min read\nBest Water Purifier Repair Service in Jaipur\n\nExpert water purifier and RO repair services in Jaipur.\n\nRead article\nAPPLIANCE REPAIR\n22\n29 Jun 2026\n1 min read\nAppliance Repair Services in Jaipur\n\nComplete home appliance repair solutions across Jaipur.\n\nRead article\nAPPLIANCE REPAIR\n23\n29 Jun 2026\n1 min read\nBest Washing Machine Repair Service in Jaipur\n\nReliable washing machine repair services across Jaipur.\n\nRead article\nAPPLIANCE REPAIR\n24\n29 Jun 2026\n1 min read\nAir Conditioner Repair Services Start From 199\n\nAffordable AC repair services starting at just ₹199.\n\nRead article\nAPPLIANCE REPAIR\n25\n29 Jun 2026\n1 min read\nAMC Service\n\nAnnual maintenance contract services for home appliances.\n\nRead article\nAPPLIANCE REPAIR\n26\n29 Jun 2026\n1 min read\nBest Emergency Refrigerator Repair in Mansarovar Jaipur\n\nEmergency refrigerator repair services in Mansarovar Jaipur.\n\nRead article\nAPPLIANCE REPAIR\n27\n29 Jun 2026\n1 min read\nMicrowave Oven Repair Service in Jaipur\n\nAffordable microwave oven repair services in Jaipur.\n\nRead article\nAPPLIANCE REPAIR\n28\n29 Jun 2026\n1 min read\nMicrowave Repair in Patrakar Colony Jaipur\n\nExpert microwave repair services in Patrakar Colony Jaipur.\n\nRead article\nAPPLIANCE REPAIR\n29\n29 Jun 2026\n1 min read\nGeyser Not Heating Repair\n\nFix geyser heating issues with expert repair technicians.\n\nRead article\nAPPLIANCE REPAIR\n30\n29 Jun 2026\n1 min read\nBest Microwave Oven Repair in Khatipura Jaipur\n\nTrusted microwave oven repair services in Khatipura Jaipur.\n\nRead article\nAPPLIANCE REPAIR\n31\n29 Jun 2026\n1 min read\nGeyser Repair Service in Khatipura Jaipur\n\nExpert geyser repair and maintenance services in Khatipura Jaipur.\n\nRead article\nAPPLIANCE REPAIR\n32\n29 Jun 2026\n1 min read\nBest Kitchen Chimney Repair Service in Jaipur\n\nProfessional kitchen chimney repair and maintenance services.\n\nRead article\nAPPLIANCE REPAIR\n33\n29 Jun 2026\n1 min read\nMicrowave Oven Service in Malviya Nagar\n\nReliable microwave oven services in Malviya Nagar Jaipur.\n\nRead article\nAPPLIANCE REPAIR\n34\n29 Jun 2026\n1 min read\nBest AC Repair and Service in Jaipur\n\nBest AC Repair and Service in Jaipur\n\nRead article\nAPPLIANCE REPAIR\n35\n29 Jun 2026\n1 min read\nMicrowave Repair and Service in Jhotwara Jaipur\n\nProfessional microwave oven repair services in Jhotwara Jaipur.\n\nRead article\nAPPLIANCE REPAIR\n36\n29 Jun 2026\n1 min read\nMicrowave Oven Repair and Service in Murlipura Jaipur\n\nDoorstep microwave oven repair services in Murlipura Jaipur.\n\nRead article\nAPPLIANCE REPAIR\n37\n29 Jun 2026\n1 min read\nFurniture Repair and Service in Jaipur\n\nProfessional furniture repair and restoration services in Jaipur.\n\nRead article\nAPPLIANCE REPAIR\n38\n29 Jun 2026\n1 min read\nMicrowave Repair and Service in Raja Park Jaipur\n\nTrusted microwave repair services in Raja Park Jaipur.\n\nRead article\nAPPLIANCE REPAIR\n39\n29 Jun 2026\n1 min read\nAC Gas Filling\n\nAffordable AC gas refilling and cooling solutions in Jaipur.\n\nRead article\nAPPLIANCE REPAIR\n40\n29 Jun 2026\n1 min read\nAffordable Freezer Repair in Vaishali Nagar Jaipur\n\nExpert freezer repair services in Vaishali Nagar Jaipur.\n\nRead article\nAPPLIANCE REPAIR\n41\n29 Jun 2026\n1 min read\nFridge Cooling Repair Service\n\nQuick solutions for refrigerator cooling problems.\n\nRead article\nAPPLIANCE REPAIR\n42\n29 Jun 2026\n1 min read\nChimney Installation Service\n\nProfessional kitchen chimney installation services in Jaipur.\n\nRead article\nAPPLIANCE REPAIR\n43\n29 Jun 2026\n1 min read\nMicrowave Repair Service Near Me Mansarovar Jaipur\n\nFast microwave oven repair services in Mansarovar Jaipur.\n\nRead article\nAPPLIANCE REPAIR\n44\n29 Jun 2026\n1 min read\nRefrigerator Repair and Services in Malviya Nagar\n\nDoorstep refrigerator repair and maintenance in Malviya Nagar.\n\nRead article\nAPPLIANCE REPAIR\n45\n29 Jun 2026\n1 min read\nTop Carpenter Services in Jaipur\n\nReliable carpenter services for furniture repair and installation.\n\nRead article\nAPPLIANCE REPAIR\n46\n29 Jun 2026\n1 min read\nWashing Machine Drum Repair\n\nProfessional washing machine drum repair services by experts.\n\nRead article\nAPPLIANCE REPAIR\n47\n29 Jun 2026\n1 min read\nWindow AC Repair Service in Jaipur\n\nExpert window AC repair and maintenance services in Jaipur.\n\nRead article\nAPPLIANCE REPAIR\n48\n29 Jun 2026\n1 min read\nRefrigerator Service Centre Near Me Mansarovar Jaipur\n\nTrusted refrigerator repair services in Mansarovar Jaipur.\n\nRead article\nAPPLIANCE REPAIR\n49\n29 Jun 2026\n1 min read\nMicrowave Repair and Service in Vaishali Nagar Jaipur\n\nAffordable microwave repair services in Vaishali Nagar Jaipur.\n\nRead article\nAPPLIANCE REPAIR\n50\n29 Jun 2026\n1 min read\nRefrigerator Repair and Service in Mansarovar Jaipur\n\nProfessional fridge repair solutions in Mansarovar Jaipur.\n\nRead article\nAPPLIANCE REPAIR\n51\n29 Jun 2026\n1 min read\nMicrowave Service Center Near Me in Mansarovar Jaipur\n\nFind trusted microwave service centers near you in Mansarovar.\n\nRead article\nAPPLIANCE REPAIR\n52\n29 Jun 2026\n1 min read\nRO Filter Replacement Service\n\nGet genuine RO filter replacement and maintenance services in Jaipur.\n\nRead article\nAPPLIANCE REPAIR\n53\n29 Jun 2026\n1 min read\nSemi Automatic Washing Machine Repair Jaipur\n\nAffordable semi automatic washing machine repair services in Jaipur.\n\nRead article\nAPPLIANCE REPAIR\n54\n29 Jun 2026\n1 min read\nRO Installation\n\nProfessional RO installation and setup services in Jaipur.\n\nRead article\nFind your next service\nGood care starts close to home.\n\nFrom everyday fixes to a little extra care. Find local professionals and service plans that work for you.\n\nLocalPintu\nAbout LocalPintu\nAll services\nExpert guides\nFAQs\nContact us\nMy account\nMy orders\nPrivacy Policy\nTerms & Conditions\nRefund & Cancellation\nExplore services\nHome Repair\nAppliance Repair\nHere to help\nCall us\n+91 70233 20977\nEmail us\ninfo@localpintu.com\nFind us\nCoral Tower, Narendra Nagar, Sodala, Jaipur, Rajasthan ? 302019\nOpening hours\n8 AM - 8 PM\n\n© 2026 LocalPintu. All rights reserved.\n\nPrivacy\nTerms\nHelp & support",
+      "buttons": [
+        "Your service areaChoose your locationSet locationCheck",
+        "",
+        "Your service areaSet location",
+        "Services",
+        ""
+      ],
+      "analyticsScripts": [
+        "https://www.googletagmanager.com/gtm.js?id=GTM-NJFDVR6S",
+        "https://www.googletagmanager.com/gtag/js?id=AW-10929634653"
+      ]
+    },
+    {
+      "path": "/blogs/ac-service-vs-repair-jaipur",
+      "mobile": false,
+      "url": "http://127.0.0.1:4176/blogs/ac-service-vs-repair-jaipur",
+      "titles": [
+        "AC Service vs AC Repair in Jaipur | LocalPintu"
+      ],
+      "descriptions": [
+        "Confused between AC cleaning, routine service and repair? Compare the purpose of each visit and the questions to ask before booking in Jaipur."
+      ],
+      "canonicals": [
+        "https://localpintu.com/blogs/ac-service-vs-repair-jaipur"
+      ],
+      "robots": [
+        {
+          "name": "robots",
+          "content": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+        }
+      ],
+      "h1": [
+        "AC Service or AC Repair in Jaipur: Which Should You Book?"
+      ],
+      "headings": [
+        {
+          "tag": "H1",
+          "text": "AC Service or AC Repair in Jaipur: Which Should You Book?"
+        },
+        {
+          "tag": "H2",
+          "text": "Related service plans"
+        },
+        {
+          "tag": "H2",
+          "text": "What is routine AC service for?"
+        },
+        {
+          "tag": "H2",
+          "text": "When should you describe the job as a repair?"
+        },
+        {
+          "tag": "H2",
+          "text": "What can you check without opening the unit?"
+        },
+        {
+          "tag": "H2",
+          "text": "Ask for a clear estimate"
+        },
+        {
+          "tag": "H2",
+          "text": "Review the work before closing the visit"
+        },
+        {
+          "tag": "H2",
+          "text": "Questions homeowners also ask"
+        },
+        {
+          "tag": "H2",
+          "text": "Prefer an expert to handle it?"
+        },
+        {
+          "tag": "H2",
+          "text": "Need help with this at home?"
+        },
+        {
+          "tag": "H2",
+          "text": "More help for your home"
+        },
+        {
+          "tag": "H2",
+          "text": "Related expert guides"
+        },
+        {
+          "tag": "H3",
+          "text": "Kitchen Chimney Cleaning in Jaipur: What to Book and Expect"
+        },
+        {
+          "tag": "H3",
+          "text": "AC Not Cooling in Jaipur? Safe Checks Before You Book a Repair"
+        },
+        {
+          "tag": "H3",
+          "text": "Moving Your AC in Jaipur? Uninstallation and Installation Checklist"
+        },
+        {
+          "tag": "H2",
+          "text": "Good care starts close to home."
+        },
+        {
+          "tag": "H3",
+          "text": "LocalPintu"
+        },
+        {
+          "tag": "H3",
+          "text": "Explore services"
+        },
+        {
+          "tag": "H3",
+          "text": "Here to help"
+        }
+      ],
+      "schemas": [
+        [
+          {
+            "@context": "https://schema.org",
+            "@type": "BlogPosting",
+            "@id": "https://localpintu.com/blogs/ac-service-vs-repair-jaipur#article",
+            "url": "https://localpintu.com/blogs/ac-service-vs-repair-jaipur",
+            "headline": "AC Service or AC Repair in Jaipur: Which Should You Book?",
+            "description": "Confused between AC cleaning, routine service and repair? Compare the purpose of each visit and the questions to ask before booking in Jaipur.",
+            "mainEntityOfPage": {
+              "@type": "WebPage",
+              "@id": "https://localpintu.com/blogs/ac-service-vs-repair-jaipur"
+            },
+            "image": [
+              "https://localpintu.com/media/blogs/ac-service-vs-repair-jaipur-v2.webp"
+            ],
+            "datePublished": "2026-10-16T10:57:06.499Z",
+            "dateModified": "2026-10-17T05:01:29.392Z",
+            "author": {
+              "@type": "Organization",
+              "name": "LocalPintu Editorial Team",
+              "url": "https://localpintu.com/about"
+            },
+            "publisher": {
+              "@type": "Organization",
+              "name": "LocalPintu",
+              "url": "https://localpintu.com",
+              "logo": {
+                "@type": "ImageObject",
+                "url": "https://localpintu.com/localpintu-brand-v3.png"
+              }
+            },
+            "articleSection": "AC Care",
+            "keywords": [
+              "AC service vs repair Jaipur",
+              "AC cleaning or repair",
+              "AC maintenance Jaipur",
+              "AC service booking checklist",
+              "AC Care"
+            ],
+            "wordCount": 476,
+            "timeRequired": "PT3M",
+            "inLanguage": "en-IN",
+            "isAccessibleForFree": true
+          },
+          {
+            "@context": "https://schema.org",
+            "@type": "BreadcrumbList",
+            "@id": "https://localpintu.com/blogs/ac-service-vs-repair-jaipur#breadcrumb",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Home",
+                "item": "https://localpintu.com"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Blogs",
+                "item": "https://localpintu.com/blogs"
+              },
+              {
+                "@type": "ListItem",
+                "position": 3,
+                "name": "AC Service or AC Repair in Jaipur: Which Should You Book?",
+                "item": "https://localpintu.com/blogs/ac-service-vs-repair-jaipur"
+              }
+            ]
+          }
+        ]
+      ],
+      "links": [
+        {
+          "href": "tel:+917023320977",
+          "text": "Need help?+91 70233 20977"
+        },
+        {
+          "href": "/",
+          "text": ""
+        },
+        {
+          "href": "/",
+          "text": "Home"
+        },
+        {
+          "href": "/about",
+          "text": "About"
+        },
+        {
+          "href": "/blogs",
+          "text": "Blog"
+        },
+        {
+          "href": "/contact",
+          "text": "Contact"
+        },
+        {
+          "href": "tel:+917023320977",
+          "text": ""
+        },
+        {
+          "href": "/cart",
+          "text": ""
+        },
+        {
+          "href": "/login",
+          "text": "Log in"
+        },
+        {
+          "href": "/",
+          "text": "Home"
+        },
+        {
+          "href": "/blogs",
+          "text": "Journal"
+        },
+        {
+          "href": "/about",
+          "text": "LocalPintu Editorial Team"
+        },
+        {
+          "href": "#overview",
+          "text": "Overview"
+        },
+        {
+          "href": "#section-1",
+          "text": "What is routine AC service for?"
+        },
+        {
+          "href": "#section-4",
+          "text": "When should you describe the job as a repair?"
+        },
+        {
+          "href": "#section-7",
+          "text": "What can you check without opening the unit?"
+        },
+        {
+          "href": "#section-10",
+          "text": "Ask for a clear estimate"
+        },
+        {
+          "href": "#section-13",
+          "text": "Review the work before closing the visit"
+        },
+        {
+          "href": "#next-step",
+          "text": "Next step"
+        },
+        {
+          "href": "/applications/appliance-repair?category=ac-repair-services",
+          "text": "AC services"
+        },
+        {
+          "href": "/applications/appliance-repair/ac-repair-services/ac-repair-services-installation-and-uninstallation/ac-repair-services-window-ac-installation",
+          "text": "Installation & UninstallationWindow AC Installation₹799"
+        },
+        {
+          "href": "/applications/appliance-repair/ac-repair-services/ac-repair-services-installation-and-uninstallation/ac-repair-services-split-ac-uninstallation",
+          "text": "Installation & UninstallationSplit AC Uninstallation₹499"
+        },
+        {
+          "href": "/applications/appliance-repair/ac-repair-services/ac-repair-services-installation-and-uninstallation/ac-repair-services-window-ac-uninstallation",
+          "text": "Installation & UninstallationWindow AC Uninstallation₹399"
+        },
+        {
+          "href": "/blogs/ac-not-cooling-safe-checks-jaipur",
+          "text": "AC not cooling checklist"
+        },
+        {
+          "href": "https://www.lg.com/us/support/help-library/lg-air-conditioner-for-cooling-cooling-operation-fails-no-cold-air-CT10000014-20154629491668",
+          "text": "cooling troubleshooting guidance"
+        },
+        {
+          "href": "/applications/appliance-repair?category=ac-repair-services",
+          "text": "AC service and repair options"
+        },
+        {
+          "href": "/applications/appliance-repair?category=ac-repair-services",
+          "text": "Find a service"
+        },
+        {
+          "href": "/applications/appliance-repair?category=ac-repair-services",
+          "text": "AC services"
+        },
+        {
+          "href": "tel:+917023320977",
+          "text": "+91 70233 20977"
+        },
+        {
+          "href": "/applications/appliance-repair?category=ac-repair-services",
+          "text": "ac services"
+        },
+        {
+          "href": "/blogs/kitchen-chimney-cleaning-service-jaipur",
+          "text": "Kitchen Chimney Cleaning in Jaipur: What to Book and Expect"
+        },
+        {
+          "href": "/blogs/ac-not-cooling-safe-checks-jaipur",
+          "text": "AC Not Cooling in Jaipur? Safe Checks Before You Book a Repair"
+        },
+        {
+          "href": "/applications/appliance-repair?category=ac-repair-services",
+          "text": "AC services"
+        },
+        {
+          "href": "/applications",
+          "text": "Browse all home services"
+        },
+        {
+          "href": "/contact",
+          "text": "Contact LocalPintu support"
+        },
+        {
+          "href": "/blogs/front-load-washing-machine-smell-cleaning-jaipur",
+          "text": "Previous guideFront-Load Washing Machine Smells? Cleaning and Care Guide"
+        },
+        {
+          "href": "/blogs/refrigerator-making-noise-jaipur",
+          "text": "Next guideRefrigerator Making Noise? What to Check Before Booking Repair"
+        },
+        {
+          "href": "/blogs",
+          "text": "View all articles"
+        },
+        {
+          "href": "/blogs/kitchen-chimney-cleaning-service-jaipur",
+          "text": ""
+        },
+        {
+          "href": "/blogs/kitchen-chimney-cleaning-service-jaipur",
+          "text": "Kitchen Chimney Cleaning in Jaipur: What to Book and Expect"
+        },
+        {
+          "href": "/blogs/ac-not-cooling-safe-checks-jaipur",
+          "text": ""
+        },
+        {
+          "href": "/blogs/ac-not-cooling-safe-checks-jaipur",
+          "text": "AC Not Cooling in Jaipur? Safe Checks Before You Book a Repair"
+        },
+        {
+          "href": "/blogs/ac-shifting-installation-checklist-jaipur",
+          "text": ""
+        },
+        {
+          "href": "/blogs/ac-shifting-installation-checklist-jaipur",
+          "text": "Moving Your AC in Jaipur? Uninstallation and Installation Checklist"
+        },
+        {
+          "href": "/#home-services",
+          "text": "Find your next service"
+        },
+        {
+          "href": "https://www.facebook.com/pintuattends",
+          "text": ""
+        },
+        {
+          "href": "https://www.instagram.com/pintuattends/",
+          "text": ""
+        },
+        {
+          "href": "https://www.youtube.com/@pintuattends",
+          "text": ""
+        },
+        {
+          "href": "https://x.com/pintuattends",
+          "text": ""
+        },
+        {
+          "href": "/about",
+          "text": "About LocalPintu"
+        },
+        {
+          "href": "/#home-services",
+          "text": "All services"
+        },
+        {
+          "href": "/blogs",
+          "text": "Expert guides"
+        },
+        {
+          "href": "/faqs",
+          "text": "FAQs"
+        },
+        {
+          "href": "/contact",
+          "text": "Contact us"
+        },
+        {
+          "href": "/profile",
+          "text": "My account"
+        },
+        {
+          "href": "/orders",
+          "text": "My orders"
+        },
+        {
+          "href": "/privacy-policy",
+          "text": "Privacy Policy"
+        },
+        {
+          "href": "/terms-and-conditions",
+          "text": "Terms & Conditions"
+        },
+        {
+          "href": "/refund-policy",
+          "text": "Refund & Cancellation"
+        },
+        {
+          "href": "/applications/home-repair",
+          "text": "Home Repair"
+        },
+        {
+          "href": "/applications/appliance-repair",
+          "text": "Appliance Repair"
+        },
+        {
+          "href": "tel:+917023320977",
+          "text": "Call us+91 70233 20977"
+        },
+        {
+          "href": "mailto:info@localpintu.com",
+          "text": "Email usinfo@localpintu.com"
+        },
+        {
+          "href": "/privacy-policy",
+          "text": "Privacy"
+        },
+        {
+          "href": "/terms-and-conditions",
+          "text": "Terms"
+        },
+        {
+          "href": "/contact",
+          "text": "Help & support"
+        },
+        {
+          "href": "/",
+          "text": "Home"
+        },
+        {
+          "href": "/cart",
+          "text": "Cart"
+        },
+        {
+          "href": "/login?returnTo=%2Forders",
+          "text": "Bookings"
+        },
+        {
+          "href": "/login?returnTo=%2Fprofile",
+          "text": "Account"
+        }
+      ],
+      "viewport": "width=device-width, initial-scale=1.0",
+      "bodyWidth": 1355,
+      "viewportWidth": 1365,
+      "bodyTextLength": 6330,
+      "body": "YOUR SERVICE AREA\nChoose your location\nCHECK\nSearch Interior designer\nOPEN DAILY\n8 AM - 8 PM\nNEED HELP?\n+91 70233 20977\nHome\nAbout\nServices\nBlog\nContact\nLog in\nHome / Journal / AC Service or AC Repair in Jaipur: Which Should You Book?\nAC CARE\nAC Service or AC Repair in Jaipur: Which Should You Book?\n\nRoutine cleaning and fault diagnosis are different jobs. This guide helps you explain your AC problem and choose the relevant service visit.\n\n16 Oct 2026\n3 min read\nUpdated\n17 Oct 2026\nBy\nLocalPintu Editorial Team\nLocal insight\nJaipur home-care guidance\nDiagnosis first\nCause before replacement\nSafer decisions\nRepair and maintenance guidance\nAC Service or AC Repair in Jaipur: Which Should You Book? — practical advice from LocalPintu home-care professionals\nIN THIS GUIDE\nOverview\nWhat is routine AC service for?\nWhen should you describe the job as a repair?\nWhat can you check without opening the unit?\nAsk for a clear estimate\nReview the work before closing the visit\nNext step\nNeed professional help?\n\nChoose a verified expert and convenient doorstep slot.\n\nAC services\nRECOMMENDED FOR THIS GUIDE\nRelated service plans\nInstallation & Uninstallation\nWindow AC Installation\n₹799\nInstallation & Uninstallation\nSplit AC Uninstallation\n₹499\nInstallation & Uninstallation\nWindow AC Uninstallation\n₹399\n\nAn AC that needs routine cleaning and an AC that has stopped cooling may require different work. When booking in Jaipur, describe the condition before choosing a plan. The name of a service alone does not tell you whether it includes fault diagnosis, parts, refrigerant work or installation corrections.\n\nWhat is routine AC service for?\n\nRoutine service is generally intended to maintain accessible components and check operation within the scope of the selected plan. Read that scope carefully. Indoor cleaning, outdoor-unit work and drain attention may be listed differently across plans; do not assume every cleaning service includes all three.\n\nBefore the visit, share whether the AC is split or window type, the number of units, and whether the outdoor unit is safely accessible. Mention a high or enclosed installation so the provider can assess access rather than discover an unexpected restriction on arrival.\n\nWhen should you describe the job as a repair?\n\nTell the provider if the unit will not start, repeatedly stops, displays an error, leaks inside the room or has an unexplained new noise. A repeated symptom needs diagnosis even if the appliance is also dusty. Ask for a repair assessment rather than expecting a cleaning-only visit to resolve an unidentified fault.\n\nA weak cooling complaint is not proof that refrigerant must be added. Settings, airflow and operating conditions should be considered before a professional recommends sealed-system work. Read the AC not cooling checklist for safe observations to make before the visit.\n\nWhat can you check without opening the unit?\n\nConfirm the selected mode and temperature on the remote, and note whether air is moving from the indoor unit. Consult the model manual for user-accessible filter care. LG's cooling troubleshooting guidance highlights operating mode and filter instructions as useful starting points.\n\nDo not open electrical covers, wash live equipment, climb to an outdoor unit or handle refrigerant lines. Stop use if there is smoke, a burning smell or repeated electrical tripping, and request professional assistance.\n\nAsk for a clear estimate\n\nConfirm whether inspection is included, what cleaning method will be used and what happens if a fault is discovered. Ask for labour and parts to be explained separately where relevant. Approve additional work only after the cause and charge are clear. Do not assume the service includes a refrigerant refill or promises a particular temperature or electricity saving.\n\nIf warranty coverage may apply, check the manufacturer's terms before using an independent repair provider.\n\nReview the work before closing the visit\n\nAsk what was cleaned, what was tested and whether any further issue remains. Keep the invoice and written service terms. For intermittent symptoms, ask what to record if the problem returns instead of repeatedly adjusting settings to hide it.\n\nCompare current AC service and repair options. Confirm location coverage, the available slot and the displayed plan details for your Jaipur address before booking.\n\nCOMMON QUESTIONS\nQuestions homeowners also ask\nWhat should I check before arranging ac service or ac repair in jaipur: which should you book? help?\nWhen is professional diagnosis recommended?\nHow can I avoid unnecessary replacement costs?\nLOCALPINTU PROFESSIONAL CARE\nPrefer an expert to handle it?\n\nBrowse clear service plans and book a convenient visit for your home.\n\nFind a service\nRELATED JAIPUR SERVICE\nNeed help with this at home?\n\nCompare AC check-up, jet service, installation and uninstallation options.\n\nAC services\nMore help for your home\n\nFor booking advice in Jaipur, call +91 70233 20977. Compare ac services before choosing a visit.\n\nRead our guide: Kitchen Chimney Cleaning in Jaipur: What to Book and Expect.\n\nRead our guide: AC Not Cooling in Jaipur? Safe Checks Before You Book a Repair.\n\nUseful LocalPintu links\nAC services\nBrowse all home services\nContact LocalPintu support\nPREVIOUS GUIDE\nFront-Load Washing Machine Smells? Cleaning and Care Guide\nNEXT GUIDE\nRefrigerator Making Noise? What to Check Before Booking Repair\nCONTINUE READING\nRelated expert guides\nView all articles\nKITCHEN CHIMNEY CARE\nKitchen Chimney Cleaning in Jaipur: What to Book and Expect\n1 min read\nAIR CONDITIONER CARE\nAC Not Cooling in Jaipur? Safe Checks Before You Book a Repair\n1 min read\nAC CARE\nMoving Your AC in Jaipur? Uninstallation and Installation Checklist\n1 min read\nFind your next service\nGood care starts close to home.\n\nFrom everyday fixes to a little extra care. Find local professionals and service plans that work for you.\n\nLocalPintu\nAbout LocalPintu\nAll services\nExpert guides\nFAQs\nContact us\nMy account\nMy orders\nPrivacy Policy\nTerms & Conditions\nRefund & Cancellation\nExplore services\nHome Repair\nAppliance Repair\nHere to help\nCall us\n+91 70233 20977\nEmail us\ninfo@localpintu.com\nFind us\nCoral Tower, Narendra Nagar, Sodala, Jaipur, Rajasthan ? 302019\nOpening hours\n8 AM - 8 PM\n\n© 2026 LocalPintu. All rights reserved.\n\nPrivacy\nTerms\nHelp & support",
+      "buttons": [
+        "Your service areaChoose your locationSet locationCheck",
+        "",
+        "Your service areaSet location",
+        "Services",
+        ""
+      ],
+      "analyticsScripts": [
+        "https://www.googletagmanager.com/gtm.js?id=GTM-NJFDVR6S",
+        "https://www.googletagmanager.com/gtag/js?id=AW-10929634653"
+      ]
+    },
+    {
+      "path": "/seo-missing-phase3",
+      "mobile": false,
+      "url": "http://127.0.0.1:4176/seo-missing-phase3",
+      "titles": [
+        "Page Not Found | LocalPintu"
+      ],
+      "descriptions": [
+        "The requested LocalPintu page could not be found."
+      ],
+      "canonicals": [
+        "https://localpintu.com/seo-missing-phase3"
+      ],
+      "robots": [
+        {
+          "name": "robots",
+          "content": "noindex, nofollow"
+        },
+        {
+          "name": "googlebot",
+          "content": "noindex, nofollow"
+        },
+        {
+          "name": "bingbot",
+          "content": "noindex, nofollow"
+        }
+      ],
+      "h1": [
+        "This page took a different route."
+      ],
+      "headings": [
+        {
+          "tag": "H1",
+          "text": "This page took a different route."
+        },
+        {
+          "tag": "H2",
+          "text": "Good care starts close to home."
+        },
+        {
+          "tag": "H3",
+          "text": "LocalPintu"
+        },
+        {
+          "tag": "H3",
+          "text": "Explore services"
+        },
+        {
+          "tag": "H3",
+          "text": "Here to help"
+        }
+      ],
+      "schemas": [
+        [
+          {
+            "@context": "https://schema.org",
+            "@type": "WebPage",
+            "@id": "https://localpintu.com/seo-missing-phase3#webpage",
+            "url": "https://localpintu.com/seo-missing-phase3",
+            "name": "Page Not Found | LocalPintu",
+            "description": "The requested LocalPintu page could not be found.",
+            "isPartOf": {
+              "@id": "https://localpintu.com/#website"
+            },
+            "about": {
+              "@id": "https://localpintu.com/#business"
+            },
+            "inLanguage": "en-IN"
+          }
+        ]
+      ],
+      "links": [
+        {
+          "href": "tel:+917023320977",
+          "text": "Need help?+91 70233 20977"
+        },
+        {
+          "href": "/",
+          "text": ""
+        },
+        {
+          "href": "/",
+          "text": "Home"
+        },
+        {
+          "href": "/about",
+          "text": "About"
+        },
+        {
+          "href": "/blogs",
+          "text": "Blog"
+        },
+        {
+          "href": "/contact",
+          "text": "Contact"
+        },
+        {
+          "href": "tel:+917023320977",
+          "text": ""
+        },
+        {
+          "href": "/cart",
+          "text": ""
+        },
+        {
+          "href": "/login",
+          "text": "Log in"
+        },
+        {
+          "href": "/",
+          "text": "Return home"
+        },
+        {
+          "href": "/#home-services",
+          "text": "Explore services"
+        },
+        {
+          "href": "/#home-services",
+          "text": "Find your next service"
+        },
+        {
+          "href": "https://www.facebook.com/pintuattends",
+          "text": ""
+        },
+        {
+          "href": "https://www.instagram.com/pintuattends/",
+          "text": ""
+        },
+        {
+          "href": "https://www.youtube.com/@pintuattends",
+          "text": ""
+        },
+        {
+          "href": "https://x.com/pintuattends",
+          "text": ""
+        },
+        {
+          "href": "/about",
+          "text": "About LocalPintu"
+        },
+        {
+          "href": "/#home-services",
+          "text": "All services"
+        },
+        {
+          "href": "/blogs",
+          "text": "Expert guides"
+        },
+        {
+          "href": "/faqs",
+          "text": "FAQs"
+        },
+        {
+          "href": "/contact",
+          "text": "Contact us"
+        },
+        {
+          "href": "/profile",
+          "text": "My account"
+        },
+        {
+          "href": "/orders",
+          "text": "My orders"
+        },
+        {
+          "href": "/privacy-policy",
+          "text": "Privacy Policy"
+        },
+        {
+          "href": "/terms-and-conditions",
+          "text": "Terms & Conditions"
+        },
+        {
+          "href": "/refund-policy",
+          "text": "Refund & Cancellation"
+        },
+        {
+          "href": "/applications/home-repair",
+          "text": "Home Repair"
+        },
+        {
+          "href": "/applications/appliance-repair",
+          "text": "Appliance Repair"
+        },
+        {
+          "href": "tel:+917023320977",
+          "text": "Call us+91 70233 20977"
+        },
+        {
+          "href": "mailto:info@localpintu.com",
+          "text": "Email usinfo@localpintu.com"
+        },
+        {
+          "href": "/privacy-policy",
+          "text": "Privacy"
+        },
+        {
+          "href": "/terms-and-conditions",
+          "text": "Terms"
+        },
+        {
+          "href": "/contact",
+          "text": "Help & support"
+        },
+        {
+          "href": "/",
+          "text": "Home"
+        },
+        {
+          "href": "/cart",
+          "text": "Cart"
+        },
+        {
+          "href": "/login?returnTo=%2Forders",
+          "text": "Bookings"
+        },
+        {
+          "href": "/login?returnTo=%2Fprofile",
+          "text": "Account"
+        }
+      ],
+      "viewport": "width=device-width, initial-scale=1.0",
+      "bodyWidth": 1355,
+      "viewportWidth": 1365,
+      "bodyTextLength": 962,
+      "body": "YOUR SERVICE AREA\nChoose your location\nCHECK\nSearch Interior designer\nOPEN DAILY\n8 AM - 8 PM\nNEED HELP?\n+91 70233 20977\nHome\nAbout\nServices\nBlog\nContact\nLog in\n4\n4\n\nLOST, BUT NEVER LEFT BEHIND\n\nThis page took a different route.\n\nThe address may have changed, but expert home care is still only one click away.\n\nReturn home\nExplore services\nLost route\n/seo-missing-phase3\nFind your next service\nGood care starts close to home.\n\nFrom everyday fixes to a little extra care. Find local professionals and service plans that work for you.\n\nLocalPintu\nAbout LocalPintu\nAll services\nExpert guides\nFAQs\nContact us\nMy account\nMy orders\nPrivacy Policy\nTerms & Conditions\nRefund & Cancellation\nExplore services\nHome Repair\nAppliance Repair\nHere to help\nCall us\n+91 70233 20977\nEmail us\ninfo@localpintu.com\nFind us\nCoral Tower, Narendra Nagar, Sodala, Jaipur, Rajasthan ? 302019\nOpening hours\n8 AM - 8 PM\n\n© 2026 LocalPintu. All rights reserved.\n\nPrivacy\nTerms\nHelp & support",
+      "buttons": [
+        "Your service areaChoose your locationSet locationCheck",
+        "",
+        "Your service areaSet location",
+        "Services",
+        ""
+      ],
+      "analyticsScripts": [
+        "https://www.googletagmanager.com/gtm.js?id=GTM-NJFDVR6S",
+        "https://www.googletagmanager.com/gtag/js?id=AW-10929634653"
+      ]
+    },
+    {
+      "path": "/cart?utm_source=seo-audit",
+      "mobile": false,
+      "url": "http://127.0.0.1:4176/cart?utm_source=seo-audit",
+      "titles": [
+        "Your Service Cart | LocalPintu"
+      ],
+      "descriptions": [
+        "Review selected LocalPintu services."
+      ],
+      "canonicals": [
+        "https://localpintu.com/cart"
+      ],
+      "robots": [
+        {
+          "name": "robots",
+          "content": "noindex, nofollow"
+        },
+        {
+          "name": "googlebot",
+          "content": "noindex, nofollow"
+        },
+        {
+          "name": "bingbot",
+          "content": "noindex, nofollow"
+        }
+      ],
+      "h1": [
+        "Review your selected care"
+      ],
+      "headings": [
+        {
+          "tag": "H1",
+          "text": "Review your selected care"
+        },
+        {
+          "tag": "H2",
+          "text": "Your cart is waiting"
+        },
+        {
+          "tag": "H2",
+          "text": "Good care starts close to home."
+        },
+        {
+          "tag": "H3",
+          "text": "LocalPintu"
+        },
+        {
+          "tag": "H3",
+          "text": "Explore services"
+        },
+        {
+          "tag": "H3",
+          "text": "Here to help"
+        }
+      ],
+      "schemas": [
+        [
+          {
+            "@context": "https://schema.org",
+            "@type": "WebPage",
+            "@id": "https://localpintu.com/cart#webpage",
+            "url": "https://localpintu.com/cart",
+            "name": "Your Service Cart | LocalPintu",
+            "description": "Review selected LocalPintu services.",
+            "isPartOf": {
+              "@id": "https://localpintu.com/#website"
+            },
+            "about": {
+              "@id": "https://localpintu.com/#business"
+            },
+            "inLanguage": "en-IN"
+          }
+        ]
+      ],
+      "links": [
+        {
+          "href": "tel:+917023320977",
+          "text": "Need help?+91 70233 20977"
+        },
+        {
+          "href": "/",
+          "text": ""
+        },
+        {
+          "href": "/",
+          "text": "Home"
+        },
+        {
+          "href": "/about",
+          "text": "About"
+        },
+        {
+          "href": "/blogs",
+          "text": "Blog"
+        },
+        {
+          "href": "/contact",
+          "text": "Contact"
+        },
+        {
+          "href": "tel:+917023320977",
+          "text": ""
+        },
+        {
+          "href": "/cart",
+          "text": ""
+        },
+        {
+          "href": "/login",
+          "text": "Log in"
+        },
+        {
+          "href": "/applications",
+          "text": "Explore services"
+        },
+        {
+          "href": "/#home-services",
+          "text": "Find your next service"
+        },
+        {
+          "href": "https://www.facebook.com/pintuattends",
+          "text": ""
+        },
+        {
+          "href": "https://www.instagram.com/pintuattends/",
+          "text": ""
+        },
+        {
+          "href": "https://www.youtube.com/@pintuattends",
+          "text": ""
+        },
+        {
+          "href": "https://x.com/pintuattends",
+          "text": ""
+        },
+        {
+          "href": "/about",
+          "text": "About LocalPintu"
+        },
+        {
+          "href": "/#home-services",
+          "text": "All services"
+        },
+        {
+          "href": "/blogs",
+          "text": "Expert guides"
+        },
+        {
+          "href": "/faqs",
+          "text": "FAQs"
+        },
+        {
+          "href": "/contact",
+          "text": "Contact us"
+        },
+        {
+          "href": "/profile",
+          "text": "My account"
+        },
+        {
+          "href": "/orders",
+          "text": "My orders"
+        },
+        {
+          "href": "/privacy-policy",
+          "text": "Privacy Policy"
+        },
+        {
+          "href": "/terms-and-conditions",
+          "text": "Terms & Conditions"
+        },
+        {
+          "href": "/refund-policy",
+          "text": "Refund & Cancellation"
+        },
+        {
+          "href": "/applications/home-repair",
+          "text": "Home Repair"
+        },
+        {
+          "href": "/applications/appliance-repair",
+          "text": "Appliance Repair"
+        },
+        {
+          "href": "tel:+917023320977",
+          "text": "Call us+91 70233 20977"
+        },
+        {
+          "href": "mailto:info@localpintu.com",
+          "text": "Email usinfo@localpintu.com"
+        },
+        {
+          "href": "/privacy-policy",
+          "text": "Privacy"
+        },
+        {
+          "href": "/terms-and-conditions",
+          "text": "Terms"
+        },
+        {
+          "href": "/contact",
+          "text": "Help & support"
+        },
+        {
+          "href": "/",
+          "text": "Home"
+        },
+        {
+          "href": "/cart",
+          "text": "Cart"
+        },
+        {
+          "href": "/login?returnTo=%2Forders",
+          "text": "Bookings"
+        },
+        {
+          "href": "/login?returnTo=%2Fprofile",
+          "text": "Account"
+        }
+      ],
+      "viewport": "width=device-width, initial-scale=1.0",
+      "bodyWidth": 1355,
+      "viewportWidth": 1365,
+      "bodyTextLength": 976,
+      "body": "YOUR SERVICE AREA\nChoose your location\nCHECK\nSearch Interior designer\nOPEN DAILY\n8 AM - 8 PM\nNEED HELP?\n+91 70233 20977\nHome\nAbout\nServices\nBlog\nContact\nLog in\nYOUR SERVICE BAG\nReview your selected care\n\nServices and technician-recommended parts, together in one transparent summary.\n\nYour cart is waiting\n\nExplore service plans and add the right care for your home.\n\nExplore services\nFind your next service\nGood care starts close to home.\n\nFrom everyday fixes to a little extra care. Find local professionals and service plans that work for you.\n\nLocalPintu\nAbout LocalPintu\nAll services\nExpert guides\nFAQs\nContact us\nMy account\nMy orders\nPrivacy Policy\nTerms & Conditions\nRefund & Cancellation\nExplore services\nHome Repair\nAppliance Repair\nHere to help\nCall us\n+91 70233 20977\nEmail us\ninfo@localpintu.com\nFind us\nCoral Tower, Narendra Nagar, Sodala, Jaipur, Rajasthan ? 302019\nOpening hours\n8 AM - 8 PM\n\n© 2026 LocalPintu. All rights reserved.\n\nPrivacy\nTerms\nHelp & support",
+      "buttons": [
+        "Your service areaChoose your locationSet locationCheck",
+        "",
+        "Your service areaSet location",
+        "Services",
+        ""
+      ],
+      "analyticsScripts": [
+        "https://www.googletagmanager.com/gtm.js?id=GTM-NJFDVR6S",
+        "https://www.googletagmanager.com/gtag/js?id=AW-10929634653"
+      ]
+    },
+    {
+      "path": "/",
+      "mobile": true,
+      "url": "http://127.0.0.1:4176/",
+      "titles": [
+        "Home Services in Jaipur | AC, Appliance, Cleaning & Repair"
+      ],
+      "descriptions": [
+        "Book verified home-service professionals in Jaipur for AC repair, appliance service, cleaning, plumbing, electrical work and more. Transparent plans and doorstep support."
+      ],
+      "canonicals": [
+        "https://localpintu.com/"
+      ],
+      "robots": [
+        {
+          "name": "robots",
+          "content": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+        },
+        {
+          "name": "googlebot",
+          "content": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+        },
+        {
+          "name": "bingbot",
+          "content": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+        }
+      ],
+      "h1": [
+        "Expert care for your everyday home."
+      ],
+      "headings": [
+        {
+          "tag": "H1",
+          "text": "Expert care for your everyday home."
+        },
+        {
+          "tag": "H2",
+          "text": "What can we help with?"
+        },
+        {
+          "tag": "H2",
+          "text": "A little care.More comfort."
+        },
+        {
+          "tag": "H2",
+          "text": "Small fixes.Brighter days."
+        },
+        {
+          "tag": "H2",
+          "text": "Less dripping.More living."
+        },
+        {
+          "tag": "H2",
+          "text": "Laundry days.Back on track."
+        },
+        {
+          "tag": "H2",
+          "text": "New colour.New beginnings."
+        },
+        {
+          "tag": "H2",
+          "text": "Little jobs.A lighter day."
+        },
+        {
+          "tag": "H3",
+          "text": "Find your service"
+        },
+        {
+          "tag": "H3",
+          "text": "Pick a convenient time"
+        },
+        {
+          "tag": "H3",
+          "text": "Leave it to the expert"
+        }
+      ],
+      "schemas": [
+        [
+          {
+            "@context": "https://schema.org",
+            "@type": "WebPage",
+            "@id": "https://localpintu.com#webpage",
+            "url": "https://localpintu.com",
+            "name": "Home Services in Jaipur | AC, Appliance, Cleaning & Repair",
+            "description": "Book verified home-service professionals in Jaipur for AC repair, appliance service, cleaning, plumbing, electrical work and more. Transparent plans and doorstep support.",
+            "isPartOf": {
+              "@id": "https://localpintu.com/#website"
+            },
+            "about": {
+              "@id": "https://localpintu.com/#business"
+            },
+            "inLanguage": "en-IN"
+          },
+          {
+            "@context": "https://schema.org",
+            "@type": [
+              "HomeAndConstructionBusiness",
+              "LocalBusiness"
+            ],
+            "@id": "https://localpintu.com/#business",
+            "name": "LocalPintu",
+            "url": "https://localpintu.com",
+            "logo": "https://localpintu.com/localpintu-brand-v3.png",
+            "image": "https://localpintu.com/localpintu-brand-v3.png",
+            "telephone": "+917023320977",
+            "email": "info@localpintu.com",
+            "address": {
+              "@type": "PostalAddress",
+              "streetAddress": "Coral Tower, Narendra Nagar, Sodala",
+              "addressLocality": "Jaipur",
+              "addressRegion": "Rajasthan",
+              "addressCountry": "IN",
+              "postalCode": "302019"
+            }
+          },
+          {
+            "@context": "https://schema.org",
+            "@type": "WebSite",
+            "@id": "https://localpintu.com/#website",
+            "url": "https://localpintu.com",
+            "name": "LocalPintu",
+            "alternateName": "Local Pintu",
+            "publisher": {
+              "@id": "https://localpintu.com/#business"
+            },
+            "inLanguage": "en-IN"
+          }
+        ]
+      ],
+      "links": [
+        {
+          "href": "tel:+917023320977",
+          "text": "Need help?+91 70233 20977"
+        },
+        {
+          "href": "/",
+          "text": ""
+        },
+        {
+          "href": "/",
+          "text": "Home"
+        },
+        {
+          "href": "/about",
+          "text": "About"
+        },
+        {
+          "href": "/blogs",
+          "text": "Blog"
+        },
+        {
+          "href": "/contact",
+          "text": "Contact"
+        },
+        {
+          "href": "tel:+917023320977",
+          "text": ""
+        },
+        {
+          "href": "/cart",
+          "text": ""
+        },
+        {
+          "href": "/login",
+          "text": "Log in"
+        },
+        {
+          "href": "/applications/appliance-repair/washing-machine",
+          "text": "Washing Machine"
+        },
+        {
+          "href": "/applications/appliance-repair?category=ac-repair-services",
+          "text": "AC Repair"
+        },
+        {
+          "href": "/applications/appliance-repair?category=refrigerator",
+          "text": "Refrigerator"
+        },
+        {
+          "href": "/applications/appliance-repair?category=geyser",
+          "text": "Geyser"
+        },
+        {
+          "href": "/applications/appliance-repair?category=microwave",
+          "text": "Microwave"
+        },
+        {
+          "href": "/applications/appliance-repair?category=water-purifier",
+          "text": "RO Service"
+        },
+        {
+          "href": "/applications/home-repair",
+          "text": "Electrician, plumber & home repairs"
+        },
+        {
+          "href": "/applications/appliance-repair?category=ac-repair-services",
+          "text": "Explore AC services"
+        },
+        {
+          "href": "/applications/home-repair?category=electrician",
+          "text": "Find an electrician"
+        },
+        {
+          "href": "/applications/home-repair?category=plumber",
+          "text": "Explore plumbing"
+        },
+        {
+          "href": "/applications/appliance-repair/washing-machine",
+          "text": "Explore washing machine repair"
+        },
+        {
+          "href": "/applications/home-repair?category=painter",
+          "text": "Explore painting"
+        },
+        {
+          "href": "/applications/home-repair",
+          "text": "Home Repair"
+        },
+        {
+          "href": "/applications/appliance-repair",
+          "text": "Appliance Repair"
+        },
+        {
+          "href": "#home-services",
+          "text": "Find your next service"
+        },
+        {
+          "href": "/",
+          "text": "Home"
+        },
+        {
+          "href": "/cart",
+          "text": "Cart"
+        },
+        {
+          "href": "/login?returnTo=%2Forders",
+          "text": "Bookings"
+        },
+        {
+          "href": "/login?returnTo=%2Fprofile",
+          "text": "Account"
+        }
+      ],
+      "viewport": "width=device-width, initial-scale=1.0",
+      "bodyWidth": 390,
+      "viewportWidth": 390,
+      "bodyTextLength": 904,
+      "body": "Search Interior designer\nYOUR SERVICE AREA\nSet location\nExpert care for your everyday home.\n\nGood people. Skilled hands. Right at your doorstep.\n\nWhat can we help with?\nView all\nWashing Machine\nAC Repair\nRefrigerator\nGeyser\nMicrowave\nRO Service\nElectrician, plumber & home repairs\nNew here? See how LocalPintu works\nELECTRICAL SERVICES\nSmall fixes.\nBrighter days.\nFind an electrician\nVerified professionals\nClear service plans\nConvenient time slots\nLocal service support\nTHE LOCALPINTU WAY\nLittle jobs.\nA lighter day.\n\nMore time for what you love. A little help with everything else.\n\nFind your next service\nCare, made simple.\n15-second service film · No audio\nPlay\n01\nFind your service\n\nExplore care for your home, all in one place.\n\n02\nPick a convenient time\n\nChoose a visit that fits around your day.\n\n03\nLeave it to the expert\n\nA local professional takes care of the rest.\n\nHome\nCart\nBookings\nAccount",
+      "buttons": [
+        "Your service areaChoose your locationSet locationCheck",
+        "",
+        "Your service areaSet location",
+        "Services",
+        "",
+        "View all",
+        "New here? See how LocalPintu works",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "Play"
+      ],
+      "analyticsScripts": [
+        "https://www.googletagmanager.com/gtm.js?id=GTM-NJFDVR6S",
+        "https://www.googletagmanager.com/gtag/js?id=AW-10929634653"
+      ]
+    },
+    {
+      "path": "/applications/appliance-repair?category=washing-machine",
+      "mobile": true,
+      "url": "http://127.0.0.1:4176/applications/appliance-repair?category=washing-machine",
+      "titles": [
+        "Appliance Repair in Jaipur | LocalPintu"
+      ],
+      "descriptions": [
+        "Explore AC, washing machine, refrigerator, geyser, microwave and RO service plans in Jaipur. Check your location and choose a LocalPintu booking option."
+      ],
+      "canonicals": [
+        "https://localpintu.com/applications/appliance-repair"
+      ],
+      "robots": [
+        {
+          "name": "robots",
+          "content": "noindex, follow"
+        },
+        {
+          "name": "googlebot",
+          "content": "noindex, follow"
+        },
+        {
+          "name": "bingbot",
+          "content": "noindex, follow"
+        }
+      ],
+      "h1": [],
+      "headings": [
+        {
+          "tag": "H2",
+          "text": "Good care starts close to home."
+        },
+        {
+          "tag": "H3",
+          "text": "LocalPintu"
+        },
+        {
+          "tag": "H3",
+          "text": "Explore services"
+        },
+        {
+          "tag": "H3",
+          "text": "Here to help"
+        }
+      ],
+      "schemas": [
+        [
+          {
+            "@context": "https://schema.org",
+            "@type": "WebPage",
+            "@id": "https://localpintu.com/applications/appliance-repair#webpage",
+            "url": "https://localpintu.com/applications/appliance-repair",
+            "name": "Appliance Repair in Jaipur | LocalPintu",
+            "description": "Explore AC, washing machine, refrigerator, geyser, microwave and RO service plans in Jaipur. Check your location and choose a LocalPintu booking option.",
+            "isPartOf": {
+              "@id": "https://localpintu.com/#website"
+            },
+            "about": {
+              "@id": "https://localpintu.com/#business"
+            },
+            "inLanguage": "en-IN"
+          },
+          {
+            "@context": "https://schema.org",
+            "@type": "Service",
+            "name": "Appliance Repair",
+            "description": "Explore AC, washing machine, refrigerator, geyser, microwave and RO service plans in Jaipur. Check your location and choose a LocalPintu booking option.",
+            "provider": {
+              "@id": "https://localpintu.com/#business"
+            },
+            "areaServed": {
+              "@type": "City",
+              "name": "Jaipur"
+            },
+            "url": "https://localpintu.com/applications/appliance-repair"
+          }
+        ]
+      ],
+      "links": [
+        {
+          "href": "tel:+917023320977",
+          "text": "Need help?+91 70233 20977"
+        },
+        {
+          "href": "/",
+          "text": ""
+        },
+        {
+          "href": "/",
+          "text": "Home"
+        },
+        {
+          "href": "/about",
+          "text": "About"
+        },
+        {
+          "href": "/blogs",
+          "text": "Blog"
+        },
+        {
+          "href": "/contact",
+          "text": "Contact"
+        },
+        {
+          "href": "tel:+917023320977",
+          "text": ""
+        },
+        {
+          "href": "/cart",
+          "text": ""
+        },
+        {
+          "href": "/login",
+          "text": "Log in"
+        },
+        {
+          "href": "/#home-services",
+          "text": "Find your next service"
+        },
+        {
+          "href": "https://www.facebook.com/pintuattends",
+          "text": ""
+        },
+        {
+          "href": "https://www.instagram.com/pintuattends/",
+          "text": ""
+        },
+        {
+          "href": "https://www.youtube.com/@pintuattends",
+          "text": ""
+        },
+        {
+          "href": "https://x.com/pintuattends",
+          "text": ""
+        },
+        {
+          "href": "/about",
+          "text": "About LocalPintu"
+        },
+        {
+          "href": "/#home-services",
+          "text": "All services"
+        },
+        {
+          "href": "/blogs",
+          "text": "Expert guides"
+        },
+        {
+          "href": "/faqs",
+          "text": "FAQs"
+        },
+        {
+          "href": "/contact",
+          "text": "Contact us"
+        },
+        {
+          "href": "/profile",
+          "text": "My account"
+        },
+        {
+          "href": "/orders",
+          "text": "My orders"
+        },
+        {
+          "href": "/privacy-policy",
+          "text": "Privacy Policy"
+        },
+        {
+          "href": "/terms-and-conditions",
+          "text": "Terms & Conditions"
+        },
+        {
+          "href": "/refund-policy",
+          "text": "Refund & Cancellation"
+        },
+        {
+          "href": "/applications/home-repair",
+          "text": "Home Repair"
+        },
+        {
+          "href": "/applications/appliance-repair",
+          "text": "Appliance Repair"
+        },
+        {
+          "href": "tel:+917023320977",
+          "text": "Call us+91 70233 20977"
+        },
+        {
+          "href": "mailto:info@localpintu.com",
+          "text": "Email usinfo@localpintu.com"
+        },
+        {
+          "href": "/privacy-policy",
+          "text": "Privacy"
+        },
+        {
+          "href": "/terms-and-conditions",
+          "text": "Terms"
+        },
+        {
+          "href": "/contact",
+          "text": "Help & support"
+        },
+        {
+          "href": "/",
+          "text": "Home"
+        },
+        {
+          "href": "/cart",
+          "text": "Cart"
+        },
+        {
+          "href": "/login?returnTo=%2Forders",
+          "text": "Bookings"
+        },
+        {
+          "href": "/login?returnTo=%2Fprofile",
+          "text": "Account"
+        }
+      ],
+      "viewport": "width=device-width, initial-scale=1.0",
+      "bodyWidth": 390,
+      "viewportWidth": 390,
+      "bodyTextLength": 1081,
+      "body": "Search Interior designer\nYOUR SERVICE AREA\nSet location\nLocation permission is blocked. Allow location in browser settings, then try again.\nChoose your service location\n\nSelect an active city pincode to check service availability.\n\nDetect location & pincode\nAllow location to detect your area automatically.\nOpen browser site settings, set Location to Allow, then tap Try again.\nTry again\nSelect state\nRajasthan\nSelect city\nSelect active pincode\nUse this pincode\nFind your next service\nGood care starts close to home.\n\nFrom everyday fixes to a little extra care. Find local professionals and service plans that work for you.\n\nLocalPintu\nAbout LocalPintu\nAll services\nExpert guides\nFAQs\nContact us\nMy account\nMy orders\nPrivacy Policy\nTerms & Conditions\nRefund & Cancellation\nExplore services\nHome Repair\nAppliance Repair\nHere to help\nCall us\n+91 70233 20977\nEmail us\ninfo@localpintu.com\nFind us\nCoral Tower, Narendra Nagar, Sodala, Jaipur, Rajasthan ? 302019\nOpening hours\n8 AM - 8 PM\n\n© 2026 LocalPintu. All rights reserved.\n\nPrivacy\nTerms\nHelp & support\nHome\nCart\nBookings\nAccount",
+      "buttons": [
+        "Your service areaChoose your locationSet locationCheck",
+        "",
+        "Your service areaSet location",
+        "Services",
+        "",
+        "Detect location & pincode",
+        "Try again",
+        "Use this pincode"
+      ],
+      "analyticsScripts": [
+        "https://www.googletagmanager.com/gtm.js?id=GTM-NJFDVR6S",
+        "https://www.googletagmanager.com/gtag/js?id=AW-10929634653"
+      ]
+    },
+    {
+      "path": "/blogs/ac-service-vs-repair-jaipur",
+      "mobile": true,
+      "url": "http://127.0.0.1:4176/blogs/ac-service-vs-repair-jaipur",
+      "titles": [
+        "AC Service vs AC Repair in Jaipur | LocalPintu"
+      ],
+      "descriptions": [
+        "Confused between AC cleaning, routine service and repair? Compare the purpose of each visit and the questions to ask before booking in Jaipur."
+      ],
+      "canonicals": [
+        "https://localpintu.com/blogs/ac-service-vs-repair-jaipur"
+      ],
+      "robots": [
+        {
+          "name": "robots",
+          "content": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+        }
+      ],
+      "h1": [
+        "AC Service or AC Repair in Jaipur: Which Should You Book?"
+      ],
+      "headings": [
+        {
+          "tag": "H1",
+          "text": "AC Service or AC Repair in Jaipur: Which Should You Book?"
+        },
+        {
+          "tag": "H2",
+          "text": "Related service plans"
+        },
+        {
+          "tag": "H2",
+          "text": "What is routine AC service for?"
+        },
+        {
+          "tag": "H2",
+          "text": "When should you describe the job as a repair?"
+        },
+        {
+          "tag": "H2",
+          "text": "What can you check without opening the unit?"
+        },
+        {
+          "tag": "H2",
+          "text": "Ask for a clear estimate"
+        },
+        {
+          "tag": "H2",
+          "text": "Review the work before closing the visit"
+        },
+        {
+          "tag": "H2",
+          "text": "Questions homeowners also ask"
+        },
+        {
+          "tag": "H2",
+          "text": "Prefer an expert to handle it?"
+        },
+        {
+          "tag": "H2",
+          "text": "Need help with this at home?"
+        },
+        {
+          "tag": "H2",
+          "text": "More help for your home"
+        },
+        {
+          "tag": "H2",
+          "text": "Related expert guides"
+        },
+        {
+          "tag": "H3",
+          "text": "Kitchen Chimney Cleaning in Jaipur: What to Book and Expect"
+        },
+        {
+          "tag": "H3",
+          "text": "AC Not Cooling in Jaipur? Safe Checks Before You Book a Repair"
+        },
+        {
+          "tag": "H3",
+          "text": "Moving Your AC in Jaipur? Uninstallation and Installation Checklist"
+        },
+        {
+          "tag": "H2",
+          "text": "Good care starts close to home."
+        },
+        {
+          "tag": "H3",
+          "text": "LocalPintu"
+        },
+        {
+          "tag": "H3",
+          "text": "Explore services"
+        },
+        {
+          "tag": "H3",
+          "text": "Here to help"
+        }
+      ],
+      "schemas": [
+        [
+          {
+            "@context": "https://schema.org",
+            "@type": "BlogPosting",
+            "@id": "https://localpintu.com/blogs/ac-service-vs-repair-jaipur#article",
+            "url": "https://localpintu.com/blogs/ac-service-vs-repair-jaipur",
+            "headline": "AC Service or AC Repair in Jaipur: Which Should You Book?",
+            "description": "Confused between AC cleaning, routine service and repair? Compare the purpose of each visit and the questions to ask before booking in Jaipur.",
+            "mainEntityOfPage": {
+              "@type": "WebPage",
+              "@id": "https://localpintu.com/blogs/ac-service-vs-repair-jaipur"
+            },
+            "image": [
+              "https://localpintu.com/media/blogs/ac-service-vs-repair-jaipur-v2.webp"
+            ],
+            "datePublished": "2026-10-16T10:57:06.499Z",
+            "dateModified": "2026-10-17T05:01:29.392Z",
+            "author": {
+              "@type": "Organization",
+              "name": "LocalPintu Editorial Team",
+              "url": "https://localpintu.com/about"
+            },
+            "publisher": {
+              "@type": "Organization",
+              "name": "LocalPintu",
+              "url": "https://localpintu.com",
+              "logo": {
+                "@type": "ImageObject",
+                "url": "https://localpintu.com/localpintu-brand-v3.png"
+              }
+            },
+            "articleSection": "AC Care",
+            "keywords": [
+              "AC service vs repair Jaipur",
+              "AC cleaning or repair",
+              "AC maintenance Jaipur",
+              "AC service booking checklist",
+              "AC Care"
+            ],
+            "wordCount": 476,
+            "timeRequired": "PT3M",
+            "inLanguage": "en-IN",
+            "isAccessibleForFree": true
+          },
+          {
+            "@context": "https://schema.org",
+            "@type": "BreadcrumbList",
+            "@id": "https://localpintu.com/blogs/ac-service-vs-repair-jaipur#breadcrumb",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Home",
+                "item": "https://localpintu.com"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Blogs",
+                "item": "https://localpintu.com/blogs"
+              },
+              {
+                "@type": "ListItem",
+                "position": 3,
+                "name": "AC Service or AC Repair in Jaipur: Which Should You Book?",
+                "item": "https://localpintu.com/blogs/ac-service-vs-repair-jaipur"
+              }
+            ]
+          }
+        ]
+      ],
+      "links": [
+        {
+          "href": "tel:+917023320977",
+          "text": "Need help?+91 70233 20977"
+        },
+        {
+          "href": "/",
+          "text": ""
+        },
+        {
+          "href": "/",
+          "text": "Home"
+        },
+        {
+          "href": "/about",
+          "text": "About"
+        },
+        {
+          "href": "/blogs",
+          "text": "Blog"
+        },
+        {
+          "href": "/contact",
+          "text": "Contact"
+        },
+        {
+          "href": "tel:+917023320977",
+          "text": ""
+        },
+        {
+          "href": "/cart",
+          "text": ""
+        },
+        {
+          "href": "/login",
+          "text": "Log in"
+        },
+        {
+          "href": "/",
+          "text": "Home"
+        },
+        {
+          "href": "/blogs",
+          "text": "Journal"
+        },
+        {
+          "href": "/about",
+          "text": "LocalPintu Editorial Team"
+        },
+        {
+          "href": "#overview",
+          "text": "Overview"
+        },
+        {
+          "href": "#section-1",
+          "text": "What is routine AC service for?"
+        },
+        {
+          "href": "#section-4",
+          "text": "When should you describe the job as a repair?"
+        },
+        {
+          "href": "#section-7",
+          "text": "What can you check without opening the unit?"
+        },
+        {
+          "href": "#section-10",
+          "text": "Ask for a clear estimate"
+        },
+        {
+          "href": "#section-13",
+          "text": "Review the work before closing the visit"
+        },
+        {
+          "href": "#next-step",
+          "text": "Next step"
+        },
+        {
+          "href": "/applications/appliance-repair?category=ac-repair-services",
+          "text": "AC services"
+        },
+        {
+          "href": "/applications/appliance-repair/ac-repair-services/ac-repair-services-installation-and-uninstallation/ac-repair-services-window-ac-installation",
+          "text": "Installation & UninstallationWindow AC Installation₹799"
+        },
+        {
+          "href": "/applications/appliance-repair/ac-repair-services/ac-repair-services-installation-and-uninstallation/ac-repair-services-split-ac-uninstallation",
+          "text": "Installation & UninstallationSplit AC Uninstallation₹499"
+        },
+        {
+          "href": "/applications/appliance-repair/ac-repair-services/ac-repair-services-installation-and-uninstallation/ac-repair-services-window-ac-uninstallation",
+          "text": "Installation & UninstallationWindow AC Uninstallation₹399"
+        },
+        {
+          "href": "/blogs/ac-not-cooling-safe-checks-jaipur",
+          "text": "AC not cooling checklist"
+        },
+        {
+          "href": "https://www.lg.com/us/support/help-library/lg-air-conditioner-for-cooling-cooling-operation-fails-no-cold-air-CT10000014-20154629491668",
+          "text": "cooling troubleshooting guidance"
+        },
+        {
+          "href": "/applications/appliance-repair?category=ac-repair-services",
+          "text": "AC service and repair options"
+        },
+        {
+          "href": "/applications/appliance-repair?category=ac-repair-services",
+          "text": "Find a service"
+        },
+        {
+          "href": "/applications/appliance-repair?category=ac-repair-services",
+          "text": "AC services"
+        },
+        {
+          "href": "tel:+917023320977",
+          "text": "+91 70233 20977"
+        },
+        {
+          "href": "/applications/appliance-repair?category=ac-repair-services",
+          "text": "ac services"
+        },
+        {
+          "href": "/blogs/kitchen-chimney-cleaning-service-jaipur",
+          "text": "Kitchen Chimney Cleaning in Jaipur: What to Book and Expect"
+        },
+        {
+          "href": "/blogs/ac-not-cooling-safe-checks-jaipur",
+          "text": "AC Not Cooling in Jaipur? Safe Checks Before You Book a Repair"
+        },
+        {
+          "href": "/applications/appliance-repair?category=ac-repair-services",
+          "text": "AC services"
+        },
+        {
+          "href": "/applications",
+          "text": "Browse all home services"
+        },
+        {
+          "href": "/contact",
+          "text": "Contact LocalPintu support"
+        },
+        {
+          "href": "/blogs/front-load-washing-machine-smell-cleaning-jaipur",
+          "text": "Previous guideFront-Load Washing Machine Smells? Cleaning and Care Guide"
+        },
+        {
+          "href": "/blogs/refrigerator-making-noise-jaipur",
+          "text": "Next guideRefrigerator Making Noise? What to Check Before Booking Repair"
+        },
+        {
+          "href": "/blogs",
+          "text": "View all articles"
+        },
+        {
+          "href": "/blogs/kitchen-chimney-cleaning-service-jaipur",
+          "text": ""
+        },
+        {
+          "href": "/blogs/kitchen-chimney-cleaning-service-jaipur",
+          "text": "Kitchen Chimney Cleaning in Jaipur: What to Book and Expect"
+        },
+        {
+          "href": "/blogs/ac-not-cooling-safe-checks-jaipur",
+          "text": ""
+        },
+        {
+          "href": "/blogs/ac-not-cooling-safe-checks-jaipur",
+          "text": "AC Not Cooling in Jaipur? Safe Checks Before You Book a Repair"
+        },
+        {
+          "href": "/blogs/ac-shifting-installation-checklist-jaipur",
+          "text": ""
+        },
+        {
+          "href": "/blogs/ac-shifting-installation-checklist-jaipur",
+          "text": "Moving Your AC in Jaipur? Uninstallation and Installation Checklist"
+        },
+        {
+          "href": "/#home-services",
+          "text": "Find your next service"
+        },
+        {
+          "href": "https://www.facebook.com/pintuattends",
+          "text": ""
+        },
+        {
+          "href": "https://www.instagram.com/pintuattends/",
+          "text": ""
+        },
+        {
+          "href": "https://www.youtube.com/@pintuattends",
+          "text": ""
+        },
+        {
+          "href": "https://x.com/pintuattends",
+          "text": ""
+        },
+        {
+          "href": "/about",
+          "text": "About LocalPintu"
+        },
+        {
+          "href": "/#home-services",
+          "text": "All services"
+        },
+        {
+          "href": "/blogs",
+          "text": "Expert guides"
+        },
+        {
+          "href": "/faqs",
+          "text": "FAQs"
+        },
+        {
+          "href": "/contact",
+          "text": "Contact us"
+        },
+        {
+          "href": "/profile",
+          "text": "My account"
+        },
+        {
+          "href": "/orders",
+          "text": "My orders"
+        },
+        {
+          "href": "/privacy-policy",
+          "text": "Privacy Policy"
+        },
+        {
+          "href": "/terms-and-conditions",
+          "text": "Terms & Conditions"
+        },
+        {
+          "href": "/refund-policy",
+          "text": "Refund & Cancellation"
+        },
+        {
+          "href": "/applications/home-repair",
+          "text": "Home Repair"
+        },
+        {
+          "href": "/applications/appliance-repair",
+          "text": "Appliance Repair"
+        },
+        {
+          "href": "tel:+917023320977",
+          "text": "Call us+91 70233 20977"
+        },
+        {
+          "href": "mailto:info@localpintu.com",
+          "text": "Email usinfo@localpintu.com"
+        },
+        {
+          "href": "/privacy-policy",
+          "text": "Privacy"
+        },
+        {
+          "href": "/terms-and-conditions",
+          "text": "Terms"
+        },
+        {
+          "href": "/contact",
+          "text": "Help & support"
+        },
+        {
+          "href": "/",
+          "text": "Home"
+        },
+        {
+          "href": "/cart",
+          "text": "Cart"
+        },
+        {
+          "href": "/login?returnTo=%2Forders",
+          "text": "Bookings"
+        },
+        {
+          "href": "/login?returnTo=%2Fprofile",
+          "text": "Account"
+        }
+      ],
+      "viewport": "width=device-width, initial-scale=1.0",
+      "bodyWidth": 390,
+      "viewportWidth": 390,
+      "bodyTextLength": 6253,
+      "body": "Search Interior designer\nYOUR SERVICE AREA\nSet location\nHome / Journal / AC Service or AC Repair in Jaipur: Which Should You Book?\nAC CARE\nAC Service or AC Repair in Jaipur: Which Should You Book?\n\nRoutine cleaning and fault diagnosis are different jobs. This guide helps you explain your AC problem and choose the relevant service visit.\n\n16 Oct 2026\n3 min read\nUpdated\n17 Oct 2026\nBy\nLocalPintu Editorial Team\nLocal insight\nJaipur home-care guidance\nDiagnosis first\nCause before replacement\nSafer decisions\nRepair and maintenance guidance\nAC Service or AC Repair in Jaipur: Which Should You Book? — practical advice from LocalPintu home-care professionals\nIN THIS GUIDE\nOverview\nWhat is routine AC service for?\nWhen should you describe the job as a repair?\nWhat can you check without opening the unit?\nAsk for a clear estimate\nReview the work before closing the visit\nNext step\nNeed professional help?\n\nChoose a verified expert and convenient doorstep slot.\n\nAC services\nRECOMMENDED FOR THIS GUIDE\nRelated service plans\nInstallation & Uninstallation\nWindow AC Installation\n₹799\nInstallation & Uninstallation\nSplit AC Uninstallation\n₹499\nInstallation & Uninstallation\nWindow AC Uninstallation\n₹399\n\nAn AC that needs routine cleaning and an AC that has stopped cooling may require different work. When booking in Jaipur, describe the condition before choosing a plan. The name of a service alone does not tell you whether it includes fault diagnosis, parts, refrigerant work or installation corrections.\n\nWhat is routine AC service for?\n\nRoutine service is generally intended to maintain accessible components and check operation within the scope of the selected plan. Read that scope carefully. Indoor cleaning, outdoor-unit work and drain attention may be listed differently across plans; do not assume every cleaning service includes all three.\n\nBefore the visit, share whether the AC is split or window type, the number of units, and whether the outdoor unit is safely accessible. Mention a high or enclosed installation so the provider can assess access rather than discover an unexpected restriction on arrival.\n\nWhen should you describe the job as a repair?\n\nTell the provider if the unit will not start, repeatedly stops, displays an error, leaks inside the room or has an unexplained new noise. A repeated symptom needs diagnosis even if the appliance is also dusty. Ask for a repair assessment rather than expecting a cleaning-only visit to resolve an unidentified fault.\n\nA weak cooling complaint is not proof that refrigerant must be added. Settings, airflow and operating conditions should be considered before a professional recommends sealed-system work. Read the AC not cooling checklist for safe observations to make before the visit.\n\nWhat can you check without opening the unit?\n\nConfirm the selected mode and temperature on the remote, and note whether air is moving from the indoor unit. Consult the model manual for user-accessible filter care. LG's cooling troubleshooting guidance highlights operating mode and filter instructions as useful starting points.\n\nDo not open electrical covers, wash live equipment, climb to an outdoor unit or handle refrigerant lines. Stop use if there is smoke, a burning smell or repeated electrical tripping, and request professional assistance.\n\nAsk for a clear estimate\n\nConfirm whether inspection is included, what cleaning method will be used and what happens if a fault is discovered. Ask for labour and parts to be explained separately where relevant. Approve additional work only after the cause and charge are clear. Do not assume the service includes a refrigerant refill or promises a particular temperature or electricity saving.\n\nIf warranty coverage may apply, check the manufacturer's terms before using an independent repair provider.\n\nReview the work before closing the visit\n\nAsk what was cleaned, what was tested and whether any further issue remains. Keep the invoice and written service terms. For intermittent symptoms, ask what to record if the problem returns instead of repeatedly adjusting settings to hide it.\n\nCompare current AC service and repair options. Confirm location coverage, the available slot and the displayed plan details for your Jaipur address before booking.\n\nCOMMON QUESTIONS\nQuestions homeowners also ask\nWhat should I check before arranging ac service or ac repair in jaipur: which should you book? help?\nWhen is professional diagnosis recommended?\nHow can I avoid unnecessary replacement costs?\nLOCALPINTU PROFESSIONAL CARE\nPrefer an expert to handle it?\n\nBrowse clear service plans and book a convenient visit for your home.\n\nFind a service\nRELATED JAIPUR SERVICE\nNeed help with this at home?\n\nCompare AC check-up, jet service, installation and uninstallation options.\n\nAC services\nMore help for your home\n\nFor booking advice in Jaipur, call +91 70233 20977. Compare ac services before choosing a visit.\n\nRead our guide: Kitchen Chimney Cleaning in Jaipur: What to Book and Expect.\n\nRead our guide: AC Not Cooling in Jaipur? Safe Checks Before You Book a Repair.\n\nUseful LocalPintu links\nAC services\nBrowse all home services\nContact LocalPintu support\nPREVIOUS GUIDE\nFront-Load Washing Machine Smells? Cleaning and Care Guide\nNEXT GUIDE\nRefrigerator Making Noise? What to Check Before Booking Repair\nCONTINUE READING\nRelated expert guides\nView all articles\nKITCHEN CHIMNEY CARE\nKitchen Chimney Cleaning in Jaipur: What to Book and Expect\n1 min read\nAIR CONDITIONER CARE\nAC Not Cooling in Jaipur? Safe Checks Before You Book a Repair\n1 min read\nAC CARE\nMoving Your AC in Jaipur? Uninstallation and Installation Checklist\n1 min read\nFind your next service\nGood care starts close to home.\n\nFrom everyday fixes to a little extra care. Find local professionals and service plans that work for you.\n\nLocalPintu\nAbout LocalPintu\nAll services\nExpert guides\nFAQs\nContact us\nMy account\nMy orders\nPrivacy Policy\nTerms & Conditions\nRefund & Cancellation\nExplore services\nHome Repair\nAppliance Repair\nHere to help\nCall us\n+91 70233 20977\nEmail us\ninfo@localpintu.com\nFind us\nCoral Tower, Narendra Nagar, Sodala, Jaipur, Rajasthan ? 302019\nOpening hours\n8 AM - 8 PM\n\n© 2026 LocalPintu. All rights reserved.\n\nPrivacy\nTerms\nHelp & support\nHome\nCart\nBookings\nAccount",
+      "buttons": [
+        "Your service areaChoose your locationSet locationCheck",
+        "",
+        "Your service areaSet location",
+        "Services",
+        ""
+      ],
+      "analyticsScripts": [
+        "https://www.googletagmanager.com/gtm.js?id=GTM-NJFDVR6S",
+        "https://www.googletagmanager.com/gtag/js?id=AW-10929634653"
+      ]
+    }
+  ]
+}

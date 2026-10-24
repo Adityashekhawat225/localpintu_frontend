@@ -1,0 +1,15 @@
+import assert from 'node:assert/strict';
+import { businessSchema } from '../src/utils/businessSeo.js';
+import { serializeSchema } from '../src/utils/blogSeo.js';
+const schema=businessSchema({businessName:'LocalPintu',phoneDial:'+917023320977',email:'info@localpintu.com',addressLine1:'Coral Tower, Narendra Nagar, Sodala',addressLine2:'Jaipur, Rajasthan · 302019',facebookUrl:'javascript:alert(1)',instagramUrl:'https://www.instagram.com/example'},'https://localpintu.com');
+assert.equal(schema.address.postalCode,'302019');
+assert.equal(schema.address.addressLocality,'Jaipur');
+assert.equal(schema.address.streetAddress,'Coral Tower, Narendra Nagar, Sodala');
+assert.deepEqual(schema.sameAs,['https://www.instagram.com/example']);
+assert.ok(!schema.priceRange && !schema.aggregateRating && !schema.openingHoursSpecification);
+const unknown=businessSchema({businessName:'Example',addressLine2:''},'https://localpintu.com');
+assert.ok(!unknown.address.postalCode && !unknown.address.addressLocality);
+const serialized=serializeSchema(businessSchema({businessName:'Example </script><script>alert(1)</script>'},'https://localpintu.com'));
+assert.ok(!serialized.includes('</script>'));
+assert.equal(JSON.parse(serialized).name,'Example </script><script>alert(1)</script>');
+console.log('PASS: visible-settings address, safe profile URLs, no invented business claims and safe JSON-LD serialization.');

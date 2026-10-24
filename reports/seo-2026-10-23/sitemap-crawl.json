@@ -1,0 +1,2376 @@
+{
+  "checkedAt": "2026-10-23T11:36:09.300Z",
+  "scope": "All live sitemap URLs from baseline; raw HTML only, no JavaScript execution or authenticated indexation data",
+  "summary": {
+    "urls": 138,
+    "failures": 0,
+    "redirected": 55,
+    "emptyInitialRoots": 83,
+    "initialHomepageCanonicals": 83
+  },
+  "pages": [
+    {
+      "url": "https://localpintu.com",
+      "finalUrl": "https://localpintu.com",
+      "status": 200,
+      "redirects": [],
+      "title": "Home Services in Jaipur | AC, Appliance, Cleaning &amp; Repair | LocalPintu",
+      "canonical": "https://localpintu.com/",
+      "initialH1Count": 0,
+      "initialRootEmpty": true,
+      "internalLinks": []
+    },
+    {
+      "url": "https://localpintu.com/about",
+      "finalUrl": "https://localpintu.com/about",
+      "status": 200,
+      "redirects": [],
+      "title": "Home Services in Jaipur | AC, Appliance, Cleaning &amp; Repair | LocalPintu",
+      "canonical": "https://localpintu.com/",
+      "initialH1Count": 0,
+      "initialRootEmpty": true,
+      "internalLinks": []
+    },
+    {
+      "url": "https://localpintu.com/applications/appliance-repair",
+      "finalUrl": "https://localpintu.com/applications/appliance-repair",
+      "status": 200,
+      "redirects": [],
+      "title": "Home Services in Jaipur | AC, Appliance, Cleaning &amp; Repair | LocalPintu",
+      "canonical": "https://localpintu.com/",
+      "initialH1Count": 0,
+      "initialRootEmpty": true,
+      "internalLinks": []
+    },
+    {
+      "url": "https://localpintu.com/applications/appliance-repair/ac-repair-services",
+      "finalUrl": "https://localpintu.com/applications/appliance-repair/ac-repair-services",
+      "status": 200,
+      "redirects": [],
+      "title": "Home Services in Jaipur | AC, Appliance, Cleaning &amp; Repair | LocalPintu",
+      "canonical": "https://localpintu.com/",
+      "initialH1Count": 0,
+      "initialRootEmpty": true,
+      "internalLinks": []
+    },
+    {
+      "url": "https://localpintu.com/applications/appliance-repair/ac-repair-services/ac-repair-services-installation-and-uninstallation",
+      "finalUrl": "https://localpintu.com/applications/appliance-repair/ac-repair-services/ac-repair-services-installation-and-uninstallation",
+      "status": 200,
+      "redirects": [],
+      "title": "Home Services in Jaipur | AC, Appliance, Cleaning &amp; Repair | LocalPintu",
+      "canonical": "https://localpintu.com/",
+      "initialH1Count": 0,
+      "initialRootEmpty": true,
+      "internalLinks": []
+    },
+    {
+      "url": "https://localpintu.com/applications/appliance-repair/ac-repair-services/ac-repair-services-installation-and-uninstallation/ac-repair-services-split-ac-installation",
+      "finalUrl": "https://localpintu.com/applications/appliance-repair/ac-repair-services/ac-repair-services-installation-and-uninstallation/ac-repair-services-split-ac-installation",
+      "status": 200,
+      "redirects": [],
+      "title": "Home Services in Jaipur | AC, Appliance, Cleaning &amp; Repair | LocalPintu",
+      "canonical": "https://localpintu.com/",
+      "initialH1Count": 0,
+      "initialRootEmpty": true,
+      "internalLinks": []
+    },
+    {
+      "url": "https://localpintu.com/applications/appliance-repair/ac-repair-services/ac-repair-services-installation-and-uninstallation/ac-repair-services-split-ac-uninstallation",
+      "finalUrl": "https://localpintu.com/applications/appliance-repair/ac-repair-services/ac-repair-services-installation-and-uninstallation/ac-repair-services-split-ac-uninstallation",
+      "status": 200,
+      "redirects": [],
+      "title": "Home Services in Jaipur | AC, Appliance, Cleaning &amp; Repair | LocalPintu",
+      "canonical": "https://localpintu.com/",
+      "initialH1Count": 0,
+      "initialRootEmpty": true,
+      "internalLinks": []
+    },
+    {
+      "url": "https://localpintu.com/applications/appliance-repair/ac-repair-services/ac-repair-services-installation-and-uninstallation/ac-repair-services-window-ac-installation",
+      "finalUrl": "https://localpintu.com/applications/appliance-repair/ac-repair-services/ac-repair-services-installation-and-uninstallation/ac-repair-services-window-ac-installation",
+      "status": 200,
+      "redirects": [],
+      "title": "Home Services in Jaipur | AC, Appliance, Cleaning &amp; Repair | LocalPintu",
+      "canonical": "https://localpintu.com/",
+      "initialH1Count": 0,
+      "initialRootEmpty": true,
+      "internalLinks": []
+    },
+    {
+      "url": "https://localpintu.com/applications/appliance-repair/ac-repair-services/ac-repair-services-installation-and-uninstallation/ac-repair-services-window-ac-uninstallation",
+      "finalUrl": "https://localpintu.com/applications/appliance-repair/ac-repair-services/ac-repair-services-installation-and-uninstallation/ac-repair-services-window-ac-uninstallation",
+      "status": 200,
+      "redirects": [],
+      "title": "Home Services in Jaipur | AC, Appliance, Cleaning &amp; Repair | LocalPintu",
+      "canonical": "https://localpintu.com/",
+      "initialH1Count": 0,
+      "initialRootEmpty": true,
+      "internalLinks": []
+    },
+    {
+      "url": "https://localpintu.com/applications/appliance-repair/ac-repair-services/ac-repair-services-repair",
+      "finalUrl": "https://localpintu.com/applications/appliance-repair/ac-repair-services/ac-repair-services-repair",
+      "status": 200,
+      "redirects": [],
+      "title": "Home Services in Jaipur | AC, Appliance, Cleaning &amp; Repair | LocalPintu",
+      "canonical": "https://localpintu.com/",
+      "initialH1Count": 0,
+      "initialRootEmpty": true,
+      "internalLinks": []
+    },
+    {
+      "url": "https://localpintu.com/applications/appliance-repair/ac-repair-services/ac-repair-services-repair/ac-repair-split-window-checkup",
+      "finalUrl": "https://localpintu.com/applications/appliance-repair/ac-repair-services/ac-repair-services-repair/ac-repair-split-window-checkup",
+      "status": 200,
+      "redirects": [],
+      "title": "Home Services in Jaipur | AC, Appliance, Cleaning &amp; Repair | LocalPintu",
+      "canonical": "https://localpintu.com/",
+      "initialH1Count": 0,
+      "initialRootEmpty": true,
+      "internalLinks": []
+    },
+    {
+      "url": "https://localpintu.com/applications/appliance-repair/ac-repair-services/ac-repair-services-repair/cassette-ac-repair-checkup",
+      "finalUrl": "https://localpintu.com/applications/appliance-repair/ac-repair-services/ac-repair-services-repair/cassette-ac-repair-checkup",
+      "status": 200,
+      "redirects": [],
+      "title": "Home Services in Jaipur | AC, Appliance, Cleaning &amp; Repair | LocalPintu",
+      "canonical": "https://localpintu.com/",
+      "initialH1Count": 0,
+      "initialRootEmpty": true,
+      "internalLinks": []
+    },
+    {
+      "url": "https://localpintu.com/applications/appliance-repair/ac-repair-services/ac-repair-services-services",
+      "finalUrl": "https://localpintu.com/applications/appliance-repair/ac-repair-services/ac-repair-services-services",
+      "status": 200,
+      "redirects": [],
+      "title": "Home Services in Jaipur | AC, Appliance, Cleaning &amp; Repair | LocalPintu",
+      "canonical": "https://localpintu.com/",
+      "initialH1Count": 0,
+      "initialRootEmpty": true,
+      "internalLinks": []
+    },
+    {
+      "url": "https://localpintu.com/applications/appliance-repair/ac-repair-services/ac-repair-services-services/ac-repair-services-ac-jet-service-basic-no-foam",
+      "finalUrl": "https://localpintu.com/applications/appliance-repair/ac-repair-services/ac-repair-services-services/ac-repair-services-ac-jet-service-basic-no-foam",
+      "status": 200,
+      "redirects": [],
+      "title": "Home Services in Jaipur | AC, Appliance, Cleaning &amp; Repair | LocalPintu",
+      "canonical": "https://localpintu.com/",
+      "initialH1Count": 0,
+      "initialRootEmpty": true,
+      "internalLinks": []
+    },
+    {
+      "url": "https://localpintu.com/applications/appliance-repair/ac-repair-services/ac-repair-services-services/ac-repair-services-ac-jet-service-premium-with-foam-cleaning",
+      "finalUrl": "https://localpintu.com/applications/appliance-repair/ac-repair-services/ac-repair-services-services/ac-repair-services-ac-jet-service-premium-with-foam-cleaning",
+      "status": 200,
+      "redirects": [],
+      "title": "Home Services in Jaipur | AC, Appliance, Cleaning &amp; Repair | LocalPintu",
+      "canonical": "https://localpintu.com/",
+      "initialH1Count": 0,
+      "initialRootEmpty": true,
+      "internalLinks": []
+    },
+    {
+      "url": "https://localpintu.com/applications/appliance-repair/geyser",
+      "finalUrl": "https://localpintu.com/applications/appliance-repair/geyser",
+      "status": 200,
+      "redirects": [],
+      "title": "Home Services in Jaipur | AC, Appliance, Cleaning &amp; Repair | LocalPintu",
+      "canonical": "https://localpintu.com/",
+      "initialH1Count": 0,
+      "initialRootEmpty": true,
+      "internalLinks": []
+    },
+    {
+      "url": "https://localpintu.com/applications/appliance-repair/geyser/geyser-installation",
+      "finalUrl": "https://localpintu.com/applications/appliance-repair/geyser/geyser-installation",
+      "status": 200,
+      "redirects": [],
+      "title": "Home Services in Jaipur | AC, Appliance, Cleaning &amp; Repair | LocalPintu",
+      "canonical": "https://localpintu.com/",
+      "initialH1Count": 0,
+      "initialRootEmpty": true,
+      "internalLinks": []
+    },
+    {
+      "url": "https://localpintu.com/applications/appliance-repair/geyser/geyser-installation/geyser-geyser-installation",
+      "finalUrl": "https://localpintu.com/applications/appliance-repair/geyser/geyser-installation/geyser-geyser-installation",
+      "status": 200,
+      "redirects": [],
+      "title": "Home Services in Jaipur | AC, Appliance, Cleaning &amp; Repair | LocalPintu",
+      "canonical": "https://localpintu.com/",
+      "initialH1Count": 0,
+      "initialRootEmpty": true,
+      "internalLinks": []
+    },
+    {
+      "url": "https://localpintu.com/applications/appliance-repair/geyser/geyser-installation/geyser-geyser-un-installation",
+      "finalUrl": "https://localpintu.com/applications/appliance-repair/geyser/geyser-installation/geyser-geyser-un-installation",
+      "status": 200,
+      "redirects": [],
+      "title": "Home Services in Jaipur | AC, Appliance, Cleaning &amp; Repair | LocalPintu",
+      "canonical": "https://localpintu.com/",
+      "initialH1Count": 0,
+      "initialRootEmpty": true,
+      "internalLinks": []
+    },
+    {
+      "url": "https://localpintu.com/applications/appliance-repair/geyser/geyser-repair",
+      "finalUrl": "https://localpintu.com/applications/appliance-repair/geyser/geyser-repair",
+      "status": 200,
+      "redirects": [],
+      "title": "Home Services in Jaipur | AC, Appliance, Cleaning &amp; Repair | LocalPintu",
+      "canonical": "https://localpintu.com/",
+      "initialH1Count": 0,
+      "initialRootEmpty": true,
+      "internalLinks": []
+    },
+    {
+      "url": "https://localpintu.com/applications/appliance-repair/geyser/geyser-repair/geyser-geyser-repair-visit-charges",
+      "finalUrl": "https://localpintu.com/applications/appliance-repair/geyser/geyser-repair/geyser-geyser-repair-visit-charges",
+      "status": 200,
+      "redirects": [],
+      "title": "Home Services in Jaipur | AC, Appliance, Cleaning &amp; Repair | LocalPintu",
+      "canonical": "https://localpintu.com/",
+      "initialH1Count": 0,
+      "initialRootEmpty": true,
+      "internalLinks": []
+    },
+    {
+      "url": "https://localpintu.com/applications/appliance-repair/geyser/geyser-service",
+      "finalUrl": "https://localpintu.com/applications/appliance-repair/geyser/geyser-service",
+      "status": 200,
+      "redirects": [],
+      "title": "Home Services in Jaipur | AC, Appliance, Cleaning &amp; Repair | LocalPintu",
+      "canonical": "https://localpintu.com/",
+      "initialH1Count": 0,
+      "initialRootEmpty": true,
+      "internalLinks": []
+    },
+    {
+      "url": "https://localpintu.com/applications/appliance-repair/geyser/geyser-service/geyser-deep-service",
+      "finalUrl": "https://localpintu.com/applications/appliance-repair/geyser/geyser-service/geyser-deep-service",
+      "status": 200,
+      "redirects": [],
+      "title": "Home Services in Jaipur | AC, Appliance, Cleaning &amp; Repair | LocalPintu",
+      "canonical": "https://localpintu.com/",
+      "initialH1Count": 0,
+      "initialRootEmpty": true,
+      "internalLinks": []
+    },
+    {
+      "url": "https://localpintu.com/applications/appliance-repair/kitchen-chimney",
+      "finalUrl": "https://localpintu.com/applications/appliance-repair/kitchen-chimney",
+      "status": 200,
+      "redirects": [],
+      "title": "Home Services in Jaipur | AC, Appliance, Cleaning &amp; Repair | LocalPintu",
+      "canonical": "https://localpintu.com/",
+      "initialH1Count": 0,
+      "initialRootEmpty": true,
+      "internalLinks": []
+    },
+    {
+      "url": "https://localpintu.com/applications/appliance-repair/kitchen-chimney/installation-uninstallation",
+      "finalUrl": "https://localpintu.com/applications/appliance-repair/kitchen-chimney/installation-uninstallation",
+      "status": 200,
+      "redirects": [],
+      "title": "Home Services in Jaipur | AC, Appliance, Cleaning &amp; Repair | LocalPintu",
+      "canonical": "https://localpintu.com/",
+      "initialH1Count": 0,
+      "initialRootEmpty": true,
+      "internalLinks": []
+    },
+    {
+      "url": "https://localpintu.com/applications/appliance-repair/kitchen-chimney/installation-uninstallation/kitchen-chimney-chimney-installation-wall-mounted",
+      "finalUrl": "https://localpintu.com/applications/appliance-repair/kitchen-chimney/installation-uninstallation/kitchen-chimney-chimney-installation-wall-mounted",
+      "status": 200,
+      "redirects": [],
+      "title": "Home Services in Jaipur | AC, Appliance, Cleaning &amp; Repair | LocalPintu",
+      "canonical": "https://localpintu.com/",
+      "initialH1Count": 0,
+      "initialRootEmpty": true,
+      "internalLinks": []
+    },
+    {
+      "url": "https://localpintu.com/applications/appliance-repair/kitchen-chimney/installation-uninstallation/kitchen-chimney-island-chimney-installation",
+      "finalUrl": "https://localpintu.com/applications/appliance-repair/kitchen-chimney/installation-uninstallation/kitchen-chimney-island-chimney-installation",
+      "status": 200,
+      "redirects": [],
+      "title": "Home Services in Jaipur | AC, Appliance, Cleaning &amp; Repair | LocalPintu",
+      "canonical": "https://localpintu.com/",
+      "initialH1Count": 0,
+      "initialRootEmpty": true,
+      "internalLinks": []
+    },
+    {
+      "url": "https://localpintu.com/applications/appliance-repair/kitchen-chimney/installation-uninstallation/kitchen-chimney-island-chimney-uninstallation",
+      "finalUrl": "https://localpintu.com/applications/appliance-repair/kitchen-chimney/installation-uninstallation/kitchen-chimney-island-chimney-uninstallation",
+      "status": 200,
+      "redirects": [],
+      "title": "Home Services in Jaipur | AC, Appliance, Cleaning &amp; Repair | LocalPintu",
+      "canonical": "https://localpintu.com/",
+      "initialH1Count": 0,
+      "initialRootEmpty": true,
+      "internalLinks": []
+    },
+    {
+      "url": "https://localpintu.com/applications/appliance-repair/kitchen-chimney/installation-uninstallation/kitchen-chimney-wall-mounted-chimney-uninstallation",
+      "finalUrl": "https://localpintu.com/applications/appliance-repair/kitchen-chimney/installation-uninstallation/kitchen-chimney-wall-mounted-chimney-uninstallation",
+      "status": 200,
+      "redirects": [],
+      "title": "Home Services in Jaipur | AC, Appliance, Cleaning &amp; Repair | LocalPintu",
+      "canonical": "https://localpintu.com/",
+      "initialH1Count": 0,
+      "initialRootEmpty": true,
+      "internalLinks": []
+    },
+    {
+      "url": "https://localpintu.com/applications/appliance-repair/kitchen-chimney/kitchen-chimney-repair",
+      "finalUrl": "https://localpintu.com/applications/appliance-repair/kitchen-chimney/kitchen-chimney-repair",
+      "status": 200,
+      "redirects": [],
+      "title": "Home Services in Jaipur | AC, Appliance, Cleaning &amp; Repair | LocalPintu",
+      "canonical": "https://localpintu.com/",
+      "initialH1Count": 0,
+      "initialRootEmpty": true,
+      "internalLinks": []
+    },
+    {
+      "url": "https://localpintu.com/applications/appliance-repair/kitchen-chimney/kitchen-chimney-repair/chimney-checkup-island",
+      "finalUrl": "https://localpintu.com/applications/appliance-repair/kitchen-chimney/kitchen-chimney-repair/chimney-checkup-island",
+      "status": 200,
+      "redirects": [],
+      "title": "Home Services in Jaipur | AC, Appliance, Cleaning &amp; Repair | LocalPintu",
+      "canonical": "https://localpintu.com/",
+      "initialH1Count": 0,
+      "initialRootEmpty": true,
+      "internalLinks": []
+    },
+    {
+      "url": "https://localpintu.com/applications/appliance-repair/kitchen-chimney/kitchen-chimney-repair/chimney-checkup-wall-mounted",
+      "finalUrl": "https://localpintu.com/applications/appliance-repair/kitchen-chimney/kitchen-chimney-repair/chimney-checkup-wall-mounted",
+      "status": 200,
+      "redirects": [],
+      "title": "Home Services in Jaipur | AC, Appliance, Cleaning &amp; Repair | LocalPintu",
+      "canonical": "https://localpintu.com/",
+      "initialH1Count": 0,
+      "initialRootEmpty": true,
+      "internalLinks": []
+    },
+    {
+      "url": "https://localpintu.com/applications/appliance-repair/kitchen-chimney/service",
+      "finalUrl": "https://localpintu.com/applications/appliance-repair/kitchen-chimney/service",
+      "status": 200,
+      "redirects": [],
+      "title": "Home Services in Jaipur | AC, Appliance, Cleaning &amp; Repair | LocalPintu",
+      "canonical": "https://localpintu.com/",
+      "initialH1Count": 0,
+      "initialRootEmpty": true,
+      "internalLinks": []
+    },
+    {
+      "url": "https://localpintu.com/applications/appliance-repair/kitchen-chimney/service/kitchen-chimney-basic-chimney-service-island",
+      "finalUrl": "https://localpintu.com/applications/appliance-repair/kitchen-chimney/service/kitchen-chimney-basic-chimney-service-island",
+      "status": 200,
+      "redirects": [],
+      "title": "Home Services in Jaipur | AC, Appliance, Cleaning &amp; Repair | LocalPintu",
+      "canonical": "https://localpintu.com/",
+      "initialH1Count": 0,
+      "initialRootEmpty": true,
+      "internalLinks": []
+    },
+    {
+      "url": "https://localpintu.com/applications/appliance-repair/kitchen-chimney/service/kitchen-chimney-basic-chimney-service-wall-mounted",
+      "finalUrl": "https://localpintu.com/applications/appliance-repair/kitchen-chimney/service/kitchen-chimney-basic-chimney-service-wall-mounted",
+      "status": 200,
+      "redirects": [],
+      "title": "Home Services in Jaipur | AC, Appliance, Cleaning &amp; Repair | LocalPintu",
+      "canonical": "https://localpintu.com/",
+      "initialH1Count": 0,
+      "initialRootEmpty": true,
+      "internalLinks": []
+    },
+    {
+      "url": "https://localpintu.com/applications/appliance-repair/kitchen-chimney/service/kitchen-chimney-chimney-deep-service-island",
+      "finalUrl": "https://localpintu.com/applications/appliance-repair/kitchen-chimney/service/kitchen-chimney-chimney-deep-service-island",
+      "status": 200,
+      "redirects": [],
+      "title": "Home Services in Jaipur | AC, Appliance, Cleaning &amp; Repair | LocalPintu",
+      "canonical": "https://localpintu.com/",
+      "initialH1Count": 0,
+      "initialRootEmpty": true,
+      "internalLinks": []
+    },
+    {
+      "url": "https://localpintu.com/applications/appliance-repair/kitchen-chimney/service/kitchen-chimney-chimney-deep-service-wall-mounted",
+      "finalUrl": "https://localpintu.com/applications/appliance-repair/kitchen-chimney/service/kitchen-chimney-chimney-deep-service-wall-mounted",
+      "status": 200,
+      "redirects": [],
+      "title": "Home Services in Jaipur | AC, Appliance, Cleaning &amp; Repair | LocalPintu",
+      "canonical": "https://localpintu.com/",
+      "initialH1Count": 0,
+      "initialRootEmpty": true,
+      "internalLinks": []
+    },
+    {
+      "url": "https://localpintu.com/applications/appliance-repair/microwave",
+      "finalUrl": "https://localpintu.com/applications/appliance-repair/microwave",
+      "status": 200,
+      "redirects": [],
+      "title": "Home Services in Jaipur | AC, Appliance, Cleaning &amp; Repair | LocalPintu",
+      "canonical": "https://localpintu.com/",
+      "initialH1Count": 0,
+      "initialRootEmpty": true,
+      "internalLinks": []
+    },
+    {
+      "url": "https://localpintu.com/applications/appliance-repair/microwave/microwave-repair",
+      "finalUrl": "https://localpintu.com/applications/appliance-repair/microwave/microwave-repair",
+      "status": 200,
+      "redirects": [],
+      "title": "Home Services in Jaipur | AC, Appliance, Cleaning &amp; Repair | LocalPintu",
+      "canonical": "https://localpintu.com/",
+      "initialH1Count": 0,
+      "initialRootEmpty": true,
+      "internalLinks": []
+    },
+    {
+      "url": "https://localpintu.com/applications/appliance-repair/microwave/microwave-repair/microwave-microwave-repair-visit-charges",
+      "finalUrl": "https://localpintu.com/applications/appliance-repair/microwave/microwave-repair/microwave-microwave-repair-visit-charges",
+      "status": 200,
+      "redirects": [],
+      "title": "Home Services in Jaipur | AC, Appliance, Cleaning &amp; Repair | LocalPintu",
+      "canonical": "https://localpintu.com/",
+      "initialH1Count": 0,
+      "initialRootEmpty": true,
+      "internalLinks": []
+    },
+    {
+      "url": "https://localpintu.com/applications/appliance-repair/microwave/microwave-service",
+      "finalUrl": "https://localpintu.com/applications/appliance-repair/microwave/microwave-service",
+      "status": 200,
+      "redirects": [],
+      "title": "Home Services in Jaipur | AC, Appliance, Cleaning &amp; Repair | LocalPintu",
+      "canonical": "https://localpintu.com/",
+      "initialH1Count": 0,
+      "initialRootEmpty": true,
+      "internalLinks": []
+    },
+    {
+      "url": "https://localpintu.com/applications/appliance-repair/microwave/microwave-service/microwave-service",
+      "finalUrl": "https://localpintu.com/applications/appliance-repair/microwave/microwave-service/microwave-service",
+      "status": 200,
+      "redirects": [],
+      "title": "Home Services in Jaipur | AC, Appliance, Cleaning &amp; Repair | LocalPintu",
+      "canonical": "https://localpintu.com/",
+      "initialH1Count": 0,
+      "initialRootEmpty": true,
+      "internalLinks": []
+    },
+    {
+      "url": "https://localpintu.com/applications/appliance-repair/refrigerator",
+      "finalUrl": "https://localpintu.com/applications/appliance-repair/refrigerator",
+      "status": 200,
+      "redirects": [],
+      "title": "Home Services in Jaipur | AC, Appliance, Cleaning &amp; Repair | LocalPintu",
+      "canonical": "https://localpintu.com/",
+      "initialH1Count": 0,
+      "initialRootEmpty": true,
+      "internalLinks": []
+    },
+    {
+      "url": "https://localpintu.com/applications/appliance-repair/refrigerator/refrigerator-inverter-non-inverter",
+      "finalUrl": "https://localpintu.com/applications/appliance-repair/refrigerator/refrigerator-inverter-non-inverter",
+      "status": 200,
+      "redirects": [],
+      "title": "Home Services in Jaipur | AC, Appliance, Cleaning &amp; Repair | LocalPintu",
+      "canonical": "https://localpintu.com/",
+      "initialH1Count": 0,
+      "initialRootEmpty": true,
+      "internalLinks": []
+    },
+    {
+      "url": "https://localpintu.com/applications/appliance-repair/refrigerator/refrigerator-inverter-non-inverter/refrigerator-deep-freezer-repair-visit-charges",
+      "finalUrl": "https://localpintu.com/applications/appliance-repair/refrigerator/refrigerator-inverter-non-inverter/refrigerator-deep-freezer-repair-visit-charges",
+      "status": 200,
+      "redirects": [],
+      "title": "Home Services in Jaipur | AC, Appliance, Cleaning &amp; Repair | LocalPintu",
+      "canonical": "https://localpintu.com/",
+      "initialH1Count": 0,
+      "initialRootEmpty": true,
+      "internalLinks": []
+    },
+    {
+      "url": "https://localpintu.com/applications/appliance-repair/refrigerator/refrigerator-inverter-non-inverter/refrigerator-inverter-refrigerator-repair-visit-charges",
+      "finalUrl": "https://localpintu.com/applications/appliance-repair/refrigerator/refrigerator-inverter-non-inverter/refrigerator-inverter-refrigerator-repair-visit-charges",
+      "status": 200,
+      "redirects": [],
+      "title": "Home Services in Jaipur | AC, Appliance, Cleaning &amp; Repair | LocalPintu",
+      "canonical": "https://localpintu.com/",
+      "initialH1Count": 0,
+      "initialRootEmpty": true,
+      "internalLinks": []
+    },
+    {
+      "url": "https://localpintu.com/applications/appliance-repair/refrigerator/refrigerator-inverter-non-inverter/refrigerator-non-inverter-refrigerator-repair-visit-charges",
+      "finalUrl": "https://localpintu.com/applications/appliance-repair/refrigerator/refrigerator-inverter-non-inverter/refrigerator-non-inverter-refrigerator-repair-visit-charges",
+      "status": 200,
+      "redirects": [],
+      "title": "Home Services in Jaipur | AC, Appliance, Cleaning &amp; Repair | LocalPintu",
+      "canonical": "https://localpintu.com/",
+      "initialH1Count": 0,
+      "initialRootEmpty": true,
+      "internalLinks": []
+    },
+    {
+      "url": "https://localpintu.com/applications/appliance-repair/refrigerator/refrigerator-inverter-non-inverter/refrigerator-side-by-side-check-up",
+      "finalUrl": "https://localpintu.com/applications/appliance-repair/refrigerator/refrigerator-inverter-non-inverter/refrigerator-side-by-side-check-up",
+      "status": 200,
+      "redirects": [],
+      "title": "Home Services in Jaipur | AC, Appliance, Cleaning &amp; Repair | LocalPintu",
+      "canonical": "https://localpintu.com/",
+      "initialH1Count": 0,
+      "initialRootEmpty": true,
+      "internalLinks": []
+    },
+    {
+      "url": "https://localpintu.com/applications/appliance-repair/tv-desktop-laptop",
+      "finalUrl": "https://localpintu.com/applications/appliance-repair/tv-desktop-laptop",
+      "status": 200,
+      "redirects": [],
+      "title": "Home Services in Jaipur | AC, Appliance, Cleaning &amp; Repair | LocalPintu",
+      "canonical": "https://localpintu.com/",
+      "initialH1Count": 0,
+      "initialRootEmpty": true,
+      "internalLinks": []
+    },
+    {
+      "url": "https://localpintu.com/applications/appliance-repair/tv-desktop-laptop/tv-desktop-laptop-repair",
+      "finalUrl": "https://localpintu.com/applications/appliance-repair/tv-desktop-laptop/tv-desktop-laptop-repair",
+      "status": 200,
+      "redirects": [],
+      "title": "Home Services in Jaipur | AC, Appliance, Cleaning &amp; Repair | LocalPintu",
+      "canonical": "https://localpintu.com/",
+      "initialH1Count": 0,
+      "initialRootEmpty": true,
+      "internalLinks": []
+    },
+    {
+      "url": "https://localpintu.com/applications/appliance-repair/tv-desktop-laptop/tv-desktop-laptop-repair/led-tv-repair-checkup",
+      "finalUrl": "https://localpintu.com/applications/appliance-repair/tv-desktop-laptop/tv-desktop-laptop-repair/led-tv-repair-checkup",
+      "status": 200,
+      "redirects": [],
+      "title": "Home Services in Jaipur | AC, Appliance, Cleaning &amp; Repair | LocalPintu",
+      "canonical": "https://localpintu.com/",
+      "initialH1Count": 0,
+      "initialRootEmpty": true,
+      "internalLinks": []
+    },
+    {
+      "url": "https://localpintu.com/applications/appliance-repair/washing-machine",
+      "finalUrl": "https://localpintu.com/applications/appliance-repair/washing-machine",
+      "status": 200,
+      "redirects": [],
+      "title": "Home Services in Jaipur | AC, Appliance, Cleaning &amp; Repair | LocalPintu",
+      "canonical": "https://localpintu.com/",
+      "initialH1Count": 0,
+      "initialRootEmpty": true,
+      "internalLinks": []
+    },
+    {
+      "url": "https://localpintu.com/applications/appliance-repair/washing-machine/washing-machine-installation",
+      "finalUrl": "https://localpintu.com/applications/appliance-repair/washing-machine/washing-machine-installation",
+      "status": 200,
+      "redirects": [],
+      "title": "Home Services in Jaipur | AC, Appliance, Cleaning &amp; Repair | LocalPintu",
+      "canonical": "https://localpintu.com/",
+      "initialH1Count": 0,
+      "initialRootEmpty": true,
+      "internalLinks": []
+    },
+    {
+      "url": "https://localpintu.com/applications/appliance-repair/washing-machine/washing-machine-installation/washing-machine-full-automatic-washing-machine-installation",
+      "finalUrl": "https://localpintu.com/applications/appliance-repair/washing-machine/washing-machine-installation/washing-machine-full-automatic-washing-machine-installation",
+      "status": 200,
+      "redirects": [],
+      "title": "Home Services in Jaipur | AC, Appliance, Cleaning &amp; Repair | LocalPintu",
+      "canonical": "https://localpintu.com/",
+      "initialH1Count": 0,
+      "initialRootEmpty": true,
+      "internalLinks": []
+    },
+    {
+      "url": "https://localpintu.com/applications/appliance-repair/washing-machine/washing-machine-repair",
+      "finalUrl": "https://localpintu.com/applications/appliance-repair/washing-machine/washing-machine-repair",
+      "status": 200,
+      "redirects": [],
+      "title": "Home Services in Jaipur | AC, Appliance, Cleaning &amp; Repair | LocalPintu",
+      "canonical": "https://localpintu.com/",
+      "initialH1Count": 0,
+      "initialRootEmpty": true,
+      "internalLinks": []
+    },
+    {
+      "url": "https://localpintu.com/applications/appliance-repair/washing-machine/washing-machine-repair/fully-auto-washing-machine-checkup",
+      "finalUrl": "https://localpintu.com/applications/appliance-repair/washing-machine/washing-machine-repair/fully-auto-washing-machine-checkup",
+      "status": 200,
+      "redirects": [],
+      "title": "Home Services in Jaipur | AC, Appliance, Cleaning &amp; Repair | LocalPintu",
+      "canonical": "https://localpintu.com/",
+      "initialH1Count": 0,
+      "initialRootEmpty": true,
+      "internalLinks": []
+    },
+    {
+      "url": "https://localpintu.com/applications/appliance-repair/washing-machine/washing-machine-repair/semi-auto-washing-machine-checkup",
+      "finalUrl": "https://localpintu.com/applications/appliance-repair/washing-machine/washing-machine-repair/semi-auto-washing-machine-checkup",
+      "status": 200,
+      "redirects": [],
+      "title": "Home Services in Jaipur | AC, Appliance, Cleaning &amp; Repair | LocalPintu",
+      "canonical": "https://localpintu.com/",
+      "initialH1Count": 0,
+      "initialRootEmpty": true,
+      "internalLinks": []
+    },
+    {
+      "url": "https://localpintu.com/applications/appliance-repair/washing-machine/washing-machine-service",
+      "finalUrl": "https://localpintu.com/applications/appliance-repair/washing-machine/washing-machine-service",
+      "status": 200,
+      "redirects": [],
+      "title": "Home Services in Jaipur | AC, Appliance, Cleaning &amp; Repair | LocalPintu",
+      "canonical": "https://localpintu.com/",
+      "initialH1Count": 0,
+      "initialRootEmpty": true,
+      "internalLinks": []
+    },
+    {
+      "url": "https://localpintu.com/applications/appliance-repair/washing-machine/washing-machine-service/fully-auto-washing-machine-basic-service",
+      "finalUrl": "https://localpintu.com/applications/appliance-repair/washing-machine/washing-machine-service/fully-auto-washing-machine-basic-service",
+      "status": 200,
+      "redirects": [],
+      "title": "Home Services in Jaipur | AC, Appliance, Cleaning &amp; Repair | LocalPintu",
+      "canonical": "https://localpintu.com/",
+      "initialH1Count": 0,
+      "initialRootEmpty": true,
+      "internalLinks": []
+    },
+    {
+      "url": "https://localpintu.com/applications/appliance-repair/washing-machine/washing-machine-service/semi-auto-washing-machine-basic-service",
+      "finalUrl": "https://localpintu.com/applications/appliance-repair/washing-machine/washing-machine-service/semi-auto-washing-machine-basic-service",
+      "status": 200,
+      "redirects": [],
+      "title": "Home Services in Jaipur | AC, Appliance, Cleaning &amp; Repair | LocalPintu",
+      "canonical": "https://localpintu.com/",
+      "initialH1Count": 0,
+      "initialRootEmpty": true,
+      "internalLinks": []
+    },
+    {
+      "url": "https://localpintu.com/applications/appliance-repair/water-purifier",
+      "finalUrl": "https://localpintu.com/applications/appliance-repair/water-purifier",
+      "status": 200,
+      "redirects": [],
+      "title": "Home Services in Jaipur | AC, Appliance, Cleaning &amp; Repair | LocalPintu",
+      "canonical": "https://localpintu.com/",
+      "initialH1Count": 0,
+      "initialRootEmpty": true,
+      "internalLinks": []
+    },
+    {
+      "url": "https://localpintu.com/applications/appliance-repair/water-purifier/water-purifier-installation-and-uninstallation",
+      "finalUrl": "https://localpintu.com/applications/appliance-repair/water-purifier/water-purifier-installation-and-uninstallation",
+      "status": 200,
+      "redirects": [],
+      "title": "Home Services in Jaipur | AC, Appliance, Cleaning &amp; Repair | LocalPintu",
+      "canonical": "https://localpintu.com/",
+      "initialH1Count": 0,
+      "initialRootEmpty": true,
+      "internalLinks": []
+    },
+    {
+      "url": "https://localpintu.com/applications/appliance-repair/water-purifier/water-purifier-installation-and-uninstallation/water-purifier-water-purifier-installation",
+      "finalUrl": "https://localpintu.com/applications/appliance-repair/water-purifier/water-purifier-installation-and-uninstallation/water-purifier-water-purifier-installation",
+      "status": 200,
+      "redirects": [],
+      "title": "Home Services in Jaipur | AC, Appliance, Cleaning &amp; Repair | LocalPintu",
+      "canonical": "https://localpintu.com/",
+      "initialH1Count": 0,
+      "initialRootEmpty": true,
+      "internalLinks": []
+    },
+    {
+      "url": "https://localpintu.com/applications/appliance-repair/water-purifier/water-purifier-installation-and-uninstallation/water-purifier-water-purifier-uninstallation",
+      "finalUrl": "https://localpintu.com/applications/appliance-repair/water-purifier/water-purifier-installation-and-uninstallation/water-purifier-water-purifier-uninstallation",
+      "status": 200,
+      "redirects": [],
+      "title": "Home Services in Jaipur | AC, Appliance, Cleaning &amp; Repair | LocalPintu",
+      "canonical": "https://localpintu.com/",
+      "initialH1Count": 0,
+      "initialRootEmpty": true,
+      "internalLinks": []
+    },
+    {
+      "url": "https://localpintu.com/applications/appliance-repair/water-purifier/water-purifier-repair",
+      "finalUrl": "https://localpintu.com/applications/appliance-repair/water-purifier/water-purifier-repair",
+      "status": 200,
+      "redirects": [],
+      "title": "Home Services in Jaipur | AC, Appliance, Cleaning &amp; Repair | LocalPintu",
+      "canonical": "https://localpintu.com/",
+      "initialH1Count": 0,
+      "initialRootEmpty": true,
+      "internalLinks": []
+    },
+    {
+      "url": "https://localpintu.com/applications/appliance-repair/water-purifier/water-purifier-repair/water-purifier-water-purifier-repair-visit-charges",
+      "finalUrl": "https://localpintu.com/applications/appliance-repair/water-purifier/water-purifier-repair/water-purifier-water-purifier-repair-visit-charges",
+      "status": 200,
+      "redirects": [],
+      "title": "Home Services in Jaipur | AC, Appliance, Cleaning &amp; Repair | LocalPintu",
+      "canonical": "https://localpintu.com/",
+      "initialH1Count": 0,
+      "initialRootEmpty": true,
+      "internalLinks": []
+    },
+    {
+      "url": "https://localpintu.com/applications/appliance-repair/water-purifier/water-purifier-service",
+      "finalUrl": "https://localpintu.com/applications/appliance-repair/water-purifier/water-purifier-service",
+      "status": 200,
+      "redirects": [],
+      "title": "Home Services in Jaipur | AC, Appliance, Cleaning &amp; Repair | LocalPintu",
+      "canonical": "https://localpintu.com/",
+      "initialH1Count": 0,
+      "initialRootEmpty": true,
+      "internalLinks": []
+    },
+    {
+      "url": "https://localpintu.com/applications/appliance-repair/water-purifier/water-purifier-service/water-purifier-water-purifier-service",
+      "finalUrl": "https://localpintu.com/applications/appliance-repair/water-purifier/water-purifier-service/water-purifier-water-purifier-service",
+      "status": 200,
+      "redirects": [],
+      "title": "Home Services in Jaipur | AC, Appliance, Cleaning &amp; Repair | LocalPintu",
+      "canonical": "https://localpintu.com/",
+      "initialH1Count": 0,
+      "initialRootEmpty": true,
+      "internalLinks": []
+    },
+    {
+      "url": "https://localpintu.com/applications/home-repair",
+      "finalUrl": "https://localpintu.com/applications/home-repair",
+      "status": 200,
+      "redirects": [],
+      "title": "Home Services in Jaipur | AC, Appliance, Cleaning &amp; Repair | LocalPintu",
+      "canonical": "https://localpintu.com/",
+      "initialH1Count": 0,
+      "initialRootEmpty": true,
+      "internalLinks": []
+    },
+    {
+      "url": "https://localpintu.com/applications/home-repair/carpenter",
+      "finalUrl": "https://localpintu.com/applications/home-repair/carpenter",
+      "status": 200,
+      "redirects": [],
+      "title": "Home Services in Jaipur | AC, Appliance, Cleaning &amp; Repair | LocalPintu",
+      "canonical": "https://localpintu.com/",
+      "initialH1Count": 0,
+      "initialRootEmpty": true,
+      "internalLinks": []
+    },
+    {
+      "url": "https://localpintu.com/applications/home-repair/carpenter/carpenter-book-a-carpenter",
+      "finalUrl": "https://localpintu.com/applications/home-repair/carpenter/carpenter-book-a-carpenter",
+      "status": 200,
+      "redirects": [],
+      "title": "Home Services in Jaipur | AC, Appliance, Cleaning &amp; Repair | LocalPintu",
+      "canonical": "https://localpintu.com/",
+      "initialH1Count": 0,
+      "initialRootEmpty": true,
+      "internalLinks": []
+    },
+    {
+      "url": "https://localpintu.com/applications/home-repair/carpenter/carpenter-book-a-carpenter/carpenter-support",
+      "finalUrl": "https://localpintu.com/applications/home-repair/carpenter/carpenter-book-a-carpenter/carpenter-support",
+      "status": 200,
+      "redirects": [],
+      "title": "Home Services in Jaipur | AC, Appliance, Cleaning &amp; Repair | LocalPintu",
+      "canonical": "https://localpintu.com/",
+      "initialH1Count": 0,
+      "initialRootEmpty": true,
+      "internalLinks": []
+    },
+    {
+      "url": "https://localpintu.com/applications/home-repair/electrician",
+      "finalUrl": "https://localpintu.com/applications/home-repair/electrician",
+      "status": 200,
+      "redirects": [],
+      "title": "Home Services in Jaipur | AC, Appliance, Cleaning &amp; Repair | LocalPintu",
+      "canonical": "https://localpintu.com/",
+      "initialH1Count": 0,
+      "initialRootEmpty": true,
+      "internalLinks": []
+    },
+    {
+      "url": "https://localpintu.com/applications/home-repair/electrician/electrician-electrician-repair",
+      "finalUrl": "https://localpintu.com/applications/home-repair/electrician/electrician-electrician-repair",
+      "status": 200,
+      "redirects": [],
+      "title": "Home Services in Jaipur | AC, Appliance, Cleaning &amp; Repair | LocalPintu",
+      "canonical": "https://localpintu.com/",
+      "initialH1Count": 0,
+      "initialRootEmpty": true,
+      "internalLinks": []
+    },
+    {
+      "url": "https://localpintu.com/applications/home-repair/electrician/electrician-electrician-repair/electrician-support",
+      "finalUrl": "https://localpintu.com/applications/home-repair/electrician/electrician-electrician-repair/electrician-support",
+      "status": 200,
+      "redirects": [],
+      "title": "Home Services in Jaipur | AC, Appliance, Cleaning &amp; Repair | LocalPintu",
+      "canonical": "https://localpintu.com/",
+      "initialH1Count": 0,
+      "initialRootEmpty": true,
+      "internalLinks": []
+    },
+    {
+      "url": "https://localpintu.com/applications/home-repair/painter",
+      "finalUrl": "https://localpintu.com/applications/home-repair/painter",
+      "status": 200,
+      "redirects": [],
+      "title": "Home Services in Jaipur | AC, Appliance, Cleaning &amp; Repair | LocalPintu",
+      "canonical": "https://localpintu.com/",
+      "initialH1Count": 0,
+      "initialRootEmpty": true,
+      "internalLinks": []
+    },
+    {
+      "url": "https://localpintu.com/applications/home-repair/painter/painter-painter-service",
+      "finalUrl": "https://localpintu.com/applications/home-repair/painter/painter-painter-service",
+      "status": 200,
+      "redirects": [],
+      "title": "Home Services in Jaipur | AC, Appliance, Cleaning &amp; Repair | LocalPintu",
+      "canonical": "https://localpintu.com/",
+      "initialH1Count": 0,
+      "initialRootEmpty": true,
+      "internalLinks": []
+    },
+    {
+      "url": "https://localpintu.com/applications/home-repair/painter/painter-painter-service/painter-support",
+      "finalUrl": "https://localpintu.com/applications/home-repair/painter/painter-painter-service/painter-support",
+      "status": 200,
+      "redirects": [],
+      "title": "Home Services in Jaipur | AC, Appliance, Cleaning &amp; Repair | LocalPintu",
+      "canonical": "https://localpintu.com/",
+      "initialH1Count": 0,
+      "initialRootEmpty": true,
+      "internalLinks": []
+    },
+    {
+      "url": "https://localpintu.com/applications/home-repair/plumber",
+      "finalUrl": "https://localpintu.com/applications/home-repair/plumber",
+      "status": 200,
+      "redirects": [],
+      "title": "Home Services in Jaipur | AC, Appliance, Cleaning &amp; Repair | LocalPintu",
+      "canonical": "https://localpintu.com/",
+      "initialH1Count": 0,
+      "initialRootEmpty": true,
+      "internalLinks": []
+    },
+    {
+      "url": "https://localpintu.com/applications/home-repair/plumber/plumber-plumbing-services",
+      "finalUrl": "https://localpintu.com/applications/home-repair/plumber/plumber-plumbing-services",
+      "status": 200,
+      "redirects": [],
+      "title": "Home Services in Jaipur | AC, Appliance, Cleaning &amp; Repair | LocalPintu",
+      "canonical": "https://localpintu.com/",
+      "initialH1Count": 0,
+      "initialRootEmpty": true,
+      "internalLinks": []
+    },
+    {
+      "url": "https://localpintu.com/applications/home-repair/plumber/plumber-plumbing-services/plumber-support",
+      "finalUrl": "https://localpintu.com/applications/home-repair/plumber/plumber-plumbing-services/plumber-support",
+      "status": 200,
+      "redirects": [],
+      "title": "Home Services in Jaipur | AC, Appliance, Cleaning &amp; Repair | LocalPintu",
+      "canonical": "https://localpintu.com/",
+      "initialH1Count": 0,
+      "initialRootEmpty": true,
+      "internalLinks": []
+    },
+    {
+      "url": "https://localpintu.com/blogs",
+      "finalUrl": "https://localpintu.com/blogs/",
+      "status": 200,
+      "redirects": [
+        {
+          "from": "https://localpintu.com/blogs",
+          "to": "https://localpintu.com/blogs/",
+          "status": 301
+        }
+      ],
+      "title": "Home Care &amp; Appliance Repair Guides | LocalPintu Journal",
+      "canonical": "https://localpintu.com/blogs",
+      "initialH1Count": 1,
+      "initialRootEmpty": false,
+      "internalLinks": [
+        "https://localpintu.com/",
+        "https://localpintu.com/blogs/wardrobe-door-hinge-carpenter-jaipur",
+        "https://localpintu.com/blogs/ro-water-purifier-leaking-service-jaipur",
+        "https://localpintu.com/blogs/geyser-installation-checklist-jaipur",
+        "https://localpintu.com/blogs/ac-shifting-installation-checklist-jaipur",
+        "https://localpintu.com/blogs/kitchen-chimney-cleaning-service-jaipur",
+        "https://localpintu.com/blogs/refrigerator-making-noise-jaipur",
+        "https://localpintu.com/blogs/ac-service-vs-repair-jaipur",
+        "https://localpintu.com/blogs/front-load-washing-machine-smell-cleaning-jaipur",
+        "https://localpintu.com/blogs/washing-machine-not-draining-jaipur",
+        "https://localpintu.com/blogs/washing-machine-service-near-you-jaipur-checklist",
+        "https://localpintu.com/blogs/ro-water-purifier-low-flow-guide-jaipur",
+        "https://localpintu.com/blogs/geyser-not-heating-water-safe-checks-jaipur",
+        "https://localpintu.com/blogs/microwave-not-heating-safe-checks-jaipur",
+        "https://localpintu.com/blogs/refrigerator-not-cooling-guide-jaipur",
+        "https://localpintu.com/blogs/ac-not-cooling-safe-checks-jaipur",
+        "https://localpintu.com/blogs/washing-machine-maintenance-guide-jaipur",
+        "https://localpintu.com/blogs/ro-installation-service-jaipur",
+        "https://localpintu.com/blogs/electrician-service-in-jaipur",
+        "https://localpintu.com/blogs/best-refrigerator-repair-in-mansarovar-jaipur",
+        "https://localpintu.com/blogs/best-washing-machine-repair-service-in-jaipur",
+        "https://localpintu.com/blogs/affordable-freezer-repair-in-vaishali-nagar-jaipur",
+        "https://localpintu.com/blogs/best-kitchen-chimney-repair-service-in-jaipur",
+        "https://localpintu.com/blogs/best-microwave-oven-repair-in-khatipura-jaipur",
+        "https://localpintu.com/blogs/ac-gas-filling",
+        "https://localpintu.com/blogs/best-water-purifier-repair-service-in-jaipur",
+        "https://localpintu.com/blogs/chimney-installation-service",
+        "https://localpintu.com/blogs/door-step-geyser-repair-and-installation-service",
+        "https://localpintu.com/blogs/air-conditioner-repair-services-start-from-199",
+        "https://localpintu.com/blogs/microwave-repair-and-service-in-jhotwara-jaipur",
+        "https://localpintu.com/blogs/microwave-repair-in-patrakar-colony-jaipur",
+        "https://localpintu.com/blogs/microwave-repair-and-service-in-raja-park-jaipur",
+        "https://localpintu.com/blogs/microwave-oven-service-in-malviya-nagar",
+        "https://localpintu.com/blogs/best-ac-repair-and-service-in-jaipur",
+        "https://localpintu.com/blogs/geyser-repair-service-in-khatipura-jaipur",
+        "https://localpintu.com/blogs/microwave-oven-repair-service-in-jaipur",
+        "https://localpintu.com/blogs/geyser-not-heating-repair",
+        "https://localpintu.com/blogs/furniture-repair-and-service-in-jaipur",
+        "https://localpintu.com/blogs/appliance-repair-services-in-jaipur",
+        "https://localpintu.com/blogs/amc-service",
+        "https://localpintu.com/blogs/microwave-oven-repair-and-service-in-murlipura-jaipur",
+        "https://localpintu.com/blogs/fridge-cooling-repair-service",
+        "https://localpintu.com/blogs/best-emergency-refrigerator-repair-in-mansarovar-jaipur",
+        "https://localpintu.com/blogs/microwave-repair-service-near-me-mansarovar-jaipur",
+        "https://localpintu.com/blogs/washing-machine-drum-repair",
+        "https://localpintu.com/blogs/top-carpenter-services-in-jaipur",
+        "https://localpintu.com/blogs/window-ac-repair-service-in-jaipur",
+        "https://localpintu.com/blogs/refrigerator-service-centre-near-me-mansarovar-jaipur",
+        "https://localpintu.com/blogs/refrigerator-repair-and-services-in-malviya-nagar",
+        "https://localpintu.com/blogs/microwave-repair-and-service-in-vaishali-nagar-jaipur",
+        "https://localpintu.com/blogs/refrigerator-repair-and-service-in-mansarovar-jaipur",
+        "https://localpintu.com/blogs/microwave-service-center-near-me-in-mansarovar-jaipur",
+        "https://localpintu.com/blogs/ro-filter-replacement-service",
+        "https://localpintu.com/blogs/semi-automatic-washing-machine-repair-jaipur",
+        "https://localpintu.com/blogs/ro-installation"
+      ]
+    },
+    {
+      "url": "https://localpintu.com/blogs/ac-gas-filling",
+      "finalUrl": "https://localpintu.com/blogs/ac-gas-filling/",
+      "status": 200,
+      "redirects": [
+        {
+          "from": "https://localpintu.com/blogs/ac-gas-filling",
+          "to": "https://localpintu.com/blogs/ac-gas-filling/",
+          "status": 301
+        }
+      ],
+      "title": "AC Gas Filling | LocalPintu",
+      "canonical": "https://localpintu.com/blogs/ac-gas-filling",
+      "initialH1Count": 1,
+      "initialRootEmpty": false,
+      "internalLinks": [
+        "https://localpintu.com/",
+        "https://localpintu.com/blogs",
+        "https://localpintu.com/about",
+        "https://localpintu.com/applications/appliance-repair?category=ac-repair-services",
+        "https://localpintu.com/applications/appliance-repair"
+      ]
+    },
+    {
+      "url": "https://localpintu.com/blogs/ac-not-cooling-safe-checks-jaipur",
+      "finalUrl": "https://localpintu.com/blogs/ac-not-cooling-safe-checks-jaipur/",
+      "status": 200,
+      "redirects": [
+        {
+          "from": "https://localpintu.com/blogs/ac-not-cooling-safe-checks-jaipur",
+          "to": "https://localpintu.com/blogs/ac-not-cooling-safe-checks-jaipur/",
+          "status": 301
+        }
+      ],
+      "title": "AC Not Cooling? Safe Checks for Jaipur Homes | LocalPintu",
+      "canonical": "https://localpintu.com/blogs/ac-not-cooling-safe-checks-jaipur",
+      "initialH1Count": 1,
+      "initialRootEmpty": false,
+      "internalLinks": [
+        "https://localpintu.com/",
+        "https://localpintu.com/blogs",
+        "https://localpintu.com/about",
+        "https://localpintu.com/applications/appliance-repair?category=ac-repair-services",
+        "https://localpintu.com/blogs/geyser-not-heating-water-safe-checks-jaipur",
+        "https://localpintu.com/blogs/microwave-not-heating-safe-checks-jaipur",
+        "https://localpintu.com/blogs/washing-machine-maintenance-guide-jaipur",
+        "https://localpintu.com/applications/appliance-repair"
+      ]
+    },
+    {
+      "url": "https://localpintu.com/blogs/ac-service-vs-repair-jaipur",
+      "finalUrl": "https://localpintu.com/blogs/ac-service-vs-repair-jaipur/",
+      "status": 200,
+      "redirects": [
+        {
+          "from": "https://localpintu.com/blogs/ac-service-vs-repair-jaipur",
+          "to": "https://localpintu.com/blogs/ac-service-vs-repair-jaipur/",
+          "status": 301
+        }
+      ],
+      "title": "AC Service vs AC Repair in Jaipur | LocalPintu",
+      "canonical": "https://localpintu.com/blogs/ac-service-vs-repair-jaipur",
+      "initialH1Count": 1,
+      "initialRootEmpty": false,
+      "internalLinks": [
+        "https://localpintu.com/",
+        "https://localpintu.com/blogs",
+        "https://localpintu.com/about",
+        "https://localpintu.com/blogs/ac-not-cooling-safe-checks-jaipur",
+        "https://localpintu.com/applications/appliance-repair?category=ac-repair-services",
+        "https://localpintu.com/blogs/kitchen-chimney-cleaning-service-jaipur",
+        "https://localpintu.com/applications/appliance-repair"
+      ]
+    },
+    {
+      "url": "https://localpintu.com/blogs/ac-shifting-installation-checklist-jaipur",
+      "finalUrl": "https://localpintu.com/blogs/ac-shifting-installation-checklist-jaipur/",
+      "status": 200,
+      "redirects": [
+        {
+          "from": "https://localpintu.com/blogs/ac-shifting-installation-checklist-jaipur",
+          "to": "https://localpintu.com/blogs/ac-shifting-installation-checklist-jaipur/",
+          "status": 301
+        }
+      ],
+      "title": "AC Shifting and Installation Checklist Jaipur | LocalPintu",
+      "canonical": "https://localpintu.com/blogs/ac-shifting-installation-checklist-jaipur",
+      "initialH1Count": 1,
+      "initialRootEmpty": false,
+      "internalLinks": [
+        "https://localpintu.com/",
+        "https://localpintu.com/blogs",
+        "https://localpintu.com/about",
+        "https://localpintu.com/blogs/ac-service-vs-repair-jaipur",
+        "https://localpintu.com/applications/appliance-repair?category=ac-repair-services",
+        "https://localpintu.com/blogs/ac-not-cooling-safe-checks-jaipur",
+        "https://localpintu.com/blogs/geyser-installation-checklist-jaipur",
+        "https://localpintu.com/blogs/wardrobe-door-hinge-carpenter-jaipur",
+        "https://localpintu.com/blogs/ro-water-purifier-leaking-service-jaipur",
+        "https://localpintu.com/applications/appliance-repair"
+      ]
+    },
+    {
+      "url": "https://localpintu.com/blogs/affordable-freezer-repair-in-vaishali-nagar-jaipur",
+      "finalUrl": "https://localpintu.com/blogs/affordable-freezer-repair-in-vaishali-nagar-jaipur/",
+      "status": 200,
+      "redirects": [
+        {
+          "from": "https://localpintu.com/blogs/affordable-freezer-repair-in-vaishali-nagar-jaipur",
+          "to": "https://localpintu.com/blogs/affordable-freezer-repair-in-vaishali-nagar-jaipur/",
+          "status": 301
+        }
+      ],
+      "title": "Affordable Freezer Repair in Vaishali Nagar Jaipur | LocalPintu",
+      "canonical": "https://localpintu.com/blogs/affordable-freezer-repair-in-vaishali-nagar-jaipur",
+      "initialH1Count": 1,
+      "initialRootEmpty": false,
+      "internalLinks": [
+        "https://localpintu.com/",
+        "https://localpintu.com/blogs",
+        "https://localpintu.com/about",
+        "https://localpintu.com/applications/appliance-repair?category=refrigerator",
+        "https://localpintu.com/blogs/microwave-repair-and-service-in-vaishali-nagar-jaipur",
+        "https://localpintu.com/blogs/microwave-oven-service-in-malviya-nagar",
+        "https://localpintu.com/blogs/refrigerator-repair-and-services-in-malviya-nagar",
+        "https://localpintu.com/applications/appliance-repair"
+      ]
+    },
+    {
+      "url": "https://localpintu.com/blogs/air-conditioner-repair-services-start-from-199",
+      "finalUrl": "https://localpintu.com/blogs/air-conditioner-repair-services-start-from-199/",
+      "status": 200,
+      "redirects": [
+        {
+          "from": "https://localpintu.com/blogs/air-conditioner-repair-services-start-from-199",
+          "to": "https://localpintu.com/blogs/air-conditioner-repair-services-start-from-199/",
+          "status": 301
+        }
+      ],
+      "title": "Air Conditioner Repair Services Start From 199 | LocalPintu",
+      "canonical": "https://localpintu.com/blogs/air-conditioner-repair-services-start-from-199",
+      "initialH1Count": 1,
+      "initialRootEmpty": false,
+      "internalLinks": [
+        "https://localpintu.com/",
+        "https://localpintu.com/blogs",
+        "https://localpintu.com/about",
+        "https://localpintu.com/applications/appliance-repair?category=ac-repair-services",
+        "https://localpintu.com/applications/appliance-repair"
+      ]
+    },
+    {
+      "url": "https://localpintu.com/blogs/amc-service",
+      "finalUrl": "https://localpintu.com/blogs/amc-service/",
+      "status": 200,
+      "redirects": [
+        {
+          "from": "https://localpintu.com/blogs/amc-service",
+          "to": "https://localpintu.com/blogs/amc-service/",
+          "status": 301
+        }
+      ],
+      "title": "AMC Service | LocalPintu",
+      "canonical": "https://localpintu.com/blogs/amc-service",
+      "initialH1Count": 1,
+      "initialRootEmpty": false,
+      "internalLinks": [
+        "https://localpintu.com/",
+        "https://localpintu.com/blogs",
+        "https://localpintu.com/about",
+        "https://localpintu.com/applications/appliance-repair"
+      ]
+    },
+    {
+      "url": "https://localpintu.com/blogs/appliance-repair-services-in-jaipur",
+      "finalUrl": "https://localpintu.com/blogs/appliance-repair-services-in-jaipur/",
+      "status": 200,
+      "redirects": [
+        {
+          "from": "https://localpintu.com/blogs/appliance-repair-services-in-jaipur",
+          "to": "https://localpintu.com/blogs/appliance-repair-services-in-jaipur/",
+          "status": 301
+        }
+      ],
+      "title": "Appliance Repair Services in Jaipur | LocalPintu",
+      "canonical": "https://localpintu.com/blogs/appliance-repair-services-in-jaipur",
+      "initialH1Count": 1,
+      "initialRootEmpty": false,
+      "internalLinks": [
+        "https://localpintu.com/",
+        "https://localpintu.com/blogs",
+        "https://localpintu.com/about",
+        "https://localpintu.com/applications/appliance-repair"
+      ]
+    },
+    {
+      "url": "https://localpintu.com/blogs/best-ac-repair-and-service-in-jaipur",
+      "finalUrl": "https://localpintu.com/blogs/best-ac-repair-and-service-in-jaipur/",
+      "status": 200,
+      "redirects": [
+        {
+          "from": "https://localpintu.com/blogs/best-ac-repair-and-service-in-jaipur",
+          "to": "https://localpintu.com/blogs/best-ac-repair-and-service-in-jaipur/",
+          "status": 301
+        }
+      ],
+      "title": "Best AC Repair and Service in Jaipur | LocalPintu",
+      "canonical": "https://localpintu.com/blogs/best-ac-repair-and-service-in-jaipur",
+      "initialH1Count": 1,
+      "initialRootEmpty": false,
+      "internalLinks": [
+        "https://localpintu.com/",
+        "https://localpintu.com/blogs",
+        "https://localpintu.com/about",
+        "https://localpintu.com/applications/appliance-repair?category=ac-repair-services",
+        "https://localpintu.com/applications/appliance-repair"
+      ]
+    },
+    {
+      "url": "https://localpintu.com/blogs/best-emergency-refrigerator-repair-in-mansarovar-jaipur",
+      "finalUrl": "https://localpintu.com/blogs/best-emergency-refrigerator-repair-in-mansarovar-jaipur/",
+      "status": 200,
+      "redirects": [
+        {
+          "from": "https://localpintu.com/blogs/best-emergency-refrigerator-repair-in-mansarovar-jaipur",
+          "to": "https://localpintu.com/blogs/best-emergency-refrigerator-repair-in-mansarovar-jaipur/",
+          "status": 301
+        }
+      ],
+      "title": "Best Emergency Refrigerator Repair in Mansarovar Jaipur | LocalPintu",
+      "canonical": "https://localpintu.com/blogs/best-emergency-refrigerator-repair-in-mansarovar-jaipur",
+      "initialH1Count": 1,
+      "initialRootEmpty": false,
+      "internalLinks": [
+        "https://localpintu.com/",
+        "https://localpintu.com/blogs",
+        "https://localpintu.com/about",
+        "https://localpintu.com/applications/appliance-repair?category=refrigerator",
+        "https://localpintu.com/blogs/best-refrigerator-repair-in-mansarovar-jaipur",
+        "https://localpintu.com/blogs/refrigerator-service-centre-near-me-mansarovar-jaipur",
+        "https://localpintu.com/blogs/refrigerator-repair-and-service-in-mansarovar-jaipur",
+        "https://localpintu.com/applications/appliance-repair"
+      ]
+    },
+    {
+      "url": "https://localpintu.com/blogs/best-kitchen-chimney-repair-service-in-jaipur",
+      "finalUrl": "https://localpintu.com/blogs/best-kitchen-chimney-repair-service-in-jaipur/",
+      "status": 200,
+      "redirects": [
+        {
+          "from": "https://localpintu.com/blogs/best-kitchen-chimney-repair-service-in-jaipur",
+          "to": "https://localpintu.com/blogs/best-kitchen-chimney-repair-service-in-jaipur/",
+          "status": 301
+        }
+      ],
+      "title": "Best Kitchen Chimney Repair Service in Jaipur | LocalPintu",
+      "canonical": "https://localpintu.com/blogs/best-kitchen-chimney-repair-service-in-jaipur",
+      "initialH1Count": 1,
+      "initialRootEmpty": false,
+      "internalLinks": [
+        "https://localpintu.com/",
+        "https://localpintu.com/blogs",
+        "https://localpintu.com/about",
+        "https://localpintu.com/applications/appliance-repair?category=kitchen-chimney",
+        "https://localpintu.com/blogs/kitchen-chimney-cleaning-service-jaipur",
+        "https://localpintu.com/blogs/chimney-installation-service",
+        "https://localpintu.com/applications/appliance-repair"
+      ]
+    },
+    {
+      "url": "https://localpintu.com/blogs/best-microwave-oven-repair-in-khatipura-jaipur",
+      "finalUrl": "https://localpintu.com/blogs/best-microwave-oven-repair-in-khatipura-jaipur/",
+      "status": 200,
+      "redirects": [
+        {
+          "from": "https://localpintu.com/blogs/best-microwave-oven-repair-in-khatipura-jaipur",
+          "to": "https://localpintu.com/blogs/best-microwave-oven-repair-in-khatipura-jaipur/",
+          "status": 301
+        }
+      ],
+      "title": "Best Microwave Oven Repair in Khatipura Jaipur | LocalPintu",
+      "canonical": "https://localpintu.com/blogs/best-microwave-oven-repair-in-khatipura-jaipur",
+      "initialH1Count": 1,
+      "initialRootEmpty": false,
+      "internalLinks": [
+        "https://localpintu.com/",
+        "https://localpintu.com/blogs",
+        "https://localpintu.com/about",
+        "https://localpintu.com/applications/appliance-repair?category=microwave",
+        "https://localpintu.com/blogs/microwave-oven-service-in-malviya-nagar",
+        "https://localpintu.com/blogs/microwave-oven-repair-service-in-jaipur",
+        "https://localpintu.com/blogs/microwave-oven-repair-and-service-in-murlipura-jaipur",
+        "https://localpintu.com/applications/appliance-repair"
+      ]
+    },
+    {
+      "url": "https://localpintu.com/blogs/best-refrigerator-repair-in-mansarovar-jaipur",
+      "finalUrl": "https://localpintu.com/blogs/best-refrigerator-repair-in-mansarovar-jaipur/",
+      "status": 200,
+      "redirects": [
+        {
+          "from": "https://localpintu.com/blogs/best-refrigerator-repair-in-mansarovar-jaipur",
+          "to": "https://localpintu.com/blogs/best-refrigerator-repair-in-mansarovar-jaipur/",
+          "status": 301
+        }
+      ],
+      "title": "Best Refrigerator Repair in Mansarovar Jaipur | LocalPintu",
+      "canonical": "https://localpintu.com/blogs/best-refrigerator-repair-in-mansarovar-jaipur",
+      "initialH1Count": 1,
+      "initialRootEmpty": false,
+      "internalLinks": [
+        "https://localpintu.com/",
+        "https://localpintu.com/blogs",
+        "https://localpintu.com/about",
+        "https://localpintu.com/applications/appliance-repair?category=refrigerator",
+        "https://localpintu.com/blogs/best-emergency-refrigerator-repair-in-mansarovar-jaipur",
+        "https://localpintu.com/blogs/refrigerator-service-centre-near-me-mansarovar-jaipur",
+        "https://localpintu.com/blogs/refrigerator-repair-and-service-in-mansarovar-jaipur",
+        "https://localpintu.com/applications/appliance-repair"
+      ]
+    },
+    {
+      "url": "https://localpintu.com/blogs/best-washing-machine-repair-service-in-jaipur",
+      "finalUrl": "https://localpintu.com/blogs/best-washing-machine-repair-service-in-jaipur/",
+      "status": 200,
+      "redirects": [
+        {
+          "from": "https://localpintu.com/blogs/best-washing-machine-repair-service-in-jaipur",
+          "to": "https://localpintu.com/blogs/best-washing-machine-repair-service-in-jaipur/",
+          "status": 301
+        }
+      ],
+      "title": "Best Washing Machine Repair Service in Jaipur | LocalPintu",
+      "canonical": "https://localpintu.com/blogs/best-washing-machine-repair-service-in-jaipur",
+      "initialH1Count": 1,
+      "initialRootEmpty": false,
+      "internalLinks": [
+        "https://localpintu.com/",
+        "https://localpintu.com/blogs",
+        "https://localpintu.com/about",
+        "https://localpintu.com/applications/appliance-repair?category=washing-machine",
+        "https://localpintu.com/blogs/washing-machine-drum-repair",
+        "https://localpintu.com/blogs/semi-automatic-washing-machine-repair-jaipur",
+        "https://localpintu.com/blogs/front-load-washing-machine-smell-cleaning-jaipur",
+        "https://localpintu.com/applications/appliance-repair"
+      ]
+    },
+    {
+      "url": "https://localpintu.com/blogs/best-water-purifier-repair-service-in-jaipur",
+      "finalUrl": "https://localpintu.com/blogs/best-water-purifier-repair-service-in-jaipur/",
+      "status": 200,
+      "redirects": [
+        {
+          "from": "https://localpintu.com/blogs/best-water-purifier-repair-service-in-jaipur",
+          "to": "https://localpintu.com/blogs/best-water-purifier-repair-service-in-jaipur/",
+          "status": 301
+        }
+      ],
+      "title": "Best Water Purifier Repair Service in Jaipur | LocalPintu",
+      "canonical": "https://localpintu.com/blogs/best-water-purifier-repair-service-in-jaipur",
+      "initialH1Count": 1,
+      "initialRootEmpty": false,
+      "internalLinks": [
+        "https://localpintu.com/",
+        "https://localpintu.com/blogs",
+        "https://localpintu.com/about",
+        "https://localpintu.com/applications/appliance-repair?category=water-purifier",
+        "https://localpintu.com/blogs/ro-water-purifier-leaking-service-jaipur",
+        "https://localpintu.com/blogs/ro-water-purifier-low-flow-guide-jaipur",
+        "https://localpintu.com/blogs/geyser-not-heating-water-safe-checks-jaipur",
+        "https://localpintu.com/applications/appliance-repair"
+      ]
+    },
+    {
+      "url": "https://localpintu.com/blogs/chimney-installation-service",
+      "finalUrl": "https://localpintu.com/blogs/chimney-installation-service/",
+      "status": 200,
+      "redirects": [
+        {
+          "from": "https://localpintu.com/blogs/chimney-installation-service",
+          "to": "https://localpintu.com/blogs/chimney-installation-service/",
+          "status": 301
+        }
+      ],
+      "title": "Chimney Installation Service | LocalPintu",
+      "canonical": "https://localpintu.com/blogs/chimney-installation-service",
+      "initialH1Count": 1,
+      "initialRootEmpty": false,
+      "internalLinks": [
+        "https://localpintu.com/",
+        "https://localpintu.com/blogs",
+        "https://localpintu.com/about",
+        "https://localpintu.com/applications/appliance-repair?category=kitchen-chimney",
+        "https://localpintu.com/blogs/ro-installation-service-jaipur",
+        "https://localpintu.com/blogs/best-kitchen-chimney-repair-service-in-jaipur",
+        "https://localpintu.com/blogs/door-step-geyser-repair-and-installation-service",
+        "https://localpintu.com/applications/appliance-repair"
+      ]
+    },
+    {
+      "url": "https://localpintu.com/blogs/door-step-geyser-repair-and-installation-service",
+      "finalUrl": "https://localpintu.com/blogs/door-step-geyser-repair-and-installation-service/",
+      "status": 200,
+      "redirects": [
+        {
+          "from": "https://localpintu.com/blogs/door-step-geyser-repair-and-installation-service",
+          "to": "https://localpintu.com/blogs/door-step-geyser-repair-and-installation-service/",
+          "status": 301
+        }
+      ],
+      "title": "Door Step Geyser Repair and Installation Service | LocalPintu",
+      "canonical": "https://localpintu.com/blogs/door-step-geyser-repair-and-installation-service",
+      "initialH1Count": 1,
+      "initialRootEmpty": false,
+      "internalLinks": [
+        "https://localpintu.com/",
+        "https://localpintu.com/blogs",
+        "https://localpintu.com/about",
+        "https://localpintu.com/applications/appliance-repair?category=geyser",
+        "https://localpintu.com/blogs/geyser-installation-checklist-jaipur",
+        "https://localpintu.com/blogs/ro-installation-service-jaipur",
+        "https://localpintu.com/blogs/chimney-installation-service",
+        "https://localpintu.com/applications/appliance-repair"
+      ]
+    },
+    {
+      "url": "https://localpintu.com/blogs/electrician-service-in-jaipur",
+      "finalUrl": "https://localpintu.com/blogs/electrician-service-in-jaipur/",
+      "status": 200,
+      "redirects": [
+        {
+          "from": "https://localpintu.com/blogs/electrician-service-in-jaipur",
+          "to": "https://localpintu.com/blogs/electrician-service-in-jaipur/",
+          "status": 301
+        }
+      ],
+      "title": "Electrician Service in Jaipur | LocalPintu",
+      "canonical": "https://localpintu.com/blogs/electrician-service-in-jaipur",
+      "initialH1Count": 1,
+      "initialRootEmpty": false,
+      "internalLinks": [
+        "https://localpintu.com/",
+        "https://localpintu.com/blogs",
+        "https://localpintu.com/about",
+        "https://localpintu.com/applications/home-repair?category=electrician",
+        "https://localpintu.com/applications/appliance-repair"
+      ]
+    },
+    {
+      "url": "https://localpintu.com/blogs/fridge-cooling-repair-service",
+      "finalUrl": "https://localpintu.com/blogs/fridge-cooling-repair-service/",
+      "status": 200,
+      "redirects": [
+        {
+          "from": "https://localpintu.com/blogs/fridge-cooling-repair-service",
+          "to": "https://localpintu.com/blogs/fridge-cooling-repair-service/",
+          "status": 301
+        }
+      ],
+      "title": "Fridge Cooling Repair Service | LocalPintu",
+      "canonical": "https://localpintu.com/blogs/fridge-cooling-repair-service",
+      "initialH1Count": 1,
+      "initialRootEmpty": false,
+      "internalLinks": [
+        "https://localpintu.com/",
+        "https://localpintu.com/blogs",
+        "https://localpintu.com/about",
+        "https://localpintu.com/applications/appliance-repair?category=refrigerator",
+        "https://localpintu.com/blogs/refrigerator-not-cooling-guide-jaipur",
+        "https://localpintu.com/blogs/ac-not-cooling-safe-checks-jaipur",
+        "https://localpintu.com/applications/appliance-repair"
+      ]
+    },
+    {
+      "url": "https://localpintu.com/blogs/front-load-washing-machine-smell-cleaning-jaipur",
+      "finalUrl": "https://localpintu.com/blogs/front-load-washing-machine-smell-cleaning-jaipur/",
+      "status": 200,
+      "redirects": [
+        {
+          "from": "https://localpintu.com/blogs/front-load-washing-machine-smell-cleaning-jaipur",
+          "to": "https://localpintu.com/blogs/front-load-washing-machine-smell-cleaning-jaipur/",
+          "status": 301
+        }
+      ],
+      "title": "Front-Load Washing Machine Smell: Care Guide | LocalPintu",
+      "canonical": "https://localpintu.com/blogs/front-load-washing-machine-smell-cleaning-jaipur",
+      "initialH1Count": 1,
+      "initialRootEmpty": false,
+      "internalLinks": [
+        "https://localpintu.com/",
+        "https://localpintu.com/blogs",
+        "https://localpintu.com/about",
+        "https://localpintu.com/blogs/washing-machine-not-draining-jaipur",
+        "https://localpintu.com/applications/appliance-repair?category=washing-machine",
+        "https://localpintu.com/blogs/washing-machine-service-near-you-jaipur-checklist",
+        "https://localpintu.com/blogs/washing-machine-maintenance-guide-jaipur",
+        "https://localpintu.com/applications/appliance-repair"
+      ]
+    },
+    {
+      "url": "https://localpintu.com/blogs/furniture-repair-and-service-in-jaipur",
+      "finalUrl": "https://localpintu.com/blogs/furniture-repair-and-service-in-jaipur/",
+      "status": 200,
+      "redirects": [
+        {
+          "from": "https://localpintu.com/blogs/furniture-repair-and-service-in-jaipur",
+          "to": "https://localpintu.com/blogs/furniture-repair-and-service-in-jaipur/",
+          "status": 301
+        }
+      ],
+      "title": "Furniture Repair and Service in Jaipur | LocalPintu",
+      "canonical": "https://localpintu.com/blogs/furniture-repair-and-service-in-jaipur",
+      "initialH1Count": 1,
+      "initialRootEmpty": false,
+      "internalLinks": [
+        "https://localpintu.com/",
+        "https://localpintu.com/blogs",
+        "https://localpintu.com/about",
+        "https://localpintu.com/applications/home-repair?category=carpenter",
+        "https://localpintu.com/applications/appliance-repair"
+      ]
+    },
+    {
+      "url": "https://localpintu.com/blogs/geyser-installation-checklist-jaipur",
+      "finalUrl": "https://localpintu.com/blogs/geyser-installation-checklist-jaipur/",
+      "status": 200,
+      "redirects": [
+        {
+          "from": "https://localpintu.com/blogs/geyser-installation-checklist-jaipur",
+          "to": "https://localpintu.com/blogs/geyser-installation-checklist-jaipur/",
+          "status": 301
+        }
+      ],
+      "title": "Geyser Installation in Jaipur: Booking Guide | LocalPintu",
+      "canonical": "https://localpintu.com/blogs/geyser-installation-checklist-jaipur",
+      "initialH1Count": 1,
+      "initialRootEmpty": false,
+      "internalLinks": [
+        "https://localpintu.com/",
+        "https://localpintu.com/blogs",
+        "https://localpintu.com/about",
+        "https://localpintu.com/blogs/geyser-not-heating-water-safe-checks-jaipur",
+        "https://localpintu.com/applications/appliance-repair?category=geyser",
+        "https://localpintu.com/blogs/ac-shifting-installation-checklist-jaipur",
+        "https://localpintu.com/blogs/washing-machine-service-near-you-jaipur-checklist",
+        "https://localpintu.com/blogs/door-step-geyser-repair-and-installation-service",
+        "https://localpintu.com/applications/appliance-repair"
+      ]
+    },
+    {
+      "url": "https://localpintu.com/blogs/geyser-not-heating-repair",
+      "finalUrl": "https://localpintu.com/blogs/geyser-not-heating-repair/",
+      "status": 200,
+      "redirects": [
+        {
+          "from": "https://localpintu.com/blogs/geyser-not-heating-repair",
+          "to": "https://localpintu.com/blogs/geyser-not-heating-repair/",
+          "status": 301
+        }
+      ],
+      "title": "Geyser Not Heating Repair | LocalPintu",
+      "canonical": "https://localpintu.com/blogs/geyser-not-heating-repair",
+      "initialH1Count": 1,
+      "initialRootEmpty": false,
+      "internalLinks": [
+        "https://localpintu.com/",
+        "https://localpintu.com/blogs",
+        "https://localpintu.com/about",
+        "https://localpintu.com/applications/appliance-repair?category=geyser",
+        "https://localpintu.com/blogs/geyser-not-heating-water-safe-checks-jaipur",
+        "https://localpintu.com/blogs/door-step-geyser-repair-and-installation-service",
+        "https://localpintu.com/blogs/geyser-repair-service-in-khatipura-jaipur",
+        "https://localpintu.com/applications/appliance-repair"
+      ]
+    },
+    {
+      "url": "https://localpintu.com/blogs/geyser-not-heating-water-safe-checks-jaipur",
+      "finalUrl": "https://localpintu.com/blogs/geyser-not-heating-water-safe-checks-jaipur/",
+      "status": 200,
+      "redirects": [
+        {
+          "from": "https://localpintu.com/blogs/geyser-not-heating-water-safe-checks-jaipur",
+          "to": "https://localpintu.com/blogs/geyser-not-heating-water-safe-checks-jaipur/",
+          "status": 301
+        }
+      ],
+      "title": "Geyser Not Heating? Safe Checks in Jaipur | LocalPintu",
+      "canonical": "https://localpintu.com/blogs/geyser-not-heating-water-safe-checks-jaipur",
+      "initialH1Count": 1,
+      "initialRootEmpty": false,
+      "internalLinks": [
+        "https://localpintu.com/",
+        "https://localpintu.com/blogs",
+        "https://localpintu.com/about",
+        "https://localpintu.com/applications/appliance-repair?category=geyser",
+        "https://localpintu.com/blogs/microwave-not-heating-safe-checks-jaipur",
+        "https://localpintu.com/blogs/washing-machine-not-draining-jaipur",
+        "https://localpintu.com/blogs/ac-not-cooling-safe-checks-jaipur",
+        "https://localpintu.com/applications/appliance-repair"
+      ]
+    },
+    {
+      "url": "https://localpintu.com/blogs/geyser-repair-service-in-khatipura-jaipur",
+      "finalUrl": "https://localpintu.com/blogs/geyser-repair-service-in-khatipura-jaipur/",
+      "status": 200,
+      "redirects": [
+        {
+          "from": "https://localpintu.com/blogs/geyser-repair-service-in-khatipura-jaipur",
+          "to": "https://localpintu.com/blogs/geyser-repair-service-in-khatipura-jaipur/",
+          "status": 301
+        }
+      ],
+      "title": "Geyser Repair Service in Khatipura Jaipur | LocalPintu",
+      "canonical": "https://localpintu.com/blogs/geyser-repair-service-in-khatipura-jaipur",
+      "initialH1Count": 1,
+      "initialRootEmpty": false,
+      "internalLinks": [
+        "https://localpintu.com/",
+        "https://localpintu.com/blogs",
+        "https://localpintu.com/about",
+        "https://localpintu.com/applications/appliance-repair?category=geyser",
+        "https://localpintu.com/blogs/best-microwave-oven-repair-in-khatipura-jaipur",
+        "https://localpintu.com/blogs/door-step-geyser-repair-and-installation-service",
+        "https://localpintu.com/blogs/geyser-not-heating-repair",
+        "https://localpintu.com/applications/appliance-repair"
+      ]
+    },
+    {
+      "url": "https://localpintu.com/blogs/kitchen-chimney-cleaning-service-jaipur",
+      "finalUrl": "https://localpintu.com/blogs/kitchen-chimney-cleaning-service-jaipur/",
+      "status": 200,
+      "redirects": [
+        {
+          "from": "https://localpintu.com/blogs/kitchen-chimney-cleaning-service-jaipur",
+          "to": "https://localpintu.com/blogs/kitchen-chimney-cleaning-service-jaipur/",
+          "status": 301
+        }
+      ],
+      "title": "Kitchen Chimney Cleaning in Jaipur | LocalPintu",
+      "canonical": "https://localpintu.com/blogs/kitchen-chimney-cleaning-service-jaipur",
+      "initialH1Count": 1,
+      "initialRootEmpty": false,
+      "internalLinks": [
+        "https://localpintu.com/",
+        "https://localpintu.com/blogs",
+        "https://localpintu.com/about",
+        "https://localpintu.com/applications/appliance-repair?category=kitchen-chimney",
+        "https://localpintu.com/blogs/chimney-installation-service",
+        "https://localpintu.com/blogs/best-kitchen-chimney-repair-service-in-jaipur",
+        "https://localpintu.com/blogs/ro-water-purifier-leaking-service-jaipur",
+        "https://localpintu.com/blogs/refrigerator-making-noise-jaipur",
+        "https://localpintu.com/applications/appliance-repair"
+      ]
+    },
+    {
+      "url": "https://localpintu.com/blogs/microwave-not-heating-safe-checks-jaipur",
+      "finalUrl": "https://localpintu.com/blogs/microwave-not-heating-safe-checks-jaipur/",
+      "status": 200,
+      "redirects": [
+        {
+          "from": "https://localpintu.com/blogs/microwave-not-heating-safe-checks-jaipur",
+          "to": "https://localpintu.com/blogs/microwave-not-heating-safe-checks-jaipur/",
+          "status": 301
+        }
+      ],
+      "title": "Microwave Not Heating? Safe Jaipur Repair Guide",
+      "canonical": "https://localpintu.com/blogs/microwave-not-heating-safe-checks-jaipur",
+      "initialH1Count": 1,
+      "initialRootEmpty": false,
+      "internalLinks": [
+        "https://localpintu.com/",
+        "https://localpintu.com/blogs",
+        "https://localpintu.com/about",
+        "https://localpintu.com/applications/appliance-repair?category=microwave",
+        "https://localpintu.com/blogs/geyser-not-heating-water-safe-checks-jaipur",
+        "https://localpintu.com/blogs/ac-not-cooling-safe-checks-jaipur",
+        "https://localpintu.com/blogs/washing-machine-not-draining-jaipur",
+        "https://localpintu.com/applications/appliance-repair"
+      ]
+    },
+    {
+      "url": "https://localpintu.com/blogs/microwave-oven-repair-and-service-in-murlipura-jaipur",
+      "finalUrl": "https://localpintu.com/blogs/microwave-oven-repair-and-service-in-murlipura-jaipur/",
+      "status": 200,
+      "redirects": [
+        {
+          "from": "https://localpintu.com/blogs/microwave-oven-repair-and-service-in-murlipura-jaipur",
+          "to": "https://localpintu.com/blogs/microwave-oven-repair-and-service-in-murlipura-jaipur/",
+          "status": 301
+        }
+      ],
+      "title": "Microwave Oven Repair and Service in Murlipura Jaipur | LocalPintu",
+      "canonical": "https://localpintu.com/blogs/microwave-oven-repair-and-service-in-murlipura-jaipur",
+      "initialH1Count": 1,
+      "initialRootEmpty": false,
+      "internalLinks": [
+        "https://localpintu.com/",
+        "https://localpintu.com/blogs",
+        "https://localpintu.com/about",
+        "https://localpintu.com/applications/appliance-repair?category=microwave",
+        "https://localpintu.com/blogs/best-microwave-oven-repair-in-khatipura-jaipur",
+        "https://localpintu.com/blogs/microwave-oven-service-in-malviya-nagar",
+        "https://localpintu.com/blogs/microwave-oven-repair-service-in-jaipur",
+        "https://localpintu.com/applications/appliance-repair"
+      ]
+    },
+    {
+      "url": "https://localpintu.com/blogs/microwave-oven-repair-service-in-jaipur",
+      "finalUrl": "https://localpintu.com/blogs/microwave-oven-repair-service-in-jaipur/",
+      "status": 200,
+      "redirects": [
+        {
+          "from": "https://localpintu.com/blogs/microwave-oven-repair-service-in-jaipur",
+          "to": "https://localpintu.com/blogs/microwave-oven-repair-service-in-jaipur/",
+          "status": 301
+        }
+      ],
+      "title": "Microwave Oven Repair Service in Jaipur | LocalPintu",
+      "canonical": "https://localpintu.com/blogs/microwave-oven-repair-service-in-jaipur",
+      "initialH1Count": 1,
+      "initialRootEmpty": false,
+      "internalLinks": [
+        "https://localpintu.com/",
+        "https://localpintu.com/blogs",
+        "https://localpintu.com/about",
+        "https://localpintu.com/applications/appliance-repair?category=microwave",
+        "https://localpintu.com/blogs/best-microwave-oven-repair-in-khatipura-jaipur",
+        "https://localpintu.com/blogs/microwave-oven-service-in-malviya-nagar",
+        "https://localpintu.com/blogs/microwave-oven-repair-and-service-in-murlipura-jaipur",
+        "https://localpintu.com/applications/appliance-repair"
+      ]
+    },
+    {
+      "url": "https://localpintu.com/blogs/microwave-oven-service-in-malviya-nagar",
+      "finalUrl": "https://localpintu.com/blogs/microwave-oven-service-in-malviya-nagar/",
+      "status": 200,
+      "redirects": [
+        {
+          "from": "https://localpintu.com/blogs/microwave-oven-service-in-malviya-nagar",
+          "to": "https://localpintu.com/blogs/microwave-oven-service-in-malviya-nagar/",
+          "status": 301
+        }
+      ],
+      "title": "Microwave Oven Service in Malviya Nagar | LocalPintu",
+      "canonical": "https://localpintu.com/blogs/microwave-oven-service-in-malviya-nagar",
+      "initialH1Count": 1,
+      "initialRootEmpty": false,
+      "internalLinks": [
+        "https://localpintu.com/",
+        "https://localpintu.com/blogs",
+        "https://localpintu.com/about",
+        "https://localpintu.com/applications/appliance-repair?category=microwave",
+        "https://localpintu.com/blogs/best-microwave-oven-repair-in-khatipura-jaipur",
+        "https://localpintu.com/blogs/microwave-oven-repair-service-in-jaipur",
+        "https://localpintu.com/blogs/microwave-oven-repair-and-service-in-murlipura-jaipur",
+        "https://localpintu.com/applications/appliance-repair"
+      ]
+    },
+    {
+      "url": "https://localpintu.com/blogs/microwave-repair-and-service-in-jhotwara-jaipur",
+      "finalUrl": "https://localpintu.com/blogs/microwave-repair-and-service-in-jhotwara-jaipur/",
+      "status": 200,
+      "redirects": [
+        {
+          "from": "https://localpintu.com/blogs/microwave-repair-and-service-in-jhotwara-jaipur",
+          "to": "https://localpintu.com/blogs/microwave-repair-and-service-in-jhotwara-jaipur/",
+          "status": 301
+        }
+      ],
+      "title": "Microwave Repair and Service in Jhotwara Jaipur | LocalPintu",
+      "canonical": "https://localpintu.com/blogs/microwave-repair-and-service-in-jhotwara-jaipur",
+      "initialH1Count": 1,
+      "initialRootEmpty": false,
+      "internalLinks": [
+        "https://localpintu.com/",
+        "https://localpintu.com/blogs",
+        "https://localpintu.com/about",
+        "https://localpintu.com/applications/appliance-repair?category=microwave",
+        "https://localpintu.com/blogs/best-microwave-oven-repair-in-khatipura-jaipur",
+        "https://localpintu.com/blogs/microwave-repair-in-patrakar-colony-jaipur",
+        "https://localpintu.com/blogs/microwave-repair-and-service-in-raja-park-jaipur",
+        "https://localpintu.com/applications/appliance-repair"
+      ]
+    },
+    {
+      "url": "https://localpintu.com/blogs/microwave-repair-and-service-in-raja-park-jaipur",
+      "finalUrl": "https://localpintu.com/blogs/microwave-repair-and-service-in-raja-park-jaipur/",
+      "status": 200,
+      "redirects": [
+        {
+          "from": "https://localpintu.com/blogs/microwave-repair-and-service-in-raja-park-jaipur",
+          "to": "https://localpintu.com/blogs/microwave-repair-and-service-in-raja-park-jaipur/",
+          "status": 301
+        }
+      ],
+      "title": "Microwave Repair and Service in Raja Park Jaipur | LocalPintu",
+      "canonical": "https://localpintu.com/blogs/microwave-repair-and-service-in-raja-park-jaipur",
+      "initialH1Count": 1,
+      "initialRootEmpty": false,
+      "internalLinks": [
+        "https://localpintu.com/",
+        "https://localpintu.com/blogs",
+        "https://localpintu.com/about",
+        "https://localpintu.com/applications/appliance-repair?category=microwave",
+        "https://localpintu.com/blogs/best-microwave-oven-repair-in-khatipura-jaipur",
+        "https://localpintu.com/blogs/microwave-repair-and-service-in-jhotwara-jaipur",
+        "https://localpintu.com/blogs/microwave-repair-in-patrakar-colony-jaipur",
+        "https://localpintu.com/applications/appliance-repair"
+      ]
+    },
+    {
+      "url": "https://localpintu.com/blogs/microwave-repair-and-service-in-vaishali-nagar-jaipur",
+      "finalUrl": "https://localpintu.com/blogs/microwave-repair-and-service-in-vaishali-nagar-jaipur/",
+      "status": 200,
+      "redirects": [
+        {
+          "from": "https://localpintu.com/blogs/microwave-repair-and-service-in-vaishali-nagar-jaipur",
+          "to": "https://localpintu.com/blogs/microwave-repair-and-service-in-vaishali-nagar-jaipur/",
+          "status": 301
+        }
+      ],
+      "title": "Microwave Repair and Service in Vaishali Nagar Jaipur | LocalPintu",
+      "canonical": "https://localpintu.com/blogs/microwave-repair-and-service-in-vaishali-nagar-jaipur",
+      "initialH1Count": 1,
+      "initialRootEmpty": false,
+      "internalLinks": [
+        "https://localpintu.com/",
+        "https://localpintu.com/blogs",
+        "https://localpintu.com/about",
+        "https://localpintu.com/applications/appliance-repair?category=microwave",
+        "https://localpintu.com/blogs/affordable-freezer-repair-in-vaishali-nagar-jaipur",
+        "https://localpintu.com/blogs/microwave-oven-service-in-malviya-nagar",
+        "https://localpintu.com/blogs/best-microwave-oven-repair-in-khatipura-jaipur",
+        "https://localpintu.com/applications/appliance-repair"
+      ]
+    },
+    {
+      "url": "https://localpintu.com/blogs/microwave-repair-in-patrakar-colony-jaipur",
+      "finalUrl": "https://localpintu.com/blogs/microwave-repair-in-patrakar-colony-jaipur/",
+      "status": 200,
+      "redirects": [
+        {
+          "from": "https://localpintu.com/blogs/microwave-repair-in-patrakar-colony-jaipur",
+          "to": "https://localpintu.com/blogs/microwave-repair-in-patrakar-colony-jaipur/",
+          "status": 301
+        }
+      ],
+      "title": "Microwave Repair in Patrakar Colony Jaipur | LocalPintu",
+      "canonical": "https://localpintu.com/blogs/microwave-repair-in-patrakar-colony-jaipur",
+      "initialH1Count": 1,
+      "initialRootEmpty": false,
+      "internalLinks": [
+        "https://localpintu.com/",
+        "https://localpintu.com/blogs",
+        "https://localpintu.com/about",
+        "https://localpintu.com/applications/appliance-repair?category=microwave",
+        "https://localpintu.com/blogs/best-microwave-oven-repair-in-khatipura-jaipur",
+        "https://localpintu.com/blogs/microwave-repair-and-service-in-jhotwara-jaipur",
+        "https://localpintu.com/blogs/microwave-repair-and-service-in-raja-park-jaipur",
+        "https://localpintu.com/applications/appliance-repair"
+      ]
+    },
+    {
+      "url": "https://localpintu.com/blogs/microwave-repair-service-near-me-mansarovar-jaipur",
+      "finalUrl": "https://localpintu.com/blogs/microwave-repair-service-near-me-mansarovar-jaipur/",
+      "status": 200,
+      "redirects": [
+        {
+          "from": "https://localpintu.com/blogs/microwave-repair-service-near-me-mansarovar-jaipur",
+          "to": "https://localpintu.com/blogs/microwave-repair-service-near-me-mansarovar-jaipur/",
+          "status": 301
+        }
+      ],
+      "title": "Microwave Repair Service Near Me Mansarovar Jaipur | LocalPintu",
+      "canonical": "https://localpintu.com/blogs/microwave-repair-service-near-me-mansarovar-jaipur",
+      "initialH1Count": 1,
+      "initialRootEmpty": false,
+      "internalLinks": [
+        "https://localpintu.com/",
+        "https://localpintu.com/blogs",
+        "https://localpintu.com/about",
+        "https://localpintu.com/applications/appliance-repair?category=microwave",
+        "https://localpintu.com/blogs/microwave-service-center-near-me-in-mansarovar-jaipur",
+        "https://localpintu.com/blogs/best-refrigerator-repair-in-mansarovar-jaipur",
+        "https://localpintu.com/blogs/best-microwave-oven-repair-in-khatipura-jaipur",
+        "https://localpintu.com/applications/appliance-repair"
+      ]
+    },
+    {
+      "url": "https://localpintu.com/blogs/microwave-service-center-near-me-in-mansarovar-jaipur",
+      "finalUrl": "https://localpintu.com/blogs/microwave-service-center-near-me-in-mansarovar-jaipur/",
+      "status": 200,
+      "redirects": [
+        {
+          "from": "https://localpintu.com/blogs/microwave-service-center-near-me-in-mansarovar-jaipur",
+          "to": "https://localpintu.com/blogs/microwave-service-center-near-me-in-mansarovar-jaipur/",
+          "status": 301
+        }
+      ],
+      "title": "Microwave Service Center Near Me in Mansarovar Jaipur | LocalPintu",
+      "canonical": "https://localpintu.com/blogs/microwave-service-center-near-me-in-mansarovar-jaipur",
+      "initialH1Count": 1,
+      "initialRootEmpty": false,
+      "internalLinks": [
+        "https://localpintu.com/",
+        "https://localpintu.com/blogs",
+        "https://localpintu.com/about",
+        "https://localpintu.com/applications/appliance-repair?category=microwave",
+        "https://localpintu.com/blogs/microwave-repair-service-near-me-mansarovar-jaipur",
+        "https://localpintu.com/blogs/best-refrigerator-repair-in-mansarovar-jaipur",
+        "https://localpintu.com/blogs/best-microwave-oven-repair-in-khatipura-jaipur",
+        "https://localpintu.com/applications/appliance-repair"
+      ]
+    },
+    {
+      "url": "https://localpintu.com/blogs/refrigerator-making-noise-jaipur",
+      "finalUrl": "https://localpintu.com/blogs/refrigerator-making-noise-jaipur/",
+      "status": 200,
+      "redirects": [
+        {
+          "from": "https://localpintu.com/blogs/refrigerator-making-noise-jaipur",
+          "to": "https://localpintu.com/blogs/refrigerator-making-noise-jaipur/",
+          "status": 301
+        }
+      ],
+      "title": "Refrigerator Making Noise in Jaipur? | LocalPintu",
+      "canonical": "https://localpintu.com/blogs/refrigerator-making-noise-jaipur",
+      "initialH1Count": 1,
+      "initialRootEmpty": false,
+      "internalLinks": [
+        "https://localpintu.com/",
+        "https://localpintu.com/blogs",
+        "https://localpintu.com/about",
+        "https://localpintu.com/blogs/refrigerator-not-cooling-guide-jaipur",
+        "https://localpintu.com/applications/appliance-repair?category=refrigerator",
+        "https://localpintu.com/blogs/ro-water-purifier-leaking-service-jaipur",
+        "https://localpintu.com/blogs/geyser-installation-checklist-jaipur",
+        "https://localpintu.com/applications/appliance-repair"
+      ]
+    },
+    {
+      "url": "https://localpintu.com/blogs/refrigerator-not-cooling-guide-jaipur",
+      "finalUrl": "https://localpintu.com/blogs/refrigerator-not-cooling-guide-jaipur/",
+      "status": 200,
+      "redirects": [
+        {
+          "from": "https://localpintu.com/blogs/refrigerator-not-cooling-guide-jaipur",
+          "to": "https://localpintu.com/blogs/refrigerator-not-cooling-guide-jaipur/",
+          "status": 301
+        }
+      ],
+      "title": "Refrigerator Not Cooling? Jaipur Troubleshooting Guide",
+      "canonical": "https://localpintu.com/blogs/refrigerator-not-cooling-guide-jaipur",
+      "initialH1Count": 1,
+      "initialRootEmpty": false,
+      "internalLinks": [
+        "https://localpintu.com/",
+        "https://localpintu.com/blogs",
+        "https://localpintu.com/about",
+        "https://localpintu.com/applications/appliance-repair?category=refrigerator",
+        "https://localpintu.com/blogs/refrigerator-making-noise-jaipur",
+        "https://localpintu.com/blogs/geyser-installation-checklist-jaipur",
+        "https://localpintu.com/blogs/front-load-washing-machine-smell-cleaning-jaipur",
+        "https://localpintu.com/applications/appliance-repair"
+      ]
+    },
+    {
+      "url": "https://localpintu.com/blogs/refrigerator-repair-and-service-in-mansarovar-jaipur",
+      "finalUrl": "https://localpintu.com/blogs/refrigerator-repair-and-service-in-mansarovar-jaipur/",
+      "status": 200,
+      "redirects": [
+        {
+          "from": "https://localpintu.com/blogs/refrigerator-repair-and-service-in-mansarovar-jaipur",
+          "to": "https://localpintu.com/blogs/refrigerator-repair-and-service-in-mansarovar-jaipur/",
+          "status": 301
+        }
+      ],
+      "title": "Refrigerator Repair and Service in Mansarovar Jaipur | LocalPintu",
+      "canonical": "https://localpintu.com/blogs/refrigerator-repair-and-service-in-mansarovar-jaipur",
+      "initialH1Count": 1,
+      "initialRootEmpty": false,
+      "internalLinks": [
+        "https://localpintu.com/",
+        "https://localpintu.com/blogs",
+        "https://localpintu.com/about",
+        "https://localpintu.com/applications/appliance-repair?category=refrigerator",
+        "https://localpintu.com/blogs/best-refrigerator-repair-in-mansarovar-jaipur",
+        "https://localpintu.com/blogs/best-emergency-refrigerator-repair-in-mansarovar-jaipur",
+        "https://localpintu.com/blogs/refrigerator-service-centre-near-me-mansarovar-jaipur",
+        "https://localpintu.com/applications/appliance-repair"
+      ]
+    },
+    {
+      "url": "https://localpintu.com/blogs/refrigerator-repair-and-services-in-malviya-nagar",
+      "finalUrl": "https://localpintu.com/blogs/refrigerator-repair-and-services-in-malviya-nagar/",
+      "status": 200,
+      "redirects": [
+        {
+          "from": "https://localpintu.com/blogs/refrigerator-repair-and-services-in-malviya-nagar",
+          "to": "https://localpintu.com/blogs/refrigerator-repair-and-services-in-malviya-nagar/",
+          "status": 301
+        }
+      ],
+      "title": "Refrigerator Repair and Services in Malviya Nagar | LocalPintu",
+      "canonical": "https://localpintu.com/blogs/refrigerator-repair-and-services-in-malviya-nagar",
+      "initialH1Count": 1,
+      "initialRootEmpty": false,
+      "internalLinks": [
+        "https://localpintu.com/",
+        "https://localpintu.com/blogs",
+        "https://localpintu.com/about",
+        "https://localpintu.com/applications/appliance-repair?category=refrigerator",
+        "https://localpintu.com/blogs/microwave-oven-service-in-malviya-nagar",
+        "https://localpintu.com/blogs/best-refrigerator-repair-in-mansarovar-jaipur",
+        "https://localpintu.com/blogs/affordable-freezer-repair-in-vaishali-nagar-jaipur",
+        "https://localpintu.com/applications/appliance-repair"
+      ]
+    },
+    {
+      "url": "https://localpintu.com/blogs/refrigerator-service-centre-near-me-mansarovar-jaipur",
+      "finalUrl": "https://localpintu.com/blogs/refrigerator-service-centre-near-me-mansarovar-jaipur/",
+      "status": 200,
+      "redirects": [
+        {
+          "from": "https://localpintu.com/blogs/refrigerator-service-centre-near-me-mansarovar-jaipur",
+          "to": "https://localpintu.com/blogs/refrigerator-service-centre-near-me-mansarovar-jaipur/",
+          "status": 301
+        }
+      ],
+      "title": "Refrigerator Service Centre Near Me Mansarovar Jaipur | LocalPintu",
+      "canonical": "https://localpintu.com/blogs/refrigerator-service-centre-near-me-mansarovar-jaipur",
+      "initialH1Count": 1,
+      "initialRootEmpty": false,
+      "internalLinks": [
+        "https://localpintu.com/",
+        "https://localpintu.com/blogs",
+        "https://localpintu.com/about",
+        "https://localpintu.com/applications/appliance-repair?category=refrigerator",
+        "https://localpintu.com/blogs/best-refrigerator-repair-in-mansarovar-jaipur",
+        "https://localpintu.com/blogs/best-emergency-refrigerator-repair-in-mansarovar-jaipur",
+        "https://localpintu.com/blogs/refrigerator-repair-and-service-in-mansarovar-jaipur",
+        "https://localpintu.com/applications/appliance-repair"
+      ]
+    },
+    {
+      "url": "https://localpintu.com/blogs/ro-filter-replacement-service",
+      "finalUrl": "https://localpintu.com/blogs/ro-filter-replacement-service/",
+      "status": 200,
+      "redirects": [
+        {
+          "from": "https://localpintu.com/blogs/ro-filter-replacement-service",
+          "to": "https://localpintu.com/blogs/ro-filter-replacement-service/",
+          "status": 301
+        }
+      ],
+      "title": "RO Filter Replacement Service | LocalPintu",
+      "canonical": "https://localpintu.com/blogs/ro-filter-replacement-service",
+      "initialH1Count": 1,
+      "initialRootEmpty": false,
+      "internalLinks": [
+        "https://localpintu.com/",
+        "https://localpintu.com/blogs",
+        "https://localpintu.com/about",
+        "https://localpintu.com/applications/appliance-repair?category=water-purifier",
+        "https://localpintu.com/blogs/ro-water-purifier-low-flow-guide-jaipur",
+        "https://localpintu.com/applications/appliance-repair"
+      ]
+    },
+    {
+      "url": "https://localpintu.com/blogs/ro-installation",
+      "finalUrl": "https://localpintu.com/blogs/ro-installation/",
+      "status": 200,
+      "redirects": [
+        {
+          "from": "https://localpintu.com/blogs/ro-installation",
+          "to": "https://localpintu.com/blogs/ro-installation/",
+          "status": 301
+        }
+      ],
+      "title": "RO Installation | LocalPintu",
+      "canonical": "https://localpintu.com/blogs/ro-installation",
+      "initialH1Count": 1,
+      "initialRootEmpty": false,
+      "internalLinks": [
+        "https://localpintu.com/",
+        "https://localpintu.com/blogs",
+        "https://localpintu.com/about",
+        "https://localpintu.com/applications/appliance-repair?category=water-purifier",
+        "https://localpintu.com/blogs/ro-installation-service-jaipur",
+        "https://localpintu.com/blogs/chimney-installation-service",
+        "https://localpintu.com/blogs/door-step-geyser-repair-and-installation-service",
+        "https://localpintu.com/applications/appliance-repair"
+      ]
+    },
+    {
+      "url": "https://localpintu.com/blogs/ro-installation-service-jaipur",
+      "finalUrl": "https://localpintu.com/blogs/ro-installation-service-jaipur/",
+      "status": 200,
+      "redirects": [
+        {
+          "from": "https://localpintu.com/blogs/ro-installation-service-jaipur",
+          "to": "https://localpintu.com/blogs/ro-installation-service-jaipur/",
+          "status": 301
+        }
+      ],
+      "title": "RO Installation Service Jaipur | LocalPintu",
+      "canonical": "https://localpintu.com/blogs/ro-installation-service-jaipur",
+      "initialH1Count": 1,
+      "initialRootEmpty": false,
+      "internalLinks": [
+        "https://localpintu.com/",
+        "https://localpintu.com/blogs",
+        "https://localpintu.com/about",
+        "https://localpintu.com/applications/appliance-repair?category=water-purifier",
+        "https://localpintu.com/blogs/chimney-installation-service",
+        "https://localpintu.com/blogs/door-step-geyser-repair-and-installation-service",
+        "https://localpintu.com/blogs/ro-installation",
+        "https://localpintu.com/applications/appliance-repair"
+      ]
+    },
+    {
+      "url": "https://localpintu.com/blogs/ro-water-purifier-leaking-service-jaipur",
+      "finalUrl": "https://localpintu.com/blogs/ro-water-purifier-leaking-service-jaipur/",
+      "status": 200,
+      "redirects": [
+        {
+          "from": "https://localpintu.com/blogs/ro-water-purifier-leaking-service-jaipur",
+          "to": "https://localpintu.com/blogs/ro-water-purifier-leaking-service-jaipur/",
+          "status": 301
+        }
+      ],
+      "title": "RO Water Purifier Leaking in Jaipur? | LocalPintu",
+      "canonical": "https://localpintu.com/blogs/ro-water-purifier-leaking-service-jaipur",
+      "initialH1Count": 1,
+      "initialRootEmpty": false,
+      "internalLinks": [
+        "https://localpintu.com/",
+        "https://localpintu.com/blogs",
+        "https://localpintu.com/about",
+        "https://localpintu.com/blogs/ro-water-purifier-low-flow-guide-jaipur",
+        "https://localpintu.com/applications/appliance-repair?category=water-purifier",
+        "https://localpintu.com/blogs/ro-installation-service-jaipur",
+        "https://localpintu.com/blogs/best-water-purifier-repair-service-in-jaipur",
+        "https://localpintu.com/blogs/ac-shifting-installation-checklist-jaipur",
+        "https://localpintu.com/applications/appliance-repair"
+      ]
+    },
+    {
+      "url": "https://localpintu.com/blogs/ro-water-purifier-low-flow-guide-jaipur",
+      "finalUrl": "https://localpintu.com/blogs/ro-water-purifier-low-flow-guide-jaipur/",
+      "status": 200,
+      "redirects": [
+        {
+          "from": "https://localpintu.com/blogs/ro-water-purifier-low-flow-guide-jaipur",
+          "to": "https://localpintu.com/blogs/ro-water-purifier-low-flow-guide-jaipur/",
+          "status": 301
+        }
+      ],
+      "title": "RO Water Purifier Low Flow? Jaipur Service Guide",
+      "canonical": "https://localpintu.com/blogs/ro-water-purifier-low-flow-guide-jaipur",
+      "initialH1Count": 1,
+      "initialRootEmpty": false,
+      "internalLinks": [
+        "https://localpintu.com/",
+        "https://localpintu.com/blogs",
+        "https://localpintu.com/about",
+        "https://localpintu.com/applications/appliance-repair?category=water-purifier",
+        "https://localpintu.com/blogs/ro-water-purifier-leaking-service-jaipur",
+        "https://localpintu.com/blogs/best-water-purifier-repair-service-in-jaipur",
+        "https://localpintu.com/blogs/front-load-washing-machine-smell-cleaning-jaipur",
+        "https://localpintu.com/applications/appliance-repair"
+      ]
+    },
+    {
+      "url": "https://localpintu.com/blogs/semi-automatic-washing-machine-repair-jaipur",
+      "finalUrl": "https://localpintu.com/blogs/semi-automatic-washing-machine-repair-jaipur/",
+      "status": 200,
+      "redirects": [
+        {
+          "from": "https://localpintu.com/blogs/semi-automatic-washing-machine-repair-jaipur",
+          "to": "https://localpintu.com/blogs/semi-automatic-washing-machine-repair-jaipur/",
+          "status": 301
+        }
+      ],
+      "title": "Semi Automatic Washing Machine Repair Jaipur | LocalPintu",
+      "canonical": "https://localpintu.com/blogs/semi-automatic-washing-machine-repair-jaipur",
+      "initialH1Count": 1,
+      "initialRootEmpty": false,
+      "internalLinks": [
+        "https://localpintu.com/",
+        "https://localpintu.com/blogs",
+        "https://localpintu.com/about",
+        "https://localpintu.com/applications/appliance-repair?category=washing-machine",
+        "https://localpintu.com/blogs/best-washing-machine-repair-service-in-jaipur",
+        "https://localpintu.com/blogs/washing-machine-drum-repair",
+        "https://localpintu.com/blogs/front-load-washing-machine-smell-cleaning-jaipur",
+        "https://localpintu.com/applications/appliance-repair"
+      ]
+    },
+    {
+      "url": "https://localpintu.com/blogs/top-carpenter-services-in-jaipur",
+      "finalUrl": "https://localpintu.com/blogs/top-carpenter-services-in-jaipur/",
+      "status": 200,
+      "redirects": [
+        {
+          "from": "https://localpintu.com/blogs/top-carpenter-services-in-jaipur",
+          "to": "https://localpintu.com/blogs/top-carpenter-services-in-jaipur/",
+          "status": 301
+        }
+      ],
+      "title": "Top Carpenter Services in Jaipur | LocalPintu",
+      "canonical": "https://localpintu.com/blogs/top-carpenter-services-in-jaipur",
+      "initialH1Count": 1,
+      "initialRootEmpty": false,
+      "internalLinks": [
+        "https://localpintu.com/",
+        "https://localpintu.com/blogs",
+        "https://localpintu.com/about",
+        "https://localpintu.com/applications/home-repair?category=carpenter",
+        "https://localpintu.com/blogs/wardrobe-door-hinge-carpenter-jaipur",
+        "https://localpintu.com/applications/appliance-repair"
+      ]
+    },
+    {
+      "url": "https://localpintu.com/blogs/wardrobe-door-hinge-carpenter-jaipur",
+      "finalUrl": "https://localpintu.com/blogs/wardrobe-door-hinge-carpenter-jaipur/",
+      "status": 200,
+      "redirects": [
+        {
+          "from": "https://localpintu.com/blogs/wardrobe-door-hinge-carpenter-jaipur",
+          "to": "https://localpintu.com/blogs/wardrobe-door-hinge-carpenter-jaipur/",
+          "status": 301
+        }
+      ],
+      "title": "Wardrobe Door Repair: Carpenter in Jaipur | LocalPintu",
+      "canonical": "https://localpintu.com/blogs/wardrobe-door-hinge-carpenter-jaipur",
+      "initialH1Count": 1,
+      "initialRootEmpty": false,
+      "internalLinks": [
+        "https://localpintu.com/",
+        "https://localpintu.com/blogs",
+        "https://localpintu.com/about",
+        "https://localpintu.com/blogs/furniture-repair-and-service-in-jaipur",
+        "https://localpintu.com/applications/home-repair?category=carpenter",
+        "https://localpintu.com/blogs/geyser-installation-checklist-jaipur",
+        "https://localpintu.com/blogs/ac-shifting-installation-checklist-jaipur",
+        "https://localpintu.com/blogs/washing-machine-not-draining-jaipur",
+        "https://localpintu.com/applications/appliance-repair"
+      ]
+    },
+    {
+      "url": "https://localpintu.com/blogs/washing-machine-drum-repair",
+      "finalUrl": "https://localpintu.com/blogs/washing-machine-drum-repair/",
+      "status": 200,
+      "redirects": [
+        {
+          "from": "https://localpintu.com/blogs/washing-machine-drum-repair",
+          "to": "https://localpintu.com/blogs/washing-machine-drum-repair/",
+          "status": 301
+        }
+      ],
+      "title": "Washing Machine Drum Repair | LocalPintu",
+      "canonical": "https://localpintu.com/blogs/washing-machine-drum-repair",
+      "initialH1Count": 1,
+      "initialRootEmpty": false,
+      "internalLinks": [
+        "https://localpintu.com/",
+        "https://localpintu.com/blogs",
+        "https://localpintu.com/about",
+        "https://localpintu.com/applications/appliance-repair?category=washing-machine",
+        "https://localpintu.com/blogs/best-washing-machine-repair-service-in-jaipur",
+        "https://localpintu.com/blogs/semi-automatic-washing-machine-repair-jaipur",
+        "https://localpintu.com/blogs/front-load-washing-machine-smell-cleaning-jaipur",
+        "https://localpintu.com/applications/appliance-repair"
+      ]
+    },
+    {
+      "url": "https://localpintu.com/blogs/washing-machine-maintenance-guide-jaipur",
+      "finalUrl": "https://localpintu.com/blogs/washing-machine-maintenance-guide-jaipur/",
+      "status": 200,
+      "redirects": [
+        {
+          "from": "https://localpintu.com/blogs/washing-machine-maintenance-guide-jaipur",
+          "to": "https://localpintu.com/blogs/washing-machine-maintenance-guide-jaipur/",
+          "status": 301
+        }
+      ],
+      "title": "Washing Machine Maintenance Guide Jaipur | LocalPintu",
+      "canonical": "https://localpintu.com/blogs/washing-machine-maintenance-guide-jaipur",
+      "initialH1Count": 1,
+      "initialRootEmpty": false,
+      "internalLinks": [
+        "https://localpintu.com/",
+        "https://localpintu.com/blogs",
+        "https://localpintu.com/about",
+        "https://localpintu.com/applications/appliance-repair?category=washing-machine",
+        "https://localpintu.com/blogs/front-load-washing-machine-smell-cleaning-jaipur",
+        "https://localpintu.com/blogs/washing-machine-not-draining-jaipur",
+        "https://localpintu.com/blogs/washing-machine-service-near-you-jaipur-checklist",
+        "https://localpintu.com/applications/appliance-repair"
+      ]
+    },
+    {
+      "url": "https://localpintu.com/blogs/washing-machine-not-draining-jaipur",
+      "finalUrl": "https://localpintu.com/blogs/washing-machine-not-draining-jaipur/",
+      "status": 200,
+      "redirects": [
+        {
+          "from": "https://localpintu.com/blogs/washing-machine-not-draining-jaipur",
+          "to": "https://localpintu.com/blogs/washing-machine-not-draining-jaipur/",
+          "status": 301
+        }
+      ],
+      "title": "Washing Machine Not Draining in Jaipur? | LocalPintu",
+      "canonical": "https://localpintu.com/blogs/washing-machine-not-draining-jaipur",
+      "initialH1Count": 1,
+      "initialRootEmpty": false,
+      "internalLinks": [
+        "https://localpintu.com/",
+        "https://localpintu.com/blogs",
+        "https://localpintu.com/about",
+        "https://localpintu.com/applications/appliance-repair?category=washing-machine",
+        "https://localpintu.com/blogs/washing-machine-service-near-you-jaipur-checklist",
+        "https://localpintu.com/blogs/front-load-washing-machine-smell-cleaning-jaipur",
+        "https://localpintu.com/blogs/washing-machine-maintenance-guide-jaipur",
+        "https://localpintu.com/applications/appliance-repair"
+      ]
+    },
+    {
+      "url": "https://localpintu.com/blogs/washing-machine-service-near-you-jaipur-checklist",
+      "finalUrl": "https://localpintu.com/blogs/washing-machine-service-near-you-jaipur-checklist/",
+      "status": 200,
+      "redirects": [
+        {
+          "from": "https://localpintu.com/blogs/washing-machine-service-near-you-jaipur-checklist",
+          "to": "https://localpintu.com/blogs/washing-machine-service-near-you-jaipur-checklist/",
+          "status": 301
+        }
+      ],
+      "title": "Washing Machine Service Near You in Jaipur | LocalPintu",
+      "canonical": "https://localpintu.com/blogs/washing-machine-service-near-you-jaipur-checklist",
+      "initialH1Count": 1,
+      "initialRootEmpty": false,
+      "internalLinks": [
+        "https://localpintu.com/",
+        "https://localpintu.com/blogs",
+        "https://localpintu.com/about",
+        "https://localpintu.com/applications/appliance-repair?category=washing-machine",
+        "https://localpintu.com/blogs/washing-machine-not-draining-jaipur",
+        "https://localpintu.com/blogs/washing-machine-maintenance-guide-jaipur",
+        "https://localpintu.com/blogs/front-load-washing-machine-smell-cleaning-jaipur",
+        "https://localpintu.com/applications/appliance-repair"
+      ]
+    },
+    {
+      "url": "https://localpintu.com/blogs/window-ac-repair-service-in-jaipur",
+      "finalUrl": "https://localpintu.com/blogs/window-ac-repair-service-in-jaipur/",
+      "status": 200,
+      "redirects": [
+        {
+          "from": "https://localpintu.com/blogs/window-ac-repair-service-in-jaipur",
+          "to": "https://localpintu.com/blogs/window-ac-repair-service-in-jaipur/",
+          "status": 301
+        }
+      ],
+      "title": "Window AC Repair Service in Jaipur | LocalPintu",
+      "canonical": "https://localpintu.com/blogs/window-ac-repair-service-in-jaipur",
+      "initialH1Count": 1,
+      "initialRootEmpty": false,
+      "internalLinks": [
+        "https://localpintu.com/",
+        "https://localpintu.com/blogs",
+        "https://localpintu.com/about",
+        "https://localpintu.com/applications/appliance-repair?category=ac-repair-services",
+        "https://localpintu.com/applications/appliance-repair"
+      ]
+    },
+    {
+      "url": "https://localpintu.com/contact",
+      "finalUrl": "https://localpintu.com/contact",
+      "status": 200,
+      "redirects": [],
+      "title": "Home Services in Jaipur | AC, Appliance, Cleaning &amp; Repair | LocalPintu",
+      "canonical": "https://localpintu.com/",
+      "initialH1Count": 0,
+      "initialRootEmpty": true,
+      "internalLinks": []
+    },
+    {
+      "url": "https://localpintu.com/faqs",
+      "finalUrl": "https://localpintu.com/faqs",
+      "status": 200,
+      "redirects": [],
+      "title": "Home Services in Jaipur | AC, Appliance, Cleaning &amp; Repair | LocalPintu",
+      "canonical": "https://localpintu.com/",
+      "initialH1Count": 0,
+      "initialRootEmpty": true,
+      "internalLinks": []
+    }
+  ]
+}

@@ -1,0 +1,74 @@
+{
+  "note": "Minimal examples for visible facts only; validate before publishing. Dates come from sampled API. No fabricated reviews, prices, addresses or credentials.",
+  "home": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://localpintu.com/#business",
+        "name": "LocalPintu",
+        "url": "https://localpintu.com"
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://localpintu.com/#website",
+        "name": "LocalPintu",
+        "url": "https://localpintu.com",
+        "publisher": {
+          "@id": "https://localpintu.com/#business"
+        }
+      }
+    ]
+  },
+  "service": {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    "name": "Appliance repair in Jaipur",
+    "url": "https://localpintu.com/applications/appliance-repair",
+    "provider": {
+      "@id": "https://localpintu.com/#business"
+    },
+    "areaServed": {
+      "@type": "City",
+      "name": "Jaipur"
+    }
+  },
+  "article": {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "AC Service or AC Repair in Jaipur: Which Should You Book?",
+    "url": "https://localpintu.com/blogs/ac-service-vs-repair-jaipur",
+    "mainEntityOfPage": "https://localpintu.com/blogs/ac-service-vs-repair-jaipur",
+    "dateModified": "2026-10-17T05:01:29.392Z",
+    "publisher": {
+      "@type": "Organization",
+      "@id": "https://localpintu.com/#business",
+      "name": "LocalPintu",
+      "url": "https://localpintu.com"
+    }
+  },
+  "articleBreadcrumb": {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Home",
+        "item": "https://localpintu.com"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Home care guides",
+        "item": "https://localpintu.com/blogs"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "AC Service or AC Repair in Jaipur: Which Should You Book?",
+        "item": "https://localpintu.com/blogs/ac-service-vs-repair-jaipur"
+      }
+    ]
+  }
+}

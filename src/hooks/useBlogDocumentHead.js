@@ -1,7 +1,9 @@
 import { useEffect } from "react";
 
 // React 19 hoists Helmet tags but does not adopt the fallback tags in index.html.
-// Suspend only those static tags while a blog route owns its document metadata.
+// Remove only marked static SEO fallback tags once React owns the document head.
+// Also used by RouteSeo: otherwise public snapshots leak duplicate canonicals
+// into normal routes and stale index directives into private/not-found routes.
 export function useBlogDocumentHead() {
   useEffect(() => {
     const fallbackTags = [...document.head.querySelectorAll('[data-rh="true"]')];
