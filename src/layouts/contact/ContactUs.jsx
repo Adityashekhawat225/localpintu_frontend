@@ -33,10 +33,11 @@ const features = [
 
 const ContactUs = () => {
   const site = useSiteSettings();
+  const mapsHref = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(site.fullAddress)}`;
   const contactInfo = [
     { icon: "phone", title: "Call our care team", value: site.phoneDisplay, detail: `Every day · ${site.openingHours}`, href: site.phoneHref },
     { icon: "mail", title: "Email support", value: site.email, detail: "Typical reply within 24 hours", href: site.emailHref },
-    { icon: "location", title: "Jaipur office", value: site.addressLine1, detail: site.addressLine2 },
+    { icon: "location", title: "Jaipur office", value: site.addressLine1, detail: site.addressLine2, href: mapsHref, external: true },
   ];
   const [challenge, setChallenge] = useState(newChallenge);
   const [challengeOpen, setChallengeOpen] = useState(false);
@@ -109,7 +110,7 @@ const ContactUs = () => {
         <div className="contact-concierge__body">
           <a href={site.phoneHref}><span className="contact-concierge__icon"><Icon type="phone" /></span><span><small>Call for immediate help</small><strong>{site.phoneDisplay}</strong></span><Icon type="arrow" /></a>
           <a href={site.emailHref}><span className="contact-concierge__icon"><Icon type="mail" /></span><span><small>Email our support desk</small><strong>{site.email}</strong></span><Icon type="arrow" /></a>
-          <div><span className="contact-concierge__icon"><Icon type="location" /></span><span><small>Visit our Jaipur office</small><strong>{site.addressLine1}</strong></span></div>
+          <a href={mapsHref} target="_blank" rel="noopener noreferrer"><span className="contact-concierge__icon"><Icon type="location" /></span><span><small>Visit our Jaipur office</small><strong>{site.fullAddress}</strong></span><Icon type="arrow" /></a>
         </div>
         <div className="contact-concierge__foot"><Icon type="shield" /><p><strong>Human support, not a ticket queue.</strong><span>A real specialist will help you find the right next step.</span></p></div>
       </aside>
@@ -120,7 +121,7 @@ const ContactUs = () => {
           <span className="contact-section-kicker">Choose how to connect</span><h2>We’re ready when you are.</h2><p>Reach the right team directly—no confusing menus or unnecessary waiting.</p>
           <div className="contact-info-list">{contactInfo.map((item) => {
             const content = <><div className="contact-info-item__icon"><Icon type={item.icon} /></div><div className="contact-info-item__copy"><h3>{item.title}</h3><p>{item.value}</p><span>{item.detail}</span></div></>;
-            return item.href ? <a className="contact-info-item" href={item.href} key={item.title}>{content}</a> : <div className="contact-info-item" key={item.title}>{content}</div>;
+            return item.href ? <a className="contact-info-item" href={item.href} target={item.external ? "_blank" : undefined} rel={item.external ? "noopener noreferrer" : undefined} key={item.title}>{content}</a> : <div className="contact-info-item" key={item.title}>{content}</div>;
           })}</div>
         </article>
         <article className="contact-card contact-trust-card contact-fade-up"><div className="contact-trust-card__badge"><Icon type="shield" /></div><div><h3>Your request stays private</h3><p>We only use your details to respond to this enquiry.</p></div></article>
