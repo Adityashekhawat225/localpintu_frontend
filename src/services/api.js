@@ -67,7 +67,7 @@ export const getPricingSettings = async () =>
 
 export const readPricingSettings = () => { try {const entry=publicGetCache.get(buildUrl("/pricing-settings",{view:"pricing"})) || JSON.parse(sessionStorage.getItem("public-api:"+buildUrl("/pricing-settings",{view:"pricing"}))||"null");return entry&&Date.now()-entry.time<300000?entry.response.data.data:null;}catch{return null;} };
 export const getSiteSettings = async () => {
- const data=(await apiClient.get("/pricing-settings",{params:{view:"site"}})).data.data;
+ const data=(await request("GET","/pricing-settings",undefined,{params:{view:"site",_fresh:Date.now()}},false)).data.data;
  return Object.fromEntries(Object.entries(data||{}).map(([key,value])=>[key,typeof value==="string"&&value.startsWith("/api/pricing-settings/assets/")?new URL(value,API_BASE).href:value]));
 };
 

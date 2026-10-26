@@ -37,7 +37,7 @@ const ContactUs = () => {
   const contactInfo = [
     { icon: "phone", title: "Call our care team", value: site.phoneDisplay, detail: `Every day · ${site.openingHours}`, href: site.phoneHref },
     { icon: "mail", title: "Email support", value: site.email, detail: "Typical reply within 24 hours", href: site.emailHref },
-    { icon: "location", title: "Jaipur office", value: site.addressLine1, detail: site.addressLine2, href: mapsHref, external: true },
+    { icon: "location", title: "Jaipur office", value: site.fullAddress, detail: "Open in Google Maps", href: mapsHref, external: true },
   ];
   const [challenge, setChallenge] = useState(newChallenge);
   const [challengeOpen, setChallengeOpen] = useState(false);
