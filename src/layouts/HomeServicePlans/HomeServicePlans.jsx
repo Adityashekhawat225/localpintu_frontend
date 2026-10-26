@@ -6,7 +6,6 @@ import ServicePlanImage from "../../components/ServicePlanImage";
 import { useCart } from "../../context/CartContext";
 import { getApplianceServices, getChildServices, getServiceCategories, getServicePlans } from "../../services/api";
 import { usePricingSettings } from "../../hooks/usePricingSettings";
-import { serviceVisual } from "../../utils/premiumAssets";
 import "../../styles/applicationStyle/quickCartSummary.css";
 import "../../styles/Home/homeServicePlans.css";
 
@@ -80,7 +79,7 @@ export default function HomeServicePlans() {
     regularCustomerPrice: plan.regularCustomerPrice,
     updatedAt: plan.updatedAt,
     visitCharge: plan.visitCharge,
-    image: serviceVisual(service),
+    image: plan.image || "",
     slugPath: `/applications/${service.slug}/${category.slug}/${child.slug}/${plan.slug}`,
   });
 

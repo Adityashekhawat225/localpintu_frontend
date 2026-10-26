@@ -1,0 +1,12 @@
+import assert from 'node:assert/strict';
+import { servicePlanImageSources } from '../src/utils/servicePlanImageSource.js';
+const plan = { _id: 'chimney-plan', updatedAt: '2026-10-26T06:51:46.976Z', image: '/assets/sofa-cleaning.webp' };
+const old = { version: '2026-09-14T09:11:25.550Z', src: '/media/plans/old.webp' };
+const result = servicePlanImageSources(plan, old, 'https://api.example.com/api', '/fallback.webp');
+assert.equal(result.localImage, null);
+assert.equal(result.source, `https://api.example.com/api/service-plans/chimney-plan/image?format=webp&v=${encodeURIComponent(plan.updatedAt)}`);
+assert.ok(!result.source.includes('sofa'));
+assert.equal(servicePlanImageSources(plan, { ...old, version: plan.updatedAt }, '/api', '/fallback.webp').source, old.src);
+assert.notEqual(servicePlanImageSources({ ...plan, updatedAt: 'new-version' }, old, '/api', '/fallback.webp').source, result.source);
+assert.equal(servicePlanImageSources({}, null, '/api', '/fallback.webp').source, '/fallback.webp');
+console.log('PASS: stale cart artwork is ignored, Admin versions invalidate local images, image URL changes after updates');

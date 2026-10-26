@@ -96,7 +96,7 @@ export const getServicePlan = async (id) =>
   (await apiClient.get(`/service-plans/${encodeURIComponent(id)}`)).data.servicePlan;
 
 export const getFreshServicePlans = async () =>
-  activeOnly(unwrap(await apiClient.get("/service-plans", { params: { view: "storefront" } }), "servicePlans"));
+  activeOnly(unwrap(await request("GET", "/service-plans", undefined, { params: { view: "storefront", _fresh: Date.now() } }, false), "servicePlans"));
 
 export const getProducts = async (params = {}) =>
   activeOnly(unwrap(await apiClient.get("/products", { params }), "products"));

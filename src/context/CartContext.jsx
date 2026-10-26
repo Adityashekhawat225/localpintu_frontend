@@ -28,7 +28,7 @@ export function CartProvider({ children }) {
         if (!current.length) return current;
         const next = current.map((item) => {
           const plan = currentById.get(String(item.planId));
-          return plan ? { ...item, image: plan.image || item.image, updatedAt: plan.updatedAt, price: plan.price, offerPrice: plan.offerPrice, platformFee: plan.platformFee ?? 5, customerPrice: plan.customerPrice, regularCustomerPrice: plan.regularCustomerPrice } : item;
+          return plan ? { ...item, image: plan.image || "", updatedAt: plan.updatedAt, price: plan.price, offerPrice: plan.offerPrice, platformFee: plan.platformFee ?? 5, customerPrice: plan.customerPrice, regularCustomerPrice: plan.regularCustomerPrice } : item;
         });
         persist(SERVICE_KEY, next);
         return next;

@@ -109,7 +109,7 @@ const BookingSuccess = () => {
 
         <div className="booking-arrival-promise">
           <div className="booking-arrival-clock"><FaClock /><span /></div>
-          <div><small>Estimated arrival</small><strong>Within 2 hours</strong><p>Your expert is estimated to arrive within 2 hours of your selected date and time.</p></div>
+          <div><small>Estimated arrival</small><strong>Within 1 hour</strong><p>Your expert is estimated to arrive within 1 hour of your selected date and time.</p></div>
           <div className="booking-arrival-route" aria-hidden="true"><i /><span><FaTools /></span><b /></div>
         </div>
 
