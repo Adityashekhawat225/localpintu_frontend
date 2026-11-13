@@ -11,8 +11,6 @@ import { bySlug, getApplianceServices, getChildServices, getServiceCategories, g
 import "../styles/applicationStyle/applicationStyling.css";
 import "../styles/applicationStyle/quickPickerClose.css";
 import "../styles/applicationStyle/quickCartSummary.css";
-import { useLocationPreference } from "../hooks/useLocationPreference";
-import LocationPicker from "../components/LocationPicker";
 import { useCart } from "../context/CartContext";
 import { useSiteSettings } from "../context/SiteSettingsContext";
 import { usePricingSettings } from "../hooks/usePricingSettings";
@@ -49,9 +47,7 @@ function ApplianceArtwork({ category }) {
 }
 
 function PageShell({ children }) {
-  const { serviceAvailable, locationError, loadingLocation } = useLocationPreference();
-  const serviceBlocked = !loadingLocation && serviceAvailable !== true;
-  return <><Nav /><main className="service-flow-page">{serviceBlocked ? <section className="application-services-section"><StatusMessage type="error">{locationError || "Choose an active service location to view available services."}</StatusMessage><LocationPicker /></section> : children}</main><Footer /></>;
+  return <><Nav /><main className="service-flow-page">{children}</main><Footer /></>;
 }
 
 function StatusMessage({ type = "default", children }) {

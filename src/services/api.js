@@ -123,7 +123,7 @@ export const getAreas = async () =>
   );
 
 export const getPincodes = async () =>
-  activeOnly(unwrap(await apiClient.get("/pincodes"), "pincodes"));
+  unwrap(await apiClient.get("/pincodes"), "pincodes");
 
 export const checkAreaAvailability = async ({ areaId, stateId, cityId, pincodeId, pincode }) =>
   (await apiClient.get("/areas/availability", { params: { areaId, stateId, cityId, pincodeId, pincode } })).data;

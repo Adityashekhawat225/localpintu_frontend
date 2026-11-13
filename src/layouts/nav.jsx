@@ -66,7 +66,7 @@ const Nav = () => {
   const { count } = useCart();
   const site = useSiteSettings();
   const { selectedState, selectedCity, selectedArea, selectedPincode, serviceAvailable, loadingLocation, locationError, refreshLocation } = useLocationPreference();
-  const isServicesEnabled = Boolean(serviceAvailable);
+  const isServicesEnabled = true;
   const locationLabel = selectedArea?.exactAddress || [selectedArea?.name, selectedPincode?.code, selectedCity?.name, selectedState?.name].filter(Boolean).join(", ") || "Choose your location";
   const mobileLocationLabel = selectedArea?.name || selectedArea?.exactAddress?.split(",")[0]?.trim() || selectedPincode?.code || selectedCity?.name || "Set location";
   const initials = useMemo(() => String(customer?.fullName || "My account").split(/\s+/).slice(0, 2).map((part) => part[0]).join("").toUpperCase(), [customer?.fullName]);

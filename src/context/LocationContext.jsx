@@ -1,6 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
-  checkAreaAvailability,
   findNearestArea,
   getAreas,
   getCities,
@@ -98,14 +97,12 @@ const geoMessage = (error) => {
 const getGeolocationPermission = async () => {
   try {
     if (typeof navigator === "undefined" || !navigator.permissions?.query) {
-      return "prompt";
+      return "unknown";
     }
     const status = await navigator.permissions.query({ name: "geolocation" });
     return status.state;
   } catch {
-    // Permissions API is not supported consistently by every browser. In that
-    // case getCurrentPosition remains the authoritative permission request.
-    return "prompt";
+    return "unknown";
   }
 };
 
@@ -125,11 +122,7 @@ export function LocationProvider({ children }) {
   const [pincodes, setPincodes] = useState([]);
   const [location, setLocation] = useState(readStoredLocation);
   const [loadingLocation, setLoadingLocation] = useState(false);
-  const [locationError, setLocationError] = useState(() =>
-    readStoredLocation()
-      ? ""
-      : "Choose your area or use Detect location to check service availability.",
-  );
+  const [locationError, setLocationError] = useState("");
 
   const showLocationError = useCallback((message) => {
     if (mounted.current) {
@@ -175,10 +168,9 @@ export function LocationProvider({ children }) {
       return;
     }
 
-    if (permission === "denied" && !userInitiated) {
-      showLocationError(
-        "Location permission is blocked. Allow location in browser settings, then try again.",
-      );
+    // On page load, only use a permission the customer has already granted.
+    // Calling getCurrentPosition for "prompt" would open the browser dialog.
+    if (!userInitiated && permission !== "granted") {
       finish();
       return;
     }
@@ -231,39 +223,27 @@ export function LocationProvider({ children }) {
             || result?.reason
             || "Service is unavailable for the detected pincode.";
 
-          if (!(result?.available ?? result?.serviceAvailable)) {
-            localStorage.removeItem(STORAGE_KEY);
-            setLocation(null);
-            showLocationError(message);
-            return;
-          }
-
           if (
             !result?.success
             || !result.state?._id
             || !result.city?._id
             || !result.area?._id
-            || !result.pincode?._id
           ) {
-            showLocationError(
-              result?.detectedPincode
-                ? `Pincode ${result.detectedPincode} is not active for service.`
-                : message,
-            );
+            showLocationError(message);
             return;
           }
 
           const selected = {
             version: STORAGE_VERSION,
             ownerKey: currentLocationOwner(),
-            serviceAvailable: Boolean(result.available ?? result.serviceAvailable),
+            serviceAvailable: true,
             detectedAt: new Date().toISOString(),
             coordinates: payload,
             accuracy: Number.isFinite(accuracy) ? accuracy : null,
             state: result.state,
             city: result.city,
             area: result.area,
-            pincode: result.pincode,
+            pincode: result.pincode || (result.detectedPincode ? { code: result.detectedPincode } : null),
             distance: result.distance,
             radius: result.radius,
             message,
@@ -309,7 +289,7 @@ export function LocationProvider({ children }) {
           locationDebug("Backend location matched:", Boolean(result.available ?? result.serviceAvailable));
           locationDebug("Final location:", selected);
           setLocation(selected);
-          setLocationError(selected.serviceAvailable ? "" : message);
+          setLocationError("");
         } catch (error) {
           if (mounted.current && id === requestId.current) {
             showLocationError(error.message);
@@ -427,32 +407,40 @@ export function LocationProvider({ children }) {
     autoDetectAttempted.current = true;
     const timer = window.setTimeout(() => {
       setLocation(null);
-      setLocationError("Choose your area or use Detect location to check service availability.");
+      setLocationError("");
       detectLocation(false);
     }, 0);
     return () => window.clearTimeout(timer);
   }, [accountKey, detectLocation]);
 
   const selectManualLocation = useCallback(
-    async ({ stateId, cityId, areaId, pincodeId }) => {
+    async ({ stateId, cityId, areaId, pincodeId, pincode: pincodeCode, address = "" }) => {
       setLoadingLocation(true);
       setLocationError("");
       try {
-        const pin = pincodes.find((item) => item._id === pincodeId);
-        const resolvedAreaId = areaId || (typeof pin?.areaId === "object" ? pin.areaId?._id : pin?.areaId);
-        const result = await checkAreaAvailability({
+        const pin = pincodes.find((item) => item._id === pincodeId)
+          || pincodes.find((item) => item.code === String(pincodeCode || "").trim()
+            && (typeof item.cityId === "object" ? item.cityId?._id : item.cityId) === cityId
+            && (typeof item.areaId === "object" ? item.areaId?._id : item.areaId) === areaId);
+        const state = states.find((item) => item._id === stateId);
+        const city = cities.find((item) => item._id === cityId);
+        const cityAreas = areas.filter((item) => item.cityId?._id === cityId || item.cityId === cityId);
+        const normalizedAddress = String(address).toLowerCase();
+        const areaFromAddress = cityAreas
+          .filter((item) => item.name && normalizedAddress.includes(item.name.toLowerCase()))
+          .sort((left, right) => right.name.length - left.name.length)[0];
+        const pinnedAreaId = typeof pin?.areaId === "object" ? pin.areaId?._id : pin?.areaId;
+        const resolvedAreaId = areaId || areaFromAddress?._id || pinnedAreaId || cityAreas[0]?._id;
+        const area = areas.find((item) => item._id === resolvedAreaId);
+        const selectedPincode = pin || {
+          code: String(pincodeCode || "").trim(),
           stateId,
           cityId,
           areaId: resolvedAreaId,
-          pincodeId,
-          pincode: pin?.code,
-        });
-        const state = states.find((item) => item._id === stateId);
-        const city = cities.find((item) => item._id === cityId);
-        const area = areas.find((item) => item._id === resolvedAreaId) || result?.area;
+        };
 
-        if (!result?.available || !state || !city || !area || !pin) {
-          throw new Error(result?.message || "Service is unavailable for this pincode.");
+        if (!state || !city || !area || !/^\d{6}$/.test(selectedPincode.code)) {
+          throw new Error("Choose a valid state, city, area and six-digit pincode.");
         }
 
         const selected = {
@@ -464,7 +452,7 @@ export function LocationProvider({ children }) {
           state,
           city,
           area,
-          pincode: pin,
+          pincode: selectedPincode,
           distance: null,
           radius: area.radius,
           message: "Location and pincode selected manually.",
@@ -499,25 +487,17 @@ export function LocationProvider({ children }) {
 
     try {
         const catalog = await ensureCatalog();
-        const addressText = exactAddress.toLowerCase();
-        const candidates = catalog.pincodes.filter((item) => item.code === typedPincode && item.isActive !== false && item.serviceAvailable !== false);
-        const pin = candidates.find((item) => {
-          const areaId = typeof item.areaId === "object" ? item.areaId?._id : item.areaId;
-          const area = catalog.areas.find((entry) => entry._id === areaId);
-          return area?.name && addressText.includes(area.name.toLowerCase());
-        }) || candidates[0];
-        if (!pin) throw new Error(`Service is not active for pincode ${typedPincode}.`);
-
-        const stateId = typeof pin.stateId === "object" ? pin.stateId?._id : pin.stateId;
-        const cityId = typeof pin.cityId === "object" ? pin.cityId?._id : pin.cityId;
-        const areaId = typeof pin.areaId === "object" ? pin.areaId?._id : pin.areaId;
+        const candidates = catalog.pincodes.filter((item) => item.code === typedPincode);
+        const pin = candidates[0] || null;
+        const stateId = pin ? (typeof pin.stateId === "object" ? pin.stateId?._id : pin.stateId) : null;
+        const cityId = pin ? (typeof pin.cityId === "object" ? pin.cityId?._id : pin.cityId) : null;
+        const areaId = pin ? (typeof pin.areaId === "object" ? pin.areaId?._id : pin.areaId) : null;
+        if (!pin) throw new Error(`Pincode ${typedPincode} is not in the location list. Select your area manually.`);
         const state = catalog.states.find((item) => item._id === stateId);
         const city = catalog.cities.find((item) => item._id === cityId);
         const area = catalog.areas.find((item) => item._id === areaId);
         if (!state || !city || !area) throw new Error("Address pincode mapping is incomplete.");
 
-        const result = await checkAreaAvailability({ stateId, cityId, areaId, pincodeId: pin._id, pincode: pin.code });
-        if (!result?.available) throw new Error(result?.message || `Service is not active for pincode ${typedPincode}.`);
         const selected = {
           version: STORAGE_VERSION,
           ownerKey: currentLocationOwner(),
@@ -527,7 +507,7 @@ export function LocationProvider({ children }) {
           state,
           city,
           area: { ...area, exactAddress },
-          pincode: pin,
+          pincode: { ...pin, code: typedPincode },
           distance: null,
           radius: area.radius,
           message: "Exact address saved and verified by pincode.",
