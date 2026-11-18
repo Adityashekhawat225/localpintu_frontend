@@ -6,6 +6,7 @@ const root = dirname(dirname(fileURLToPath(import.meta.url)));
 const site = (process.env.PRIORITY_BLOG_SITE_URL || "https://localpintu.com").replace(/\/$/, "");
 const canonicalOrigin = (process.env.PRIORITY_BLOG_CANONICAL_ORIGIN || "https://localpintu.com").replace(/\/$/, "");
 const api = (process.env.PRIORITY_BLOG_API_URL || "https://api.localpintu.com/api").replace(/\/$/, "");
+const siteOrigin = new URL(site).origin;
 const targets = JSON.parse((await readFile(join(root, "src/data/blogSeoTargetsNov2026.json"), "utf8")).replace(/^\uFEFF/, ""));
 const fetchOk = async (url) => {
   const response = await fetch(url, { signal: AbortSignal.timeout(20000), redirect: "follow" });
@@ -38,8 +39,8 @@ for (const [slug, expected] of Object.entries(targets)) {
     const html = await pageResponse.text();
     for (const match of html.matchAll(/<a\b[^>]*\bhref="([^"]+)"/gi)) {
       try {
-        const link = new URL(match[1], `${canonicalOrigin}/`);
-        if (link.origin === canonicalOrigin && !link.hash) internalLinks.add(link.href);
+        const link = new URL(match[1], `${site}/`);
+        if (link.origin === siteOrigin && !link.hash) internalLinks.add(link.href);
       } catch { failures.push(`${slug}: invalid internal link ${match[1]}`); }
     }
     const canonical = `${canonicalOrigin}/blogs/${slug}`;

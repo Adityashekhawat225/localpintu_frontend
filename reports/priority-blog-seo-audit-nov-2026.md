@@ -9,10 +9,10 @@ Scope: the 19 existing blog URLs in `src/data/blogSeoTargetsNov2026.json`. The R
 - Every target has a unique title, meta description, primary keyword, canonical URL, `index, follow`, one matching H1, Jaipur/locality context, direct-answer opening, four-step booking guide, H2/H3 structure, conclusion, and three visible FAQs.
 - Every target has a service CTA, related-article links, author-team attribution and bio, responsive WebP image markup, and view/booking/WhatsApp analytics event markup.
 - The page snapshots contain `BlogPosting`, `BreadcrumbList`, `Organization`, and visible-content-aligned `FAQPage` JSON-LD. JSON-LD parsed successfully in the monitor.
-- Every article links to at least one relevant service and one related article. All 50 distinct internal links checked returned HTTP success from the audit environment.
+- Every article links to at least one relevant service and one related article. The rebuilt local preview returned HTTP success for all 50 distinct internal links.
 - The 19 pages use 57 optimized WebP variants at 480, 800 and 1200 pixels. The previous RO installation example has three additional variants. The largest priority image is under 70 KB.
 - The article references resolve to 16 distinct official/manufacturer URLs; all returned HTTP 200 in the link check. US/NZ-specific manufacturer links were replaced with India-relevant support pages.
-- The sitemap last-modified values match each article's API `updatedAt`; the inactive microwave-sparking URL is absent from the generated sitemap.
+- The generated sitemap last-modified values match each article's API `updatedAt`; the inactive microwave-sparking URL is absent from the generated sitemap.
 - An individual mobile Lighthouse run on `ro-service-near-me-jaipur` scored 100/100 for Performance and SEO, with 1.39 s LCP, 0 CLS and 0 ms TBT in the local lab run.
 - Weekly GitHub Actions monitoring is configured for the live site.
 
