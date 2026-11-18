@@ -159,6 +159,7 @@ export function ServiceCategoriesPage() {
   const { serviceSlug } = useParams();
   const [searchParams, setSearchParams] = useSearchParams();
   const requestedCategorySlug = searchParams.get("category") || "";
+  const requestedRoInstallationChild = serviceSlug === "appliance-repair" && requestedCategorySlug === "water-purifier" && searchParams.get("child") === "water-purifier-installation-and-uninstallation";
   const cart = useCart();
   const { settings: pricingSettings } = usePricingSettings();
   const [categoryId, setCategoryId] = useState("");
@@ -182,7 +183,7 @@ export function ServiceCategoriesPage() {
   const children = useMemo(() => data && selectedCategory
     ? data.childServices.filter((item) => isActive(item) && relationId(item.categoryId) === selectedCategory._id)
     : [], [data, selectedCategory]);
-  const selectedChild = children.find((item) => item._id === childId) || children[0] || null;
+  const selectedChild = (requestedRoInstallationChild ? children.find((item) => item.slug === "water-purifier-installation-and-uninstallation") : null) || children.find((item) => item._id === childId) || children[0] || null;
   const plans = useMemo(() => {
     if (!data || !selectedChild) return [];
     return orderServicePlans(data.plans.filter((item) => isActive(item) && relationId(item.childServiceId) === selectedChild._id));

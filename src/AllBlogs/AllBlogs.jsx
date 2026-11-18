@@ -27,27 +27,28 @@ const AllBlogs = () => {
     return () => { alive = false; };
   }, [snapshot]);
 
-  const featured = blogs[0];
-  const articles = blogs.slice(1);
+  const visibleBlogs = blogs.filter((blog) => blog.slug !== "ro-installation-service-jaipur");
+  const featured = visibleBlogs[0];
+  const articles = visibleBlogs.slice(1);
 
   return (
     <section className="allBlogs" id="all-articles" aria-labelledby="all-blogs-title">
-      {!loading && !error && blogs.length > 0 && <Helmet><script type="application/ld+json">{serializeSchema({
+      {!loading && !error && visibleBlogs.length > 0 && <Helmet><script type="application/ld+json">{serializeSchema({
         "@context": "https://schema.org", "@type": "CollectionPage", "@id": BLOG_SITE + "/blogs#collection",
         url: BLOG_SITE + "/blogs", name: "LocalPintu Home Care Journal",
-        mainEntity: { "@type": "ItemList", itemListElement: blogs.map((blog, index) => ({
+        mainEntity: { "@type": "ItemList", itemListElement: visibleBlogs.map((blog, index) => ({
           "@type": "ListItem", position: index + 1, name: blog.title, url: BLOG_SITE + "/blogs/" + encodeURIComponent(blog.slug),
         })) },
       })}</script></Helmet>}
       <div className="allBlogs__container">
         <header className="allBlogs__heading" data-reveal="up">
           <div><span><FiBookOpen /> Browse the journal</span><h2 id="all-blogs-title">Ideas, guides and <em>expert know-how.</em></h2><p>Explore practical stories created to make home care simpler, safer and more rewarding.</p></div>
-          <strong>{blogs.length}<small>Published stories</small></strong>
+          <strong>{visibleBlogs.length}<small>Published stories</small></strong>
         </header>
 
         {loading && <div className="allBlogs__skeletons" aria-label="Loading blogs">{Array.from({ length: 6 }, (_, index) => <div className="allBlogs__skeleton" key={index}><i /><span /><span /><small /></div>)}</div>}
         {!loading && error && <div className="allBlogs__status allBlogs__status--error" role="alert"><FiBookOpen /><strong>Our journal is taking a moment</strong><p>{error}</p></div>}
-        {!loading && !error && blogs.length === 0 && <div className="allBlogs__status"><FiBookOpen /><strong>No stories published yet</strong><p>Please check back soon for home-care guides and updates.</p></div>}
+        {!loading && !error && visibleBlogs.length === 0 && <div className="allBlogs__status"><FiBookOpen /><strong>No stories published yet</strong><p>Please check back soon for home-care guides and updates.</p></div>}
 
         {!loading && !error && featured && (
           <>

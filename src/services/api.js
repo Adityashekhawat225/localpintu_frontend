@@ -156,18 +156,16 @@ export const compareLocationWithAdminData = async ({
     })
   ).data;
 
+const publicJournalBlogs = (blogs) => activeOnly(blogs).filter((blog) => blog.slug !== "ro-installation-service-jaipur");
+
 export const getBlogs = async () =>
-  activeOnly(
-    unwrap(await apiClient.get("/blogs"), "blogs")
-  );
+  publicJournalBlogs(unwrap(await apiClient.get("/blogs"), "blogs"));
 
 export const getBlogBySlug = async (slug) =>
   (await apiClient.get(`/blogs/slug/${encodeURIComponent(slug)}`)).data.blog || null;
 
 export const getLatestBlogs = async () =>
-  activeOnly(
-    unwrap(await apiClient.get("/blogs/latest"), "blogs")
-  );
+  publicJournalBlogs(unwrap(await apiClient.get("/blogs/latest"), "blogs"));
 
 export const bySlug = (items, slug) =>
   items.find((item) => String(item.slug).toLowerCase() === String(slug).toLowerCase());

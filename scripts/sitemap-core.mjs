@@ -3,7 +3,7 @@ export function sitemapXml({ services, blogs, site }) {
   if (!Array.isArray(services) || !Array.isArray(blogs)) throw new Error("Sitemap: invalid API response; existing sitemap retained.");
   const urls = new Map(["/", "/about", "/blogs", "/faqs", "/contact"].map(path => [path, null]));
   for (const [prefix, entries] of [["applications", services], ["blogs", blogs]]) {
-    for (const entry of entries.filter(item => item.isActive !== false)) {
+    for (const entry of entries.filter(item => item.isActive !== false && !(prefix === "blogs" && item.slug === "ro-installation-service-jaipur"))) {
       if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(entry.slug || "")) throw new Error(`Sitemap: invalid ${prefix} slug`);
       urls.set(`/${prefix}/${entry.slug}`, entry.updatedAt || entry.createdAt);
     }

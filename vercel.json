@@ -1,102 +1,289 @@
 {
-  "rewrites": [
-    {
-      "source": "/about",
-      "destination": "/about/index.html"
-    },
-    {
-      "source": "/contact",
-      "destination": "/contact/index.html"
-    },
-    {
-      "source": "/faqs",
-      "destination": "/faqs/index.html"
-    },
-    {
-      "source": "/privacy-policy",
-      "destination": "/privacy-policy/index.html"
-    },
-    {
-      "source": "/terms-and-conditions",
-      "destination": "/terms-and-conditions/index.html"
-    },
-    {
-      "source": "/refund-policy",
-      "destination": "/refund-policy/index.html"
-    },
-    {
-      "source": "/cancellation-policy",
-      "destination": "/cancellation-policy/index.html"
-    },
-    {
-      "source": "/applications/appliance-repair",
-      "destination": "/applications/appliance-repair/index.html"
-    },
-    {
-      "source": "/applications/home-repair",
-      "destination": "/applications/home-repair/index.html"
-    },
-    {
-      "source": "/((?!api/).*)",
-      "destination": "/index.html"
-    }
-  ],
-  "headers": [
-    {
-      "source": "/(.*)",
-      "headers": [
-        {
-          "key": "X-Content-Type-Options",
-          "value": "nosniff"
-        },
-        {
-          "key": "X-Frame-Options",
-          "value": "SAMEORIGIN"
-        },
-        {
-          "key": "Referrer-Policy",
-          "value": "strict-origin-when-cross-origin"
-        },
-        {
-          "key": "Permissions-Policy",
-          "value": "camera=(), microphone=(), payment=(self), geolocation=(self)"
-        },
-        {
-          "key": "Strict-Transport-Security",
-          "value": "max-age=31536000; includeSubDomains; preload"
-        },
-        {
-          "key": "Content-Security-Policy",
-          "value": "default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://www.google-analytics.com; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob: https:; media-src 'self'; connect-src 'self' https: wss:; frame-ancestors 'self'; base-uri 'self'; form-action 'self'"
-        }
-      ]
-    },
-    {
-      "source": "/assets/(.*)",
-      "headers": [
-        {
-          "key": "Cache-Control",
-          "value": "public, max-age=31536000, immutable"
-        }
-      ]
-    },
-    {
-      "source": "/((?!assets/).*)",
-      "headers": [
-        {
-          "key": "Cache-Control",
-          "value": "public, max-age=0, must-revalidate"
-        }
-      ]
-    },
-    {
-      "source": "/(sitemap.xml|robots.txt|llms.txt|site.webmanifest)",
-      "headers": [
-        {
-          "key": "Cache-Control",
-          "value": "public, max-age=3600, stale-while-revalidate=86400"
-        }
-      ]
-    }
-  ]
+    "redirects":  [
+                      {
+                          "source":  "/blogs/ro-installation-service-jaipur",
+                          "destination":  "/blogs/ro-installation",
+                          "permanent":  true
+                      },
+                      {
+                          "source":  "/blogs/geyser-service-before-winter-jaipur",
+                          "destination":  "/blogs/geyser-service-in-jaipur",
+                          "permanent":  true
+                      },
+                      {
+                          "source":  "/blogs/ro-relocation-installation-jaipur",
+                          "destination":  "/blogs/water-purifier-installation-near-me",
+                          "permanent":  true
+                      },
+                      {
+                          "source":  "/blogs/microwave-cleaning-service-jaipur",
+                          "destination":  "/blogs/microwave-repair-near-me-jaipur",
+                          "permanent":  true
+                      },
+                      {
+                          "source":  "/blogs/refrigerator-shifting-restart-guide-jaipur",
+                          "destination":  "/blogs/refrigerator-repair-near-me",
+                          "permanent":  true
+                      },
+                      {
+                          "source":  "/blogs/electrician-mcb-tripping-jaipur",
+                          "destination":  "/blogs/electrician-near-me-jaipur",
+                          "permanent":  true
+                      },
+                      {
+                          "source":  "/blogs/geyser-water-leakage-repair-jaipur",
+                          "destination":  "/blogs/geyser-installation-in-jaipur",
+                          "permanent":  true
+                      },
+                      {
+                          "source":  "/blogs/ro-filter-change-service-jaipur",
+                          "destination":  "/blogs/ro-repair-in-jaipur",
+                          "permanent":  true
+                      },
+                      {
+                          "source":  "/blogs/refrigerator-door-seal-repair-jaipur",
+                          "destination":  "/blogs/fridge-repair-in-jaipur",
+                          "permanent":  true
+                      },
+                      {
+                          "source":  "/blogs/washing-machine-vibration-repair-jaipur",
+                          "destination":  "/blogs/washing-machine-repair-near-me",
+                          "permanent":  true
+                      },
+                      {
+                          "source":  "/blogs/ac-water-leakage-repair-jaipur",
+                          "destination":  "/blogs/ac-repair-near-me-jaipur",
+                          "permanent":  true
+                      },
+                      {
+                          "source":  "/blogs/wardrobe-door-hinge-carpenter-jaipur",
+                          "destination":  "/blogs/carpenter-service-in-jaipur",
+                          "permanent":  true
+                      },
+                      {
+                          "source":  "/blogs/ro-water-purifier-leaking-service-jaipur",
+                          "destination":  "/blogs/ro-uninstallation-near-me",
+                          "permanent":  true
+                      },
+                      {
+                          "source":  "/blogs/geyser-installation-checklist-jaipur",
+                          "destination":  "/blogs/geyser-installation-in-mansarovar",
+                          "permanent":  true
+                      },
+                      {
+                          "source":  "/blogs/ac-shifting-installation-checklist-jaipur",
+                          "destination":  "/blogs/window-ac-uninstallation-jaipur",
+                          "permanent":  true
+                      },
+                      {
+                          "source":  "/blogs/refrigerator-making-noise-jaipur",
+                          "destination":  "/blogs/double-door-refrigerator-repair-near-me",
+                          "permanent":  true
+                      },
+                      {
+                          "source":  "/blogs/ac-service-vs-repair-jaipur",
+                          "destination":  "/blogs/ac-service-in-jaipur",
+                          "permanent":  true
+                      },
+                      {
+                          "source":  "/blogs/front-load-washing-machine-smell-cleaning-jaipur",
+                          "destination":  "/blogs/washing-machine-service-in-jaipur",
+                          "permanent":  true
+                      },
+                      {
+                          "source":  "/blogs/washing-machine-not-draining-jaipur",
+                          "destination":  "/blogs/washing-machine-repair-vaishali-nagar",
+                          "permanent":  true
+                      },
+                      {
+                          "source":  "/blogs/ro-water-purifier-low-flow-guide-jaipur",
+                          "destination":  "/blogs/ro-service-near-me-jaipur",
+                          "permanent":  true
+                      },
+                      {
+                          "source":  "/blogs/microwave-sparking-repair-jaipur",
+                          "destination":  "/blogs/microwave-repair-near-me-jaipur",
+                          "permanent":  true
+                      }
+                  ],
+    "rewrites":  [
+                     {
+                         "source":  "/about",
+                         "destination":  "/about/index.html"
+                     },
+                     {
+                         "source":  "/contact",
+                         "destination":  "/contact/index.html"
+                     },
+                     {
+                         "source":  "/faqs",
+                         "destination":  "/faqs/index.html"
+                     },
+                     {
+                         "source":  "/privacy-policy",
+                         "destination":  "/privacy-policy/index.html"
+                     },
+                     {
+                         "source":  "/terms-and-conditions",
+                         "destination":  "/terms-and-conditions/index.html"
+                     },
+                     {
+                         "source":  "/refund-policy",
+                         "destination":  "/refund-policy/index.html"
+                     },
+                     {
+                         "source":  "/cancellation-policy",
+                         "destination":  "/cancellation-policy/index.html"
+                     },
+                     {
+                         "source":  "/applications/appliance-repair",
+                         "destination":  "/applications/appliance-repair/index.html"
+                     },
+                     {
+                         "source":  "/applications/home-repair",
+                         "destination":  "/applications/home-repair/index.html"
+                     },
+                     {
+                         "source":  "/blogs/ro-installation",
+                         "destination":  "/blogs/ro-installation/index.html"
+                     },
+                     {
+                         "source":  "/blogs/geyser-service-in-jaipur",
+                         "destination":  "/blogs/geyser-service-in-jaipur/index.html"
+                     },
+                     {
+                         "source":  "/blogs/water-purifier-installation-near-me",
+                         "destination":  "/blogs/water-purifier-installation-near-me/index.html"
+                     },
+                     {
+                         "source":  "/blogs/microwave-repair-near-me-jaipur",
+                         "destination":  "/blogs/microwave-repair-near-me-jaipur/index.html"
+                     },
+                     {
+                         "source":  "/blogs/refrigerator-repair-near-me",
+                         "destination":  "/blogs/refrigerator-repair-near-me/index.html"
+                     },
+                     {
+                         "source":  "/blogs/electrician-near-me-jaipur",
+                         "destination":  "/blogs/electrician-near-me-jaipur/index.html"
+                     },
+                     {
+                         "source":  "/blogs/geyser-installation-in-jaipur",
+                         "destination":  "/blogs/geyser-installation-in-jaipur/index.html"
+                     },
+                     {
+                         "source":  "/blogs/ro-repair-in-jaipur",
+                         "destination":  "/blogs/ro-repair-in-jaipur/index.html"
+                     },
+                     {
+                         "source":  "/blogs/fridge-repair-in-jaipur",
+                         "destination":  "/blogs/fridge-repair-in-jaipur/index.html"
+                     },
+                     {
+                         "source":  "/blogs/washing-machine-repair-near-me",
+                         "destination":  "/blogs/washing-machine-repair-near-me/index.html"
+                     },
+                     {
+                         "source":  "/blogs/ac-repair-near-me-jaipur",
+                         "destination":  "/blogs/ac-repair-near-me-jaipur/index.html"
+                     },
+                     {
+                         "source":  "/blogs/carpenter-service-in-jaipur",
+                         "destination":  "/blogs/carpenter-service-in-jaipur/index.html"
+                     },
+                     {
+                         "source":  "/blogs/ro-uninstallation-near-me",
+                         "destination":  "/blogs/ro-uninstallation-near-me/index.html"
+                     },
+                     {
+                         "source":  "/blogs/geyser-installation-in-mansarovar",
+                         "destination":  "/blogs/geyser-installation-in-mansarovar/index.html"
+                     },
+                     {
+                         "source":  "/blogs/window-ac-uninstallation-jaipur",
+                         "destination":  "/blogs/window-ac-uninstallation-jaipur/index.html"
+                     },
+                     {
+                         "source":  "/blogs/double-door-refrigerator-repair-near-me",
+                         "destination":  "/blogs/double-door-refrigerator-repair-near-me/index.html"
+                     },
+                     {
+                         "source":  "/blogs/ac-service-in-jaipur",
+                         "destination":  "/blogs/ac-service-in-jaipur/index.html"
+                     },
+                     {
+                         "source":  "/blogs/washing-machine-service-in-jaipur",
+                         "destination":  "/blogs/washing-machine-service-in-jaipur/index.html"
+                     },
+                     {
+                         "source":  "/blogs/washing-machine-repair-vaishali-nagar",
+                         "destination":  "/blogs/washing-machine-repair-vaishali-nagar/index.html"
+                     },
+                     {
+                         "source":  "/blogs/ro-service-near-me-jaipur",
+                         "destination":  "/blogs/ro-service-near-me-jaipur/index.html"
+                     },
+                     {
+                         "source":  "/((?!api/).*)",
+                         "destination":  "/index.html"
+                     }
+                 ],
+    "headers":  [
+                    {
+                        "source":  "/(.*)",
+                        "headers":  [
+                                        {
+                                            "key":  "X-Content-Type-Options",
+                                            "value":  "nosniff"
+                                        },
+                                        {
+                                            "key":  "X-Frame-Options",
+                                            "value":  "SAMEORIGIN"
+                                        },
+                                        {
+                                            "key":  "Referrer-Policy",
+                                            "value":  "strict-origin-when-cross-origin"
+                                        },
+                                        {
+                                            "key":  "Permissions-Policy",
+                                            "value":  "camera=(), microphone=(), payment=(self), geolocation=(self)"
+                                        },
+                                        {
+                                            "key":  "Strict-Transport-Security",
+                                            "value":  "max-age=31536000; includeSubDomains; preload"
+                                        },
+                                        {
+                                            "key":  "Content-Security-Policy",
+                                            "value":  "default-src \u0027self\u0027; script-src \u0027self\u0027 \u0027unsafe-inline\u0027 https://www.googletagmanager.com https://www.google-analytics.com; style-src \u0027self\u0027 \u0027unsafe-inline\u0027; font-src \u0027self\u0027 data:; img-src \u0027self\u0027 data: blob: https:; media-src \u0027self\u0027; connect-src \u0027self\u0027 https: wss:; frame-ancestors \u0027self\u0027; base-uri \u0027self\u0027; form-action \u0027self\u0027"
+                                        }
+                                    ]
+                    },
+                    {
+                        "source":  "/assets/(.*)",
+                        "headers":  [
+                                        {
+                                            "key":  "Cache-Control",
+                                            "value":  "public, max-age=31536000, immutable"
+                                        }
+                                    ]
+                    },
+                    {
+                        "source":  "/((?!assets/).*)",
+                        "headers":  [
+                                        {
+                                            "key":  "Cache-Control",
+                                            "value":  "public, max-age=0, must-revalidate"
+                                        }
+                                    ]
+                    },
+                    {
+                        "source":  "/(sitemap.xml|robots.txt|llms.txt|site.webmanifest)",
+                        "headers":  [
+                                        {
+                                            "key":  "Cache-Control",
+                                            "value":  "public, max-age=3600, stale-while-revalidate=86400"
+                                        }
+                                    ]
+                    }
+                ]
 }

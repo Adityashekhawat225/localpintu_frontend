@@ -1,4 +1,5 @@
 import curatedBlogImages from "../data/blogImages.json";
+import seoTargets from "../data/blogSeoTargetsNov2026.json";
 import ac from "../assets/premium/webp/hero-ac-branded.webp";
 import electrician from "../assets/premium/webp/service-electrician-branded.webp";
 import plumbing from "../assets/premium/webp/service-plumbing-branded.webp";
@@ -96,6 +97,9 @@ export function serviceVisual(item, index = null) {
 
 export function blogVisual(item) {
   const slug = String(item?.slug || "").trim().toLowerCase();
+  if (seoTargets[slug] || slug === "ro-installation") {
+    return `/blog-images/${slug}-1200.webp`;
+  }
   if (curatedBlogImages[slug]) return curatedBlogImages[slug];
   const brandedImage = brandedBlogImages[`../assets/blog-premium/branded/${slug}.webp`];
   if (brandedImage) return brandedImage;
@@ -111,6 +115,14 @@ export function blogVisual(item) {
     } catch { /* use the supplied image URL below */ }
   }
   return image || editorial;
+}
+
+export function blogVisualSrcSet(item) {
+  const slug = String(item?.slug || "").trim().toLowerCase();
+  if (!seoTargets[slug] && slug !== "ro-installation") return undefined;
+  return [480, 800, 1200]
+    .map((width) => `/blog-images/${slug}-${width}.webp ${width}w`)
+    .join(", ");
 }
 
 export function blogReadingTime(item) {

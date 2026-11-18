@@ -12,6 +12,7 @@ export default function BlogSeo({ seo, missing, error }) {
     <title>{seo.title}</title>
     <meta name="description" content={seo.description} />
     <link rel="canonical" href={seo.canonical} />
+    {seo.imageUrl && seo.imageSrcSet && <link rel="preload" as="image" href={seo.imageUrl} imageSrcSet={seo.imageSrcSet} imageSizes={seo.imageSizes} fetchPriority="high" />}
     <meta name="robots" content={INDEX_ARTICLE} />
     <meta name="author" content={seo.author.name} />
     <meta property="og:type" content="article" />

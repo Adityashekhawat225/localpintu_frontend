@@ -12,6 +12,8 @@
         "seo:sitemap": "node scripts/generate-sitemap.mjs",
         "seo:audit": "node scripts/audit-seo.mjs",
         "seo:audit:blogs": "node scripts/audit-blog-seo.mjs",
+        "seo:monitor:ro-installation": "node scripts/monitor-ro-installation.mjs",
+        "seo:monitor:priority-blogs": "node scripts/monitor-priority-blogs.mjs",
         "test:route-seo": "node scripts/test-route-seo.mjs",
         "test:blog-seo": "node scripts/test-blog-seo.mjs"
     },

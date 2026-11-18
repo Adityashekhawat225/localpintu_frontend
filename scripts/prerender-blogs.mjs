@@ -1,14 +1,14 @@
-import { readFile, writeFile, mkdir } from "node:fs/promises";
+﻿import { readFile, writeFile, mkdir, readdir } from "node:fs/promises";
 import { resolve, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { loadEnv } from "vite";
-import { buildBlogSeo, serializeSchema, INDEX_ARTICLE } from "../src/utils/blogSeo.js";
+import { articleFaqsForBlog, buildBlogSeo, serializeSchema, INDEX_ARTICLE, isPrioritySeoBlog } from "../src/utils/blogSeo.js";
 import { blogBlocks, inlineParts } from "../src/utils/blogContent.js";
 
 import { serviceForArticle, relatedScore } from "../src/utils/blogRelations.js";
 
 export const escapeHtml = value => String(value ?? "").replace(/[&<>"']/g, char => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[char]));
-export const renderInline = text => inlineParts(text).map(part => part.href ? `<a href="${escapeHtml(part.href)}">${escapeHtml(part.text)}</a>` : escapeHtml(part.text)).join("");
+export const renderInline = text => inlineParts(text).map(part => part.href ? `<a href="${escapeHtml(part.href)}"${/^https?:\/\//i.test(part.href) ? ' target="_blank" rel="noopener noreferrer"' : ""}>${escapeHtml(part.text)}</a>` : escapeHtml(part.text)).join("");
 export const renderBody = content => blogBlocks(content).map(block => block.type === "heading" ? `<h${block.level} id="${block.id}">${renderInline(block.text)}</h${block.level}>` : `<p>${renderInline(block.text)}</p>`).join("\n");
 const tag = (name, content, property = false) => content ? `<meta ${property ? "property" : "name"}="${name}" content="${escapeHtml(content)}" data-rh="true">` : "";
 export function snapshotHtml(template, seo, body, data) {
@@ -18,13 +18,24 @@ ${tag("description", seo.description)}${tag("robots", INDEX_ARTICLE)}
 ${tag("og:type", data.blog ? "article" : "website", true)}${tag("og:title", seo.title, true)}${tag("og:description", seo.description, true)}${tag("og:url", seo.canonical, true)}${tag("og:image", seo.imageUrl, true)}${tag("og:site_name", "LocalPintu", true)}
 ${tag("article:published_time", seo.published, true)}${tag("article:modified_time", seo.modified, true)}
 ${tag("twitter:card", "summary_large_image")}${tag("twitter:title", seo.title)}${tag("twitter:description", seo.description)}${tag("twitter:image", seo.imageUrl)}
+${seo.imageUrl && seo.imageSrcSet ? `<link rel="preload" as="image" href="${escapeHtml(seo.imageUrl)}" imagesrcset="${escapeHtml(seo.imageSrcSet)}" imagesizes="${escapeHtml(seo.imageSizes)}" fetchpriority="high">` : ""}
 <script type="application/ld+json" data-rh="true">${serializeSchema(seo.schemas)}</script>
 <style>#app-loader{display:none!important}.blog-snapshot{max-width:900px;margin:auto;padding:24px;font:17px/1.7 system-ui,sans-serif;color:#262326;background:#fff}.blog-snapshot a{color:#914319;text-decoration:underline}.blog-snapshot img{display:block;max-width:100%;height:auto}.blog-snapshot h1{font-size:clamp(28px,5vw,44px);line-height:1.2}.blog-snapshot h2{line-height:1.3;margin-top:32px}.blog-snapshot nav{margin-bottom:20px}.blog-snapshot li{margin:12px 0}</style>`;
-  return template.replace(/<title\b[^>]*>[\s\S]*?<\/title>/gi, "")
+  let output = template.replace(/<title\b[^>]*>[\s\S]*?<\/title>/gi, "")
     .replace(/<(?:meta|link)\b[^>]*data-rh="true"[^>]*>/gi, "")
     .replace("</head>", `${head}</head>`)
     .replace('<div id="root"></div>', `<div id="root" data-blog-snapshot="true"><main class="blog-snapshot">${body}</main></div>`)
     .replace("</body>", `<script type="application/json" id="blog-snapshot-data">${serializeSchema(data)}</script></body>`);
+  if (data.slug === "ro-installation" || isPrioritySeoBlog(data.slug)) {
+    // This article is already rendered as complete HTML. Avoid loading the full SPA
+    // over it; preserve lightweight blog conversion and page-view analytics.
+    output = output
+      .replace(/\s*<script\b[^>]*type="module"[^>]*><\/script>/gi, "")
+      .replace(/\s*<link\b[^>]*rel="modulepreload"[^>]*>/gi, "")
+      .replace(/\s*<link\b[^>]*rel="preload"[^>]*as="image"[^>]*href="\/localpintu-brand-v3\.webp"[^>]*>/gi, "")
+      .replace("</body>", `<script>window.gtag&&window.gtag("event","view_blog_article",${serializeSchema({ blog_slug: data.slug, blog_title: data.blog?.title })});document.addEventListener("click",function(event){var link=event.target.closest("[data-blog-event]");if(link&&window.gtag)window.gtag("event",link.dataset.blogEvent,{blog_slug:${JSON.stringify(data.slug)}});});</script></body>`);
+  }
+  return output;
 }
 const publicFields = blog => Object.fromEntries(["_id", "slug", "title", "excerpt", "content", "image", "category", "metaTitle", "metaDescription", "focusKeyword", "secondaryKeywords", "createdAt", "updatedAt", "publishedAt"].filter(key => blog[key] !== undefined).map(key => [key, blog[key]]));
 export async function buildBlogSnapshots() {
@@ -51,6 +62,13 @@ export async function buildBlogSnapshots() {
   const entries = listing.blogs.filter(blog => blog.isActive !== false && blog.slug);
   const curatedImages = JSON.parse(await readFile(join(root, "src/data/blogImages.json"), "utf8"));
   const articles = [];
+  const publicImageFiles = await readdir(join(dist, "blog-images"));
+  const responsiveBlogSlugs = ["ro-installation", ...Object.keys(JSON.parse(await readFile(join(root, "src/data/blogSeoTargetsNov2026.json"), "utf8")))];
+  const responsiveImages = Object.fromEntries(responsiveBlogSlugs.map(slug => [slug, Object.fromEntries([480, 800, 1200].map(width => {
+    const filename = `${slug}-${width}.webp`;
+    if (!publicImageFiles.includes(filename)) throw new Error(`Missing optimized blog image for ${slug} (${width}px).`);
+    return [width, `/blog-images/${filename}`];
+  }))]));
   let cursor = 0;
   await Promise.all(Array.from({ length: Math.min(4, entries.length) }, async () => {
     while (cursor < entries.length) {
@@ -63,10 +81,24 @@ export async function buildBlogSnapshots() {
   }));
   articles.sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
   for (const blog of articles) {
-    const seo = buildBlogSeo(blog, blog.image, site);
+    const isRoInstallation = blog.slug === "ro-installation";
+    const isSeoTarget = isPrioritySeoBlog(blog.slug);
+    const isTrackedSeoBlog = isRoInstallation || isSeoTarget;
+    const responsiveImage = responsiveImages[blog.slug];
+    const imageSrcSet = responsiveImage ? Object.entries(responsiveImage).map(([width, url]) => `${url} ${width}w`).join(", ") : undefined;
+    const imageSizes = isTrackedSeoBlog ? "(max-width: 680px) calc(100vw - 30px), (max-width: 1200px) 92vw, 1200px" : undefined;
+    const image = responsiveImage ? `${site}${responsiveImage[1200]}` : blog.image;
+    const seo = buildBlogSeo(blog, image, site, imageSrcSet, imageSizes);
     const related = articles.filter(item => item.slug !== blog.slug && relatedScore(blog, item) > 2).sort((a,b) => relatedScore(blog,b) - relatedScore(blog,a)).slice(0,3);
     const service = serviceForArticle(blog);
-    const body = `<nav aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/blogs">Journal</a></nav><article><h1>${escapeHtml(blog.title)}</h1><p>${escapeHtml(blog.excerpt)}</p><p>By <a href="/about">${escapeHtml(seo.author.name)}</a>${seo.published ? ` &#183; <time datetime="${seo.published}">${escapeHtml(seo.published.slice(0, 10))}</time>` : ""} &#183; ${seo.minutes} min read</p>${seo.imageUrl ? `<img src="${escapeHtml(seo.imageUrl)}" alt="${escapeHtml(blog.title)}" width="1200" height="675" fetchpriority="high">` : ""}${renderBody(blog.content || blog.excerpt)}<section><h2>Professional help in Jaipur</h2><p>${escapeHtml(service.text)} <a href="${escapeHtml(service.to)}">${escapeHtml(service.label)}</a>. For booking advice, call <a href="tel:+917023320977">+91 70233 20977</a>.</p></section></article><nav aria-label="Related guides"><h2>Related guides</h2><ul>${related.map(item => `<li><a href="/blogs/${item.slug}">${escapeHtml(item.title)}</a></li>`).join("")}</ul><a href="/blogs">All home-care guides</a> &#183; <a href="/applications/appliance-repair">Appliance repair services</a></nav>`;
+    const faq = isTrackedSeoBlog ? `<section aria-labelledby="article-faq"><h2 id="article-faq">Frequently asked questions</h2>${articleFaqsForBlog(blog).map(item => `<details><summary>${escapeHtml(item.question)}</summary><p>${escapeHtml(item.answer)}</p></details>`).join("")}</section>` : "";
+    const authorBio = isTrackedSeoBlog ? `<p><strong>About the author:</strong> LocalPintu Editorial Team prepares Jaipur home-service booking guides using published service scope, product instructions and cited references where included. <a href="/about">About LocalPintu</a>.</p>` : "";
+    const bookLink = "/applications/appliance-repair?category=water-purifier&child=water-purifier-installation-and-uninstallation";
+    const conversionCta = isTrackedSeoBlog
+      ? `<section><h2>${isRoInstallation ? "Book RO installation in Jaipur" : `Book ${escapeHtml(blog.title)}`}</h2><p>Check pincode coverage and available appointments, and confirm what the selected service plan includes.</p><p><a data-blog-event="book_service_click" href="${isRoInstallation ? bookLink : escapeHtml(service.to)}">Book Service</a> &#183; <a data-blog-event="whatsapp_click" href="https://wa.me/917023320977?text=${encodeURIComponent(`Hi LocalPintu, I want to book service for ${blog.title}`)}" target="_blank" rel="noopener noreferrer">WhatsApp LocalPintu</a> &#183; <a href="tel:+917023320977">Call +91 70233 20977</a></p></section>`
+      : `<section><h2>Professional help in Jaipur</h2><p>${escapeHtml(service.text)} <a href="${escapeHtml(service.to)}">${escapeHtml(service.label)}</a>. For booking advice, call <a href="tel:+917023320977">+91 70233 20977</a>.</p></section>`;
+    const imageElement = seo.imageUrl ? `<img src="${escapeHtml(seo.imageUrl)}"${imageSrcSet ? ` srcset="${escapeHtml(imageSrcSet)}" sizes="${escapeHtml(imageSizes)}"` : ""} alt="${escapeHtml(blog.title)} | LocalPintu Jaipur home-service guide" width="1200" height="750" fetchpriority="high" decoding="async">` : "";
+    const body = `<nav aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/blogs">Journal</a></nav><article><h1>${escapeHtml(blog.title)}</h1><p>${escapeHtml(blog.excerpt)}</p><p>By <a href="/about">${escapeHtml(seo.author.name)}</a>${seo.published ? ` &#183; <time datetime="${seo.published}">${escapeHtml(seo.published.slice(0, 10))}</time>` : ""}${seo.modified && seo.modified !== seo.published ? ` &#183; Updated <time datetime="${seo.modified}">${escapeHtml(seo.modified.slice(0, 10))}</time>` : ""} &#183; ${seo.minutes} min read</p>${authorBio}${imageElement}${renderBody(blog.content || blog.excerpt)}${conversionCta}${faq}</article><nav aria-label="Related guides"><h2>Related guides</h2><ul>${related.map(item => `<li><a href="/blogs/${item.slug}">${escapeHtml(item.title)}</a></li>`).join("")}</ul><a href="/blogs">All home-care guides</a> &#183; <a href="/applications/appliance-repair">Appliance repair services</a></nav>`;
     const dir = join(dist, "blogs", blog.slug); await mkdir(dir, { recursive: true });
     await writeFile(join(dir, "index.html"), snapshotHtml(template, seo, body, { slug: blog.slug, blog }));
   }

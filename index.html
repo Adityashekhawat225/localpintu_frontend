@@ -2,16 +2,45 @@
 <html lang="en-IN">
   <head>
     <meta charset="UTF-8" />
-    <!-- Google Tag Manager -->
-    <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-NJFDVR6S');</script>
-    <!-- End Google Tag Manager -->
-    <!-- Google tag: conversion events run only after verified booking success. -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=AW-10929634653"></script>
+    <!-- Keep existing tag timing on other pages. Defer this page's tags until after its first render. -->
     <script>
       window.dataLayer = window.dataLayer || [];
       window.gtag = window.gtag || function(){ window.dataLayer.push(arguments); };
       gtag('js', new Date());
       gtag('config', 'AW-10929634653', { send_page_view: false });
+      (function(){
+        var isPriorityBlog = /^\/blogs\/(?:ro-installation|geyser-service-in-jaipur|water-purifier-installation-near-me|microwave-repair-near-me-jaipur|refrigerator-repair-near-me|electrician-near-me-jaipur|geyser-installation-in-jaipur|ro-repair-in-jaipur|fridge-repair-in-jaipur|washing-machine-repair-near-me|ac-repair-near-me-jaipur|carpenter-service-in-jaipur|ro-uninstallation-near-me|geyser-installation-in-mansarovar|window-ac-uninstallation-jaipur|double-door-refrigerator-repair-near-me|ac-service-in-jaipur|washing-machine-service-in-jaipur|washing-machine-repair-vaishali-nagar|ro-service-near-me-jaipur)\/?$/.test(window.location.pathname);
+        var started = false;
+        function startTags(){
+          if (started) return;
+          started = true;
+          window.dataLayer.push({'gtm.start': new Date().getTime(), event:'gtm.js'});
+          var first = document.getElementsByTagName('script')[0];
+          var script = document.createElement('script');
+          script.async = true;
+          script.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-NJFDVR6S';
+          first.parentNode.insertBefore(script, first);
+          if (!isPriorityBlog) {
+            var ads = document.createElement('script');
+            ads.async = true;
+            ads.src = 'https://www.googletagmanager.com/gtag/js?id=AW-10929634653';
+            document.head.appendChild(ads);
+          }
+        }
+        if (isPriorityBlog) {
+          var schedule = function(){ window.setTimeout(startTags, 5000); };
+          if (document.readyState === 'complete') schedule();
+          else window.addEventListener('load', schedule, { once: true });
+          window.addEventListener('pointerdown', startTags, { once: true, passive: true });
+          window.addEventListener('keydown', startTags, { once: true });
+        } else {
+          startTags();
+          var ads = document.createElement('script');
+          ads.async = true;
+          ads.src = 'https://www.googletagmanager.com/gtag/js?id=AW-10929634653';
+          document.head.appendChild(ads);
+        }
+      })();
     </script>
     <link rel="icon" type="image/png" sizes="32x32" href="/localpintu-icon-v3-32.png" />
     <link rel="shortcut icon" type="image/png" href="/localpintu-icon-v3-32.png" />
@@ -40,9 +69,8 @@
     <meta name="twitter:image" content="https://localpintu.com/localpintu-brand-v3.png" data-rh="true" />
   <link rel="preload" as="image" type="image/webp" href="/localpintu-brand-v3.webp" fetchpriority="high" /></head>
   <body>
-    <!-- Google Tag Manager (noscript) -->
+    <!-- Google Tag Manager (noscript fallback) is emitted only for non-RO pages. -->
     <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-NJFDVR6S" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
-    <!-- End Google Tag Manager (noscript) -->
     <div id="app-loader" role="status" aria-live="polite" aria-label="Loading LocalPintu">
       <div class="app-loader__ambient app-loader__ambient--one" aria-hidden="true"></div>
       <div class="app-loader__ambient app-loader__ambient--two" aria-hidden="true"></div>

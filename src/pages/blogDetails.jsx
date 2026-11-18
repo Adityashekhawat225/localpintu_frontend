@@ -1,11 +1,11 @@
-import "../styles/luxurySystem.css";
-import { blogPublishDate, blogReadingTime, blogVisual } from "../utils/premiumAssets";
+﻿import "../styles/luxurySystem.css";
+import { blogPublishDate, blogReadingTime, blogVisual, blogVisualSrcSet } from "../utils/premiumAssets";
 import { useEffect, useMemo, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import BlogContent from "../components/BlogContent";
 import { blogBlocks, readBlogSnapshot } from "../utils/blogContent";
 import BlogSeo from "../components/BlogSeo";
-import { articleParagraphs, buildBlogSeo } from "../utils/blogSeo";
+import { articleFaqsForBlog, articleParagraphs, buildBlogSeo, isPrioritySeoBlog } from "../utils/blogSeo";
 import { FiArrowRight, FiBookOpen, FiCalendar, FiCheck, FiClock, FiGrid, FiShield, FiTool } from "react-icons/fi";
 import Nav from "../layouts/nav";
 import Footer from "../layouts/Footer";
@@ -13,6 +13,7 @@ import ServicePlanImage from "../components/ServicePlanImage";
 import { getApplianceServices, getBlogBySlug, getBlogs, getChildServices, getServiceCategories, getServicePlans } from "../services/api";
 import { usePricingSettings } from "../hooks/usePricingSettings";
 import "../styles/Allblogs/AllBlogs.css";
+import "../styles/roInstallationSeo.css";
 
 import { serviceForArticle, relatedScore, relatedPlansForBlog } from "../utils/blogRelations";
 import { useSiteSettings } from "../context/SiteSettingsContext";
@@ -29,6 +30,10 @@ const BlogDetails = ({ blogSlug }) => {
   const [catalog, setCatalog] = useState(null);
   const [loading, setLoading] = useState(!snapshot?.blog);
   const [error, setError] = useState("");
+  const isRoInstallation = blog?.slug === "ro-installation";
+  const isSeoTarget = isPrioritySeoBlog(blog);
+  const isTrackedSeoBlog = isRoInstallation || isSeoTarget;
+  const bookInstallationUrl = "/applications/appliance-repair?category=water-purifier&child=water-purifier-installation-and-uninstallation";
 
   useEffect(() => {
     let alive = true;
@@ -50,22 +55,24 @@ const BlogDetails = ({ blogSlug }) => {
     return () => { alive = false; };
   }, [catalogAttempt]);
 
+  useEffect(() => {
+    if (isTrackedSeoBlog && typeof window !== "undefined" && typeof window.gtag === "function") {
+      window.gtag("event", "view_blog_article", { blog_slug: blog.slug, blog_title: blog.title });
+    }
+  }, [isTrackedSeoBlog, blog?.slug, blog?.title]);
+
   const sections = blogBlocks(blog?.content).filter(block => block.type === "heading");
   const paragraphs = useMemo(() => articleParagraphs(blog), [blog]);
   const related = useMemo(() => blogs.filter((item) => item.slug !== blogSlug).sort((a, b) => relatedScore(blog, b) - relatedScore(blog, a)).slice(0, 3), [blogs, blog, blogSlug]);
-  const takeaways = paragraphs.slice(0, 3).map((text) => text.length > 105 ? `${text.slice(0, 102)}…` : text);
-  const seo = blog ? buildBlogSeo(blog, blogVisual(blog)) : null;
+  const takeaways = paragraphs.slice(0, 3).map((text) => text.length > 105 ? `${text.slice(0, 102)}â€¦` : text);
+  const seo = blog ? buildBlogSeo(blog, blogVisual(blog), undefined, blogVisualSrcSet(blog), isTrackedSeoBlog ? "(max-width: 680px) calc(100vw - 30px), (max-width: 1200px) 92vw, 1200px" : undefined) : null;
   const orderedBlogs = useMemo(() => [...blogs].sort((a, b) => new Date(b.createdAt || 0) - new Date(a.createdAt || 0)), [blogs]);
   const articleIndex = orderedBlogs.findIndex((item) => item.slug === blogSlug);
   const previousArticle = articleIndex >= 0 ? orderedBlogs[articleIndex + 1] : null;
   const nextArticle = articleIndex > 0 ? orderedBlogs[articleIndex - 1] : null;
   const relatedService = useMemo(() => serviceForArticle(blog), [blog]);
   const relatedPlans = useMemo(() => relatedPlansForBlog(blog, catalog), [blog, catalog]);
-  const articleFaqs = blog ? [
-    { question: `What should I check before arranging ${blog.title.toLowerCase()} help?`, answer: "Note the exact symptom, when it started, unusual sounds or smells, and any recent power or usage change. Stop using equipment immediately if there is smoke, sparking, overheating or exposed wiring." },
-    { question: "When is professional diagnosis recommended?", answer: "Professional diagnosis is recommended when basic safe checks do not resolve the issue, the fault returns, a component needs opening, or electrical, gas, refrigerant and sealed-system work may be involved." },
-    { question: "How can I avoid unnecessary replacement costs?", answer: "Ask for the diagnosed cause and an itemised estimate before approving parts. Similar symptoms can come from different components, so testing should happen before replacement." }
-  ] : [];
+  const articleFaqs = blog ? articleFaqsForBlog(blog) : [];
 
   return (
     <>
@@ -83,16 +90,18 @@ const BlogDetails = ({ blogSlug }) => {
               <span className="blog-detail-category">{blog.category || "Home care"}</span>
               <h1>{blog.title}</h1>
               <p>{blog.excerpt}</p>
-              <div className="blog-detail-meta"><span><FiCalendar /> <time dateTime={seo.published}>{blogPublishDate(blog)}</time></span><span><FiClock /> {seo.minutes} min read</span>{seo.modified && seo.modified !== seo.published && <span>Updated <time dateTime={seo.modified}>{blogPublishDate({ createdAt: seo.modified })}</time></span>}<span><FiShield /> By <Link to="/about">{seo.author.name}</Link></span></div><div className="blog-detail-assurance"><span><strong>Local insight</strong><small>Jaipur home-care guidance</small></span><span><strong>Diagnosis first</strong><small>Cause before replacement</small></span><span><strong>Safer decisions</strong><small>Repair and maintenance guidance</small></span></div>
+              <div className="blog-detail-meta"><span><FiCalendar /> <time dateTime={seo.published}>{blogPublishDate(blog)}</time></span><span><FiClock /> {seo.minutes} min read</span>{seo.modified && seo.modified !== seo.published && <span>Updated <time dateTime={seo.modified}>{blogPublishDate({ createdAt: seo.modified })}</time></span>}<span><FiShield /> By <Link to="/about">{seo.author.name}</Link></span></div>
+              {isTrackedSeoBlog && <p className="blog-detail-author-bio"><strong>About the author:</strong> LocalPintu Editorial Team prepares Jaipur home-service booking guides using published service scope, product instructions and cited references where included. <Link to="/about">About LocalPintu</Link>.</p>}
+              <div className="blog-detail-assurance"><span><strong>Local insight</strong><small>Jaipur home-care guidance</small></span><span><strong>Diagnosis first</strong><small>Cause before replacement</small></span><span><strong>Safer decisions</strong><small>Repair and maintenance guidance</small></span></div>
             </header>
 
-            <figure className="blog-detail-cover"><img src={blogVisual(blog)} alt={`${blog.title} — LocalPintu expert guide`} title={blog.title} fetchPriority="high" loading="eager" decoding="async" width="1200" height="675" /><figcaption><FiTool /> {blog.title} — practical advice from LocalPintu home-care professionals</figcaption></figure>
+            <figure className="blog-detail-cover"><img src={blogVisual(blog)} srcSet={blogVisualSrcSet(blog)} sizes={isTrackedSeoBlog ? "(max-width: 680px) calc(100vw - 30px), (max-width: 1200px) 92vw, 1200px" : undefined} alt={`${blog.title} | LocalPintu Jaipur home-service guide`} title={blog.title} fetchPriority="high" loading="eager" decoding="async" width={1200} height={750} /><figcaption><FiTool /> {blog.title} — practical advice from LocalPintu Editorial Team</figcaption></figure>
 
             <div className="blog-detail-layout">
               <aside className="blog-detail-aside">
                 <div className="blog-detail-toc"><small>In this guide</small><a href="#overview">Overview</a>{sections.map(section => <a key={section.id} href={`#${section.id}`}>{section.text}</a>)}{!sections.length && paragraphs.length > 2 && <a href="#expert-notes">Expert notes</a>}<a href="#next-step">Next step</a></div>
                 <div className="blog-detail-help"><FiShield /><strong>Need professional help?</strong><p>Choose a verified expert and convenient doorstep slot.</p><Link to={relatedService.to}>{relatedService.label} <FiArrowRight /></Link></div>
-                {catalogState === "loading" && <p role="status">Loading related service plans…</p>}
+                {catalogState === "loading" && <p role="status">Loading related service plansâ€¦</p>}
                 {catalogState === "error" && <p>Plans could not load. <button type="button" onClick={() => { setCatalogState("loading"); setCatalogAttempt(value => value + 1); }}>Try again</button></p>}
                 {catalogState === "ready" && !relatedPlans.length && <p><Link to={relatedService.to}>View available services for this guide</Link></p>}
                 {relatedPlans.length > 0 && <section className="blog-related-plans" aria-labelledby="related-plans-title"><span>Recommended for this guide</span><h2 id="related-plans-title">Related service plans</h2>{relatedPlans.map(({ plan, child, category, service }, index) => <Link className="blog-related-plan" key={plan._id} to={`/applications/${service.slug}/${category.slug}/${child.slug}/${plan.slug}`}><ServicePlanImage plan={plan} index={index} alt="" loading="lazy" /><div><small>{child.title}</small><strong>{plan.title}</strong><b>{money(pricingSettings.pricingDisplayMode === "total_only" ? (plan.customerPrice ?? plan.offerPrice ?? plan.price) : (plan.offerPrice ?? plan.price))}</b></div><FiArrowRight /></Link>)}</section>}
@@ -100,11 +109,11 @@ const BlogDetails = ({ blogSlug }) => {
 
               <div className="blog-detail-body">
                 {sections.length ? <section id="overview"><BlogContent content={blog.content} /></section> : <>
-                <section id="overview"><span className="blog-detail-section-label">01 · Overview</span>{paragraphs.slice(0, 2).map((paragraph, index) => index === 0 ? <p className="blog-detail-lead" key={paragraph}>{paragraph}</p> : <p key={paragraph}>{paragraph}</p>)}</section>
+                <section id="overview"><span className="blog-detail-section-label">01 Â· Overview</span>{paragraphs.slice(0, 2).map((paragraph, index) => index === 0 ? <p className="blog-detail-lead" key={paragraph}>{paragraph}</p> : <p key={paragraph}>{paragraph}</p>)}</section>
 
                 {takeaways.length > 0 && <div className="blog-detail-takeaways"><div><FiCheck /><span><small>Quick reference</small><strong>What to remember</strong></span></div><ul>{takeaways.map((item) => <li key={item}><FiCheck /> {item}</li>)}</ul></div>}
 
-                {paragraphs.length > 2 && <section id="expert-notes"><span className="blog-detail-section-label">02 · Expert notes</span><h2>Small checks that make a meaningful difference</h2>{paragraphs.slice(2, 5).map((paragraph) => <p key={paragraph}>{paragraph}</p>)}</section>}
+                {paragraphs.length > 2 && <section id="expert-notes"><span className="blog-detail-section-label">02 Â· Expert notes</span><h2>Small checks that make a meaningful difference</h2>{paragraphs.slice(2, 5).map((paragraph) => <p key={paragraph}>{paragraph}</p>)}</section>}
 
                 {paragraphs.length > 5 && <section><h2>More practical guidance</h2>{paragraphs.slice(5).map((paragraph) => <p key={paragraph}>{paragraph}</p>)}</section>}
 
@@ -112,7 +121,7 @@ const BlogDetails = ({ blogSlug }) => {
 
                                 <section className="blog-detail-faq" aria-labelledby="article-faq-title"><span className="blog-detail-section-label">Common questions</span><h2 id="article-faq-title">Questions homeowners also ask</h2>{articleFaqs.map((item)=><details key={item.question}><summary>{item.question}</summary><p>{item.answer}</p></details>)}</section>
 
-                <section className="blog-detail-cta" id="next-step"><span><FiTool /></span><div><small>LocalPintu professional care</small><h2>Prefer an expert to handle it?</h2><p>Browse clear service plans and book a convenient visit for your home.</p></div><Link to={relatedService.to}>Find a service <FiArrowRight /></Link></section>
+                <section className={`blog-detail-cta${isTrackedSeoBlog ? " blog-detail-cta--ro-installation" : ""}`} id="next-step"><span><FiTool /></span><div><small>LocalPintu professional care</small><h2>{isRoInstallation ? "Book RO installation in Jaipur" : isSeoTarget ? `Book ${blog.title}` : "Prefer an expert to handle it?"}</h2><p>{isTrackedSeoBlog ? "Check service availability for your pincode and confirm the visit scope before booking." : "Browse clear service plans and book a convenient visit for your home."}</p></div>{isTrackedSeoBlog ? <div className="blog-detail-cta__actions"><Link to={isRoInstallation ? bookInstallationUrl : relatedService.to} onClick={() => { if (typeof window.gtag === "function") window.gtag("event", "book_service_click", { blog_slug: blog.slug }); }}>Book Service <FiArrowRight /></Link><a href={`https://wa.me/917023320977?text=Hi%20LocalPintu%2C%20I%20want%20to%20book%20service%20for%20${encodeURIComponent(blog.title)}`} target="_blank" rel="noopener noreferrer" onClick={() => { if (typeof window.gtag === "function") window.gtag("event", "whatsapp_click", { blog_slug: blog.slug }); }}>WhatsApp us</a></div> : <Link to={relatedService.to}>Find a service <FiArrowRight /></Link>}</section>
                 <section className="blog-detail-service-link" aria-label="Related LocalPintu service"><span className="blog-detail-section-label">Related Jaipur service</span><h2>Need help with this at home?</h2><p>{relatedService.text}</p><Link to={relatedService.to}>{relatedService.label} <FiArrowRight /></Link></section>
                 <section aria-label="Further reading"><h2>More help for your home</h2><p>For booking advice in Jaipur, call <a href={site.phoneHref}>{site.phoneDisplay}</a>. Compare <Link to={relatedService.to}>{relatedService.label.toLowerCase()}</Link> before choosing a visit.</p>{related.filter(item => relatedScore(blog, item) > 2).map(item => <p key={item.slug}>Read our guide: <Link to={`/blogs/${item.slug}`}>{item.title}</Link>.</p>)}</section>
                 <nav className="blog-detail-internal-links" aria-label="Useful LocalPintu links"><strong>Useful LocalPintu links</strong><Link to={relatedService.to}>{relatedService.label}</Link><Link to="/applications">Browse all home services</Link><Link to="/contact">Contact LocalPintu support</Link></nav>
