@@ -49,6 +49,12 @@ for (const [slug, expected] of Object.entries(targets)) {
     const robotsMeta = html.match(/<meta\b[^>]*name="robots"[^>]*content="([^"]+)"/i)?.[1] || "";
     const h1Count = (html.match(/<h1\b/gi) || []).length;
     const h1Text = html.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/i)?.[1]?.replace(/<[^>]+>/g, "").trim() || "";
+    const hrefs = [...html.matchAll(/\bhref="([^"]+)"/gi)].map((match) => match[1]);
+    const relatedBlogLinks = new Set(hrefs.filter((href) => href.startsWith("/blogs/") && href !== `/blogs/${slug}` && href !== "/blogs"));
+    const visibleFaqCount = (html.match(/<details\b[^>]*>\s*<summary\b/gi) || []).length;
+    const h2Count = (html.match(/<h2\b/gi) || []).length;
+    const h3Count = (html.match(/<h3\b/gi) || []).length;
+    const externalReferenceCount = (html.match(/<a\b[^>]*href="https?:\/\//gi) || []).length;
     let schemas = [];
     try { schemas = JSON.parse(html.match(/<script\b[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/i)?.[1] || "[]"); }
     catch { failures.push(`${slug}: JSON-LD could not be parsed.`); }
@@ -59,11 +65,17 @@ for (const [slug, expected] of Object.entries(targets)) {
     check(blog?.metaDescription?.length >= 120 && blog.metaDescription.length <= 170, `${slug}: meta description length is outside 120–170 characters.`);
     check(description === blog.metaDescription, `${slug}: HTML and API meta descriptions do not match.`);
     check(blog?.content?.includes(`## ${expected.guideHeading}`) && blog.content.includes("## Conclusion"), `${slug}: guide or conclusion is missing.`);
+    check(blog?.content?.split(/\s+/).filter(Boolean).length >= 350, `${slug}: article body is too short to cover the booking intent usefully.`);
+    check(/^##\s.+/m.test(blog?.content || "") && /^###\s.+/m.test(blog?.content || "") && !/\n#\n\n## Step/.test(blog?.content || ""), `${slug}: Markdown heading hierarchy is malformed.`);
+    check(/jaipur|mansarovar|vaishali/i.test(blog?.content || ""), `${slug}: Jaipur or target-locality context is missing.`);
     check(canonicalHref === canonical && /index\s*,\s*follow/i.test(robotsMeta), `${slug}: canonical or robots metadata is incorrect.`);
     check(h1Count === 1 && html.includes("BlogPosting") && html.includes("BreadcrumbList") && html.includes("FAQPage") && html.includes('"@type":"Organization"'), `${slug}: visible heading or expected structured data is missing.`);
     const types = new Set(schemas.map((schema) => schema["@type"]));
     check(types.has("BlogPosting") && types.has("BreadcrumbList") && types.has("FAQPage") && types.has("Organization"), `${slug}: JSON-LD schema types are incomplete.`);
     check(html.includes("srcset=") && /\.webp/.test(html) && html.includes("WhatsApp LocalPintu") && html.includes("Book Service"), `${slug}: responsive hero image or conversion CTA is missing.`);
+    check(visibleFaqCount >= expected.faqs.length && h2Count >= 5 && h3Count >= 4, `${slug}: visible FAQ or heading structure is incomplete.`);
+    check(relatedBlogLinks.size >= 1 && hrefs.some((href) => href.startsWith("/applications/")), `${slug}: a related article or relevant service link is missing.`);
+    check(externalReferenceCount >= 1, `${slug}: no visible authoritative external reference is linked.`);
     check(html.includes("view_blog_article") && html.includes("book_service_click") && html.includes("whatsapp_click"), `${slug}: article analytics event markup is missing.`);
     const sitemapEntry = sitemap.match(new RegExp(`<url>\\s*<loc>${canonical.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}<\\/loc>([\\s\\S]*?)<\\/url>`))?.[1] || "";
     const sitemapLastmod = sitemapEntry.match(/<lastmod>([^<]+)<\/lastmod>/)?.[1] || "";

@@ -15,7 +15,7 @@ import { usePricingSettings } from "../hooks/usePricingSettings";
 import "../styles/Allblogs/AllBlogs.css";
 import "../styles/roInstallationSeo.css";
 
-import { serviceForArticle, relatedScore, relatedPlansForBlog } from "../utils/blogRelations";
+import { serviceForArticle, relatedBlogsForArticle, relatedPlansForBlog } from "../utils/blogRelations";
 import { useSiteSettings } from "../context/SiteSettingsContext";
 const money = value => new Intl.NumberFormat("en-IN", { style: "currency", currency: "INR", maximumFractionDigits: 0 }).format(Number(value || 0));
 
@@ -63,7 +63,7 @@ const BlogDetails = ({ blogSlug }) => {
 
   const sections = blogBlocks(blog?.content).filter(block => block.type === "heading");
   const paragraphs = useMemo(() => articleParagraphs(blog), [blog]);
-  const related = useMemo(() => blogs.filter((item) => item.slug !== blogSlug).sort((a, b) => relatedScore(blog, b) - relatedScore(blog, a)).slice(0, 3), [blogs, blog, blogSlug]);
+  const related = useMemo(() => relatedBlogsForArticle(blog, blogs), [blogs, blog]);
   const takeaways = paragraphs.slice(0, 3).map((text) => text.length > 105 ? `${text.slice(0, 102)}â€¦` : text);
   const seo = blog ? buildBlogSeo(blog, blogVisual(blog), undefined, blogVisualSrcSet(blog), isTrackedSeoBlog ? "(max-width: 680px) calc(100vw - 30px), (max-width: 1200px) 92vw, 1200px" : undefined) : null;
   const orderedBlogs = useMemo(() => [...blogs].sort((a, b) => new Date(b.createdAt || 0) - new Date(a.createdAt || 0)), [blogs]);

@@ -5,7 +5,7 @@ import { loadEnv } from "vite";
 import { articleFaqsForBlog, buildBlogSeo, serializeSchema, INDEX_ARTICLE, isPrioritySeoBlog } from "../src/utils/blogSeo.js";
 import { blogBlocks, inlineParts } from "../src/utils/blogContent.js";
 
-import { serviceForArticle, relatedScore } from "../src/utils/blogRelations.js";
+import { serviceForArticle, relatedBlogsForArticle } from "../src/utils/blogRelations.js";
 
 export const escapeHtml = value => String(value ?? "").replace(/[&<>"']/g, char => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[char]));
 export const renderInline = text => inlineParts(text).map(part => part.href ? `<a href="${escapeHtml(part.href)}"${/^https?:\/\//i.test(part.href) ? ' target="_blank" rel="noopener noreferrer"' : ""}>${escapeHtml(part.text)}</a>` : escapeHtml(part.text)).join("");
@@ -89,7 +89,7 @@ export async function buildBlogSnapshots() {
     const imageSizes = isTrackedSeoBlog ? "(max-width: 680px) calc(100vw - 30px), (max-width: 1200px) 92vw, 1200px" : undefined;
     const image = responsiveImage ? `${site}${responsiveImage[1200]}` : blog.image;
     const seo = buildBlogSeo(blog, image, site, imageSrcSet, imageSizes);
-    const related = articles.filter(item => item.slug !== blog.slug && relatedScore(blog, item) > 2).sort((a,b) => relatedScore(blog,b) - relatedScore(blog,a)).slice(0,3);
+    const related = relatedBlogsForArticle(blog, articles);
     const service = serviceForArticle(blog);
     const faq = isTrackedSeoBlog ? `<section aria-labelledby="article-faq"><h2 id="article-faq">Frequently asked questions</h2>${articleFaqsForBlog(blog).map(item => `<details><summary>${escapeHtml(item.question)}</summary><p>${escapeHtml(item.answer)}</p></details>`).join("")}</section>` : "";
     const authorBio = isTrackedSeoBlog ? `<p><strong>About the author:</strong> LocalPintu Editorial Team prepares Jaipur home-service booking guides using published service scope, product instructions and cited references where included. <a href="/about">About LocalPintu</a>.</p>` : "";

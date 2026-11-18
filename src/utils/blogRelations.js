@@ -25,6 +25,45 @@ const relatedScore = (current, candidate) => {
   return score;
 };
 
+const priorityRelatedSlugs = {
+  "geyser-service-in-jaipur": ["geyser-not-heating-water-safe-checks-jaipur", "geyser-installation-in-jaipur", "geyser-repair-service-in-khatipura-jaipur"],
+  "water-purifier-installation-near-me": ["ro-installation", "ro-uninstallation-near-me", "ro-repair-in-jaipur"],
+  "microwave-repair-near-me-jaipur": ["microwave-not-heating-safe-checks-jaipur", "microwave-oven-repair-service-in-jaipur", "microwave-repair-and-service-in-vaishali-nagar-jaipur"],
+  "refrigerator-repair-near-me": ["refrigerator-not-cooling-guide-jaipur", "double-door-refrigerator-repair-near-me", "fridge-cooling-repair-service"],
+  "electrician-near-me-jaipur": ["electrician-service-in-jaipur", "geyser-not-heating-water-safe-checks-jaipur"],
+  "geyser-installation-in-jaipur": ["geyser-not-heating-water-safe-checks-jaipur", "geyser-service-in-jaipur", "geyser-installation-in-mansarovar"],
+  "ro-repair-in-jaipur": ["ro-filter-replacement-service", "ro-service-near-me-jaipur", "ro-installation"],
+  "fridge-repair-in-jaipur": ["refrigerator-not-cooling-guide-jaipur", "double-door-refrigerator-repair-near-me", "fridge-cooling-repair-service"],
+  "washing-machine-repair-near-me": ["washing-machine-maintenance-guide-jaipur", "washing-machine-service-in-jaipur", "washing-machine-installation-jaipur-checklist"],
+  "ac-repair-near-me-jaipur": ["ac-not-cooling-safe-checks-jaipur", "ac-service-in-jaipur", "window-ac-repair-service-in-jaipur"],
+  "carpenter-service-in-jaipur": ["furniture-repair-and-service-in-jaipur", "top-carpenter-services-in-jaipur"],
+  "ro-uninstallation-near-me": ["ro-installation", "water-purifier-installation-near-me", "ro-repair-in-jaipur"],
+  "geyser-installation-in-mansarovar": ["geyser-installation-in-jaipur", "geyser-not-heating-water-safe-checks-jaipur", "geyser-service-in-jaipur"],
+  "window-ac-uninstallation-jaipur": ["window-ac-repair-service-in-jaipur", "ac-service-in-jaipur", "ac-repair-near-me-jaipur"],
+  "double-door-refrigerator-repair-near-me": ["refrigerator-not-cooling-guide-jaipur", "refrigerator-repair-near-me", "fridge-cooling-repair-service"],
+  "ac-service-in-jaipur": ["ac-repair-near-me-jaipur", "ac-jet-service-near-me-jaipur", "ac-not-cooling-safe-checks-jaipur"],
+  "washing-machine-service-in-jaipur": ["washing-machine-maintenance-guide-jaipur", "washing-machine-repair-near-me", "washing-machine-service-near-you-jaipur-checklist"],
+  "washing-machine-repair-vaishali-nagar": ["washing-machine-repair-near-me", "washing-machine-maintenance-guide-jaipur", "washing-machine-service-in-jaipur"],
+  "ro-service-near-me-jaipur": ["ro-installation", "ro-repair-in-jaipur", "ro-filter-replacement-service"],
+};
+
+const relatedBlogsForArticle = (current, candidates) => {
+  const curated = priorityRelatedSlugs[current?.slug];
+  if (!curated) return candidates
+    .filter((item) => item.slug !== current?.slug)
+    .sort((a, b) => relatedScore(current, b) - relatedScore(current, a))
+    .slice(0, 3);
+  const bySlug = new Map(candidates.map((item) => [item.slug, item]));
+  const selected = curated.map((slug) => bySlug.get(slug)).filter(Boolean);
+  if (selected.length < 3) {
+    for (const candidate of candidates.slice().sort((a, b) => relatedScore(current, b) - relatedScore(current, a))) {
+      if (candidate.slug !== current?.slug && !selected.some((item) => item.slug === candidate.slug)) selected.push(candidate);
+      if (selected.length >= 3) break;
+    }
+  }
+  return selected.slice(0, 3);
+};
+
 const relationId = (value) => (typeof value === "object" && value ? value._id : value);
 const planTopicKeywords = (blog) => {
   const topic = `${blog?.slug || ""} ${blog?.title || ""}`.toLowerCase();
@@ -62,4 +101,4 @@ const relatedPlansForBlog = (blog, catalog) => {
 };
 
 
-export { serviceForArticle, relatedScore, relatedPlansForBlog };
+export { serviceForArticle, relatedScore, relatedBlogsForArticle, relatedPlansForBlog };
