@@ -6,6 +6,7 @@ Scope: the 19 existing blog URLs in `src/data/blogSeoTargetsNov2026.json`. The R
 
 - Production build completed; generated 64 existing blog snapshots and a sitemap. No new article records were created.
 - The priority monitor passed all 19 target pages and checked 50 internal links.
+- A headless-browser smoke check against the live Vite dev server passed all 19 client-rendered target pages: each showed its expected H1, all three FAQ panels, and no React error boundary or JavaScript console exception.
 - Every target has a unique title, meta description, primary keyword, canonical URL, `index, follow`, one matching H1, Jaipur/locality context, direct-answer opening, four-step booking guide, H2/H3 structure, conclusion, and three visible FAQs.
 - Every target has a service CTA, related-article links, author-team attribution and bio, responsive WebP image markup, and view/booking/WhatsApp analytics event markup.
 - The page snapshots contain `BlogPosting`, `BreadcrumbList`, `Organization`, and visible-content-aligned `FAQPage` JSON-LD. JSON-LD parsed successfully in the monitor.
