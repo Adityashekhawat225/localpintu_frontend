@@ -65,7 +65,8 @@ export async function buildBlogSnapshots() {
   const curatedImages = JSON.parse(await readFile(join(root, "src/data/blogImages.json"), "utf8"));
   const articles = [];
   const publicImageFiles = await readdir(join(dist, "blog-images"));
-  const responsiveBlogSlugs = [...new Set(["ro-installation", ...Object.keys(JSON.parse(await readFile(join(root, "src/data/blogSeoTargetsNov2026.json"), "utf8"))), ...Object.keys(curatedImages).filter((slug) => [480, 800, 1200].every((width) => publicImageFiles.includes(`${slug}-${width}.webp`)))])];
+  const responsiveBlogSlugs = [...new Set(["ro-installation", ...Object.keys(JSON.parse(await readFile(join(root, "src/data/blogSeoTargetsNov2026.json"), "utf8"))), ...publicImageFiles.map((filename) => filename.match(/^(.+)-(480|800|1200)\.webp$/)?.[1]).filter(Boolean)])]
+    .filter((slug) => [480, 800, 1200].every((width) => publicImageFiles.includes(`${slug}-${width}.webp`)));
   const responsiveImages = Object.fromEntries(responsiveBlogSlugs.map(slug => [slug, Object.fromEntries([480, 800, 1200].map(width => {
     const filename = `${slug}-${width}.webp`;
     if (!publicImageFiles.includes(filename)) throw new Error(`Missing optimized blog image for ${slug} (${width}px).`);
@@ -87,6 +88,7 @@ export async function buildBlogSnapshots() {
     const isSeoTarget = isPrioritySeoBlog(blog.slug);
     const isTrackedSeoBlog = true;
     const responsiveImage = responsiveImages[blog.slug];
+    if (!responsiveImage) throw new Error(`Missing local hero image for active blog ${blog.slug}.`);
     const proxySrcSet = !responsiveImage && /\/api\/blogs\/[^/]+\/image(?:\?|$)/.test(blog.image || "")
       ? [480, 800, 1200].map((width) => { const url = new URL(blog.image); url.searchParams.set("format", "webp"); url.searchParams.set("width", String(width)); return `${url.href} ${width}w`; }).join(", ")
       : undefined;

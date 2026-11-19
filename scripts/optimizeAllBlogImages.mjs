@@ -1,4 +1,4 @@
-import { readFile, mkdir, writeFile } from "node:fs/promises";
+import { readFile, mkdir, readdir, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import sharp from "sharp";
@@ -6,15 +6,39 @@ import sharp from "sharp";
 const root = fileURLToPath(new URL("..", import.meta.url));
 const images = JSON.parse(await readFile(join(root, "src/data/blogImages.json"), "utf8"));
 const targets = JSON.parse(await readFile(join(root, "src/data/blogSeoTargetsNov2026.json"), "utf8"));
+const premiumDir = join(root, "src/assets/blog-premium");
 const outputDir = join(root, "public/blog-images");
 await mkdir(outputDir, { recursive: true });
 const responsive = {};
 for (const [slug, target] of Object.entries(targets)) responsive[slug] = true;
 responsive["ro-installation"] = true;
-let generated = 0;
+
+// Five current guides do not yet have an article-specific image file. Use a
+// same-category local editorial image so their hero never depends on an API
+// redirect or displays a broken-image placeholder.
+const fallbackImageBySlug = {
+  "ac-not-cooling-safe-checks-jaipur": "best-ac-repair-and-service-in-jaipur.webp",
+  "geyser-not-heating-water-safe-checks-jaipur": "geyser-not-heating-repair.webp",
+  "microwave-not-heating-safe-checks-jaipur": "microwave-oven-repair-service-in-jaipur.webp",
+  "refrigerator-not-cooling-guide-jaipur": "fridge-cooling-repair-service.webp",
+  "washing-machine-maintenance-guide-jaipur": "best-washing-machine-repair-service-in-jaipur.webp",
+};
+const imageSources = new Map();
 for (const [slug, imagePath] of Object.entries(images)) {
-  if (!imagePath.startsWith("/media/blogs/")) continue;
-  const source = join(root, "public", imagePath.slice(1));
+  if (imagePath.startsWith("/media/blogs/")) imageSources.set(slug, join(root, "public", imagePath.slice(1)));
+}
+for (const filename of await readdir(premiumDir)) {
+  const slug = filename.replace(/\.webp$/i, "");
+  if (/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug) && /\.webp$/i.test(filename)) {
+    imageSources.set(slug, join(premiumDir, filename));
+  }
+}
+for (const [slug, filename] of Object.entries(fallbackImageBySlug)) {
+  if (!imageSources.has(slug)) imageSources.set(slug, join(premiumDir, filename));
+}
+
+let generated = 0;
+for (const [slug, source] of imageSources) {
   try { await sharp(source).metadata(); } catch { continue; }
   responsive[slug] = true;
   for (const width of [480, 800, 1200]) {
@@ -24,4 +48,4 @@ for (const [slug, imagePath] of Object.entries(images)) {
   }
 }
 await writeFile(join(root, "src/data/blogResponsiveImages.json"), JSON.stringify(responsive, null, 2) + "\n");
-console.log(`Responsive image map prepared; generated ${generated} local WebP variants for curated blog images.`);
+console.log(`Responsive image map prepared; generated ${generated} local WebP variants from article and category artwork.`);

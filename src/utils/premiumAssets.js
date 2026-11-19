@@ -98,7 +98,7 @@ export function serviceVisual(item, index = null) {
 
 export function blogVisual(item) {
   const slug = String(item?.slug || "").trim().toLowerCase();
-  if (seoTargets[slug] || slug === "ro-installation") {
+  if (seoTargets[slug] || responsiveBlogImages[slug] || slug === "ro-installation") {
     return `/blog-images/${slug}-1200.webp`;
   }
   if (curatedBlogImages[slug]) return curatedBlogImages[slug];

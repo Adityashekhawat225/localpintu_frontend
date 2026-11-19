@@ -1,4 +1,4 @@
-import { readFile } from "node:fs/promises";
+import { readFile, readdir } from "node:fs/promises";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -12,6 +12,7 @@ const listing = await listingResponse.json();
 const blogs = (listing.blogs || []).filter((blog) => blog.isActive !== false && blog.slug);
 const failures = [];
 const sitemap = await readFile(join(dist, "blog-sitemap.xml"), "utf8");
+const localBlogImageFiles = new Set(await readdir(join(dist, "blog-images")));
 const nginx = await readFile(join(root, "deploy", "localpintu.com.nginx.conf"), "utf8");
 const pass = (ok, message) => { if (!ok) failures.push(message); };
 const unescapeHtml = (value) => value.replace(/&amp;/g, "&").replace(/&quot;/g, '"').replace(/&#39;|&apos;/g, "'").replace(/&lt;/g, "<").replace(/&gt;/g, ">");
@@ -64,9 +65,10 @@ for (const item of blogs) {
     pass(h1Count === 1 && h2Count >= 4 && h3Count >= 3, `${item.slug}: heading hierarchy incomplete (H1 ${h1Count}, H2 ${h2Count}, H3 ${h3Count}).`);
     pass(faqCount >= 3 && /## Conclusion/.test(blog.content || ""), `${item.slug}: visible FAQ or stored conclusion is missing.`);
     pass(types.has("BlogPosting") && types.has("BreadcrumbList") && types.has("Organization") && types.has("FAQPage"), `${item.slug}: one or more structured-data types are missing.`);
-    const localResponsive = [480, 800, 1200].every((width) => page.includes(`/blog-images/${item.slug}-${width}.webp`));
-    const proxyResponsive = [480, 800, 1200].every((width) => page.includes(`width=${width}`));
-    pass(page.includes("srcset=") && (localResponsive || proxyResponsive), `${item.slug}: 480/800/1200 responsive image variants missing.`);
+    const heroImage = page.match(/<img\b[^>]*alt="[^"]*LocalPintu Jaipur home-service guide"[^>]*>/i)?.[0] || "";
+    const heroSrc = heroImage.match(/\bsrc="([^"]+)"/i)?.[1] || "";
+    const localResponsive = [480, 800, 1200].every((width) => page.includes(`/blog-images/${item.slug}-${width}.webp`) && localBlogImageFiles.has(`${item.slug}-${width}.webp`));
+    pass(heroSrc.includes(`/blog-images/${item.slug}-1200.webp`) && localResponsive, `${item.slug}: local 480/800/1200 hero images are missing or still use an external image host.`);
     pass(page.includes("Book Service") && page.includes("WhatsApp LocalPintu") && page.includes("book_service_click") && page.includes("whatsapp_click"), `${item.slug}: conversion CTA or tracking missing.`);
     pass(page.includes("blog-floating-contact__button--whatsapp") && page.includes("blog-floating-contact__button--call") && page.includes('data-blog-event="call_click"'), `${item.slug}: floating WhatsApp/call actions or call tracking missing.`);
     pass(page.includes("About the author") && page.includes("/about"), `${item.slug}: author profile link missing.`);
