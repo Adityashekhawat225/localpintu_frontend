@@ -1,0 +1,31 @@
+name: All active blogs SEO monitor
+
+on:
+  schedule:
+    - cron: "30 4 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  monitor:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: Frontend/package-lock.json
+      - run: npm ci
+        working-directory: Frontend
+      - run: npm run build
+        working-directory: Frontend
+        env:
+          VITE_API_BASE_URL: https://api.localpintu.com/api
+          VITE_SITE_URL: https://localpintu.com
+      - run: npm run seo:monitor:all-blogs
+        working-directory: Frontend
+        env:
+          ALL_BLOGS_API_URL: https://api.localpintu.com/api

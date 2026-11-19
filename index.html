@@ -2,6 +2,24 @@
 <html lang="en-IN">
   <head>
     <meta charset="UTF-8" />
+    <script>
+      (function(w,d,s,u){
+        if(w.oaiq)return;
+        var q=function(){q.q.push(arguments)};
+        q.q=[];
+        w.oaiq=q;
+        var j=d.createElement(s);
+        j.async=1;
+        j.src=u;
+        j.dataset.openaiPixel="WdgUyQkZPChz1uQkpjyko7";
+        var f=d.getElementsByTagName(s)[0];
+        f.parentNode.insertBefore(j,f);
+      })(window,document,"script","https://bzrcdn.openai.com/sdk/oaiq.min.js");
+      if (!window.__localpintuOpenAiPixelInitialized) {
+        window.__localpintuOpenAiPixelInitialized = true;
+        window.oaiq("init",{pixelId:"WdgUyQkZPChz1uQkpjyko7",debug:false});
+      }
+    </script>
     <!-- Keep existing tag timing on other pages. Defer this page's tags until after its first render. -->
     <script>
       window.dataLayer = window.dataLayer || [];

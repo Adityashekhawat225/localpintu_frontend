@@ -1,5 +1,6 @@
 import curatedBlogImages from "../data/blogImages.json";
 import seoTargets from "../data/blogSeoTargetsNov2026.json";
+import responsiveBlogImages from "../data/blogResponsiveImages.json";
 import ac from "../assets/premium/webp/hero-ac-branded.webp";
 import electrician from "../assets/premium/webp/service-electrician-branded.webp";
 import plumbing from "../assets/premium/webp/service-plumbing-branded.webp";
@@ -119,7 +120,22 @@ export function blogVisual(item) {
 
 export function blogVisualSrcSet(item) {
   const slug = String(item?.slug || "").trim().toLowerCase();
-  if (!seoTargets[slug] && slug !== "ro-installation") return undefined;
+  if (!seoTargets[slug] && slug !== "ro-installation") {
+    if (responsiveBlogImages[slug]) return [480, 800, 1200].map((width) => `/blog-images/${slug}-${width}.webp ${width}w`).join(", ");
+    const source = /\/api\/blogs\/[^/]+\/image(?:\?|$)/.test(item?.image || "") ? item.image : blogVisual(item);
+    if (!source) return undefined;
+    return [480, 800, 1200].map((width) => {
+      try {
+        const url = new URL(source, typeof window === "undefined" ? "https://localpintu.com" : window.location.origin);
+        if (/\/api\/blogs\/[^/]+\/image$/.test(url.pathname)) {
+          url.searchParams.set("format", "webp");
+          url.searchParams.set("width", String(width));
+          return `${url.pathname}${url.search} ${width}w`;
+        }
+      } catch { /* Keep the supplied image as the browser fallback. */ }
+      return `${source} ${width}w`;
+    }).join(", ");
+  }
   return [480, 800, 1200]
     .map((width) => `/blog-images/${slug}-${width}.webp ${width}w`)
     .join(", ");

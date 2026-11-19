@@ -1,4 +1,5 @@
 import { trackBookingConversion, rememberConversionBookings } from "../utils/googleAdsConversion";
+import { trackOpenAiAppointmentScheduled } from "../utils/openAiAdsPixel";
 import "../styles/luxurySystem.css";
 import { useEffect, useEffectEvent, useMemo, useRef, useState } from "react";
 import { FiArrowLeft, FiCalendar, FiCheckCircle, FiClock, FiEdit3, FiLock, FiMapPin, FiNavigation, FiUser } from "react-icons/fi";
@@ -112,7 +113,7 @@ export default function CheckoutPage() {
       sessionStorage.setItem(`localpintu-booking-confirmation:${confirmedBooking._id}`, JSON.stringify(confirmedBooking));
     } catch { /* The confirmation route can still load the booking from the API. */ }
     // A cart can create several bookings. Verify and track each, not just the final confirmation.
-    created.forEach(item => { getBookingById(item._id).then(trackBookingConversion).catch(() => {}); });
+    created.forEach(item => { getBookingById(item._id).then((booking) => { trackBookingConversion(booking); trackOpenAiAppointmentScheduled(booking); }).catch(() => {}); });
     const finalItem = cart.items.at(-1);
     navigate(bookingSuccessUrl(confirmedBooking._id, {
       category: finalItem?.categoryTitle,

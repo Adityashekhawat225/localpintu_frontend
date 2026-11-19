@@ -22,10 +22,10 @@ const PENDING_KEY='localpintu-ads-pending-bookings';
 export function rememberConversionBookings(bookings) {
  try { sessionStorage.setItem(PENDING_KEY,JSON.stringify({ids:bookings.map(b=>String(b._id)),at:Date.now()})); } catch { /* Optional return-from-payment recovery. */ }
 }
-export function trackPendingConversions(bookings) {
+export function trackPendingConversions(bookings, onConfirmedBooking) {
  try {
   const pending=JSON.parse(sessionStorage.getItem(PENDING_KEY)||'null');
   if(!Array.isArray(pending?.ids)||Date.now()-pending.at>86400000)return;
-  for(const booking of bookings)if(pending.ids.includes(String(booking._id)))trackBookingConversion(booking);
+  for(const booking of bookings)if(pending.ids.includes(String(booking._id))){trackBookingConversion(booking);onConfirmedBooking?.(booking);}
  } catch { /* Analytics must not interfere with orders. */ }
 }

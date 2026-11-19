@@ -3,10 +3,11 @@ import { blogPublishDate, blogReadingTime, blogVisual, blogVisualSrcSet } from "
 import { useEffect, useMemo, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import BlogContent from "../components/BlogContent";
-import { blogBlocks, readBlogSnapshot } from "../utils/blogContent";
+import { blogBlocks, blogContentWithoutFaq, readBlogSnapshot } from "../utils/blogContent";
 import BlogSeo from "../components/BlogSeo";
 import { articleFaqsForBlog, articleParagraphs, buildBlogSeo, isPrioritySeoBlog } from "../utils/blogSeo";
-import { FiArrowRight, FiBookOpen, FiCalendar, FiCheck, FiClock, FiGrid, FiShield, FiTool } from "react-icons/fi";
+import { FiArrowRight, FiBookOpen, FiCalendar, FiCheck, FiClock, FiGrid, FiPhoneCall, FiShield, FiTool } from "react-icons/fi";
+import { FaWhatsapp } from "react-icons/fa";
 import Nav from "../layouts/nav";
 import Footer from "../layouts/Footer";
 import ServicePlanImage from "../components/ServicePlanImage";
@@ -32,7 +33,7 @@ const BlogDetails = ({ blogSlug }) => {
   const [error, setError] = useState("");
   const isRoInstallation = blog?.slug === "ro-installation";
   const isSeoTarget = isPrioritySeoBlog(blog);
-  const isTrackedSeoBlog = isRoInstallation || isSeoTarget;
+  const isTrackedSeoBlog = Boolean(blog);
   const bookInstallationUrl = "/applications/appliance-repair?category=water-purifier&child=water-purifier-installation-and-uninstallation";
 
   useEffect(() => {
@@ -61,7 +62,7 @@ const BlogDetails = ({ blogSlug }) => {
     }
   }, [isTrackedSeoBlog, blog?.slug, blog?.title]);
 
-  const sections = blogBlocks(blog?.content).filter(block => block.type === "heading");
+  const sections = blogBlocks(blogContentWithoutFaq(blog?.content)).filter(block => block.type === "heading");
   const paragraphs = useMemo(() => articleParagraphs(blog), [blog]);
   const related = useMemo(() => relatedBlogsForArticle(blog, blogs), [blogs, blog]);
   const takeaways = paragraphs.slice(0, 3).map((text) => text.length > 105 ? `${text.slice(0, 102)}â€¦` : text);
@@ -108,7 +109,7 @@ const BlogDetails = ({ blogSlug }) => {
               </aside>
 
               <div className="blog-detail-body">
-                {sections.length ? <section id="overview"><BlogContent content={blog.content} /></section> : <>
+                {sections.length ? <section id="overview"><BlogContent content={blogContentWithoutFaq(blog.content)} /></section> : <>
                 <section id="overview"><span className="blog-detail-section-label">01 Â· Overview</span>{paragraphs.slice(0, 2).map((paragraph, index) => index === 0 ? <p className="blog-detail-lead" key={paragraph}>{paragraph}</p> : <p key={paragraph}>{paragraph}</p>)}</section>
 
                 {takeaways.length > 0 && <div className="blog-detail-takeaways"><div><FiCheck /><span><small>Quick reference</small><strong>What to remember</strong></span></div><ul>{takeaways.map((item) => <li key={item}><FiCheck /> {item}</li>)}</ul></div>}
@@ -121,13 +122,22 @@ const BlogDetails = ({ blogSlug }) => {
 
                                 <section className="blog-detail-faq" aria-labelledby="article-faq-title"><span className="blog-detail-section-label">Common questions</span><h2 id="article-faq-title">Questions homeowners also ask</h2>{articleFaqs.map((item)=><details key={item.question}><summary>{item.question}</summary><p>{item.answer}</p></details>)}</section>
 
-                <section className={`blog-detail-cta${isTrackedSeoBlog ? " blog-detail-cta--ro-installation" : ""}`} id="next-step"><span><FiTool /></span><div><small>LocalPintu professional care</small><h2>{isRoInstallation ? "Book RO installation in Jaipur" : isSeoTarget ? `Book ${blog.title}` : "Prefer an expert to handle it?"}</h2><p>{isTrackedSeoBlog ? "Check service availability for your pincode and confirm the visit scope before booking." : "Browse clear service plans and book a convenient visit for your home."}</p></div>{isTrackedSeoBlog ? <div className="blog-detail-cta__actions"><Link to={isRoInstallation ? bookInstallationUrl : relatedService.to} onClick={() => { if (typeof window.gtag === "function") window.gtag("event", "book_service_click", { blog_slug: blog.slug }); }}>Book Service <FiArrowRight /></Link><a href={`https://wa.me/917023320977?text=Hi%20LocalPintu%2C%20I%20want%20to%20book%20service%20for%20${encodeURIComponent(blog.title)}`} target="_blank" rel="noopener noreferrer" onClick={() => { if (typeof window.gtag === "function") window.gtag("event", "whatsapp_click", { blog_slug: blog.slug }); }}>WhatsApp us</a></div> : <Link to={relatedService.to}>Find a service <FiArrowRight /></Link>}</section>
+                <section className={`blog-detail-cta${isRoInstallation ? " blog-detail-cta--ro-installation" : ""}`} id="next-step"><span><FiTool /></span><div><small>LocalPintu professional care</small><h2>{isRoInstallation ? "Book RO installation in Jaipur" : `Book help for ${blog.title}`}</h2><p>Check service availability for your pincode and confirm the visit scope before booking.</p></div><div className="blog-detail-cta__actions"><Link to={isRoInstallation ? bookInstallationUrl : relatedService.to} onClick={() => { if (typeof window.gtag === "function") window.gtag("event", "book_service_click", { blog_slug: blog.slug }); }}>Book Service <FiArrowRight /></Link><a href={`https://wa.me/917023320977?text=Hi%20LocalPintu%2C%20I%20want%20to%20book%20service%20for%20${encodeURIComponent(blog.title)}`} target="_blank" rel="noopener noreferrer" onClick={() => { if (typeof window.gtag === "function") window.gtag("event", "whatsapp_click", { blog_slug: blog.slug }); }}>WhatsApp us</a></div></section>
                 <section className="blog-detail-service-link" aria-label="Related LocalPintu service"><span className="blog-detail-section-label">Related Jaipur service</span><h2>Need help with this at home?</h2><p>{relatedService.text}</p><Link to={relatedService.to}>{relatedService.label} <FiArrowRight /></Link></section>
                 <section aria-label="Further reading"><h2>More help for your home</h2><p>For booking advice in Jaipur, call <a href={site.phoneHref}>{site.phoneDisplay}</a>. Compare <Link to={relatedService.to}>{relatedService.label.toLowerCase()}</Link> before choosing a visit.</p>{related.map(item => <p key={item.slug}>Read our guide: <Link to={`/blogs/${item.slug}`}>{item.title}</Link>.</p>)}</section>
                 <nav className="blog-detail-internal-links" aria-label="Useful LocalPintu links"><strong>Useful LocalPintu links</strong><Link to={relatedService.to}>{relatedService.label}</Link><Link to="/applications">Browse all home services</Link><Link to="/contact">Contact LocalPintu support</Link></nav>
               </div>
             </div>
           </article>
+
+          <nav className="blog-floating-contact" aria-label="Contact LocalPintu">
+            <a className="blog-floating-contact__button blog-floating-contact__button--whatsapp" href={`https://wa.me/917023320977?text=${encodeURIComponent(`Hi LocalPintu, I need help with ${blog.title}`)}`} target="_blank" rel="noopener noreferrer" aria-label="Chat with LocalPintu on WhatsApp" title="Chat on WhatsApp" onClick={() => { if (typeof window.gtag === "function") window.gtag("event", "whatsapp_click", { blog_slug: blog.slug, source: "floating_contact" }); }}>
+              <span className="blog-floating-contact__pulse" aria-hidden="true" /><FaWhatsapp aria-hidden="true" /><span className="blog-floating-contact__label">WhatsApp</span>
+            </a>
+            <a className="blog-floating-contact__button blog-floating-contact__button--call" href={site.phoneHref} aria-label={`Call LocalPintu at ${site.phoneDisplay}`} title={`Call ${site.phoneDisplay}`} onClick={() => { if (typeof window.gtag === "function") window.gtag("event", "call_click", { blog_slug: blog.slug, source: "floating_contact" }); }}>
+              <span className="blog-floating-contact__pulse" aria-hidden="true" /><FiPhoneCall aria-hidden="true" /><span className="blog-floating-contact__label">Call now</span>
+            </a>
+          </nav>
 
           {(previousArticle || nextArticle) && <nav className="blog-detail-pagination" aria-label="Previous and next articles">{previousArticle?<Link to={`/blogs/${previousArticle.slug}`}><small>Previous guide</small><strong>{previousArticle.title}</strong></Link>:<span/>}{nextArticle?<Link to={`/blogs/${nextArticle.slug}`}><small>Next guide</small><strong>{nextArticle.title}</strong></Link>:null}</nav>}
 

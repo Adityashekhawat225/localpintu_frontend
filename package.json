@@ -6,7 +6,7 @@
     "scripts": {
         "dev": "vite",
         "dev:live": "vite --mode live",
-        "build": "node scripts/generate-home-css.mjs && node scripts/generate-sitemap.mjs && vite build && node scripts/prerender-blogs.mjs && node scripts/generate-route-heads.mjs",
+        "build": "node scripts/optimizeAllBlogImages.mjs && node scripts/generate-home-css.mjs && node scripts/generate-sitemap.mjs && vite build && node scripts/prerender-blogs.mjs && node scripts/generate-route-heads.mjs",
         "lint": "eslint .",
         "preview": "vite preview",
         "seo:sitemap": "node scripts/generate-sitemap.mjs",
@@ -14,6 +14,7 @@
         "seo:audit:blogs": "node scripts/audit-blog-seo.mjs",
         "seo:monitor:ro-installation": "node scripts/monitor-ro-installation.mjs",
         "seo:monitor:priority-blogs": "node scripts/monitor-priority-blogs.mjs",
+        "seo:monitor:all-blogs": "node scripts/monitor-all-blogs.mjs",
         "test:route-seo": "node scripts/test-route-seo.mjs",
         "test:blog-seo": "node scripts/test-blog-seo.mjs"
     },

@@ -29,22 +29,28 @@ export function articleFaqsForBlog(blog) {
     { question: "Can I shift an existing RO purifier to a new Jaipur address?", answer: "Relocation may require separate removal, transport and fitting work. Share both addresses and the purifier model, then confirm the available plan and site requirements for the destination." },
     { question: "Do all RO purifiers need the same water pressure or flushing time?", answer: "No. Follow the limits and first-use instructions in your exact model's manual. Manufacturer instructions vary by product, so another purifier's specifications are not universal." },
   ];
+  const title = text(blog?.title) || "this home service";
+  const appliance = `${text(blog?.focusKeyword) || title}`;
   return [
-    { question: `What should I check before arranging ${text(blog?.title).toLowerCase()} help?`, answer: "Note the exact issue, when it started, and any recent changes. Stop using equipment if there is smoke, sparking, overheating or exposed wiring." },
-    { question: "When is professional diagnosis recommended?", answer: "Arrange professional diagnosis when basic safe checks do not resolve the issue, the fault returns, a component needs opening, or electrical, gas, refrigerant or sealed-system work may be involved." },
-    { question: "How can I avoid unnecessary replacement costs?", answer: "Ask for the diagnosed cause and an itemised estimate before approving parts. Similar symptoms can have different causes, so testing should happen before replacement." },
+    { question: `What details should I share when booking ${title.toLowerCase()}?`, answer: `Share your Jaipur locality and pincode, the appliance or job type, the exact symptom or work required, and when it began. For an appliance, include its brand and model if available. Confirm appointment and service availability for your address before booking.` },
+    { question: `What should I confirm before approving ${appliance.toLowerCase()} work?`, answer: "Ask the technician to explain the inspection findings, proposed work, parts and labour charges, and any exclusions before work starts. A symptom alone does not establish which component has failed." },
+    { question: "What can I safely check before the visit?", answer: "Use only normal, user-accessible controls and the instructions for your exact model. Do not open appliance panels or attempt electrical, gas, refrigerant, plumbing or sealed-system repairs. Stop using equipment if you notice smoke, sparking, burning smell or damaged wiring." },
   ];
 }
 
 export function buildBlogSeo(blog, image, site = BLOG_SITE, imageSrcSet, imageSizes) {
   const canonical = `${site}/blogs/${encodeURIComponent(blog.slug)}`;
+  const focusKeyword = text(blog.focusKeyword) || text(blog.title);
   const title = text(blog.metaTitle) || `${text(blog.title)} | LocalPintu`;
-  const sourceDescription = text(blog.metaDescription) || text(blog.excerpt) || text(blog.content);
+  const sourceDescription = text(blog.metaDescription) || text(blog.excerpt) || `Practical ${focusKeyword} guidance for Jaipur homes: what to check, how to prepare, and what to confirm before booking with LocalPintu.`;
   const description = sourceDescription.length > 170 ? `${sourceDescription.slice(0, 167).replace(/\s+\S*$/, "")}…` : sourceDescription;
   const imageUrl = absoluteUrl(image, site);
   const published = isoDate(blog.publishedAt || blog.createdAt);
   const modified = isoDate(blog.updatedAt) || published;
-  const keywords = [...new Set([blog.focusKeyword, ...String(blog.secondaryKeywords || "").split(","), blog.category].map(text).filter(Boolean))];
+  const inferredSecondary = [
+    `${focusKeyword} Jaipur`, `professional ${focusKeyword}`, `${focusKeyword} booking checklist`,
+  ];
+  const keywords = [...new Set([focusKeyword, ...String(blog.secondaryKeywords || "").split(","), ...inferredSecondary, blog.category].map(text).filter(Boolean))];
   const paragraphs = articleParagraphs(blog);
   const wordCount = plainBlogText(paragraphs.join("\n")).split(/\s+/).filter(Boolean).length;
   const minutes = Math.max(1, Math.ceil(wordCount / 220));
@@ -74,12 +80,12 @@ export function buildBlogSeo(blog, image, site = BLOG_SITE, imageSrcSet, imageSi
       ],
     },
   ];
-  if (isPrioritySeoBlog(blog)) {
+  {
     schemas.push({
       "@context": "https://schema.org", "@type": "Organization", "@id": `${site}/#business`,
       name: "LocalPintu", url: site, email: "info@localpintu.com", telephone: "+91 70233 20977",
       logo: { "@type": "ImageObject", url: `${site}/localpintu-brand-v3.webp` },
-      areaServed: { "@type": "Place", name: localAreaForBlog(blog), containedInPlace: { "@type": "City", name: "Jaipur", containedInPlace: { "@type": "State", name: "Rajasthan" } } },
+      areaServed: { "@type": "City", name: "Jaipur", containedInPlace: { "@type": "State", name: "Rajasthan" } },
     });
     schemas.push({
       "@context": "https://schema.org", "@type": "FAQPage", "@id": `${canonical}#faq`,

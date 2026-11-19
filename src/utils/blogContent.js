@@ -5,6 +5,10 @@ export function blogBlocks(content = "") {
   });
 }
 
+export function blogContentWithoutFaq(content = "") {
+  return String(content).replace(/(?:^|\n)#{2,3}\s*(?:frequently asked questions|faqs)\b[\s\S]*?(?=\n#{2}\s|$)/i, "").trim();
+}
+
 export function inlineParts(value) {
   const parts = []; let end = 0;
   for (const match of String(value).matchAll(/\[([^\]]+)\]\(([^\s)]+)\)/g)) {
