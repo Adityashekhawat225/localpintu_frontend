@@ -58,3 +58,5 @@
     color: #bb4c14 !important;
   }
 }
+
+.nav-location-dialog{max-height:min(90dvh,860px);overflow-y:auto}

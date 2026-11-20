@@ -1,579 +1,575 @@
 {
-  "generatedAt": "2026-10-16T10:57:41.416Z",
+  "generatedAt": "2026-11-20T12:10:45.016Z",
   "scope": "Published blog API content and shared metadata rules. This does not verify Google indexing, ranking, or rendered HTML.",
-  "pages": 49,
-  "passed": false,
+  "pages": 63,
+  "passed": true,
   "rows": [
     {
-      "slug": "ac-gas-filling",
-      "title": "AC Gas Filling | LocalPintu",
-      "description": "Affordable AC gas refilling and cooling solutions in Jaipur.",
-      "canonical": "https://localpintu.com/blogs/ac-gas-filling",
-      "words": 496,
+      "slug": "ac-jet-service-near-me-jaipur",
+      "title": "AC Jet Service Near Me in Jaipur: What the Visit Should | LocalPintu",
+      "description": "Looking for AC jet service near you in Jaipur? Compare cleaning scope, prepare your room and learn which cooling or drainage faults need a separate checkup.",
+      "canonical": "https://localpintu.com/blogs/ac-jet-service-near-me-jaipur",
+      "words": 955,
       "issues": [],
-      "editorialReview": [
-        "Using excerpt for search description"
-      ]
+      "editorialReview": []
     },
     {
       "slug": "ac-not-cooling-safe-checks-jaipur",
-      "title": "AC Not Cooling? Safe Checks for Jaipur Homes | LocalPintu",
-      "description": "AC not cooling in Jaipur? Check settings, filter airflow and outdoor clearance safely, then learn when professional AC diagnosis is needed.",
+      "title": "AC Not Cooling in Jaipur? Safe Checks Before You Book a | LocalPintu",
+      "description": "An AC that runs without cooling may have an airflow, setting or component issue. Follow these safe checks for Jaipur homes and learn when an AC technician should diagnose",
       "canonical": "https://localpintu.com/blogs/ac-not-cooling-safe-checks-jaipur",
-      "words": 417,
+      "words": 897,
       "issues": [],
       "editorialReview": []
     },
     {
-      "slug": "ac-service-vs-repair-jaipur",
-      "title": "AC Service vs AC Repair in Jaipur | LocalPintu",
-      "description": "Confused between AC cleaning, routine service and repair? Compare the purpose of each visit and the questions to ask before booking in Jaipur.",
-      "canonical": "https://localpintu.com/blogs/ac-service-vs-repair-jaipur",
-      "words": 481,
+      "slug": "ac-repair-near-me-jaipur",
+      "title": "AC Repair Near Me in Jaipur | LocalPintu",
+      "description": "Need AC repair near you in Jaipur? Learn what to note about a leak or cooling problem, when to switch off and what to confirm before booking.",
+      "canonical": "https://localpintu.com/blogs/ac-repair-near-me-jaipur",
+      "words": 1034,
       "issues": [],
       "editorialReview": []
     },
     {
-      "slug": "affordable-freezer-repair-in-vaishali-nagar-jaipur",
-      "title": "Affordable Freezer Repair in Vaishali Nagar Jaipur | LocalPintu",
-      "description": "Expert freezer repair services in Vaishali Nagar Jaipur.",
-      "canonical": "https://localpintu.com/blogs/affordable-freezer-repair-in-vaishali-nagar-jaipur",
-      "words": 678,
+      "slug": "ac-service-in-jaipur",
+      "title": "AC Service in Jaipur | LocalPintu",
+      "description": "Need AC service in Jaipur? Understand routine maintenance versus fault repair, prepare the model and symptom, and confirm the service plan scope before booking.",
+      "canonical": "https://localpintu.com/blogs/ac-service-in-jaipur",
+      "words": 1139,
       "issues": [],
-      "editorialReview": [
-        "Using excerpt for search description"
-      ]
+      "editorialReview": []
     },
     {
       "slug": "air-conditioner-repair-services-start-from-199",
       "title": "Air Conditioner Repair Services Start From 199 | LocalPintu",
-      "description": "Affordable AC repair services starting at just ₹199.",
+      "description": "Affordable AC repair services starting at just ₹199. Check Jaipur pincode availability, confirm the work scope and estimate, and book with LocalPintu.",
       "canonical": "https://localpintu.com/blogs/air-conditioner-repair-services-start-from-199",
-      "words": 661,
+      "words": 1153,
       "issues": [],
-      "editorialReview": [
-        "Using excerpt for search description"
-      ]
+      "editorialReview": []
     },
     {
       "slug": "amc-service",
       "title": "AMC Service | LocalPintu",
-      "description": "Annual maintenance contract services for home appliances.",
+      "description": "Annual maintenance contract services for home appliances. Check Jaipur pincode availability, confirm the work scope and estimate, and book with LocalPintu.",
       "canonical": "https://localpintu.com/blogs/amc-service",
-      "words": 506,
+      "words": 971,
       "issues": [],
-      "editorialReview": [
-        "Using excerpt for search description"
-      ]
+      "editorialReview": []
     },
     {
       "slug": "appliance-repair-services-in-jaipur",
       "title": "Appliance Repair Services in Jaipur | LocalPintu",
-      "description": "Complete home appliance repair solutions across Jaipur.",
+      "description": "Complete home appliance repair solutions across Jaipur. Check Jaipur pincode availability, confirm the work scope and estimate, and book with LocalPintu.",
       "canonical": "https://localpintu.com/blogs/appliance-repair-services-in-jaipur",
-      "words": 1285,
+      "words": 1757,
       "issues": [],
-      "editorialReview": [
-        "Using excerpt for search description"
-      ]
+      "editorialReview": []
     },
     {
       "slug": "best-ac-repair-and-service-in-jaipur",
       "title": "Best AC Repair and Service in Jaipur | LocalPintu",
-      "description": "Best AC Repair and Service in Jaipur",
+      "description": "Best AC Repair and Service in Jaipur. Check Jaipur pincode availability, confirm the work scope and estimate, and book with LocalPintu.",
       "canonical": "https://localpintu.com/blogs/best-ac-repair-and-service-in-jaipur",
-      "words": 449,
+      "words": 937,
       "issues": [],
-      "editorialReview": [
-        "Using excerpt for search description"
-      ]
+      "editorialReview": []
     },
     {
       "slug": "best-emergency-refrigerator-repair-in-mansarovar-jaipur",
       "title": "Best Emergency Refrigerator Repair in Mansarovar Jaipur | LocalPintu",
-      "description": "Emergency refrigerator repair services in Mansarovar Jaipur.",
+      "description": "Emergency refrigerator repair services in Mansarovar Jaipur. Check Jaipur pincode availability, confirm the work scope and estimate, and book with LocalPintu.",
       "canonical": "https://localpintu.com/blogs/best-emergency-refrigerator-repair-in-mansarovar-jaipur",
-      "words": 644,
+      "words": 1131,
       "issues": [],
-      "editorialReview": [
-        "Using excerpt for search description"
-      ]
+      "editorialReview": []
     },
     {
       "slug": "best-kitchen-chimney-repair-service-in-jaipur",
       "title": "Best Kitchen Chimney Repair Service in Jaipur | LocalPintu",
-      "description": "Professional kitchen chimney repair and maintenance services.",
+      "description": "Professional kitchen chimney repair and maintenance services. Check Jaipur pincode availability, confirm the work scope and estimate, and book with LocalPintu.",
       "canonical": "https://localpintu.com/blogs/best-kitchen-chimney-repair-service-in-jaipur",
-      "words": 262,
+      "words": 753,
       "issues": [],
-      "editorialReview": [
-        "Using excerpt for search description"
-      ]
+      "editorialReview": []
     },
     {
       "slug": "best-microwave-oven-repair-in-khatipura-jaipur",
       "title": "Best Microwave Oven Repair in Khatipura Jaipur | LocalPintu",
-      "description": "Trusted microwave oven repair services in Khatipura Jaipur.",
+      "description": "Trusted microwave oven repair services in Khatipura Jaipur. Check Jaipur pincode availability, confirm the work scope and estimate, and book with LocalPintu.",
       "canonical": "https://localpintu.com/blogs/best-microwave-oven-repair-in-khatipura-jaipur",
-      "words": 0,
-      "issues": [
-        "No original article body"
-      ],
-      "editorialReview": [
-        "Review content depth for the topic; word count is not a ranking target",
-        "Using excerpt for search description"
-      ]
+      "words": 484,
+      "issues": [],
+      "editorialReview": []
     },
     {
       "slug": "best-refrigerator-repair-in-mansarovar-jaipur",
       "title": "Best Refrigerator Repair in Mansarovar Jaipur | LocalPintu",
-      "description": "Trusted refrigerator repair experts in Mansarovar Jaipur.",
+      "description": "Trusted refrigerator repair experts in Mansarovar Jaipur. Check Jaipur pincode availability, confirm the work scope and estimate, and book with LocalPintu.",
       "canonical": "https://localpintu.com/blogs/best-refrigerator-repair-in-mansarovar-jaipur",
-      "words": 0,
-      "issues": [
-        "No original article body"
-      ],
-      "editorialReview": [
-        "Review content depth for the topic; word count is not a ranking target",
-        "Using excerpt for search description"
-      ]
-    },
-    {
-      "slug": "best-washing-machine-repair-service-in-jaipur",
-      "title": "Best Washing Machine Repair Service in Jaipur | LocalPintu",
-      "description": "Reliable washing machine repair services across Jaipur.",
-      "canonical": "https://localpintu.com/blogs/best-washing-machine-repair-service-in-jaipur",
-      "words": 357,
+      "words": 483,
       "issues": [],
-      "editorialReview": [
-        "Using excerpt for search description"
-      ]
+      "editorialReview": []
     },
     {
-      "slug": "best-water-purifier-repair-service-in-jaipur",
-      "title": "Best Water Purifier Repair Service in Jaipur | LocalPintu",
-      "description": "Expert water purifier and RO repair services in Jaipur.",
-      "canonical": "https://localpintu.com/blogs/best-water-purifier-repair-service-in-jaipur",
-      "words": 0,
-      "issues": [
-        "No original article body"
-      ],
-      "editorialReview": [
-        "Review content depth for the topic; word count is not a ranking target",
-        "Using excerpt for search description"
-      ]
+      "slug": "carpenter-service-in-jaipur",
+      "title": "Carpenter Service in Jaipur | LocalPintu",
+      "description": "Need carpenter service in Jaipur? Prepare the furniture details, safe access and photos, and confirm whether adjustment, replacement hardware or custom work is included.",
+      "canonical": "https://localpintu.com/blogs/carpenter-service-in-jaipur",
+      "words": 1093,
+      "issues": [],
+      "editorialReview": []
     },
     {
       "slug": "chimney-installation-service",
       "title": "Chimney Installation Service | LocalPintu",
-      "description": "Professional kitchen chimney installation services in Jaipur.",
+      "description": "Professional kitchen chimney installation services in Jaipur. Check Jaipur pincode availability, confirm the work scope and estimate, and book with LocalPintu.",
       "canonical": "https://localpintu.com/blogs/chimney-installation-service",
-      "words": 573,
+      "words": 1052,
       "issues": [],
-      "editorialReview": [
-        "Using excerpt for search description"
-      ]
+      "editorialReview": []
     },
     {
       "slug": "door-step-geyser-repair-and-installation-service",
       "title": "Door Step Geyser Repair and Installation Service | LocalPintu",
-      "description": "Doorstep geyser repair and installation by trained technicians.",
+      "description": "Doorstep geyser repair and installation by trained technicians. Check Jaipur pincode availability, confirm the work scope and estimate, and book with LocalPintu.",
       "canonical": "https://localpintu.com/blogs/door-step-geyser-repair-and-installation-service",
-      "words": 633,
+      "words": 1123,
       "issues": [],
-      "editorialReview": [
-        "Using excerpt for search description"
-      ]
+      "editorialReview": []
+    },
+    {
+      "slug": "double-door-refrigerator-repair-near-me",
+      "title": "Double Door Refrigerator Repair Near Me | LocalPintu",
+      "description": "Need double door refrigerator repair near you? Prepare the model and compartment details, describe noise or cooling changes and confirm a diagnosisled service visit.",
+      "canonical": "https://localpintu.com/blogs/double-door-refrigerator-repair-near-me",
+      "words": 1129,
+      "issues": [],
+      "editorialReview": []
+    },
+    {
+      "slug": "electrician-near-me-jaipur",
+      "title": "Electrician Near Me in Jaipur | LocalPintu",
+      "description": "Need an electrician near you in Jaipur? Learn what to report when an MCB trips, what not to touch and how to confirm the work scope before booking.",
+      "canonical": "https://localpintu.com/blogs/electrician-near-me-jaipur",
+      "words": 1127,
+      "issues": [],
+      "editorialReview": []
     },
     {
       "slug": "electrician-service-in-jaipur",
       "title": "Electrician Service in Jaipur | LocalPintu",
-      "description": "Professional electrician services for homes and offices in Jaipur.",
+      "description": "Professional electrician services for homes and offices in Jaipur. Check Jaipur pincode availability, confirm the work scope and estimate, and book with LocalPintu.",
       "canonical": "https://localpintu.com/blogs/electrician-service-in-jaipur",
-      "words": 0,
-      "issues": [
-        "No original article body"
-      ],
-      "editorialReview": [
-        "Review content depth for the topic; word count is not a ranking target",
-        "Using excerpt for search description"
-      ]
+      "words": 490,
+      "issues": [],
+      "editorialReview": []
     },
     {
       "slug": "fridge-cooling-repair-service",
       "title": "Fridge Cooling Repair Service | LocalPintu",
-      "description": "Quick solutions for refrigerator cooling problems.",
+      "description": "Quick solutions for refrigerator cooling problems. Check Jaipur pincode availability, confirm the work scope and estimate, and book with LocalPintu.",
       "canonical": "https://localpintu.com/blogs/fridge-cooling-repair-service",
-      "words": 661,
+      "words": 1140,
       "issues": [],
-      "editorialReview": [
-        "Using excerpt for search description"
-      ]
+      "editorialReview": []
     },
     {
-      "slug": "front-load-washing-machine-smell-cleaning-jaipur",
-      "title": "Front-Load Washing Machine Smell: Care Guide | LocalPintu",
-      "description": "A musty front-load washer needs the right cleaning routine. Learn safe drum, seal and detergent-drawer care, plus when to request service in Jaipur.",
-      "canonical": "https://localpintu.com/blogs/front-load-washing-machine-smell-cleaning-jaipur",
-      "words": 478,
+      "slug": "fridge-repair-in-jaipur",
+      "title": "Fridge Repair in Jaipur | LocalPintu",
+      "description": "Book fridge repair in Jaipur for a door, cooling, noise or leak problem. Share the model and symptom; request diagnosis before parts replacement.",
+      "canonical": "https://localpintu.com/blogs/fridge-repair-in-jaipur",
+      "words": 384,
       "issues": [],
       "editorialReview": []
     },
     {
       "slug": "furniture-repair-and-service-in-jaipur",
       "title": "Furniture Repair and Service in Jaipur | LocalPintu",
-      "description": "Professional furniture repair and restoration services in Jaipur.",
+      "description": "Professional furniture repair and restoration services in Jaipur. Check Jaipur pincode availability, confirm the work scope and estimate, and book with LocalPintu.",
       "canonical": "https://localpintu.com/blogs/furniture-repair-and-service-in-jaipur",
-      "words": 0,
-      "issues": [
-        "No original article body"
-      ],
-      "editorialReview": [
-        "Review content depth for the topic; word count is not a ranking target",
-        "Using excerpt for search description"
-      ]
+      "words": 489,
+      "issues": [],
+      "editorialReview": []
+    },
+    {
+      "slug": "geyser-installation-in-jaipur",
+      "title": "Geyser Installation in Jaipur | LocalPintu",
+      "description": "Planning geyser installation in Jaipur? Prepare the model and installation location, confirm plumbing and electrical scope, and review the estimate before work starts.",
+      "canonical": "https://localpintu.com/blogs/geyser-installation-in-jaipur",
+      "words": 861,
+      "issues": [],
+      "editorialReview": []
+    },
+    {
+      "slug": "geyser-installation-in-mansarovar",
+      "title": "Geyser Installation in Mansarovar | LocalPintu",
+      "description": "Planning geyser installation in Mansarovar? Share the appliance model and site details, confirm local availability and agree on plumbing, electrical and material scope fi",
+      "canonical": "https://localpintu.com/blogs/geyser-installation-in-mansarovar",
+      "words": 1037,
+      "issues": [],
+      "editorialReview": []
     },
     {
       "slug": "geyser-not-heating-repair",
       "title": "Geyser Not Heating Repair | LocalPintu",
-      "description": "Fix geyser heating issues with expert repair technicians.",
+      "description": "Fix geyser heating issues with expert repair technicians. Check Jaipur pincode availability, confirm the work scope and estimate, and book with LocalPintu.",
       "canonical": "https://localpintu.com/blogs/geyser-not-heating-repair",
-      "words": 0,
-      "issues": [
-        "No original article body"
-      ],
-      "editorialReview": [
-        "Review content depth for the topic; word count is not a ranking target",
-        "Using excerpt for search description"
-      ]
+      "words": 956,
+      "issues": [],
+      "editorialReview": []
     },
     {
       "slug": "geyser-not-heating-water-safe-checks-jaipur",
-      "title": "Geyser Not Heating? Safe Checks in Jaipur | LocalPintu",
-      "description": "Geyser not heating in Jaipur? Check external settings safely, stop for leaks or electrical trips, and learn when a technician should inspect it.",
+      "title": "Geyser Not Heating Water? Safe Checks for Jaipur Homes | LocalPintu",
+      "description": "A geyser that gives no hot water, trips power or leaks needs careful handling. Use this safetyfirst guide to check external settings and know when to book a technician in",
       "canonical": "https://localpintu.com/blogs/geyser-not-heating-water-safe-checks-jaipur",
-      "words": 387,
+      "words": 859,
       "issues": [],
       "editorialReview": []
     },
     {
       "slug": "geyser-repair-service-in-khatipura-jaipur",
       "title": "Geyser Repair Service in Khatipura Jaipur | LocalPintu",
-      "description": "Expert geyser repair and maintenance services in Khatipura Jaipur.",
+      "description": "Expert geyser repair and maintenance services in Khatipura Jaipur. Check Jaipur pincode availability, confirm the work scope and estimate, and book with LocalPintu.",
       "canonical": "https://localpintu.com/blogs/geyser-repair-service-in-khatipura-jaipur",
-      "words": 0,
-      "issues": [
-        "No original article body"
-      ],
-      "editorialReview": [
-        "Review content depth for the topic; word count is not a ranking target",
-        "Using excerpt for search description"
-      ]
+      "words": 486,
+      "issues": [],
+      "editorialReview": []
+    },
+    {
+      "slug": "geyser-service-in-jaipur",
+      "title": "Geyser Service in Jaipur | LocalPintu",
+      "description": "Need geyser service in Jaipur? Learn what to check safely, what to tell a technician and how to confirm the inspection and repair scope before booking.",
+      "canonical": "https://localpintu.com/blogs/geyser-service-in-jaipur",
+      "words": 1021,
+      "issues": [],
+      "editorialReview": []
+    },
+    {
+      "slug": "kitchen-chimney-cleaning-service-jaipur",
+      "title": "Kitchen Chimney Cleaning in Jaipur: What to Book and | LocalPintu",
+      "description": "Book the right chimney cleaning service in Jaipur. Understand basic and deep cleaning, filter care, visit preparation and checks after service.",
+      "canonical": "https://localpintu.com/blogs/kitchen-chimney-cleaning-service-jaipur",
+      "words": 972,
+      "issues": [],
+      "editorialReview": []
+    },
+    {
+      "slug": "kitchen-chimney-low-suction-jaipur",
+      "title": "Kitchen Chimney Low Suction in Jaipur: Cleaning or | LocalPintu",
+      "description": "Kitchen chimney suction reduced in Jaipur? Understand cleaning versus diagnosis, prepare the kitchen and compare suitable service plans before booking.",
+      "canonical": "https://localpintu.com/blogs/kitchen-chimney-low-suction-jaipur",
+      "words": 946,
+      "issues": [],
+      "editorialReview": []
     },
     {
       "slug": "microwave-not-heating-safe-checks-jaipur",
-      "title": "Microwave Not Heating? Safe Jaipur Repair Guide",
-      "description": "Microwave not heating in Jaipur? Check settings and cookware safely, avoid opening the cabinet, and learn when to arrange professional repair.",
+      "title": "Microwave Not Heating? Safe Checks and Repair Signs for | LocalPintu",
+      "description": "A microwave that runs without heating may have a setting, door or internal component fault. Learn safe checks, what not to open and when to book a Jaipur microwave repair",
       "canonical": "https://localpintu.com/blogs/microwave-not-heating-safe-checks-jaipur",
-      "words": 401,
+      "words": 871,
       "issues": [],
       "editorialReview": []
     },
     {
       "slug": "microwave-oven-repair-and-service-in-murlipura-jaipur",
       "title": "Microwave Oven Repair and Service in Murlipura Jaipur | LocalPintu",
-      "description": "Doorstep microwave oven repair services in Murlipura Jaipur.",
+      "description": "Doorstep microwave oven repair services in Murlipura Jaipur. Check Jaipur pincode availability, confirm the work scope and estimate, and book with LocalPintu.",
       "canonical": "https://localpintu.com/blogs/microwave-oven-repair-and-service-in-murlipura-jaipur",
-      "words": 0,
-      "issues": [
-        "No original article body"
-      ],
-      "editorialReview": [
-        "Review content depth for the topic; word count is not a ranking target",
-        "Using excerpt for search description"
-      ]
+      "words": 492,
+      "issues": [],
+      "editorialReview": []
     },
     {
       "slug": "microwave-oven-repair-service-in-jaipur",
       "title": "Microwave Oven Repair Service in Jaipur | LocalPintu",
-      "description": "Affordable microwave oven repair services in Jaipur.",
+      "description": "Affordable microwave oven repair services in Jaipur. Check Jaipur pincode availability, confirm the work scope and estimate, and book with LocalPintu.",
       "canonical": "https://localpintu.com/blogs/microwave-oven-repair-service-in-jaipur",
-      "words": 0,
-      "issues": [
-        "No original article body"
-      ],
-      "editorialReview": [
-        "Review content depth for the topic; word count is not a ranking target",
-        "Using excerpt for search description"
-      ]
+      "words": 484,
+      "issues": [],
+      "editorialReview": []
     },
     {
       "slug": "microwave-oven-service-in-malviya-nagar",
       "title": "Microwave Oven Service in Malviya Nagar | LocalPintu",
-      "description": "Reliable microwave oven services in Malviya Nagar Jaipur.",
+      "description": "Reliable microwave oven services in Malviya Nagar Jaipur. Check Jaipur pincode availability, confirm the work scope and estimate, and book with LocalPintu.",
       "canonical": "https://localpintu.com/blogs/microwave-oven-service-in-malviya-nagar",
-      "words": 730,
+      "words": 1214,
       "issues": [],
-      "editorialReview": [
-        "Using excerpt for search description"
-      ]
+      "editorialReview": []
     },
     {
       "slug": "microwave-repair-and-service-in-jhotwara-jaipur",
       "title": "Microwave Repair and Service in Jhotwara Jaipur | LocalPintu",
-      "description": "Professional microwave oven repair services in Jhotwara Jaipur.",
+      "description": "Professional microwave oven repair services in Jhotwara Jaipur. Check Jaipur pincode availability, confirm the work scope and estimate, and book with LocalPintu.",
       "canonical": "https://localpintu.com/blogs/microwave-repair-and-service-in-jhotwara-jaipur",
-      "words": 0,
-      "issues": [
-        "No original article body"
-      ],
-      "editorialReview": [
-        "Review content depth for the topic; word count is not a ranking target",
-        "Using excerpt for search description"
-      ]
+      "words": 488,
+      "issues": [],
+      "editorialReview": []
     },
     {
       "slug": "microwave-repair-and-service-in-raja-park-jaipur",
       "title": "Microwave Repair and Service in Raja Park Jaipur | LocalPintu",
-      "description": "Trusted microwave repair services in Raja Park Jaipur.",
+      "description": "Trusted microwave repair services in Raja Park Jaipur. Check Jaipur pincode availability, confirm the work scope and estimate, and book with LocalPintu.",
       "canonical": "https://localpintu.com/blogs/microwave-repair-and-service-in-raja-park-jaipur",
-      "words": 701,
+      "words": 1193,
       "issues": [],
-      "editorialReview": [
-        "Using excerpt for search description"
-      ]
+      "editorialReview": []
     },
     {
       "slug": "microwave-repair-and-service-in-vaishali-nagar-jaipur",
       "title": "Microwave Repair and Service in Vaishali Nagar Jaipur | LocalPintu",
-      "description": "Affordable microwave repair services in Vaishali Nagar Jaipur.",
+      "description": "Affordable microwave repair services in Vaishali Nagar Jaipur. Check Jaipur pincode availability, confirm the work scope and estimate, and book with LocalPintu.",
       "canonical": "https://localpintu.com/blogs/microwave-repair-and-service-in-vaishali-nagar-jaipur",
-      "words": 0,
-      "issues": [
-        "No original article body"
-      ],
-      "editorialReview": [
-        "Review content depth for the topic; word count is not a ranking target",
-        "Using excerpt for search description"
-      ]
+      "words": 492,
+      "issues": [],
+      "editorialReview": []
     },
     {
       "slug": "microwave-repair-in-patrakar-colony-jaipur",
       "title": "Microwave Repair in Patrakar Colony Jaipur | LocalPintu",
-      "description": "Expert microwave repair services in Patrakar Colony Jaipur.",
+      "description": "Expert microwave repair services in Patrakar Colony Jaipur. Check Jaipur pincode availability, confirm the work scope and estimate, and book with LocalPintu.",
       "canonical": "https://localpintu.com/blogs/microwave-repair-in-patrakar-colony-jaipur",
-      "words": 667,
+      "words": 1151,
       "issues": [],
-      "editorialReview": [
-        "Using excerpt for search description"
-      ]
+      "editorialReview": []
+    },
+    {
+      "slug": "microwave-repair-near-me-jaipur",
+      "title": "Microwave Repair Near Me in Jaipur | LocalPintu",
+      "description": "Find microwave repair near you in Jaipur with a safe booking checklist for heating faults, unusual noises, sparking and the questions to ask before repair.",
+      "canonical": "https://localpintu.com/blogs/microwave-repair-near-me-jaipur",
+      "words": 1022,
+      "issues": [],
+      "editorialReview": []
     },
     {
       "slug": "microwave-repair-service-near-me-mansarovar-jaipur",
       "title": "Microwave Repair Service Near Me Mansarovar Jaipur | LocalPintu",
-      "description": "Fast microwave oven repair services in Mansarovar Jaipur.",
+      "description": "Fast microwave oven repair services in Mansarovar Jaipur. Check Jaipur pincode availability, confirm the work scope and estimate, and book with LocalPintu.",
       "canonical": "https://localpintu.com/blogs/microwave-repair-service-near-me-mansarovar-jaipur",
-      "words": 0,
-      "issues": [
-        "No original article body"
-      ],
-      "editorialReview": [
-        "Review content depth for the topic; word count is not a ranking target",
-        "Using excerpt for search description"
-      ]
+      "words": 488,
+      "issues": [],
+      "editorialReview": []
     },
     {
       "slug": "microwave-service-center-near-me-in-mansarovar-jaipur",
       "title": "Microwave Service Center Near Me in Mansarovar Jaipur | LocalPintu",
-      "description": "Find trusted microwave service centers near you in Mansarovar.",
+      "description": "Find trusted microwave service centers near you in Mansarovar. Check Jaipur pincode availability, confirm the work scope and estimate, and book with LocalPintu.",
       "canonical": "https://localpintu.com/blogs/microwave-service-center-near-me-in-mansarovar-jaipur",
-      "words": 0,
-      "issues": [
-        "No original article body"
-      ],
-      "editorialReview": [
-        "Review content depth for the topic; word count is not a ranking target",
-        "Using excerpt for search description"
-      ]
-    },
-    {
-      "slug": "refrigerator-making-noise-jaipur",
-      "title": "Refrigerator Making Noise in Jaipur? | LocalPintu",
-      "description": "A humming or rattling fridge does not always need a new compressor. Learn which observations help and when to request refrigerator repair in Jaipur.",
-      "canonical": "https://localpintu.com/blogs/refrigerator-making-noise-jaipur",
-      "words": 478,
+      "words": 492,
       "issues": [],
       "editorialReview": []
     },
     {
       "slug": "refrigerator-not-cooling-guide-jaipur",
-      "title": "Refrigerator Not Cooling? Jaipur Troubleshooting Guide",
-      "description": "Refrigerator not cooling in Jaipur? Check airflow, door sealing and settings safely, then learn which symptoms need a professional inspection.",
+      "title": "Refrigerator Not Cooling Properly: A Jaipur Homeowner's | LocalPintu",
+      "description": "Find safe first checks for a refrigerator that is warm, noisy or forming excess frost. This Jaipurfocused guide explains warning signs and what to ask during repair diagn",
       "canonical": "https://localpintu.com/blogs/refrigerator-not-cooling-guide-jaipur",
-      "words": 393,
+      "words": 866,
       "issues": [],
       "editorialReview": []
     },
     {
       "slug": "refrigerator-repair-and-service-in-mansarovar-jaipur",
       "title": "Refrigerator Repair and Service in Mansarovar Jaipur | LocalPintu",
-      "description": "Professional fridge repair solutions in Mansarovar Jaipur.",
+      "description": "Professional fridge repair solutions in Mansarovar Jaipur. Check Jaipur pincode availability, confirm the work scope and estimate, and book with LocalPintu.",
       "canonical": "https://localpintu.com/blogs/refrigerator-repair-and-service-in-mansarovar-jaipur",
-      "words": 825,
+      "words": 1316,
       "issues": [],
-      "editorialReview": [
-        "Using excerpt for search description"
-      ]
+      "editorialReview": []
     },
     {
       "slug": "refrigerator-repair-and-services-in-malviya-nagar",
       "title": "Refrigerator Repair and Services in Malviya Nagar | LocalPintu",
-      "description": "Doorstep refrigerator repair and maintenance in Malviya Nagar.",
+      "description": "Doorstep refrigerator repair and maintenance in Malviya Nagar. Check Jaipur pincode availability, confirm the work scope and estimate, and book with LocalPintu.",
       "canonical": "https://localpintu.com/blogs/refrigerator-repair-and-services-in-malviya-nagar",
-      "words": 0,
-      "issues": [
-        "No original article body"
-      ],
-      "editorialReview": [
-        "Review content depth for the topic; word count is not a ranking target",
-        "Using excerpt for search description"
-      ]
+      "words": 491,
+      "issues": [],
+      "editorialReview": []
+    },
+    {
+      "slug": "refrigerator-repair-near-me",
+      "title": "Refrigerator Repair Near Me | LocalPintu",
+      "description": "Find refrigerator repair near you with a clear checklist for cooling, noise and leakage symptoms, safe preparation and what to confirm with a technician.",
+      "canonical": "https://localpintu.com/blogs/refrigerator-repair-near-me",
+      "words": 915,
+      "issues": [],
+      "editorialReview": []
     },
     {
       "slug": "refrigerator-service-centre-near-me-mansarovar-jaipur",
       "title": "Refrigerator Service Centre Near Me Mansarovar Jaipur | LocalPintu",
-      "description": "Trusted refrigerator repair services in Mansarovar Jaipur.",
+      "description": "Trusted refrigerator repair services in Mansarovar Jaipur. Check Jaipur pincode availability, confirm the work scope and estimate, and book with LocalPintu.",
       "canonical": "https://localpintu.com/blogs/refrigerator-service-centre-near-me-mansarovar-jaipur",
-      "words": 0,
-      "issues": [
-        "No original article body"
-      ],
-      "editorialReview": [
-        "Review content depth for the topic; word count is not a ranking target",
-        "Using excerpt for search description"
-      ]
+      "words": 491,
+      "issues": [],
+      "editorialReview": []
     },
     {
       "slug": "ro-filter-replacement-service",
       "title": "RO Filter Replacement Service | LocalPintu",
-      "description": "Get genuine RO filter replacement and maintenance services in Jaipur.",
+      "description": "Get genuine RO filter replacement and maintenance services in Jaipur. Check Jaipur pincode availability, confirm the work scope and estimate, and book with LocalPintu.",
       "canonical": "https://localpintu.com/blogs/ro-filter-replacement-service",
-      "words": 609,
+      "words": 1094,
       "issues": [],
-      "editorialReview": [
-        "Using excerpt for search description"
-      ]
+      "editorialReview": []
     },
     {
       "slug": "ro-installation",
-      "title": "RO Installation | LocalPintu",
-      "description": "Professional RO installation and setup services in Jaipur.",
+      "title": "RO Installation in Jaipur | LocalPintu",
+      "description": "Yes—Jaipur residents can book LocalPintu's Water Purifier Installation plan, subject to pincode availability. Check your RO model, installation point and any extra work b",
       "canonical": "https://localpintu.com/blogs/ro-installation",
-      "words": 0,
-      "issues": [
-        "No original article body"
-      ],
-      "editorialReview": [
-        "Review content depth for the topic; word count is not a ranking target",
-        "Using excerpt for search description"
-      ]
-    },
-    {
-      "slug": "ro-installation-service-jaipur",
-      "title": "RO Installation Service Jaipur | LocalPintu",
-      "description": "RO Installation Service Jaipur",
-      "canonical": "https://localpintu.com/blogs/ro-installation-service-jaipur",
-      "words": 787,
+      "words": 1215,
       "issues": [],
-      "editorialReview": [
-        "Using excerpt for search description"
-      ]
+      "editorialReview": []
     },
     {
-      "slug": "ro-water-purifier-low-flow-guide-jaipur",
-      "title": "RO Water Purifier Low Flow? Jaipur Service Guide",
-      "description": "RO purifier flow low in Jaipur? Check the tap, inlet and storage use safely, and learn when filter or system diagnosis is needed.",
-      "canonical": "https://localpintu.com/blogs/ro-water-purifier-low-flow-guide-jaipur",
-      "words": 389,
+      "slug": "ro-repair-in-jaipur",
+      "title": "RO Repair in Jaipur | LocalPintu",
+      "description": "Book RO repair in Jaipur with a practical fault checklist for low flow, leakage, unusual taste or shutdowns, plus questions to ask before replacing filters or parts.",
+      "canonical": "https://localpintu.com/blogs/ro-repair-in-jaipur",
+      "words": 561,
+      "issues": [],
+      "editorialReview": []
+    },
+    {
+      "slug": "ro-service-near-me-jaipur",
+      "title": "RO Service Near Me in Jaipur | LocalPintu",
+      "description": "Looking for RO service near you in Jaipur? Record the purifier model, lowflow pattern and service history and confirm diagnosis, coverage and replacement costs first.",
+      "canonical": "https://localpintu.com/blogs/ro-service-near-me-jaipur",
+      "words": 897,
+      "issues": [],
+      "editorialReview": []
+    },
+    {
+      "slug": "ro-uninstallation-near-me",
+      "title": "RO Uninstallation Near Me | LocalPintu",
+      "description": "Find RO uninstallation near you with a checklist for purifier details, safe removal, waterline handling and whether transport or reinstallation is a separate service.",
+      "canonical": "https://localpintu.com/blogs/ro-uninstallation-near-me",
+      "words": 946,
       "issues": [],
       "editorialReview": []
     },
     {
       "slug": "semi-automatic-washing-machine-repair-jaipur",
       "title": "Semi Automatic Washing Machine Repair Jaipur | LocalPintu",
-      "description": "Affordable semi automatic washing machine repair services in Jaipur.",
+      "description": "Affordable semi automatic washing machine repair services in Jaipur. Check Jaipur pincode availability, confirm the work scope and estimate, and book with LocalPintu.",
       "canonical": "https://localpintu.com/blogs/semi-automatic-washing-machine-repair-jaipur",
-      "words": 899,
+      "words": 1386,
       "issues": [],
-      "editorialReview": [
-        "Using excerpt for search description"
-      ]
+      "editorialReview": []
     },
     {
       "slug": "top-carpenter-services-in-jaipur",
       "title": "Top Carpenter Services in Jaipur | LocalPintu",
-      "description": "Reliable carpenter services for furniture repair and installation.",
+      "description": "Reliable carpenter services for furniture repair and installation. Check Jaipur pincode availability, confirm the work scope and estimate, and book with LocalPintu.",
       "canonical": "https://localpintu.com/blogs/top-carpenter-services-in-jaipur",
-      "words": 0,
-      "issues": [
-        "No original article body"
-      ],
-      "editorialReview": [
-        "Review content depth for the topic; word count is not a ranking target",
-        "Using excerpt for search description"
-      ]
-    },
-    {
-      "slug": "washing-machine-drum-repair",
-      "title": "Washing Machine Drum Repair | LocalPintu",
-      "description": "Professional washing machine drum repair services by experts.",
-      "canonical": "https://localpintu.com/blogs/washing-machine-drum-repair",
-      "words": 0,
-      "issues": [
-        "No original article body"
-      ],
-      "editorialReview": [
-        "Review content depth for the topic; word count is not a ranking target",
-        "Using excerpt for search description"
-      ]
-    },
-    {
-      "slug": "washing-machine-maintenance-guide-jaipur",
-      "title": "Washing Machine Maintenance Guide Jaipur | LocalPintu",
-      "description": "Learn simple washing machine care, early fault signs and safe checks for Jaipur homes. Know when a technician should inspect the appliance.",
-      "canonical": "https://localpintu.com/blogs/washing-machine-maintenance-guide-jaipur",
       "words": 485,
       "issues": [],
       "editorialReview": []
     },
     {
-      "slug": "washing-machine-not-draining-jaipur",
-      "title": "Washing Machine Not Draining in Jaipur? | LocalPintu",
-      "description": "Water left in your washing machine? Learn safe drain checks, what to tell a technician and when to book washing machine repair in Jaipur.",
-      "canonical": "https://localpintu.com/blogs/washing-machine-not-draining-jaipur",
-      "words": 471,
+      "slug": "washing-machine-drum-repair",
+      "title": "Washing Machine Drum Repair | LocalPintu",
+      "description": "Professional washing machine drum repair services by experts. Check Jaipur pincode availability, confirm the work scope and estimate, and book with LocalPintu.",
+      "canonical": "https://localpintu.com/blogs/washing-machine-drum-repair",
+      "words": 958,
+      "issues": [],
+      "editorialReview": []
+    },
+    {
+      "slug": "washing-machine-installation-jaipur-checklist",
+      "title": "Washing Machine Installation in Jaipur: Connections and | LocalPintu",
+      "description": "Installing a washing machine in Jaipur? Plan water connections, drainage, levelling and the first wash. Check installation scope before booking LocalPintu.",
+      "canonical": "https://localpintu.com/blogs/washing-machine-installation-jaipur-checklist",
+      "words": 955,
+      "issues": [],
+      "editorialReview": []
+    },
+    {
+      "slug": "washing-machine-maintenance-guide-jaipur",
+      "title": "Washing Machine Maintenance in Jaipur: 8 Checks Before a | LocalPintu",
+      "description": "Use this practical washing machine maintenance guide for Jaipur homes to spot drainage, vibration and washcycle issues early, care for the drum and know when to book a pr",
+      "canonical": "https://localpintu.com/blogs/washing-machine-maintenance-guide-jaipur",
+      "words": 964,
+      "issues": [],
+      "editorialReview": []
+    },
+    {
+      "slug": "washing-machine-repair-in-jaipur",
+      "title": "Washing Machine Repair in Jaipur | LocalPintu",
+      "description": "Book washing machine repair in Jaipur for drainage, spin, leakage, noise or power faults. Prepare the model and error details, then approve work after diagnosis.",
+      "canonical": "https://localpintu.com/blogs/washing-machine-repair-in-jaipur",
+      "words": 650,
+      "issues": [],
+      "editorialReview": []
+    },
+    {
+      "slug": "washing-machine-repair-near-me",
+      "title": "Washing Machine Repair Near Me | LocalPintu",
+      "description": "Find washing machine repair near you with a checklist for shaking, noise or leaks, safe preparation and what to ask before approving parts.",
+      "canonical": "https://localpintu.com/blogs/washing-machine-repair-near-me",
+      "words": 1054,
+      "issues": [],
+      "editorialReview": []
+    },
+    {
+      "slug": "washing-machine-repair-vaishali-nagar",
+      "title": "Washing Machine Repair in Vaishali Nagar | LocalPintu",
+      "description": "Need washing machine repair in Vaishali Nagar? Learn what to note when water remains in the drum, which safe checks to follow and what to ask before repair.",
+      "canonical": "https://localpintu.com/blogs/washing-machine-repair-vaishali-nagar",
+      "words": 1143,
+      "issues": [],
+      "editorialReview": []
+    },
+    {
+      "slug": "washing-machine-service-in-jaipur",
+      "title": "Washing Machine Service in Jaipur | LocalPintu",
+      "description": "Book washing machine service in Jaipur with a checklist for routine care, odour, cleaning and faults, and confirm whether diagnosis or replacement parts are included.",
+      "canonical": "https://localpintu.com/blogs/washing-machine-service-in-jaipur",
+      "words": 653,
       "issues": [],
       "editorialReview": []
     },
     {
       "slug": "washing-machine-service-near-you-jaipur-checklist",
-      "title": "Washing Machine Service Near You in Jaipur | LocalPintu",
-      "description": "Looking for washing machine service near you in Jaipur? Know what to share, what a visit should cover, and what to check before approving a repair.",
+      "title": "Washing Machine Service Near You in Jaipur: Booking | LocalPintu",
+      "description": "A practical checklist for finding the right washing machine service, explaining the fault and reviewing a repair estimate in Jaipur.",
       "canonical": "https://localpintu.com/blogs/washing-machine-service-near-you-jaipur-checklist",
-      "words": 481,
+      "words": 972,
+      "issues": [],
+      "editorialReview": []
+    },
+    {
+      "slug": "water-purifier-installation-near-me",
+      "title": "Water Purifier Installation Near Me | LocalPintu",
+      "description": "Find water purifier installation near you in Jaipur and prepare the model, fitting location, access details and questions to confirm before the technician visit.",
+      "canonical": "https://localpintu.com/blogs/water-purifier-installation-near-me",
+      "words": 1011,
       "issues": [],
       "editorialReview": []
     },
     {
       "slug": "window-ac-repair-service-in-jaipur",
       "title": "Window AC Repair Service in Jaipur | LocalPintu",
-      "description": "Expert window AC repair and maintenance services in Jaipur.",
+      "description": "Expert window AC repair and maintenance services in Jaipur. Check Jaipur pincode availability, confirm the work scope and estimate, and book with LocalPintu.",
       "canonical": "https://localpintu.com/blogs/window-ac-repair-service-in-jaipur",
-      "words": 884,
+      "words": 1366,
       "issues": [],
-      "editorialReview": [
-        "Using excerpt for search description"
-      ]
+      "editorialReview": []
+    },
+    {
+      "slug": "window-ac-uninstallation-jaipur",
+      "title": "Window AC Uninstallation in Jaipur | LocalPintu",
+      "description": "Planning window AC uninstallation in Jaipur? Share the unit model and access details, and confirm removal, transport, wall work and reinstallation scope before the visit.",
+      "canonical": "https://localpintu.com/blogs/window-ac-uninstallation-jaipur",
+      "words": 1068,
+      "issues": [],
+      "editorialReview": []
     }
   ]
 }

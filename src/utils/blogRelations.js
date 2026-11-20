@@ -43,6 +43,7 @@ const priorityRelatedSlugs = {
   "double-door-refrigerator-repair-near-me": ["refrigerator-not-cooling-guide-jaipur", "refrigerator-repair-near-me", "fridge-cooling-repair-service"],
   "ac-service-in-jaipur": ["ac-repair-near-me-jaipur", "ac-jet-service-near-me-jaipur", "ac-not-cooling-safe-checks-jaipur"],
   "washing-machine-service-in-jaipur": ["washing-machine-maintenance-guide-jaipur", "washing-machine-repair-near-me", "washing-machine-service-near-you-jaipur-checklist"],
+  "washing-machine-repair-in-jaipur": ["washing-machine-service-in-jaipur", "washing-machine-maintenance-guide-jaipur", "washing-machine-installation-jaipur-checklist"],
   "washing-machine-repair-vaishali-nagar": ["washing-machine-repair-near-me", "washing-machine-maintenance-guide-jaipur", "washing-machine-service-in-jaipur"],
   "ro-service-near-me-jaipur": ["ro-installation", "ro-repair-in-jaipur", "ro-filter-replacement-service"],
 };

@@ -49,7 +49,7 @@ export default function CheckoutPage() {
     setDetectionRequested(true);
     location.refreshLocation();
   };
-  const currentLocationDetected = detectionRequested && !location.loadingLocation && !location.locationError && location.serviceAvailable && Boolean(location.coordinates);
+  const currentLocationDetected = detectionRequested && !location.loadingLocation && !location.locationError && Boolean(location.coordinates);
   const locationPermissionBlocked = /permission (?:is blocked|denied)/i.test(location.locationError || "");
   const visitSectionRef = useRef(null);
   const [scrollToVisit, setScrollToVisit] = useState(false);
@@ -71,7 +71,8 @@ export default function CheckoutPage() {
   const currentSlots = availabilityKey === currentAvailabilityKey && !availabilityError ? availability : (slotSettings?.enabledSlots || []).map(timeSlot => ({ timeSlot, available: true }));
   const selectedSlot = canLoadAvailability ? currentSlots.find(item => item.timeSlot === form.timeSlot) : null;
   const visibleSlots = currentSlots.map(row => row.timeSlot).filter(slot => !isPastSlot(form.bookingDate, slot));
-  const detailsValid = Boolean(cart.items.length && location.serviceAvailable && form.bookingDate && form.timeSlot && !isPastSlot(form.bookingDate, form.timeSlot) && serviceAddress.trim().length > 0 && /^\d{6}$/.test(pin));
+  const hasResolvedArea = Boolean(location.selectedStateId && location.selectedCityId && location.selectedAreaId);
+  const detailsValid = Boolean(cart.items.length && hasResolvedArea && form.bookingDate && form.timeSlot && !isPastSlot(form.bookingDate, form.timeSlot) && serviceAddress.trim().length > 0 && /^\d{6}$/.test(pin));
 
   const valid = detailsValid && Boolean(selectedSlot?.available);
 
@@ -83,13 +84,13 @@ export default function CheckoutPage() {
   }, [canLoadAvailability, serviceIds, form.bookingDate, location.selectedAreaId, currentAvailabilityKey, slotAttempt, resuming]);
 
   useEffect(() => {
-    if (!scrollToVisit || locationMode !== "manual" || !location.serviceAvailable) return;
+    if (!scrollToVisit || locationMode !== "manual" || !hasResolvedArea) return;
     const frame = requestAnimationFrame(() => requestAnimationFrame(() => {
       visitSectionRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
       setScrollToVisit(false);
     }));
     return () => cancelAnimationFrame(frame);
-  }, [scrollToVisit, locationMode, location.serviceAvailable, location.selectedPincodeId]);
+  }, [scrollToVisit, locationMode, hasResolvedArea, location.selectedPincodeId]);
 
   useEffect(() => {
     if (cart.items.length) saveCheckoutDraft({ cartKey, form, locationMode, method, pending: pendingLogin.current });
@@ -176,7 +177,7 @@ export default function CheckoutPage() {
   };
 
   const resumeCheckout = useEffectEvent(async () => {
-    if (!resumeRef.current || !isAuthenticated || !customer || !canLoadAvailability || location.loadingLocation || !location.serviceAvailable) return;
+    if (!resumeRef.current || !isAuthenticated || !customer || !canLoadAvailability || location.loadingLocation) return;
     resumeRef.current = false;
     pendingLogin.current = false;
     saveCheckoutDraft({ cartKey, form, locationMode, method, pending: false });
@@ -191,7 +192,7 @@ export default function CheckoutPage() {
   useEffect(() => {
     const timer = window.setTimeout(() => resumeCheckout(), 0);
     return () => window.clearTimeout(timer);
-  }, [pricing.settingsReady, isAuthenticated, customer, availabilityKey, currentAvailabilityKey, canLoadAvailability, location.loadingLocation, location.serviceAvailable, availabilityError]);
+  }, [pricing.settingsReady, isAuthenticated, customer, availabilityKey, currentAvailabilityKey, canLoadAvailability, location.loadingLocation, availabilityError]);
 
 
   if (resuming) return <><Nav/><main className="commerce-page"><section className="lux-state" role="status" aria-live="polite"><FiLock/><h2>Continuing your booking</h2><p>Your selected date, time and payment method are saved. Please wait while we confirm availability.</p>{location.locationError && <><p>{location.locationError}</p><button type="button" onClick={() => { resumeRef.current = false; setResuming(false); }}>Review saved details</button></>}</section></main><Footer/></>;

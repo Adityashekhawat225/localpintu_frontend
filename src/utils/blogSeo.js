@@ -81,6 +81,27 @@ export function buildBlogSeo(blog, image, site = BLOG_SITE, imageSrcSet, imageSi
     },
   ];
   {
+    const target = seoTargets[blog?.slug];
+    if (target) {
+      schemas.push({
+        "@context": "https://schema.org", "@type": "WebPage", "@id": `${canonical}#webpage`,
+        url: canonical, name: title, description, inLanguage: "en-IN",
+        isPartOf: { "@type": "WebSite", "@id": `${site}/#website`, url: site, name: "LocalPintu" },
+        primaryImageOfPage: imageUrl ? { "@id": `${canonical}#primaryimage` } : undefined,
+        breadcrumb: { "@id": `${canonical}#breadcrumb` }, mainEntity: { "@id": `${canonical}#article` },
+      });
+      if (imageUrl) schemas.push({
+        "@context": "https://schema.org", "@type": "ImageObject", "@id": `${canonical}#primaryimage`,
+        url: imageUrl, contentUrl: imageUrl, caption: `${text(blog.title)} — LocalPintu Jaipur home-service guide`,
+        representativeOfPage: true,
+      });
+      schemas.push({
+        "@context": "https://schema.org", "@type": "Service", "@id": `${canonical}#service`,
+        name: target.title, serviceType: target.keyword, description: target.description,
+        provider: { "@id": `${site}/#business` }, areaServed: { "@type": "City", name: "Jaipur" },
+        url: `${site}/applications/appliance-repair`,
+      });
+    }
     schemas.push({
       "@context": "https://schema.org", "@type": "Organization", "@id": `${site}/#business`,
       name: "LocalPintu", url: site, email: "info@localpintu.com", telephone: "+91 70233 20977",

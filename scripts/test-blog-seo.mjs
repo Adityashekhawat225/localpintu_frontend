@@ -9,7 +9,7 @@ assert.equal(seo.canonical, "https://localpintu.com/blogs/ac-care");
 assert.equal(seo.imageUrl, "https://localpintu.com/assets/ac.webp");
 assert.equal(seo.schemas[0].headline, blog.title);
 assert.equal(seo.schemas[0].datePublished, "2026-01-02T10:00:00.000Z");
-assert.deepEqual(seo.keywords, ["AC care", "maintenance"]);
+assert.deepEqual(seo.keywords, ["AC care", "maintenance", "AC care Jaipur", "professional AC care", "AC care booking checklist"]);
 assert.deepEqual(articleParagraphs(blog), [blog.content]);
 assert.equal(seo.schemas[0].wordCount, 5);
 const invalid = buildBlogSeo({ ...blog, createdAt: "bad", updatedAt: "bad", metaTitle: " ", metaDescription: " " }, "data:image/png;base64,abc");

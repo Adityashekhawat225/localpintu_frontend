@@ -236,7 +236,7 @@ export function LocationProvider({ children }) {
           const selected = {
             version: STORAGE_VERSION,
             ownerKey: currentLocationOwner(),
-            serviceAvailable: true,
+            serviceAvailable: Boolean(result.available ?? result.serviceAvailable),
             detectedAt: new Date().toISOString(),
             coordinates: payload,
             accuracy: Number.isFinite(accuracy) ? accuracy : null,
@@ -415,47 +415,49 @@ export function LocationProvider({ children }) {
 
   const selectManualLocation = useCallback(
     async ({ stateId, cityId, areaId, pincodeId, pincode: pincodeCode, address = "" }) => {
+      // A manual choice is authoritative. Invalidate any pending GPS lookup so
+      // its later reverse-geocode response cannot replace the chosen locality.
+      requestId.current += 1;
+      requestInFlight.current = false;
+      autoDetectAttempted.current = true;
       setLoadingLocation(true);
       setLocationError("");
       try {
-        const pin = pincodes.find((item) => item._id === pincodeId)
-          || pincodes.find((item) => item.code === String(pincodeCode || "").trim()
+        const catalog = await ensureCatalog();
+        const pinCode = String(pincodeCode || "").trim();
+        const pin = catalog.pincodes.find((item) => item._id === pincodeId)
+          || catalog.pincodes.find((item) => item.code === pinCode
+            && (typeof item.stateId === "object" ? item.stateId?._id : item.stateId) === stateId
             && (typeof item.cityId === "object" ? item.cityId?._id : item.cityId) === cityId
             && (typeof item.areaId === "object" ? item.areaId?._id : item.areaId) === areaId);
-        const state = states.find((item) => item._id === stateId);
-        const city = cities.find((item) => item._id === cityId);
-        const cityAreas = areas.filter((item) => item.cityId?._id === cityId || item.cityId === cityId);
-        const normalizedAddress = String(address).toLowerCase();
-        const areaFromAddress = cityAreas
-          .filter((item) => item.name && normalizedAddress.includes(item.name.toLowerCase()))
-          .sort((left, right) => right.name.length - left.name.length)[0];
-        const pinnedAreaId = typeof pin?.areaId === "object" ? pin.areaId?._id : pin?.areaId;
-        const resolvedAreaId = areaId || areaFromAddress?._id || pinnedAreaId || cityAreas[0]?._id;
-        const area = areas.find((item) => item._id === resolvedAreaId);
-        const selectedPincode = pin || {
-          code: String(pincodeCode || "").trim(),
-          stateId,
-          cityId,
-          areaId: resolvedAreaId,
-        };
+        const state = catalog.states.find((item) => item._id === stateId);
+        const city = catalog.cities.find((item) => item._id === cityId);
+        const area = catalog.areas.find((item) => item._id === areaId);
+        const pinAreaId = typeof pin?.areaId === "object" ? pin.areaId?._id : pin?.areaId;
+        const pinCityId = typeof pin?.cityId === "object" ? pin.cityId?._id : pin?.cityId;
+        const pinStateId = typeof pin?.stateId === "object" ? pin.stateId?._id : pin?.stateId;
+        if (pin && (pinAreaId !== areaId || pinCityId !== cityId || pinStateId !== stateId)) {
+          throw new Error("That pincode does not match the selected area. Check the area and pincode.");
+        }
+        const selectedPincode = pin || { code: pinCode, stateId, cityId, areaId, serviceAvailable: false, isActive: false };
 
-        if (!state || !city || !area || !/^\d{6}$/.test(selectedPincode.code)) {
+        if (!state || !city || !area || !areaId || !/^\d{6}$/.test(selectedPincode.code)) {
           throw new Error("Choose a valid state, city, area and six-digit pincode.");
         }
-
         const selected = {
           version: STORAGE_VERSION,
           ownerKey: currentLocationOwner(),
-          serviceAvailable: true,
+          serviceAvailable: pin.serviceAvailable !== false && pin.isActive !== false,
           detectedAt: new Date().toISOString(),
           coordinates: null,
           state,
           city,
-          area,
+          area: address.trim() ? { ...area, exactAddress: address.trim() } : area,
           pincode: selectedPincode,
           distance: null,
           radius: area.radius,
           message: "Location and pincode selected manually.",
+          addressSource: "manual",
         };
 
         localStorage.setItem(STORAGE_KEY, JSON.stringify(selected));
@@ -467,7 +469,7 @@ export function LocationProvider({ children }) {
         setLoadingLocation(false);
       }
     },
-    [areas, cities, pincodes, showLocationError, states],
+    [ensureCatalog, showLocationError],
   );
 
   const refreshLocation = useCallback(() => {
@@ -485,10 +487,21 @@ export function LocationProvider({ children }) {
       throw error;
     }
 
+    requestId.current += 1;
+    requestInFlight.current = false;
+    autoDetectAttempted.current = true;
+    setLoadingLocation(true);
     try {
         const catalog = await ensureCatalog();
         const candidates = catalog.pincodes.filter((item) => item.code === typedPincode);
-        const pin = candidates[0] || null;
+        const normalizedAddress = exactAddress.toLowerCase();
+        const matchingCandidates = candidates.filter((candidate) => {
+          const candidateAreaId = typeof candidate.areaId === "object" ? candidate.areaId?._id : candidate.areaId;
+          const candidateArea = catalog.areas.find((item) => item._id === candidateAreaId);
+          return candidateArea?.name && normalizedAddress.includes(candidateArea.name.toLowerCase());
+        });
+        const pin = matchingCandidates.length === 1 ? matchingCandidates[0] : candidates.length === 1 ? candidates[0] : null;
+        if (candidates.length > 1 && !pin) throw new Error(`Pincode ${typedPincode} matches multiple areas. Select your exact area manually.`);
         const stateId = pin ? (typeof pin.stateId === "object" ? pin.stateId?._id : pin.stateId) : null;
         const cityId = pin ? (typeof pin.cityId === "object" ? pin.cityId?._id : pin.cityId) : null;
         const areaId = pin ? (typeof pin.areaId === "object" ? pin.areaId?._id : pin.areaId) : null;
@@ -501,7 +514,7 @@ export function LocationProvider({ children }) {
         const selected = {
           version: STORAGE_VERSION,
           ownerKey: currentLocationOwner(),
-          serviceAvailable: true,
+          serviceAvailable: pin.serviceAvailable !== false && pin.isActive !== false,
           detectedAt: new Date().toISOString(),
           coordinates: null,
           state,
@@ -520,6 +533,8 @@ export function LocationProvider({ children }) {
     } catch (error) {
       showLocationError(error.message);
       throw error;
+    } finally {
+      setLoadingLocation(false);
     }
   }, [ensureCatalog, showLocationError]);
 
