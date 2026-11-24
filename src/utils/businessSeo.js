@@ -1,3 +1,10 @@
+export const BUSINESS_DEFAULTS = {
+  businessName: "LocalPintu", phoneDisplay: "+91 70233 20977", phoneDial: "+917023320977",
+  email: "info@localpintu.com",
+  addressLine1: "11-12, 1st Floor, Coral Tower Opposite Ram Ratan Apartments, Narendra Nagar, Sodala",
+  addressLine2: "Jaipur, Rajasthan 302019",
+};
+
 // Use the same public settings as the visible footer; never invent credentials,
 // ratings, prices, opening hours or manufacturer relationships.
 export function businessSchema(settings, site) {

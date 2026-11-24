@@ -1,4 +1,5 @@
 import { plainBlogText } from "./blogContent.js";
+import { businessSchema, BUSINESS_DEFAULTS } from "./businessSeo.js";
 import seoTargets from "../data/blogSeoTargetsNov2026.json" with { type: "json" };
 export const BLOG_SITE = (import.meta.env?.VITE_SITE_URL || "https://localpintu.com").replace(/\/$/, "");
 export const INDEX_ARTICLE = "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1";
@@ -18,11 +19,22 @@ const isoDate = (value) => {
 export const articleParagraphs = (blog) => String(blog?.content || blog?.excerpt || "").split(/\n+/).map((part) => part.trim()).filter(Boolean);
 export const serializeSchema = (value) => JSON.stringify(value).replace(/</g, "\\u003c");
 export const isPrioritySeoBlog = (blogOrSlug) => Boolean(seoTargets[typeof blogOrSlug === "string" ? blogOrSlug : blogOrSlug?.slug]);
+export const isJaipurLocalBlog = ({ slug, focusKeyword } = {}) => {
+  const localityTarget = /^(?:Washing Machine Repair|RO Service|Fridge Repair|Microwave Repair|Geyser Repair) in (?:Mansarovar|Vaishali Nagar|Malviya Nagar|Jagatpura|Raja Park) Jaipur$/;
+  return localityTarget.test(focusKeyword || "") && Boolean(slug?.startsWith(`${focusKeyword.toLowerCase().replaceAll(" ", "-")}-`));
+};
 const localAreaForBlog = (blog) => blog?.slug === "geyser-installation-in-mansarovar" ? "Mansarovar, Jaipur" : blog?.slug === "washing-machine-repair-vaishali-nagar" ? "Vaishali Nagar, Jaipur" : "Jaipur";
 
 export function articleFaqsForBlog(blog) {
   const targetFaqs = seoTargets[blog?.slug]?.faqs;
   if (targetFaqs) return targetFaqs;
+  if (blog && isJaipurLocalBlog(blog)) {
+    const faqSection = String(blog.content || "").match(/(?:^|\n)##[ \t]+Frequently asked questions[ \t]*\n([\s\S]*?)(?=\n##[ \t]|$)/i)?.[1];
+    const authoredFaqs = [...(faqSection || "").matchAll(/^###[ \t]+([^\n]+)\n([\s\S]*?)(?=^###[ \t]+|(?![\s\S]))/gm)]
+      .map(([, question, answer]) => ({ question: plainBlogText(question), answer: plainBlogText(answer) }))
+      .filter(({ question, answer }) => question && answer);
+    if (authoredFaqs.length) return authoredFaqs;
+  }
   if (blog?.slug === "ro-installation") return [
     { question: "What should I check before RO installation in Jaipur?", answer: "Find the purifier brand, exact model number and manual. Check the proposed location against that model's water, drain, power, mounting and clearance requirements, then confirm pincode and appointment availability." },
     { question: "Does RO installation include extra plumbing or spare parts?", answer: "Not automatically. The LocalPintu Water Purifier Installation plan states that extra work and spare parts are quoted separately after inspection. Ask for the scope and estimate before approving additions." },
@@ -64,7 +76,7 @@ export function buildBlogSeo(blog, image, site = BLOG_SITE, imageSrcSet, imageSi
       mainEntityOfPage: { "@type": "WebPage", "@id": canonical },
       ...(imageUrl ? { image: [imageUrl] } : {}),
       ...(isPrioritySeoBlog(blog) ? { contentLocation: { "@type": "Place", name: localAreaForBlog(blog), containedInPlace: { "@type": "City", name: "Jaipur", containedInPlace: { "@type": "State", name: "Rajasthan" } } }, about: { "@type": "Thing", name: text(blog.focusKeyword || blog.title) } } : {}),
-      ...(isPrioritySeoBlog(blog) ? { citation: [...new Set([...String(blog.content || "").matchAll(/\[[^\]]+\]\((https?:\/\/[^)]+)\)/g)].map((match) => match[1]))] } : {}),
+      ...(isPrioritySeoBlog(blog) || isJaipurLocalBlog(blog) ? { citation: [...new Set([...String(blog.content || "").matchAll(/\[[^\]]+\]\((https?:\/\/[^)]+)\)/g)].map((match) => match[1]))] } : {}),
       ...(published ? { datePublished: published } : {}),
       ...(modified ? { dateModified: modified } : {}),
       author, publisher: { "@type": "Organization", name: "LocalPintu", url: site, logo: { "@type": "ImageObject", url: `${site}/localpintu-brand-v3.png` } },
@@ -102,7 +114,11 @@ export function buildBlogSeo(blog, image, site = BLOG_SITE, imageSrcSet, imageSi
         url: `${site}/applications/appliance-repair`,
       });
     }
-    schemas.push({
+    schemas.push(isJaipurLocalBlog(blog) ? {
+      ...businessSchema(BUSINESS_DEFAULTS, site),
+      "@type": ["Organization", "HomeAndConstructionBusiness", "LocalBusiness"],
+      areaServed: { "@type": "City", name: "Jaipur" },
+    } : {
       "@context": "https://schema.org", "@type": "Organization", "@id": `${site}/#business`,
       name: "LocalPintu", url: site, email: "info@localpintu.com", telephone: "+91 70233 20977",
       logo: { "@type": "ImageObject", url: `${site}/localpintu-brand-v3.webp` },

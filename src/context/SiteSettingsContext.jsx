@@ -1,14 +1,14 @@
 /* eslint-disable react-refresh/only-export-components */
 import { createContext, useContext, useEffect, useMemo, useState } from "react";
 import { getSiteSettings } from "../services/api";
+import { BUSINESS_DEFAULTS } from "../utils/businessSeo.js";
 
 export const SITE_DEFAULTS = {
   logoUrl: "/localpintu-brand-v3.webp",
   primaryColor: "#e87532", secondaryColor: "#e87532", announcementText: "",
   heroEyebrow: "Trusted home services, thoughtfully delivered", heroTitle: "Everything your home needs,", heroHighlight: "handled by experts.", heroDescription: "Repairs and essential home care with verified professionals, clear service plans and convenient doorstep visits.", heroImageUrl: "",
-  businessName: "LocalPintu", phoneDisplay: "+91 70233 20977", phoneDial: "+917023320977",
-  email: "info@localpintu.com", addressLine1: "11-12, 1st Floor, Coral Tower Opposite Ram Ratan Apartments, Narendra Nagar, Sodala",
-  addressLine2: 'Jaipur, Rajasthan 302019', openingHours: "8 AM – 8 PM",
+  ...BUSINESS_DEFAULTS,
+  openingHours: "8 AM – 8 PM",
   facebookUrl: "", instagramUrl: "", youtubeUrl: "", linkedinUrl: "",
   notFoundEyebrow: "Lost, but never left behind", notFoundTitle: "This page took a different route.",
   notFoundDescription: "The address may have changed, but expert home care is still only one click away.",
