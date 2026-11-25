@@ -5,6 +5,7 @@ import { Link, useParams } from "react-router-dom";
 import BlogContent from "../components/BlogContent";
 import { blogBlocks, blogContentWithoutFaq, readBlogSnapshot } from "../utils/blogContent";
 import BlogSeo from "../components/BlogSeo";
+import curatedBlogImages from "../data/blogImages.json";
 import { articleFaqsForBlog, articleParagraphs, buildBlogSeo, isPrioritySeoBlog } from "../utils/blogSeo";
 import { FiArrowRight, FiBookOpen, FiCalendar, FiCheck, FiClock, FiGrid, FiPhoneCall, FiShield, FiTool } from "react-icons/fi";
 import { FaWhatsapp } from "react-icons/fa";
@@ -20,6 +21,13 @@ import { serviceForArticle, relatedBlogsForArticle, relatedPlansForBlog } from "
 import { useSiteSettings } from "../context/SiteSettingsContext";
 const money = value => new Intl.NumberFormat("en-IN", { style: "currency", currency: "INR", maximumFractionDigits: 0 }).format(Number(value || 0));
 
+function restoreBlogCover(event, fallback) {
+  const image = event.currentTarget;
+  if (image.getAttribute("src") === fallback) return;
+  image.removeAttribute("srcset");
+  image.src = fallback;
+}
+
 const BlogDetails = ({ blogSlug }) => {
   const site = useSiteSettings();
   const [catalogState, setCatalogState] = useState("loading");
@@ -34,6 +42,8 @@ const BlogDetails = ({ blogSlug }) => {
   const isRoInstallation = blog?.slug === "ro-installation";
   const isSeoTarget = isPrioritySeoBlog(blog);
   const isTrackedSeoBlog = Boolean(blog);
+  const coverFallback = curatedBlogImages[blog?.slug];
+  const isJaipurBatchCover = coverFallback?.startsWith("/media/blogs/jaipur-");
   const bookInstallationUrl = "/applications/appliance-repair?category=water-purifier&child=water-purifier-installation-and-uninstallation";
 
   useEffect(() => {
@@ -96,7 +106,7 @@ const BlogDetails = ({ blogSlug }) => {
               <div className="blog-detail-assurance"><span><strong>Local insight</strong><small>Jaipur home-care guidance</small></span><span><strong>Diagnosis first</strong><small>Cause before replacement</small></span><span><strong>Safer decisions</strong><small>Repair and maintenance guidance</small></span></div>
             </header>
 
-            <figure className="blog-detail-cover"><img src={blogVisual(blog)} srcSet={blogVisualSrcSet(blog)} sizes={isTrackedSeoBlog ? "(max-width: 680px) calc(100vw - 30px), (max-width: 1200px) 92vw, 1200px" : undefined} alt={`${blog.title} | LocalPintu Jaipur home-service guide`} title={blog.title} fetchPriority="high" loading="eager" decoding="async" width={1200} height={750} /><figcaption><FiTool /> {blog.title} — practical advice from LocalPintu Editorial Team</figcaption></figure>
+            <figure className="blog-detail-cover"><img key={blog.slug} src={blogVisual(blog)} srcSet={blogVisualSrcSet(blog)} sizes={isTrackedSeoBlog ? "(max-width: 680px) calc(100vw - 30px), (max-width: 1200px) 92vw, 1200px" : undefined} onError={isJaipurBatchCover ? (event) => restoreBlogCover(event, coverFallback) : undefined} alt={`${blog.title} | LocalPintu Jaipur home-service guide`} title={blog.title} fetchPriority="high" loading="eager" decoding="async" width={1200} height={750} /><figcaption><FiTool /> {blog.title} — practical advice from LocalPintu Editorial Team</figcaption></figure>
 
             <div className="blog-detail-layout">
               <aside className="blog-detail-aside">
