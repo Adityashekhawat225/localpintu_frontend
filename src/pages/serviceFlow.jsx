@@ -15,6 +15,7 @@ import { useCart } from "../context/CartContext";
 import { useSiteSettings } from "../context/SiteSettingsContext";
 import { usePricingSettings } from "../hooks/usePricingSettings";
 import { serviceVisual } from "../utils/premiumAssets";
+import { cartItemFor } from "../utils/serviceCartItem";
 import applianceCategorySprite from "../assets/service-catalog/generated/appliance-category-sprite-v1.png";
 import homeRepairCategorySprite from "../assets/service-catalog/generated/home-repair-category-sprite-v1.png";
 import washingMachineCategory from "../assets/service-catalog/generated/washing-machine-category-v2.png";
@@ -27,7 +28,6 @@ import cleaningHomeTeam from "../assets/about-premium/about-team-hero-v2.optimiz
 const relationId = (value) => (typeof value === "object" && value ? value._id : value);
 const isActive = (value) => value?.isActive !== false;
 const money = (value) => new Intl.NumberFormat("en-IN", { style: "currency", currency: "INR", maximumFractionDigits: 0 }).format(Number(value || 0));
-const cartItemFor = ({ service, category, child, plan }) => ({ serviceId: service._id, serviceTitle: service.title, categoryId: category._id, categoryTitle: category.title, childId: child._id, childTitle: child.title, planId: plan._id, planTitle: plan.title, price: plan.price, offerPrice: plan.offerPrice, platformFee: plan.platformFee ?? 5, customerPrice: plan.customerPrice, regularCustomerPrice: plan.regularCustomerPrice, updatedAt: plan.updatedAt, visitCharge: plan.visitCharge, image: serviceVisual(plan), slugPath: `/applications/${service.slug}/${category.slug}/${child.slug}/${plan.slug}` });
 const planDisplayPrice = (plan, pricingDisplayMode) => pricingDisplayMode === "total_only" ? (plan.customerPrice ?? plan.offerPrice ?? plan.price) : (plan.offerPrice ?? plan.price);
 const planRegularDisplayPrice = (plan, pricingDisplayMode) => pricingDisplayMode === "total_only" ? (plan.regularCustomerPrice ?? plan.price) : plan.price;
 const categoryArtwork = (category) => {

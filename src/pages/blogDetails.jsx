@@ -6,8 +6,8 @@ import BlogContent from "../components/BlogContent";
 import { blogBlocks, blogContentWithoutFaq, readBlogSnapshot } from "../utils/blogContent";
 import BlogSeo from "../components/BlogSeo";
 import curatedBlogImages from "../data/blogImages.json";
-import { articleFaqsForBlog, articleParagraphs, buildBlogSeo, isPrioritySeoBlog } from "../utils/blogSeo";
-import { FiArrowRight, FiBookOpen, FiCalendar, FiCheck, FiClock, FiGrid, FiPhoneCall, FiShield, FiTool } from "react-icons/fi";
+import { articleFaqsForBlog, articleParagraphs, buildBlogSeo } from "../utils/blogSeo";
+import { FiArrowRight, FiBookOpen, FiCalendar, FiCheck, FiClock, FiGrid, FiMinus, FiPhoneCall, FiPlus, FiShield, FiShoppingBag, FiTool } from "react-icons/fi";
 import { FaWhatsapp } from "react-icons/fa";
 import Nav from "../layouts/nav";
 import Footer from "../layouts/Footer";
@@ -19,6 +19,8 @@ import "../styles/roInstallationSeo.css";
 
 import { serviceForArticle, relatedBlogsForArticle, relatedPlansForBlog } from "../utils/blogRelations";
 import { useSiteSettings } from "../context/SiteSettingsContext";
+import { useCart } from "../context/CartContext";
+import { cartItemFor } from "../utils/serviceCartItem";
 const money = value => new Intl.NumberFormat("en-IN", { style: "currency", currency: "INR", maximumFractionDigits: 0 }).format(Number(value || 0));
 
 function restoreBlogCover(event, fallback) {
@@ -30,6 +32,7 @@ function restoreBlogCover(event, fallback) {
 
 const BlogDetails = ({ blogSlug }) => {
   const site = useSiteSettings();
+  const cart = useCart();
   const [catalogState, setCatalogState] = useState("loading");
   const [catalogAttempt, setCatalogAttempt] = useState(0);
   const { settings: pricingSettings } = usePricingSettings();
@@ -40,7 +43,6 @@ const BlogDetails = ({ blogSlug }) => {
   const [loading, setLoading] = useState(!snapshot?.blog);
   const [error, setError] = useState("");
   const isRoInstallation = blog?.slug === "ro-installation";
-  const isSeoTarget = isPrioritySeoBlog(blog);
   const isTrackedSeoBlog = Boolean(blog);
   const coverFallback = curatedBlogImages[blog?.slug];
   const isJaipurBatchCover = coverFallback?.startsWith("/media/blogs/jaipur-");
@@ -115,7 +117,48 @@ const BlogDetails = ({ blogSlug }) => {
                 {catalogState === "loading" && <p role="status">Loading related service plansâ€¦</p>}
                 {catalogState === "error" && <p>Plans could not load. <button type="button" onClick={() => { setCatalogState("loading"); setCatalogAttempt(value => value + 1); }}>Try again</button></p>}
                 {catalogState === "ready" && !relatedPlans.length && <p><Link to={relatedService.to}>View available services for this guide</Link></p>}
-                {relatedPlans.length > 0 && <section className="blog-related-plans" aria-labelledby="related-plans-title"><span>Recommended for this guide</span><h2 id="related-plans-title">Related service plans</h2>{relatedPlans.map(({ plan, child, category, service }, index) => <Link className="blog-related-plan" key={plan._id} to={`/applications/${service.slug}/${category.slug}/${child.slug}/${plan.slug}`}><ServicePlanImage plan={plan} index={index} alt="" loading="lazy" /><div><small>{child.title}</small><strong>{plan.title}</strong><b>{money(pricingSettings.pricingDisplayMode === "total_only" ? (plan.customerPrice ?? plan.offerPrice ?? plan.price) : (plan.offerPrice ?? plan.price))}</b></div><FiArrowRight /></Link>)}</section>}
+                {relatedPlans.length > 0 && (
+                  <section className="blog-related-plans" aria-labelledby="related-plans-title">
+                    <h2 id="related-plans-title">Related service plans</h2>
+                    {relatedPlans.map((recommendation, index) => {
+                      const { plan, child } = recommendation;
+                      const item = cartItemFor(recommendation);
+                      const cartItem = cart.items.find(({ planId }) => planId === item.planId);
+                      const quantity = cartItem ? Math.max(1, Number(cartItem.quantity || 1)) : 0;
+                      const price = pricingSettings.pricingDisplayMode === "total_only"
+                        ? (plan.customerPrice ?? plan.offerPrice ?? plan.price)
+                        : (plan.offerPrice ?? plan.price);
+
+                      return (
+                        <article className="blog-related-plan-card" key={item.planId}>
+                          <Link className="blog-related-plan" to={item.slugPath}>
+                            <ServicePlanImage plan={plan} index={index} alt="" loading="lazy" />
+                            <div><small>{child.title}</small><strong>{plan.title}</strong><b>{money(price)}</b></div>
+                            <FiArrowRight aria-hidden="true" />
+                          </Link>
+                          {quantity > 0 ? (
+                            <div className="blog-related-plan-controls">
+                              <div className="blog-related-plan-quantity" role="group" aria-label={`${plan.title} quantity`}>
+                                <button type="button" aria-label={`Decrease quantity for ${plan.title}`} onClick={() => cart.updateItemQuantity(item.planId, quantity - 1)}>
+                                  <FiMinus aria-hidden="true" />
+                                </button>
+                                <output aria-label={`${plan.title} quantity`}>{quantity}</output>
+                                <button type="button" aria-label={`Increase quantity for ${plan.title}`} onClick={() => cart.updateItemQuantity(item.planId, quantity + 1)}>
+                                  <FiPlus aria-hidden="true" />
+                                </button>
+                              </div>
+                              <Link className="blog-related-plan-view-cart" to="/cart" aria-label={`View cart with ${plan.title}`}>View cart</Link>
+                            </div>
+                          ) : (
+                            <button className="blog-related-plan-action" type="button" aria-label={`Add to cart: ${plan.title}`} onClick={() => cart.addItem(item)}>
+                              <FiShoppingBag aria-hidden="true" /> Add to cart
+                            </button>
+                          )}
+                        </article>
+                      );
+                    })}
+                  </section>
+                )}
               </aside>
 
               <div className="blog-detail-body">
