@@ -414,7 +414,7 @@ export function LocationProvider({ children }) {
   }, [accountKey, detectLocation]);
 
   const selectManualLocation = useCallback(
-    async ({ stateId, cityId, areaId, pincodeId, pincode: pincodeCode, address = "" }) => {
+    async ({ stateId, cityId, pincode: pincodeCode, address = "" }) => {
       // A manual choice is authoritative. Invalidate any pending GPS lookup so
       // its later reverse-geocode response cannot replace the chosen locality.
       requestId.current += 1;
@@ -425,25 +425,30 @@ export function LocationProvider({ children }) {
       try {
         const catalog = await ensureCatalog();
         const pinCode = String(pincodeCode || "").trim();
-        const pin = catalog.pincodes.find((item) => item._id === pincodeId)
-          || catalog.pincodes.find((item) => item.code === pinCode
-            && (typeof item.stateId === "object" ? item.stateId?._id : item.stateId) === stateId
-            && (typeof item.cityId === "object" ? item.cityId?._id : item.cityId) === cityId
-            && (typeof item.areaId === "object" ? item.areaId?._id : item.areaId) === areaId);
+        const relationId = (value) => typeof value === "object" ? value?._id : value;
         const state = catalog.states.find((item) => item._id === stateId);
-        const city = catalog.cities.find((item) => item._id === cityId);
-        const area = catalog.areas.find((item) => item._id === areaId);
-        const pinAreaId = typeof pin?.areaId === "object" ? pin.areaId?._id : pin?.areaId;
-        const pinCityId = typeof pin?.cityId === "object" ? pin.cityId?._id : pin?.cityId;
-        const pinStateId = typeof pin?.stateId === "object" ? pin.stateId?._id : pin?.stateId;
-        if (pin && (pinAreaId !== areaId || pinCityId !== cityId || pinStateId !== stateId)) {
-          throw new Error("That pincode does not match the selected area. Check the area and pincode.");
+        const city = catalog.cities.find((item) => item._id === cityId && relationId(item.stateId) === stateId);
+        if (!state || !city || !/^\d{6}$/.test(pinCode)) {
+          throw new Error("Choose a valid state and city and enter a six-digit pincode.");
         }
-        const selectedPincode = pin || { code: pinCode, stateId, cityId, areaId, serviceAvailable: false, isActive: false };
 
-        if (!state || !city || !area || !areaId || !/^\d{6}$/.test(selectedPincode.code)) {
-          throw new Error("Choose a valid state, city, area and six-digit pincode.");
+        const candidates = catalog.pincodes.filter((item) => item.code === pinCode
+          && relationId(item.stateId) === stateId && relationId(item.cityId) === cityId);
+        if (!candidates.length) {
+          throw new Error(`Pincode ${pinCode} is not listed for ${city.name}. Check the pincode in your service address.`);
         }
+        const exactAddress = address.trim();
+        const matches = candidates.filter((candidate) => {
+          const area = catalog.areas.find((item) => item._id === relationId(candidate.areaId));
+          return area?.name && exactAddress.toLowerCase().includes(area.name.toLowerCase());
+        });
+        const pin = candidates.length === 1 ? candidates[0] : matches.length === 1 ? matches[0] : null;
+        if (!pin) {
+          throw new Error("This pincode covers multiple localities. Include your locality name in the address.");
+        }
+        const area = catalog.areas.find((item) => item._id === relationId(pin.areaId));
+        if (!area) throw new Error("The location mapping for this pincode is incomplete.");
+
         const selected = {
           version: STORAGE_VERSION,
           ownerKey: currentLocationOwner(),
@@ -452,8 +457,8 @@ export function LocationProvider({ children }) {
           coordinates: null,
           state,
           city,
-          area: address.trim() ? { ...area, exactAddress: address.trim() } : area,
-          pincode: selectedPincode,
+          area: exactAddress ? { ...area, exactAddress } : area,
+          pincode: pin,
           distance: null,
           radius: area.radius,
           message: "Location and pincode selected manually.",

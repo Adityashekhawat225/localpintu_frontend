@@ -58,7 +58,20 @@
 .location-mode-step strong { color: #302a37; font-size: 13px; }
 .location-mode-step small { color: #777080; font-size: 10px; line-height: 1.45; }
 .location-mode-content>.location-picker { display: grid; gap: 13px; padding: 0!important; border: 0!important; border-radius: 0!important; background: transparent!important; box-shadow: none!important; }
-.checkout-location-card .location-selects { grid-template-columns: repeat(4,minmax(0,1fr)); }
+.checkout-location-card .location-selects { grid-template-columns: repeat(3,minmax(0,1fr)); }
+.location-confirm-success {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: #ecfdf3;
+  color: #14532d;
+  font-size: 13px;
+  font-weight: 600;
+}
+.location-confirm-success svg { flex-shrink: 0; }
 .location-result { position: relative; overflow: hidden; }
 .location-result div { display: grid; gap: 2px; }
 .location-result small { color: #047857; font-size: 9px; font-weight: 850; letter-spacing: .08em; text-transform: uppercase; }
