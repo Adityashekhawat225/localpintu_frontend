@@ -185,10 +185,10 @@ const BlogDetails = ({ blogSlug }) => {
 
           <nav className="blog-floating-contact" aria-label="Contact LocalPintu">
             <a className="blog-floating-contact__button blog-floating-contact__button--whatsapp" href={`https://wa.me/917023320977?text=${encodeURIComponent(`Hi LocalPintu, I need help with ${blog.title}`)}`} target="_blank" rel="noopener noreferrer" aria-label="Chat with LocalPintu on WhatsApp" title="Chat on WhatsApp" onClick={() => { if (typeof window.gtag === "function") window.gtag("event", "whatsapp_click", { blog_slug: blog.slug, source: "floating_contact" }); }}>
-              <span className="blog-floating-contact__pulse" aria-hidden="true" /><FaWhatsapp aria-hidden="true" /><span className="blog-floating-contact__label">WhatsApp</span>
+              <FaWhatsapp aria-hidden="true" /><span className="blog-floating-contact__label">WhatsApp</span>
             </a>
             <a className="blog-floating-contact__button blog-floating-contact__button--call" href={site.phoneHref} aria-label={`Call LocalPintu at ${site.phoneDisplay}`} title={`Call ${site.phoneDisplay}`} onClick={() => { if (typeof window.gtag === "function") window.gtag("event", "call_click", { blog_slug: blog.slug, source: "floating_contact" }); }}>
-              <span className="blog-floating-contact__pulse" aria-hidden="true" /><FiPhoneCall aria-hidden="true" /><span className="blog-floating-contact__label">Call now</span>
+              <FiPhoneCall aria-hidden="true" /><span className="blog-floating-contact__label">Call now</span>
             </a>
           </nav>
 
