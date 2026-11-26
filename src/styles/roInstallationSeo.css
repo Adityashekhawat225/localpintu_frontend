@@ -133,13 +133,17 @@ body:has(.blog-floating-contact) .back-to-top {
   .blog-detail-author-bio { margin-left: 0; }
   .blog-detail-cta__actions { grid-column: 1 / -1; justify-content: stretch; }
   .blog-detail-cta__actions > a { flex: 1 1 150px; }
+}
+
+@media (max-width: 720px) {
   .blog-floating-contact {
-    --contact-edge: 14px;
+    --contact-edge: 18px;
     --contact-size: 48px;
-    --contact-bottom: calc(16px + env(safe-area-inset-bottom));
+    /* Leave room above the mobile navigation and the expanding ripple. */
+    --contact-bottom: calc(120px + env(safe-area-inset-bottom));
   }
   body:has(.blog-floating-contact) .back-to-top {
-    bottom: calc(82px + env(safe-area-inset-bottom));
+    bottom: calc(188px + env(safe-area-inset-bottom));
   }
   .blog-floating-contact__button > svg { width: 21px; height: 21px; }
 }
