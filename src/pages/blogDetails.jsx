@@ -1,12 +1,12 @@
 ﻿import "../styles/luxurySystem.css";
 import { blogPublishDate, blogReadingTime, blogVisual, blogVisualSrcSet } from "../utils/premiumAssets";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState, useSyncExternalStore } from "react";
 import { Link, useParams } from "react-router-dom";
 import BlogContent from "../components/BlogContent";
 import { blogBlocks, blogContentWithoutFaq, readBlogSnapshot } from "../utils/blogContent";
 import BlogSeo from "../components/BlogSeo";
 import curatedBlogImages from "../data/blogImages.json";
-import { jaipurApplianceEditorial, blogCoverAlt, articleFaqsForBlog, articleParagraphs, buildBlogSeo } from "../utils/blogSeo";
+import { JAIPUR_APPLIANCE_COVER_SIZES, hasJaipurApplianceCover, jaipurApplianceEditorial, blogCoverAlt, articleFaqsForBlog, articleParagraphs, buildBlogSeo } from "../utils/blogSeo";
 import { FiArrowRight, FiBookOpen, FiCalendar, FiCheck, FiClock, FiGrid, FiMinus, FiPhoneCall, FiPlus, FiShield, FiShoppingBag, FiTool } from "react-icons/fi";
 import { FaWhatsapp } from "react-icons/fa";
 import Nav from "../layouts/nav";
@@ -30,7 +30,17 @@ function restoreBlogCover(event, fallback) {
   image.src = fallback;
 }
 
+const mobilePlanQuery = "(max-width: 680px)";
+const getMobilePlanPlacement = () => window.matchMedia(mobilePlanQuery).matches;
+
+function subscribeToMobilePlanPlacement(onChange) {
+  const query = window.matchMedia(mobilePlanQuery);
+  query.addEventListener("change", onChange);
+  return () => query.removeEventListener("change", onChange);
+}
+
 const BlogDetails = ({ blogSlug }) => {
+  const showPlansByTitle = useSyncExternalStore(subscribeToMobilePlanPlacement, getMobilePlanPlacement, () => false);
   const site = useSiteSettings();
   const cart = useCart();
   const [catalogState, setCatalogState] = useState("loading");
@@ -78,7 +88,10 @@ const BlogDetails = ({ blogSlug }) => {
   const paragraphs = useMemo(() => articleParagraphs(blog), [blog]);
   const related = useMemo(() => relatedBlogsForArticle(blog, blogs), [blogs, blog]);
   const takeaways = paragraphs.slice(0, 3).map((text) => text.length > 105 ? `${text.slice(0, 102)}â€¦` : text);
-  const seo = blog ? buildBlogSeo(blog, blogVisual(blog), undefined, blogVisualSrcSet(blog), isTrackedSeoBlog ? "(max-width: 680px) calc(100vw - 30px), (max-width: 1200px) 92vw, 1200px" : undefined) : null;
+  const hasUncroppedCover = hasJaipurApplianceCover(blog?.slug);
+  const coverSizes = hasUncroppedCover ? JAIPUR_APPLIANCE_COVER_SIZES
+    : isTrackedSeoBlog ? "(max-width: 680px) calc(100vw - 30px), (max-width: 1200px) 92vw, 1200px" : undefined;
+  const seo = blog ? buildBlogSeo(blog, blogVisual(blog), undefined, blogVisualSrcSet(blog), coverSizes) : null;
   const orderedBlogs = useMemo(() => [...blogs].sort((a, b) => new Date(b.createdAt || 0) - new Date(a.createdAt || 0)), [blogs]);
   const articleIndex = orderedBlogs.findIndex((item) => item.slug === blogSlug);
   const previousArticle = articleIndex >= 0 ? orderedBlogs[articleIndex + 1] : null;
@@ -87,6 +100,56 @@ const BlogDetails = ({ blogSlug }) => {
   const editorial = jaipurApplianceEditorial(blog?.slug, relatedService.label);
   const relatedPlans = useMemo(() => relatedPlansForBlog(blog, catalog), [blog, catalog]);
   const articleFaqs = blog ? articleFaqsForBlog(blog) : [];
+
+  const planSlot = (
+    <div className="blog-related-plan-slot">
+      {catalogState === "loading" && <p role="status">Loading related service plansâ€¦</p>}
+      {catalogState === "error" && <p>Plans could not load. <button type="button" onClick={() => { setCatalogState("loading"); setCatalogAttempt(value => value + 1); }}>Try again</button></p>}
+      {catalogState === "ready" && !relatedPlans.length && <p><Link to={relatedService.to}>View available services for this guide</Link></p>}
+      {relatedPlans.length > 0 && (
+        <section className="blog-related-plans" aria-labelledby="related-plans-title">
+          <h2 id="related-plans-title">Related service plans</h2>
+          {relatedPlans.map((recommendation, index) => {
+            const { plan, child } = recommendation;
+            const item = cartItemFor(recommendation);
+            const cartItem = cart.items.find(({ planId }) => planId === item.planId);
+            const quantity = cartItem ? Math.max(1, Number(cartItem.quantity || 1)) : 0;
+            const price = pricingSettings.pricingDisplayMode === "total_only"
+              ? (plan.customerPrice ?? plan.offerPrice ?? plan.price)
+              : (plan.offerPrice ?? plan.price);
+
+            return (
+              <article className="blog-related-plan-card" key={item.planId}>
+                <Link className="blog-related-plan" to={item.slugPath}>
+                  <ServicePlanImage plan={plan} index={index} alt="" loading="lazy" />
+                  <div><small>{child.title}</small><strong>{plan.title}</strong><b>{money(price)}</b></div>
+                  <FiArrowRight aria-hidden="true" />
+                </Link>
+                {quantity > 0 ? (
+                  <div className="blog-related-plan-controls">
+                    <div className="blog-related-plan-quantity" role="group" aria-label={`${plan.title} quantity`}>
+                      <button type="button" aria-label={`Decrease quantity for ${plan.title}`} onClick={() => cart.updateItemQuantity(item.planId, quantity - 1)}>
+                        <FiMinus aria-hidden="true" />
+                      </button>
+                      <output aria-label={`${plan.title} quantity`}>{quantity}</output>
+                      <button type="button" aria-label={`Increase quantity for ${plan.title}`} onClick={() => cart.updateItemQuantity(item.planId, quantity + 1)}>
+                        <FiPlus aria-hidden="true" />
+                      </button>
+                    </div>
+                    <Link className="blog-related-plan-view-cart" to="/cart" aria-label={`View cart with ${plan.title}`}>View cart</Link>
+                  </div>
+                ) : (
+                  <button className="blog-related-plan-action" type="button" aria-label={`Add to cart: ${plan.title}`} onClick={() => cart.addItem(item)}>
+                    <FiShoppingBag aria-hidden="true" /> Add to cart
+                  </button>
+                )}
+              </article>
+            );
+          })}
+        </section>
+      )}
+    </div>
+  );
 
   return (
     <>
@@ -103,63 +166,20 @@ const BlogDetails = ({ blogSlug }) => {
               <nav aria-label="Breadcrumb"><Link to="/">Home</Link> / <Link className="blog-detail-back" to="/blogs">Journal</Link> / <span>{blog.title}</span></nav>
               <span className="blog-detail-category">{blog.category || "Home care"}</span>
               <h1>{blog.title}</h1>
+              {showPlansByTitle && planSlot}
               <p>{blog.excerpt}</p>
               <div className="blog-detail-meta"><span><FiCalendar /> <time dateTime={seo.published}>{blogPublishDate(blog)}</time></span><span><FiClock /> {seo.minutes} min read</span>{seo.modified && seo.modified !== seo.published && <span>Updated <time dateTime={seo.modified}>{blogPublishDate({ createdAt: seo.modified })}</time></span>}<span><FiShield /> By <Link to="/about">{seo.author.name}</Link></span></div>
               {isTrackedSeoBlog && <p className="blog-detail-author-bio"><strong>About the author:</strong> {editorial?.bio || "LocalPintu Editorial Team prepares Jaipur home-service booking guides using published service scope, product instructions and cited references where included."} <Link to="/about">About LocalPintu</Link>.</p>}
               <div className="blog-detail-assurance"><span><strong>Local insight</strong><small>Jaipur home-care guidance</small></span><span><strong>Diagnosis first</strong><small>Cause before replacement</small></span><span><strong>Safer decisions</strong><small>Repair and maintenance guidance</small></span></div>
             </header>
 
-            <figure className="blog-detail-cover"><img key={blog.slug} src={blogVisual(blog)} srcSet={blogVisualSrcSet(blog)} sizes={isTrackedSeoBlog ? "(max-width: 680px) calc(100vw - 30px), (max-width: 1200px) 92vw, 1200px" : undefined} onError={isJaipurBatchCover ? (event) => restoreBlogCover(event, coverFallback) : undefined} alt={blogCoverAlt(blog)} title={blog.title} fetchPriority="high" loading="eager" decoding="async" width={1200} height={750} /><figcaption><FiTool /> {blog.title} — practical advice from LocalPintu Editorial Team</figcaption></figure>
+            <figure className={hasUncroppedCover ? "blog-detail-cover jaipur-appliance-cover" : "blog-detail-cover"}><img key={blog.slug} src={blogVisual(blog)} srcSet={blogVisualSrcSet(blog)} sizes={coverSizes} onError={isJaipurBatchCover ? (event) => restoreBlogCover(event, coverFallback) : undefined} alt={blogCoverAlt(blog)} title={blog.title} fetchPriority="high" loading="eager" decoding="async" width={1200} height={750} /><figcaption><FiTool /> {blog.title} — practical advice from LocalPintu Editorial Team</figcaption></figure>
 
             <div className="blog-detail-layout">
               <aside className="blog-detail-aside">
                 <div className="blog-detail-toc"><small>In this guide</small><a href="#overview">Overview</a>{sections.map(section => <a key={section.id} href={`#${section.id}`}>{section.text}</a>)}{!sections.length && paragraphs.length > 2 && <a href="#expert-notes">Expert notes</a>}<a href="#next-step">Next step</a></div>
                 <div className="blog-detail-help"><FiShield /><strong>Need professional help?</strong><p>Choose a verified expert and convenient doorstep slot.</p><Link to={relatedService.to}>{relatedService.label} <FiArrowRight /></Link></div>
-                {catalogState === "loading" && <p role="status">Loading related service plansâ€¦</p>}
-                {catalogState === "error" && <p>Plans could not load. <button type="button" onClick={() => { setCatalogState("loading"); setCatalogAttempt(value => value + 1); }}>Try again</button></p>}
-                {catalogState === "ready" && !relatedPlans.length && <p><Link to={relatedService.to}>View available services for this guide</Link></p>}
-                {relatedPlans.length > 0 && (
-                  <section className="blog-related-plans" aria-labelledby="related-plans-title">
-                    <h2 id="related-plans-title">Related service plans</h2>
-                    {relatedPlans.map((recommendation, index) => {
-                      const { plan, child } = recommendation;
-                      const item = cartItemFor(recommendation);
-                      const cartItem = cart.items.find(({ planId }) => planId === item.planId);
-                      const quantity = cartItem ? Math.max(1, Number(cartItem.quantity || 1)) : 0;
-                      const price = pricingSettings.pricingDisplayMode === "total_only"
-                        ? (plan.customerPrice ?? plan.offerPrice ?? plan.price)
-                        : (plan.offerPrice ?? plan.price);
-
-                      return (
-                        <article className="blog-related-plan-card" key={item.planId}>
-                          <Link className="blog-related-plan" to={item.slugPath}>
-                            <ServicePlanImage plan={plan} index={index} alt="" loading="lazy" />
-                            <div><small>{child.title}</small><strong>{plan.title}</strong><b>{money(price)}</b></div>
-                            <FiArrowRight aria-hidden="true" />
-                          </Link>
-                          {quantity > 0 ? (
-                            <div className="blog-related-plan-controls">
-                              <div className="blog-related-plan-quantity" role="group" aria-label={`${plan.title} quantity`}>
-                                <button type="button" aria-label={`Decrease quantity for ${plan.title}`} onClick={() => cart.updateItemQuantity(item.planId, quantity - 1)}>
-                                  <FiMinus aria-hidden="true" />
-                                </button>
-                                <output aria-label={`${plan.title} quantity`}>{quantity}</output>
-                                <button type="button" aria-label={`Increase quantity for ${plan.title}`} onClick={() => cart.updateItemQuantity(item.planId, quantity + 1)}>
-                                  <FiPlus aria-hidden="true" />
-                                </button>
-                              </div>
-                              <Link className="blog-related-plan-view-cart" to="/cart" aria-label={`View cart with ${plan.title}`}>View cart</Link>
-                            </div>
-                          ) : (
-                            <button className="blog-related-plan-action" type="button" aria-label={`Add to cart: ${plan.title}`} onClick={() => cart.addItem(item)}>
-                              <FiShoppingBag aria-hidden="true" /> Add to cart
-                            </button>
-                          )}
-                        </article>
-                      );
-                    })}
-                  </section>
-                )}
+                {!showPlansByTitle && planSlot}
               </aside>
 
               <div className="blog-detail-body">
@@ -195,7 +215,7 @@ const BlogDetails = ({ blogSlug }) => {
 
           {(previousArticle || nextArticle) && <nav className="blog-detail-pagination" aria-label="Previous and next articles">{previousArticle?<Link to={`/blogs/${previousArticle.slug}`}><small>Previous guide</small><strong>{previousArticle.title}</strong></Link>:<span/>}{nextArticle?<Link to={`/blogs/${nextArticle.slug}`}><small>Next guide</small><strong>{nextArticle.title}</strong></Link>:null}</nav>}
 
-          {related.length > 0 && <section className="blog-detail-related"><div className="blog-detail-related__head"><div><span><FiGrid /> Continue reading</span><h2>Related expert guides</h2></div><Link to="/blogs">View all articles <FiArrowRight /></Link></div><div className="blog-detail-related__grid">{related.map((item) => <article key={item._id || item.slug}><Link className="blog-detail-related__image" to={`/blogs/${item.slug}`}><img src={blogVisual(item)} alt={item.title} loading="lazy" /></Link><div><span>{item.category || "Home care"}</span><h3><Link to={`/blogs/${item.slug}`}>{item.title}</Link></h3><small>{blogReadingTime(item)}</small></div></article>)}</div></section>}
+          {related.length > 0 && <section className="blog-detail-related"><div className="blog-detail-related__head"><div><span><FiGrid /> Continue reading</span><h2>Related expert guides</h2></div><Link to="/blogs">View all articles <FiArrowRight /></Link></div><div className="blog-detail-related__grid">{related.map((item) => <article key={item._id || item.slug}><Link className={hasJaipurApplianceCover(item.slug) ? "blog-detail-related__image jaipur-appliance-card-cover" : "blog-detail-related__image"} to={`/blogs/${item.slug}`}><img src={blogVisual(item)} srcSet={hasJaipurApplianceCover(item.slug) ? blogVisualSrcSet(item) : undefined} sizes={hasJaipurApplianceCover(item.slug) ? "(max-width: 680px) calc(100vw - 30px), 380px" : undefined} alt={hasJaipurApplianceCover(item.slug) ? blogCoverAlt(item) : item.title} loading="lazy" /></Link><div><span>{item.category || "Home care"}</span><h3><Link to={`/blogs/${item.slug}`}>{item.title}</Link></h3><small>{blogReadingTime(item)}</small></div></article>)}</div></section>}
         </>}
       </main>
       <Footer />

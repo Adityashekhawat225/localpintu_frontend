@@ -245,10 +245,13 @@ if (applianceGuides && process.argv.includes("--mobile") && rows.every(row => !r
   const output = await promisify(execFile)(process.execPath, args, { timeout: 300000 })
     .catch(error => ({ stdout: error.stdout || "", error: error.message }));
   try {
-    const mobile = new Map(JSON.parse(output.stdout).rows.map(row => [row.slug, row]));
+    const report = JSON.parse(output.stdout);
+    const mobile = new Map(report.rows.map(row => [row.slug, row]));
+    const journalCovers = new Map((report.journalCovers || []).map(cover => [cover.slug, cover]));
     for (const row of rows) {
       row.mobile = mobile.get(row.slug);
       if (!row.mobile?.passed) row.issues.push(row.mobile?.error || "Missing mobile rendering result");
+      if (!live && !journalCovers.get(row.slug)?.passed) row.issues.push("Journal cover failed mobile verification");
     }
   } catch {
     for (const row of rows) row.issues.push(output.error || "Invalid mobile audit output");

@@ -1,12 +1,12 @@
 import { Helmet } from "react-helmet-async";
 import { readBlogSnapshot } from "../utils/blogContent";
-import { BLOG_SITE, serializeSchema } from "../utils/blogSeo";
+import { BLOG_SITE, blogCoverAlt, hasJaipurApplianceCover, serializeSchema } from "../utils/blogSeo";
 import { useBlogDocumentHead } from "../hooks/useBlogDocumentHead";
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { FiArrowRight, FiBookOpen, FiCalendar, FiClock } from "react-icons/fi";
 import { getBlogs } from "../services/api";
-import { blogPublishDate, blogReadingTime, blogVisual } from "../utils/premiumAssets";
+import { blogPublishDate, blogReadingTime, blogVisual, blogVisualSrcSet } from "../utils/premiumAssets";
 import "../styles/Allblogs/AllBlogs.css";
 
 const AllBlogs = () => {
@@ -30,6 +30,7 @@ const AllBlogs = () => {
   const visibleBlogs = blogs.filter((blog) => blog.slug !== "ro-installation-service-jaipur");
   const featured = visibleBlogs[0];
   const articles = visibleBlogs.slice(1);
+  const featuredHasApplianceCover = hasJaipurApplianceCover(featured?.slug);
 
   return (
     <section className="allBlogs" id="all-articles" aria-labelledby="all-blogs-title">
@@ -53,7 +54,7 @@ const AllBlogs = () => {
         {!loading && !error && featured && (
           <>
             <article className="allBlogs__featured" data-reveal="up">
-              <Link className="allBlogs__featuredImage" to={`/blogs/${featured.slug}`}><img src={blogVisual(featured)} alt={featured.title} loading="lazy" decoding="async" width="1200" height="675" /><span /><small>Featured story</small></Link>
+              <Link className={featuredHasApplianceCover ? "allBlogs__featuredImage jaipur-appliance-featured-cover" : "allBlogs__featuredImage"} to={`/blogs/${featured.slug}`}><img src={blogVisual(featured)} srcSet={featuredHasApplianceCover ? blogVisualSrcSet(featured) : undefined} sizes={featuredHasApplianceCover ? "(max-width: 850px) calc(100vw - 48px), 660px" : undefined} alt={featuredHasApplianceCover ? blogCoverAlt(featured) : featured.title} loading="lazy" decoding="async" width="1200" height={featuredHasApplianceCover ? 750 : 675} /><span /><small>Featured story</small></Link>
               <div className="allBlogs__featuredCopy"><span className="allBlogs__category">{featured.category || "Home care"}</span><div className="allBlogs__meta"><span><FiCalendar /> {blogPublishDate(featured)}</span><span><FiClock /> {blogReadingTime(featured)}</span></div><h3><Link to={`/blogs/${featured.slug}`}>{featured.title}</Link></h3><p>{featured.excerpt}</p><Link className="allBlogs__read" to={`/blogs/${featured.slug}`}>Read featured story <span><FiArrowRight /></span></Link></div>
             </article>
 
@@ -61,7 +62,7 @@ const AllBlogs = () => {
             <div className="allBlogs__grid">
               {articles.map((blog, index) => (
                 <article className="allBlogs__card" key={blog._id || blog.slug} data-reveal="up" style={{ "--reveal-delay": `${(index % 3) * 70}ms` }}>
-                  <Link className="allBlogs__image" to={`/blogs/${blog.slug}`} aria-label={`Read ${blog.title}`}><img src={blogVisual(blog)} alt={blog.title} loading="lazy" decoding="async" /><span className="allBlogs__category">{blog.category || "Home care"}</span><small>{String(index + 2).padStart(2, "0")}</small></Link>
+                  <Link className={hasJaipurApplianceCover(blog.slug) ? "allBlogs__image jaipur-appliance-card-cover" : "allBlogs__image"} to={`/blogs/${blog.slug}`} aria-label={`Read ${blog.title}`}><img src={blogVisual(blog)} srcSet={hasJaipurApplianceCover(blog.slug) ? blogVisualSrcSet(blog) : undefined} sizes={hasJaipurApplianceCover(blog.slug) ? "(max-width: 600px) calc(100vw - 48px), (max-width: 900px) 45vw, 400px" : undefined} alt={hasJaipurApplianceCover(blog.slug) ? blogCoverAlt(blog) : blog.title} loading="lazy" decoding="async" /><span className="allBlogs__category">{blog.category || "Home care"}</span><small>{String(index + 2).padStart(2, "0")}</small></Link>
                   <div className="allBlogs__content"><div className="allBlogs__meta"><span><FiCalendar /> {blogPublishDate(blog)}</span><span><FiClock /> {blogReadingTime(blog)}</span></div><h3><Link to={`/blogs/${blog.slug}`}>{blog.title}</Link></h3><p>{blog.excerpt}</p><Link className="allBlogs__read" to={`/blogs/${blog.slug}`}>Read article <span><FiArrowRight /></span></Link></div>
                 </article>
               ))}

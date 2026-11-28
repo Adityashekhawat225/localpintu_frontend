@@ -26,6 +26,8 @@ export const isJaipurLocalBlog = ({ slug, focusKeyword } = {}) => {
   return localityTarget.test(focusKeyword || "") && Boolean(slug?.startsWith(`${focusKeyword.toLowerCase().replaceAll(" ", "-")}-`));
 };
 export const blogCoverAlt = (blog) => applianceCovers[blog.slug] || `${blog.title} | LocalPintu Jaipur home-service guide`;
+export const hasJaipurApplianceCover = (slug) => Object.hasOwn(applianceCovers, slug);
+export const JAIPUR_APPLIANCE_COVER_SIZES = "(max-width: 930px) calc(100vw - 48px), 880px";
 export function jaipurApplianceEditorial(slug, serviceLabel) {
   if (!Object.hasOwn(applianceCovers, slug)) return null;
   return {

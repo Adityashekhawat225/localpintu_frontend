@@ -11,6 +11,10 @@ import { getJaipurApplianceGuide } from "../src/data/jaipurApplianceGuides.js";
 const dist = fileURLToPath(new URL("../dist/", import.meta.url));
 const applianceGuides = process.argv.includes("--appliance-guides");
 const live = process.argv.includes("--live");
+const desktop = process.argv.includes("--desktop");
+const viewport = desktop
+  ? { width: 1366, height: 900, deviceScaleFactor: 1 }
+  : { width: 390, height: 844, isMobile: true, hasTouch: true, deviceScaleFactor: 2 };
 const articles = applianceGuides ? Object.keys(applianceCovers) : Object.keys(images).filter(slug => images[slug].startsWith("/media/blogs/jaipur-"));
 assert.equal(articles.length, applianceGuides ? 20 : 25);
 const types = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".webp": "image/webp", ".svg": "image/svg+xml", ".png": "image/png" };
@@ -29,6 +33,7 @@ const server = createServer(async (req, res) => {
 
 let browser;
 const rows = [];
+let journalCovers;
 try {
   if (!live) await new Promise((done, reject) => server.once("error", reject).listen(0, "127.0.0.1", done));
   const origin = live ? "https://localpintu.com" : "http://127.0.0.1:" + server.address().port;
@@ -36,6 +41,17 @@ try {
     executablePath: process.env.CHROME_PATH || "C:/Program Files/Google/Chrome/Application/chrome.exe",
     headless: true,
   });
+  async function preparePage(page) {
+    await page.setViewport(viewport);
+    await page.setRequestInterception(true);
+    page.on("request", request => {
+      const url = new URL(request.url());
+      if (!live && url.pathname.startsWith("/api/")) {
+        return request.respond({ status: 503, contentType: "application/json", headers: { "Access-Control-Allow-Origin": "*" }, body: "{}" });
+      }
+      return live || url.origin === origin || url.protocol === "data:" ? request.continue() : request.abort();
+    });
+  }
   let next = 0;
   await Promise.all(Array.from({ length: 4 }, async () => {
     const page = await browser.newPage();
@@ -45,7 +61,7 @@ try {
       await page.exposeFunction("recordJaipurBookingEvent", (name, data) => bookingEvents.push({ name, data }));
     }
     page.on("pageerror", error => errors.push(error.message));
-    await page.setViewport({ width: 390, height: 844, isMobile: true, hasTouch: true, deviceScaleFactor: 2 });
+    await preparePage(page);
     await page.evaluateOnNewDocument(() => {
       const metrics = { lcp: null, cls: 0 };
       window.jaipurLabMetrics = metrics;
@@ -56,14 +72,6 @@ try {
       };
       observe("largest-contentful-paint", entry => { metrics.lcp = entry.startTime; });
       observe("layout-shift", entry => { if (!entry.hadRecentInput) metrics.cls += entry.value; });
-    });
-    await page.setRequestInterception(true);
-    page.on("request", request => {
-      const url = new URL(request.url());
-      if (!live && url.pathname.startsWith("/api/")) {
-        return request.respond({ status: 503, contentType: "application/json", headers: { "Access-Control-Allow-Origin": "*" }, body: "{}" });
-      }
-      return live || url.origin === origin || url.protocol === "data:" ? request.continue() : request.abort();
     });
     while (next < articles.length) {
       const slug = articles[next++];
@@ -79,12 +87,15 @@ try {
           const cover = article.querySelector("img");
           if (cover) await cover.decode().catch(() => {});
           const bounds = article.getBoundingClientRect();
+          const coverBounds = cover?.getBoundingClientRect();
           return {
             title: article.querySelector("h1")?.textContent.trim() || document.querySelector("main h1")?.textContent.trim(),
             canonicals: [...document.querySelectorAll('link[rel="canonical"]')].map(link => link.href),
             articleFits: bounds.left >= -1 && bounds.right <= document.documentElement.clientWidth + 1,
             imageLoaded: Boolean(cover?.naturalWidth),
             imageSource: cover?.currentSrc,
+            imageFit: cover ? getComputedStyle(cover).objectFit : null,
+            imageRatio: coverBounds?.width / coverBounds?.height,
           };
         }, selector);
         assert.ok(result.title, "Article title missing");
@@ -95,6 +106,8 @@ try {
           const imagePath = new URL(result.imageSource).pathname;
           assert.ok([480, 800, 1200].some(width => imagePath === `/blog-images/${slug}-${width}.webp`),
             "Browser did not select an article-specific responsive WebP");
+          assert.equal(result.imageFit, "contain", "Cover styling allows cropping");
+          assert.ok(Math.abs(result.imageRatio - 1.6) < 0.02, "Cover does not preserve the 8:5 image ratio");
         }
         assert.deepEqual(errors, []);
         return result.title;
@@ -135,9 +148,28 @@ try {
     }
     await page.close();
   }));
+  if (applianceGuides && !live) {
+    const page = await browser.newPage();
+    await preparePage(page);
+    await page.goto(origin + "/blogs", { waitUntil: "domcontentloaded", timeout: 15000 });
+    const selector = ".allBlogs .jaipur-appliance-featured-cover > img, .allBlogs .jaipur-appliance-card-cover > img";
+    await page.waitForFunction((query, count) => document.querySelectorAll(query).length === count, { timeout: 10000 }, selector, articles.length);
+    journalCovers = await page.$$eval(selector, async covers => Promise.all(covers.map(async cover => {
+      cover.loading = "eager";
+      await cover.decode().catch(() => {});
+      const slug = new URL(cover.parentElement.href).pathname.split("/").pop();
+      const path = cover.currentSrc ? new URL(cover.currentSrc).pathname : null;
+      return {
+        slug,
+        passed: Boolean(cover.naturalWidth && getComputedStyle(cover).objectFit === "contain" &&
+          [480, 800, 1200].some(width => path === `/blog-images/${slug}-${width}.webp`)),
+      };
+    })));
+    await page.close();
+  }
 } finally {
   await browser?.close();
   server.close();
 }
-console.log(JSON.stringify({ viewport: "390 × 844", checked: rows.length, passed: rows.filter(row => row.passed).length, rows }, null, 2));
-if (rows.length !== articles.length || rows.some(row => !row.passed)) process.exitCode = 1;
+console.log(JSON.stringify({ viewport: `${viewport.width} × ${viewport.height}`, checked: rows.length, passed: rows.filter(row => row.passed).length, rows, journalCovers }, null, 2));
+if (rows.length !== articles.length || rows.some(row => !row.passed) || journalCovers?.some(cover => !cover.passed)) process.exitCode = 1;
