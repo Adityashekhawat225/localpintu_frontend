@@ -1,4 +1,5 @@
 import { API_BASE } from "./apiConfig";
+import applianceCovers from "../data/jaipurApplianceCovers.json";
 const buildUrl=(path,params)=>{const url=new URL(`${API_BASE}${path}`,typeof window!=="undefined"?window.location.origin:"http://localhost");Object.entries(params||{}).forEach(([key,value])=>{if(value!==undefined&&value!==null&&value!=="")url.searchParams.set(key,value)});return url.toString()};
 const wait=(milliseconds)=>new Promise(resolve=>window.setTimeout(resolve,milliseconds));
 const fetchWithRetry = async (url, options, attempts, timeoutMs = 15000) => {
@@ -158,11 +159,18 @@ export const compareLocationWithAdminData = async ({
 
 const publicJournalBlogs = (blogs) => activeOnly(blogs).filter((blog) => blog.slug !== "ro-installation-service-jaipur");
 
-export const getBlogs = async () =>
-  publicJournalBlogs(unwrap(await apiClient.get("/blogs"), "blogs"));
+export const getBlogs = async () => {
+  const { addJaipurApplianceGuides } = await import("../data/jaipurApplianceGuides");
+  return addJaipurApplianceGuides(publicJournalBlogs(unwrap(await apiClient.get("/blogs"), "blogs")));
+};
 
-export const getBlogBySlug = async (slug) =>
-  (await apiClient.get(`/blogs/slug/${encodeURIComponent(slug)}`)).data.blog || null;
+export const getBlogBySlug = async (slug) => {
+  if (Object.hasOwn(applianceCovers, slug)) {
+    const { getJaipurApplianceGuide } = await import("../data/jaipurApplianceGuides");
+    return getJaipurApplianceGuide(slug) || null;
+  }
+  return (await apiClient.get(`/blogs/slug/${encodeURIComponent(slug)}`)).data.blog || null;
+};
 
 export const getLatestBlogs = async () =>
   publicJournalBlogs(unwrap(await apiClient.get("/blogs/latest"), "blogs"));

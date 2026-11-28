@@ -2,6 +2,7 @@ import { writeFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import { loadEnv } from "vite";
 import { sitemapXml } from "./sitemap-core.mjs";
+import { addJaipurApplianceGuides } from "../src/data/jaipurApplianceGuides.js";
 const root = fileURLToPath(new URL("..", import.meta.url));
 const env = { ...loadEnv("production", root, "VITE_"), ...process.env };
 const site = (env.VITE_SITE_URL || "https://localpintu.com").replace(/\/$/, "");
@@ -12,6 +13,6 @@ const get = async path => {
   return response.json();
 };
 const [catalogue, journal] = await Promise.all([get("/appliance-services"), get("/blogs")]);
-const xml = sitemapXml({ services: catalogue.services, blogs: journal.blogs, site });
+const xml = sitemapXml({ services: catalogue.services, blogs: addJaipurApplianceGuides(journal.blogs), site });
 await writeFile(new URL("../public/sitemap.xml", import.meta.url), xml);
 console.log(`SEO sitemap: ${(xml.match(/<loc>/g) || []).length} canonical URLs generated.`);

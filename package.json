@@ -12,6 +12,7 @@
         "seo:sitemap": "node scripts/generate-sitemap.mjs",
         "seo:audit": "node scripts/audit-seo.mjs",
         "seo:audit:blogs": "node scripts/audit-blog-seo.mjs",
+        "seo:audit:jaipur-appliance": "node scripts/audit-jaipur-local-blogs.mjs --appliance-guides",
         "seo:monitor:ro-installation": "node scripts/monitor-ro-installation.mjs",
         "seo:monitor:priority-blogs": "node scripts/monitor-priority-blogs.mjs",
         "seo:monitor:all-blogs": "node scripts/monitor-all-blogs.mjs",

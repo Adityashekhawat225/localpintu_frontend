@@ -1,19 +1,26 @@
 import { readFile } from "node:fs/promises";
+import { execFile } from "node:child_process";
 import { resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+import { promisify } from "node:util";
 import imageMap from "../src/data/blogImages.json" with { type: "json" };
+import applianceCovers from "../src/data/jaipurApplianceCovers.json" with { type: "json" };
+import { blogBlocks } from "../src/utils/blogContent.js";
 
 const site = "https://localpintu.com";
 const api = "https://api.localpintu.com/api";
 const live = process.argv.includes("--live");
 const dist = process.env.JAIPUR_BLOG_DIST || fileURLToPath(new URL("../dist/", import.meta.url));
-const slugs = Object.keys(imageMap).filter(slug => imageMap[slug].startsWith("/media/blogs/jaipur-"));
-if (slugs.length !== 25) throw new Error(`Expected 25 Jaipur guides, found ${slugs.length}`);
+const applianceGuides = process.argv.includes("--appliance-guides");
+const slugs = applianceGuides ? Object.keys(applianceCovers) : Object.keys(imageMap).filter(slug => imageMap[slug].startsWith("/media/blogs/jaipur-"));
+const expected = applianceGuides ? 20 : 25;
+if (slugs.length !== expected) throw new Error(`Expected ${expected} Jaipur guides, found ${slugs.length}`);
 const request = (url, options) => fetch(url, { ...options, signal: AbortSignal.timeout(15000) });
 const source = async path => {
   if (!live) return { status: 200, text: await readFile(resolve(dist, path), "utf8") };
   const response = await request(`${site}/${path}`);
-  return { status: response.status, text: await response.text() };
+  return { status: response.status, text: await response.text(), redirected: response.redirected, finalUrl: response.url,
+    robotsHeader: response.headers.get("x-robots-tag") };
 };
 
 const gscToken = process.env.LOCALPINTU_GSC_ACCESS_TOKEN;
@@ -31,11 +38,92 @@ async function gscPost(url, body) {
 }
 
 const [mainSitemap, blogSitemap, robots] = await Promise.all(["sitemap.xml", "blog-sitemap.xml", "robots.txt"].map(source));
-const publicSlugs = live ? new Set((await (await request(`${api}/blogs`)).json()).blogs.map(blog => blog.slug)) : null;
+const journal = applianceGuides ? await source(live ? "blogs" : "blogs/index.html") : null;
+const journalSlugs = journal?.status === 200
+  ? new Set(Array.from(journal.text.matchAll(/href="\/blogs\/([a-z0-9-]+)"/g), match => match[1]))
+  : new Set();
+const publicSlugs = !live ? null : applianceGuides ? journalSlugs
+  : new Set((await (await request(`${api}/blogs`)).json()).blogs.map(blog => blog.slug));
 const unescapeHtml = value => value.replace(/&(?:amp|quot|lt|gt|#39);/g, entity => (
   { "&amp;": "&", "&quot;": '"', "&lt;": "<", "&gt;": ">", "&#39;": "'" }[entity]
 ));
 const linkChecks = new Map();
+const outbound = new Map();
+const articleBodies = new Map();
+function checkOutbound(url) {
+  if (!outbound.has(url)) {
+    outbound.set(url, request(url).then(async response => {
+      await response.body?.cancel();
+      return { url, status: response.status, ok: response.ok };
+    }, error => ({ url, error: error.message, ok: false })));
+  }
+  return outbound.get(url);
+}
+const readBuiltFile = path => readFile(resolve(dist, path)).then(bytes => bytes.length > 0, () => false);
+async function checkBuiltApplianceGuide({ article, html, slug, canonical, schema, faq, saved, check }) {
+  const ids = Array.from(html.matchAll(/\bid="([^"]+)"/g), match => match[1]);
+  const anchors = [article, html.match(/<nav aria-label="In this guide">[\s\S]*?<\/nav>/)?.[0] || ""]
+    .flatMap(section => Array.from(section.matchAll(/href="#([^"]+)"/g), match => match[1]));
+  check(anchors.length > 0 && anchors.every(anchor => ids.filter(id => id === anchor).length === 1), "Missing or ambiguous contents anchor");
+  for (const sitemap of [mainSitemap, blogSitemap]) {
+    check(sitemap.text.split(`<loc>${canonical}</loc>`).length === 2, "Canonical is missing or repeated in a sitemap");
+  }
+  const category = article.match(/href="\/applications\/appliance-repair\?category=([a-z-]+)"/)?.[1];
+  const [introHeading, openingAnswer] = blogBlocks(saved?.content);
+  const renderedCopy = unescapeHtml(article.replace(/<[^>]+>/g, " ").replace(/\s+/g, " "));
+  check(introHeading?.level === 2 && openingAnswer?.type === "paragraph" &&
+    openingAnswer.text.split(/\s+/).length <= 65 &&
+    renderedCopy.includes(`${introHeading.text} ${openingAnswer.text}`),
+  "Topic heading and concise opening answer are missing or out of order");
+  check(Boolean(saved?.focusKeyword?.includes("Jaipur") && saved.title.startsWith(saved.focusKeyword) &&
+    saved.secondaryKeywords?.split(",").filter(term => term.trim()).length >= 3 &&
+    /exact pincode/i.test(renderedCopy) && category),
+  "Missing Jaipur keyword, contextual terms or pincode-based booking guidance");
+  check(article.includes("Household examples and technician illustrations are illustrative."), "Editorial sourcing and illustration disclosure missing");
+  const booking = article.match(/data-blog-event="book_service_click" href="(\/applications\/appliance-repair\?category=[a-z-]+)">Check availability for [^<]+/)?.[1];
+  const authoredBooking = saved?.content?.match(/\]\((\/applications\/appliance-repair\?category=[a-z-]+)\)/)?.[1];
+  check(Boolean(booking && booking === authoredBooking), "Static booking CTA differs from the authored appliance category");
+  const files = [
+    "about/index.html", "contact/index.html", "applications/appliance-repair/index.html",
+    ...(category ? [`applications/appliance-repair/${category}/index.html`] : []),
+    ...new Set(Array.from(html.matchAll(/(?:src|href)="\/(assets\/[a-zA-Z0-9_.-]+)"/g), match => match[1])),
+  ];
+  const exists = await Promise.all(files.map(readBuiltFile));
+  files.forEach((file, index) => check(exists[index], `Missing release file: ${file}`));
+  for (const width of [480, 800, 1200]) {
+    const file = `blog-images/${slug}-${width}.webp`;
+    const bytes = await readFile(resolve(dist, file)).catch(() => null);
+    check(bytes?.toString("ascii", 0, 4) === "RIFF" && bytes.toString("ascii", 8, 12) === "WEBP" && bytes.length <= 200000, `Invalid or oversized WebP: ${file}`);
+  }
+  const posting = schema.find(item => item["@type"] === "BlogPosting");
+  check(posting?.mainEntityOfPage?.["@id"] === canonical && posting?.publisher?.name && posting?.author?.name &&
+    posting?.image?.includes(`${site}/blog-images/${slug}-1200.webp`), "Invalid article entity, publisher, author or image");
+  const schemaIds = schema.map(item => item["@id"]).filter(Boolean);
+  check(schemaIds.length === new Set(schemaIds).size && schema.filter(item => item["@type"] === "BlogPosting").length === 1,
+    "Repeated structured data entity");
+  const published = Date.parse(posting?.datePublished);
+  const modified = Date.parse(posting?.dateModified);
+  check(Number.isFinite(published) && Number.isFinite(modified) && modified >= published, "Invalid article publication or modification date");
+  if (Number.isFinite(published) && Number.isFinite(modified)) {
+    const times = new Set(Array.from(article.matchAll(/<time\b[^>]*datetime="([^"]+)"/g), match => Date.parse(match[1])));
+    check(published === Date.parse(saved?.publishedAt || saved?.createdAt) &&
+      modified === Date.parse(saved?.updatedAt || saved?.publishedAt || saved?.createdAt) &&
+      times.has(published) && times.has(modified), "Visible article dates, content dates and structured data disagree");
+  }
+  const sections = blogBlocks(saved?.content);
+  for (const heading of ["What to check before the visit", "What to ask the technician", "Example booking scenario"]) {
+    const index = sections.findIndex(section => section.type === "heading" && section.text === heading);
+    const details = index >= 0 ? sections[index + 1] : null;
+    check(details?.type === "paragraph" && renderedCopy.includes(`${heading} ${details.text}`),
+      `Missing practical editorial section: ${heading}`);
+  }
+  const breadcrumbs = schema.find(item => item["@type"] === "BreadcrumbList")?.itemListElement || [];
+  check(breadcrumbs.at(-1)?.item === canonical && breadcrumbs.every((item, index) => item.position === index + 1), "Invalid breadcrumb order or destination");
+  const visibleFaqs = Array.from(article.matchAll(/<summary>([^<]+)<\/summary>\s*<p>([^<]+)<\/p>/g),
+    ([, question, answer]) => [unescapeHtml(question), unescapeHtml(answer)]);
+  check(faq.length === visibleFaqs.length && faq.every((item, index) =>
+    item.name === visibleFaqs[index]?.[0] && item.acceptedAnswer?.text === visibleFaqs[index]?.[1]), "Structured FAQ answers differ from visible copy");
+}
 function checkGuideLink(target) {
   if (!linkChecks.has(target)) {
     linkChecks.set(target, live
@@ -51,16 +139,28 @@ for (const slug of slugs) {
   const result = { slug, issues };
   const check = (condition, issue) => { if (!condition) issues.push(issue); };
 
-  if (live) check(publicSlugs.has(slug), "Missing from public API");
+  if (applianceGuides) check(journalSlugs.has(slug), "Missing from journal");
+  else if (live) check(publicSlugs.has(slug), "Missing from public API");
   check(mainSitemap.status === 200 && mainSitemap.text.includes(`<loc>${canonical}</loc>`), "Missing from main sitemap");
   check(blogSitemap.status === 200 && blogSitemap.text.includes(`<loc>${canonical}</loc>`), "Missing from blog sitemap");
   check(blogSitemap.text.split("</url>").some(entry => entry.includes(`<loc>${canonical}</loc>`) &&
     entry.includes(`<image:loc>${site}/blog-images/${slug}-1200.webp</image:loc>`)), "Article cover missing from blog sitemap");
   check(robots.status === 200 && robots.text.includes(`${site}/blog-sitemap.xml`), "Blog sitemap missing from robots.txt");
   try {
-    const { status, text: html } = await source(live ? `blogs/${slug}` : `blogs/${slug}/index.html`);
+    const { status, text: html, redirected, finalUrl, robotsHeader } = await source(live ? `blogs/${slug}` : `blogs/${slug}/index.html`);
     result.status = status;
+    if (live) {
+      result.redirected = redirected;
+      result.finalUrl = finalUrl;
+      if (applianceGuides) {
+        check(finalUrl === canonical && !redirected, "Canonical URL redirects or resolves elsewhere");
+        check(!/\b(?:noindex|none)\b/i.test(robotsHeader || ""), "Live X-Robots-Tag contains a blocking directive");
+      }
+    }
     check(status === 200, `Page HTTP ${status}`);
+    if (live && applianceGuides && status === 200 && !html.includes(`rel="canonical" href="${canonical}"`)) {
+      issues.push("HTTP 200 response lacks the article canonical and cannot verify publication");
+    }
     if (status === 200) {
       check((html.match(/<h1\b/g) || []).length === 1, "Expected one H1");
       check((html.match(/rel="canonical"/g) || []).length === 1 && html.includes(`rel="canonical" href="${canonical}"`), "Expected one exact canonical");
@@ -78,6 +178,18 @@ for (const slug of slugs) {
       check(html.includes('aria-label="In this guide"'), "Contents links missing");
       check(html.includes('id="article-faq"'), "Visible FAQ missing");
       const article = html.match(/<article\b[^>]*>([\s\S]*?)<\/article>/)?.[1] || "";
+      if (applianceGuides && saved?.content) {
+        const body = saved.content.normalize("NFKC").toLowerCase().replace(/\s+/g, " ").trim();
+        const duplicate = articleBodies.get(body);
+        check(!duplicate, `Exact normalized article body repeated on ${duplicate || slug}`);
+        articleBodies.set(body, slug);
+        if (live || process.argv.includes("--outbound")) {
+          const citations = [...new Set(Array.from(article.matchAll(/href="(https:\/\/[^"]+)"/g), match => unescapeHtml(match[1])))]
+            .filter(url => !["wa.me", "api.whatsapp.com", "localpintu.com"].includes(new URL(url).hostname));
+          result.outbound = await Promise.all(citations.map(checkOutbound));
+          check(result.outbound.length > 0 && result.outbound.every(link => link.ok), "Missing or unreachable outbound reference");
+        }
+      }
       const guides = [...new Set([...article.matchAll(/href="(\/blogs\/[a-z0-9-]+)"/g)].map(match => match[1]))];
       result.guideLinks = guides;
       check(guides.length >= 2, "Expected a locality guide and an appliance pillar link in the article");
@@ -85,6 +197,7 @@ for (const slug of slugs) {
       guides.forEach((target, index) => check(linkResults[index], `Unavailable linked guide: ${target}`));
       check(/href="\/applications\/appliance-repair\?category=[a-z-]+"/.test(article), "Appliance category booking link missing");
       check([480, 800, 1200].every(width => html.includes(`${slug}-${width}.webp`)), "Responsive images missing");
+      if (applianceGuides) check(article.includes(`alt="${applianceCovers[slug]}"`), "Descriptive cover alt text missing");
       const raw = html.match(/<script type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/)?.[1];
       const schema = JSON.parse(raw || "[]");
       check(schema.some(item => item["@type"] === "BlogPosting" && item.url === canonical && item.citation?.length), "Article URL or citations missing from BlogPosting");
@@ -96,6 +209,7 @@ for (const slug of slugs) {
       for (const type of ["BlogPosting", "BreadcrumbList", "Organization", "LocalBusiness", "FAQPage"]) {
         check(schema.some(item => [item["@type"]].flat().includes(type)), `${type} structured data missing`);
       }
+      if (applianceGuides && !live) await checkBuiltApplianceGuide({ article, html, slug, canonical, schema, faq, saved, check });
       if (live) {
         const image = await request(`${site}/blog-images/${slug}-480.webp`, { method: "HEAD" });
         check(image.ok && image.headers.get("content-type")?.includes("image/webp"), "Cover unavailable");
@@ -123,6 +237,22 @@ for (const slug of slugs) {
     }
   }
   rows.push(result);
+}
+
+if (applianceGuides && process.argv.includes("--mobile") && rows.every(row => !row.issues.length)) {
+  const script = fileURLToPath(new URL("./check-jaipur-blog-mobile.mjs", import.meta.url));
+  const args = [script, "--appliance-guides", ...(live ? ["--live"] : [])];
+  const output = await promisify(execFile)(process.execPath, args, { timeout: 300000 })
+    .catch(error => ({ stdout: error.stdout || "", error: error.message }));
+  try {
+    const mobile = new Map(JSON.parse(output.stdout).rows.map(row => [row.slug, row]));
+    for (const row of rows) {
+      row.mobile = mobile.get(row.slug);
+      if (!row.mobile?.passed) row.issues.push(row.mobile?.error || "Missing mobile rendering result");
+    }
+  } catch {
+    for (const row of rows) row.issues.push(output.error || "Invalid mobile audit output");
+  }
 }
 
 console.log(JSON.stringify({

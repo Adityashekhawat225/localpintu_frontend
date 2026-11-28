@@ -24,6 +24,7 @@ const fallbackImageBySlug = {
   "washing-machine-maintenance-guide-jaipur": "best-washing-machine-repair-service-in-jaipur.webp",
 };
 const imageSources = new Map();
+const applianceCovers = JSON.parse(await readFile(join(root, "src/data/jaipurApplianceCovers.json"), "utf8"));
 for (const [slug, imagePath] of Object.entries(images)) {
   if (imagePath.startsWith("/media/blogs/")) imageSources.set(slug, join(root, "public", imagePath.slice(1)));
 }
@@ -36,10 +37,18 @@ for (const filename of await readdir(premiumDir)) {
 for (const [slug, filename] of Object.entries(fallbackImageBySlug)) {
   if (!imageSources.has(slug)) imageSources.set(slug, join(premiumDir, filename));
 }
+for (const slug of Object.keys(applianceCovers)) {
+  imageSources.set(slug, join(root, "public/media/blogs", `jaipur-guide-${slug}.webp`));
+}
 
 let generated = 0;
 for (const [slug, source] of imageSources) {
-  try { await sharp(source).metadata(); } catch { continue; }
+  try {
+    await sharp(source).metadata();
+  } catch (error) {
+    if (Object.hasOwn(applianceCovers, slug)) throw new Error(`Invalid appliance guide cover for ${slug}`, { cause: error });
+    continue;
+  }
   responsive[slug] = true;
   for (const width of [480, 800, 1200]) {
     const output = join(outputDir, `${slug}-${width}.webp`);

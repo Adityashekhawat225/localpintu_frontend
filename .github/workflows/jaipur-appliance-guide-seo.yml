@@ -1,0 +1,45 @@
+name: Jaipur appliance guide SEO audit
+
+on:
+  schedule:
+    - cron: "45 5 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  predeployment-audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - name: Check the built guides and their citations
+        run: npm run --silent seo:audit:jaipur-appliance -- --outbound > jaipur-appliance-predeployment.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: jaipur-appliance-predeployment
+          path: jaipur-appliance-predeployment.json
+
+  live-audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check the 20 public guides and their sitemap entries
+        run: node scripts/audit-jaipur-local-blogs.mjs --appliance-guides --live > jaipur-appliance-guides-seo.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: jaipur-appliance-guides-seo
+          path: jaipur-appliance-guides-seo.json

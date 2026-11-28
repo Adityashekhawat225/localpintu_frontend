@@ -1,3 +1,5 @@
+import applianceCovers from "../data/jaipurApplianceCovers.json" with { type: "json" };
+
 const serviceForArticle = (blog) => {
   const topic = `${blog?.slug || ""} ${blog?.title || ""} ${blog?.category || ""}`.toLowerCase();
   const appliance = (category, label, text) => ({ to: `/applications/appliance-repair?category=${category}`, label, text });
@@ -6,7 +8,7 @@ const serviceForArticle = (blog) => {
   if (/(refrigerator|fridge|freezer)/.test(topic)) return appliance("refrigerator", "Refrigerator services", "Explore refrigerator and deep-freezer check-up options for your home.");
   if (/(microwave|oven)/.test(topic)) return appliance("microwave", "Microwave services", "See microwave check-up and clean-up plans with transparent pricing.");
   if (/(air conditioner|\bac\b|split ac|window ac)/.test(topic)) return appliance("ac-repair-services", "AC services", "Compare AC check-up, jet service, installation and uninstallation options.");
-  if (/(water purifier|\bro\b|filter)/.test(topic)) return appliance("water-purifier", "Water purifier services", "Explore RO and water-purifier check-up, service and installation options.");
+  if (/(water purifier|\bro\b)/.test(topic) || (/filter/.test(topic) && !/chimney/.test(topic))) return appliance("water-purifier", "Water purifier services", "Explore RO and water-purifier check-up, service and installation options.");
   if (/(geyser|water heater)/.test(topic)) return appliance("geyser", "Geyser services", "Compare geyser check-up, service, installation and uninstallation plans.");
   if (/(chimney)/.test(topic)) return appliance("kitchen-chimney", "Kitchen chimney services", "Explore wall-mounted and island chimney cleaning options.");
   if (/(electric)/.test(topic)) return homeRepair("electrician", "Electrician services", "Find verified electrical check-up and home-repair options.");
@@ -48,7 +50,10 @@ const priorityRelatedSlugs = {
   "ro-service-near-me-jaipur": ["ro-installation", "ro-repair-in-jaipur", "ro-filter-replacement-service"],
 };
 
-const relatedBlogsForArticle = (current, candidates) => {
+const relatedBlogsForArticle = (current, allCandidates) => {
+  const candidates = Object.hasOwn(applianceCovers, current?.slug)
+    ? allCandidates
+    : allCandidates.filter(item => !Object.hasOwn(applianceCovers, item.slug));
   const curated = priorityRelatedSlugs[current?.slug];
   if (!curated) return candidates
     .filter((item) => item.slug !== current?.slug)
@@ -72,7 +77,7 @@ const planTopicKeywords = (blog) => {
   if (/(refrigerator|fridge|freezer)/.test(topic)) return ["refrigerator", "fridge", "freezer"];
   if (/(microwave|oven)/.test(topic)) return ["microwave", "oven"];
   if (/(air conditioner|\bac\b|split ac|window ac)/.test(topic)) return ["air conditioner", "ac repair", "ac service", "split ac", "window ac"];
-  if (/(water purifier|\bro\b|filter)/.test(topic)) return ["water purifier", "ro purifier", "ro service"];
+  if (/(water purifier|\bro\b)/.test(topic) || (/filter/.test(topic) && !/chimney/.test(topic))) return ["water purifier", "ro purifier", "ro service"];
   if (/(geyser|water heater)/.test(topic)) return ["geyser", "water heater"];
   if (/(chimney)/.test(topic)) return ["chimney"];
   if (/(electric)/.test(topic)) return ["electrician", "electric"];

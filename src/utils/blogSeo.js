@@ -1,6 +1,7 @@
 import { plainBlogText } from "./blogContent.js";
 import { businessSchema, BUSINESS_DEFAULTS } from "./businessSeo.js";
 import seoTargets from "../data/blogSeoTargetsNov2026.json" with { type: "json" };
+import applianceCovers from "../data/jaipurApplianceCovers.json" with { type: "json" };
 export const BLOG_SITE = (import.meta.env?.VITE_SITE_URL || "https://localpintu.com").replace(/\/$/, "");
 export const INDEX_ARTICLE = "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1";
 const text = (value) => String(value || "").replace(/\s+/g, " ").trim();
@@ -20,9 +21,18 @@ export const articleParagraphs = (blog) => String(blog?.content || blog?.excerpt
 export const serializeSchema = (value) => JSON.stringify(value).replace(/</g, "\\u003c");
 export const isPrioritySeoBlog = (blogOrSlug) => Boolean(seoTargets[typeof blogOrSlug === "string" ? blogOrSlug : blogOrSlug?.slug]);
 export const isJaipurLocalBlog = ({ slug, focusKeyword } = {}) => {
+  if (Object.hasOwn(applianceCovers, slug)) return true;
   const localityTarget = /^(?:Washing Machine Repair|RO Service|Fridge Repair|Microwave Repair|Geyser Repair) in (?:Mansarovar|Vaishali Nagar|Malviya Nagar|Jagatpura|Raja Park) Jaipur$/;
   return localityTarget.test(focusKeyword || "") && Boolean(slug?.startsWith(`${focusKeyword.toLowerCase().replaceAll(" ", "-")}-`));
 };
+export const blogCoverAlt = (blog) => applianceCovers[blog.slug] || `${blog.title} | LocalPintu Jaipur home-service guide`;
+export function jaipurApplianceEditorial(slug, serviceLabel) {
+  if (!Object.hasOwn(applianceCovers, slug)) return null;
+  return {
+    bio: "The LocalPintu Editorial Team uses manufacturer guidance and published booking information. Household examples and technician illustrations are illustrative. Follow the instructions for your exact model.",
+    bookingLabel: `Check availability for ${serviceLabel.toLowerCase()}`,
+  };
+}
 const localAreaForBlog = (blog) => blog?.slug === "geyser-installation-in-mansarovar" ? "Mansarovar, Jaipur" : blog?.slug === "washing-machine-repair-vaishali-nagar" ? "Vaishali Nagar, Jaipur" : "Jaipur";
 
 export function articleFaqsForBlog(blog) {

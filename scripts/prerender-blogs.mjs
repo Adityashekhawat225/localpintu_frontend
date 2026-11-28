@@ -2,7 +2,8 @@ import { readFile, writeFile, mkdir, readdir } from "node:fs/promises";
 import { resolve, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { loadEnv } from "vite";
-import { articleFaqsForBlog, buildBlogSeo, serializeSchema, INDEX_ARTICLE, isPrioritySeoBlog, isJaipurLocalBlog } from "../src/utils/blogSeo.js";
+import { jaipurApplianceEditorial, blogCoverAlt, articleFaqsForBlog, buildBlogSeo, serializeSchema, INDEX_ARTICLE, isPrioritySeoBlog, isJaipurLocalBlog } from "../src/utils/blogSeo.js";
+import { addJaipurApplianceGuides } from "../src/data/jaipurApplianceGuides.js";
 import { blogBlocks, blogContentWithoutFaq, inlineParts } from "../src/utils/blogContent.js";
 
 import { serviceForArticle, relatedBlogsForArticle } from "../src/utils/blogRelations.js";
@@ -66,7 +67,7 @@ export async function buildBlogSnapshots() {
   };
   const listing = await get("/blogs");
   if (!Array.isArray(listing.blogs)) throw new Error("Blog snapshot: invalid public listing");
-  const entries = listing.blogs.filter(blog => blog.isActive !== false && blog.slug);
+  const entries = addJaipurApplianceGuides(listing.blogs).filter(blog => blog.isActive !== false && blog.slug);
   const curatedImages = JSON.parse(await readFile(join(root, "src/data/blogImages.json"), "utf8"));
   const articles = [];
   const publicImageFiles = await readdir(join(dist, "blog-images"));
@@ -82,7 +83,7 @@ export async function buildBlogSnapshots() {
     while (cursor < entries.length) {
       const entry = entries[cursor++];
       if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(entry.slug)) throw new Error(`Unsafe blog slug: ${entry.slug}`);
-      const { blog } = await get(`/blogs/slug/${encodeURIComponent(entry.slug)}`);
+      const blog = entry.content && !entry._id ? entry : (await get(`/blogs/slug/${encodeURIComponent(entry.slug)}`)).blog;
       if (!blog || blog.slug !== entry.slug || blog.isActive === false) throw new Error(`Blog changed during build: ${entry.slug}`);
       articles.push(publicFields({ ...blog, image: curatedImages[blog.slug] || blog.image }));
     }
@@ -104,11 +105,12 @@ export async function buildBlogSnapshots() {
     const related = relatedBlogsForArticle(blog, articles);
     const service = serviceForArticle(blog);
     const faq = isTrackedSeoBlog ? `<section aria-labelledby="article-faq"><h2 id="article-faq">Frequently asked questions</h2>${articleFaqsForBlog(blog).map(item => `<details><summary>${escapeHtml(item.question)}</summary><p>${escapeHtml(item.answer)}</p></details>`).join("")}</section>` : "";
-    const authorBio = isTrackedSeoBlog ? `<p><strong>About the author:</strong> LocalPintu Editorial Team prepares Jaipur home-service booking guides using published service scope, product instructions and cited references where included. <a href="/about">About LocalPintu</a>.</p>` : "";
+    const editorial = jaipurApplianceEditorial(blog.slug, service.label);
+    const authorBio = isTrackedSeoBlog ? `<p><strong>About the author:</strong> ${escapeHtml(editorial?.bio || "LocalPintu Editorial Team prepares Jaipur home-service booking guides using published service scope, product instructions and cited references where included.")} <a href="/about">About LocalPintu</a>.</p>` : "";
     const bookLink = "/applications/appliance-repair?category=water-purifier&child=water-purifier-installation-and-uninstallation";
-    const conversionCta = `<section><h2>${isRoInstallation ? "Book RO installation in Jaipur" : `Book help for ${escapeHtml(blog.title)}`}</h2><p>Check pincode coverage and appointment availability, and confirm the selected service plan scope before approving work.</p><p><a data-blog-event="book_service_click" href="${isRoInstallation ? bookLink : escapeHtml(service.to)}">Book Service</a> &#183; <a data-blog-event="whatsapp_click" href="https://wa.me/917023320977?text=${encodeURIComponent(`Hi LocalPintu, I want to book service for ${blog.title}`)}" target="_blank" rel="noopener noreferrer">WhatsApp LocalPintu</a> &#183; <a href="tel:+917023320977">Call +91 70233 20977</a></p></section>`;
+    const conversionCta = `<section><h2>${isRoInstallation ? "Book RO installation in Jaipur" : `Book help for ${escapeHtml(blog.title)}`}</h2><p>Check pincode coverage and appointment availability, and confirm the selected service plan scope before approving work.</p><p><a data-blog-event="book_service_click" href="${isRoInstallation ? bookLink : escapeHtml(service.to)}">${escapeHtml(editorial?.bookingLabel || "Book Service")}</a> &#183; <a data-blog-event="whatsapp_click" href="https://wa.me/917023320977?text=${encodeURIComponent(`Hi LocalPintu, I want to book service for ${blog.title}`)}" target="_blank" rel="noopener noreferrer">WhatsApp LocalPintu</a> &#183; <a href="tel:+917023320977">Call +91 70233 20977</a></p></section>`;
     const floatingContact = `<nav class="blog-floating-contact" aria-label="Contact LocalPintu"><a class="blog-floating-contact__button blog-floating-contact__button--whatsapp" href="https://wa.me/917023320977?text=${encodeURIComponent(`Hi LocalPintu, I need help with ${blog.title}`)}" target="_blank" rel="noopener noreferrer" aria-label="Chat with LocalPintu on WhatsApp" title="Chat on WhatsApp" data-blog-event="whatsapp_click"><span class="blog-floating-contact__pulse" aria-hidden="true"></span><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-12.1 7.6L3 21l1.9-5.7A8.4 8.4 0 1 1 21 11.5Z"/><path d="M9 9.5c.4 2 2 3.6 4 4l1-1 2 1c-.2 1.2-1 2-2.2 2-3.4-.4-6.2-3.2-6.6-6.6 0-1.2.8-2 2-2.2l1 2-1.2.8Z"/></svg><span class="blog-floating-contact__label">WhatsApp</span></a><a class="blog-floating-contact__button blog-floating-contact__button--call" href="tel:+917023320977" aria-label="Call LocalPintu at +91 70233 20977" title="Call +91 70233 20977" data-blog-event="call_click"><span class="blog-floating-contact__pulse" aria-hidden="true"></span><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.96.35 1.9.68 2.8a2 2 0 0 1-.45 2.11L8.07 9.93a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.11-.45c.9.33 1.84.56 2.8.68A2 2 0 0 1 22 16.92z"/></svg><span class="blog-floating-contact__label">Call now</span></a></nav>`;
-    const imageElement = seo.imageUrl ? `<img src="${escapeHtml(seo.imageUrl)}"${imageSrcSet ? ` srcset="${escapeHtml(imageSrcSet)}" sizes="${escapeHtml(imageSizes)}"` : ""} alt="${escapeHtml(blog.title)} | LocalPintu Jaipur home-service guide" width="1200" height="750" fetchpriority="high" decoding="async">` : "";
+    const imageElement = seo.imageUrl ? `<img src="${escapeHtml(seo.imageUrl)}"${imageSrcSet ? ` srcset="${escapeHtml(imageSrcSet)}" sizes="${escapeHtml(imageSizes)}"` : ""} alt="${escapeHtml(blogCoverAlt(blog))}" width="1200" height="750" fetchpriority="high" decoding="async">` : "";
     const body = `<nav aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/blogs">Journal</a></nav><article><h1>${escapeHtml(blog.title)}</h1><p>${escapeHtml(blog.excerpt)}</p><p>By <a href="/about">${escapeHtml(seo.author.name)}</a>${seo.published ? ` &#183; <time datetime="${seo.published}">${escapeHtml(seo.published.slice(0, 10))}</time>` : ""}${seo.modified && seo.modified !== seo.published ? ` &#183; Updated <time datetime="${seo.modified}">${escapeHtml(seo.modified.slice(0, 10))}</time>` : ""} &#183; ${seo.minutes} min read</p>${authorBio}${imageElement}${isJaipurLocalBlog(blog) ? renderContents(blogContentWithoutFaq(blog.content)) : ""}${renderBody(blogContentWithoutFaq(blog.content) || blog.excerpt)}${conversionCta}${faq}</article>${floatingContact}<nav aria-label="Related guides"><h2>Related guides</h2><ul>${related.map(item => `<li><a href="/blogs/${item.slug}">${escapeHtml(item.title)}</a></li>`).join("")}</ul><a href="/blogs">All home-care guides</a> &#183; <a href="/applications/appliance-repair">Appliance repair services</a></nav>`;
     const dir = join(dist, "blogs", blog.slug); await mkdir(dir, { recursive: true });
     await writeFile(join(dir, "index.html"), snapshotHtml(template, seo, body, { slug: blog.slug, blog }));

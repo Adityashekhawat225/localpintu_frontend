@@ -54,3 +54,23 @@ assert.equal(serviceForArticle({ slug: 'ac-service-vs-repair-jaipur' }).to, '/ap
 assert.equal(relatedPlansForBlog({ slug: 'washing-machine-not-draining' }, { ...catalog, categories: [{ ...catalog.categories[0], isActive: false }] }).length, 0);
 assert.equal(relatedPlansForBlog({ slug: 'washing-machine-not-draining' }, { ...catalog, childServices: [] }).length, 0);
 console.log('PASS: relevant plans, AMC guides, populated relations and inactive/missing hierarchy exclusion');
+
+const { addJaipurApplianceGuides, getJaipurApplianceGuide } = await import('../src/data/jaipurApplianceGuides.js');
+const { articleFaqsForBlog, blogCoverAlt } = await import('../src/utils/blogSeo.js');
+const { relatedBlogsForArticle } = await import('../src/utils/blogRelations.js');
+const archived = { slug: 'older-washer-article', title: 'Older washer article' };
+const journal = addJaipurApplianceGuides([archived]);
+const newGuides = journal.slice(0, -1);
+assert.equal(journal.at(-1), archived);
+assert.equal(newGuides.length, 20);
+for (const key of ['slug', 'title', 'content', 'metaTitle', 'metaDescription']) {
+  assert.equal(new Set(newGuides.map(guide => guide[key])).size, 20, `Repeated guide ${key}`);
+}
+for (const guide of newGuides) {
+  assert.equal(getJaipurApplianceGuide(guide.slug), guide);
+  assert.ok(blogCoverAlt(guide).startsWith('Technician in a navy uniform'));
+  assert.equal(articleFaqsForBlog(guide).length, 2);
+  assert.ok(guide.content.includes(`(${serviceForArticle(guide).to})`), `Mismatched booking route for ${guide.slug}`);
+}
+assert.deepEqual(relatedBlogsForArticle(archived, journal), []);
+console.log('PASS: 20 unique appliance guides, authored FAQs, cover descriptions and booking destinations');
