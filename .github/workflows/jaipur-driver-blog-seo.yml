@@ -1,0 +1,60 @@
+name: Jaipur driver blog SEO audit
+
+on:
+  schedule:
+    - cron: "15 6 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  predeployment-audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      CHROME_PATH: /usr/bin/google-chrome
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - name: Audit the seven driver articles
+        run: node scripts/audit-jaipur-driver-blogs.mjs > jaipur-driver-blog-seo.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: jaipur-driver-blog-seo
+          path: jaipur-driver-blog-seo.json
+
+  search-console:
+    if: vars.GSC_PROPERTY != '' && vars.GSC_WORKLOAD_IDENTITY_PROVIDER != '' && vars.GSC_SERVICE_ACCOUNT != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - id: auth
+        uses: google-github-actions/auth@v3
+        with:
+          workload_identity_provider: ${{ vars.GSC_WORKLOAD_IDENTITY_PROVIDER }}
+          service_account: ${{ vars.GSC_SERVICE_ACCOUNT }}
+          token_format: access_token
+          access_token_scopes: https://www.googleapis.com/auth/webmasters.readonly
+      - name: Collect actual Google search metrics
+        env:
+          GSC_PROPERTY: ${{ vars.GSC_PROPERTY }}
+          GSC_ACCESS_TOKEN: ${{ steps.auth.outputs.access_token }}
+        run: node scripts/monitor-jaipur-driver-search-console.mjs > jaipur-driver-search-console.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: jaipur-driver-search-console
+          path: jaipur-driver-search-console.json

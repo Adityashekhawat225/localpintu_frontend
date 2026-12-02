@@ -1,4 +1,5 @@
 ﻿import { useEffect } from "react";
+import { DRIVER_CATALOGUE_PATH } from "../data/driverCatalogueSeo.js";
 
 const MINIMUM_LOADER_TIME = 2800;
 
@@ -13,6 +14,7 @@ function InitialLoader({ children }) {
     let leaveTimer;
     let done = false;
     const mountedAt = performance.now();
+    const directDriverCatalogue = window.location.pathname.replace(/\/+$/, "").toLowerCase() === DRIVER_CATALOGUE_PATH;
 
     const positionMobileLoader = () => {
       if (!isMobile) return;
@@ -44,7 +46,7 @@ function InitialLoader({ children }) {
     const hideLoader = () => {
       if (done) return;
       done = true;
-      const remaining = Math.max(0, MINIMUM_LOADER_TIME - (performance.now() - mountedAt));
+      const remaining = directDriverCatalogue ? 0 : Math.max(0, MINIMUM_LOADER_TIME - (performance.now() - mountedAt));
       hideTimer = window.setTimeout(() => {
         restorePage();
         loader.classList.add("app-loader--leaving");

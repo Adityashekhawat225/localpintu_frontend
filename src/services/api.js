@@ -160,8 +160,8 @@ export const compareLocationWithAdminData = async ({
 const publicJournalBlogs = (blogs) => activeOnly(blogs).filter((blog) => blog.slug !== "ro-installation-service-jaipur");
 
 export const getBlogs = async () => {
-  const { addJaipurApplianceGuides } = await import("../data/jaipurApplianceGuides");
-  return addJaipurApplianceGuides(publicJournalBlogs(unwrap(await apiClient.get("/blogs"), "blogs")));
+  const { addJaipurJournalGuides } = await import("../data/jaipurJournalGuides");
+  return addJaipurJournalGuides(publicJournalBlogs(unwrap(await apiClient.get("/blogs"), "blogs")));
 };
 
 export const getBlogBySlug = async (slug) => {
@@ -169,7 +169,8 @@ export const getBlogBySlug = async (slug) => {
     const { getJaipurApplianceGuide } = await import("../data/jaipurApplianceGuides");
     return getJaipurApplianceGuide(slug) || null;
   }
-  return (await apiClient.get(`/blogs/slug/${encodeURIComponent(slug)}`)).data.blog || null;
+  const { getJaipurDriverGuide } = await import("../data/jaipurJournalGuides");
+  return getJaipurDriverGuide(slug) || (await apiClient.get(`/blogs/slug/${encodeURIComponent(slug)}`)).data.blog || null;
 };
 
 export const getLatestBlogs = async () =>

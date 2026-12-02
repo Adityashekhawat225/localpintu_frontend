@@ -82,6 +82,7 @@ export function serviceVisual(item, index = null) {
   if (directImage) return directImage;
   if (index !== null) return serviceCardPalette[Math.abs(index) % serviceCardPalette.length];
   if (String(item?.image || "").includes("service-catalog/")) return serviceCardPalette[Math.abs(visualSeed(item)) % serviceCardPalette.length];
+  if (/book a driver|book-a-driver|driver hire/.test(text)) return databaseImage("/catalog/generated/driver/driver.webp") || "/catalog/generated/driver/driver.webp";
   if (/interior|renovation|modular|wardrobe|design consultation/.test(text)) return interiors;
   if (/clean|sofa|mattress|carpet/.test(text)) return cleaning;
   if (/pest|termite|cockroach|bed bug|ant control/.test(text)) return pestControl;

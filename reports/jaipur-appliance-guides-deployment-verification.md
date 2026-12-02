@@ -1,5 +1,7 @@
 # Jaipur appliance guides deployment verification
 
+**2 December 2026 update.** All 20 article bodies and both sitemap sets are now visible in production. Each declared no-slash canonical redirects to the slash form, which still declares the no-slash canonical. The current verification failure is the URL mismatch. The historical 28 November observations below describe a prior release. See the [20-blog master audit](jaipur-appliance-guides-master-audit.md) for the latest evidence and staged route fix.
+
 On 28 November 2026, the public audit requested all 20 canonical URLs. All returned HTTP 200 without redirects. **Zero of 20 passed production verification.** The responses lacked the expected article canonical and article HTML. The article URLs were missing from the public journal and sitemaps. HTTP 200 alone cannot verify publication. The current behavior is consistent with a fallback response from an older release. Server-side deployment state needs the host owner to confirm.
 
 The local release prerenders 101 blog pages, including the 20 new guides. The checked-in Nginx configuration names `/var/www/localpintu/frontend/dist` as its document root and tries `$uri/index.html` before the fallback. The active server configuration and its actual files are unverified.

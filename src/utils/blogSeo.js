@@ -20,12 +20,12 @@ const isoDate = (value) => {
 export const articleParagraphs = (blog) => String(blog?.content || blog?.excerpt || "").split(/\n+/).map((part) => part.trim()).filter(Boolean);
 export const serializeSchema = (value) => JSON.stringify(value).replace(/</g, "\\u003c");
 export const isPrioritySeoBlog = (blogOrSlug) => Boolean(seoTargets[typeof blogOrSlug === "string" ? blogOrSlug : blogOrSlug?.slug]);
-export const isJaipurLocalBlog = ({ slug, focusKeyword } = {}) => {
-  if (Object.hasOwn(applianceCovers, slug)) return true;
+export const isJaipurLocalBlog = ({ slug, focusKeyword, category } = {}) => {
+  if (Object.hasOwn(applianceCovers, slug) || category === "Driver Service") return true;
   const localityTarget = /^(?:Washing Machine Repair|RO Service|Fridge Repair|Microwave Repair|Geyser Repair) in (?:Mansarovar|Vaishali Nagar|Malviya Nagar|Jagatpura|Raja Park) Jaipur$/;
   return localityTarget.test(focusKeyword || "") && Boolean(slug?.startsWith(`${focusKeyword.toLowerCase().replaceAll(" ", "-")}-`));
 };
-export const blogCoverAlt = (blog) => applianceCovers[blog.slug] || `${blog.title} | LocalPintu Jaipur home-service guide`;
+export const blogCoverAlt = (blog) => applianceCovers[blog.slug] || blog.imageAlt || `${blog.title} | LocalPintu Jaipur home-service guide`;
 export const hasJaipurApplianceCover = (slug) => Object.hasOwn(applianceCovers, slug);
 export const JAIPUR_APPLIANCE_COVER_SIZES = "(max-width: 930px) calc(100vw - 48px), 880px";
 export function jaipurApplianceEditorial(slug, serviceLabel) {

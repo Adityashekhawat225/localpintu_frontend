@@ -5,6 +5,30 @@ import { loadEnv } from "vite";
 import { PUBLIC } from "../src/data/routeSeo.js";
 import { INDEX_PUBLIC } from "../src/utils/routeSeoPolicy.js";
 import { escapeXml } from "./sitemap-core.mjs";
+import { DRIVER_CATALOGUE_IMAGE, DRIVER_CATALOGUE_IMAGE_ALT, DRIVER_CATALOGUE_PATH, DRIVER_GUIDE_PATH, driverCatalogueMeta } from "../src/data/driverCatalogueSeo.js";
+import { businessSchema, BUSINESS_DEFAULTS } from "../src/utils/businessSeo.js";
+import { serializeSchema } from "../src/utils/blogSeo.js";
+
+function driverCatalogueHtml(template, site, options) {
+  const canonical = site + DRIVER_CATALOGUE_PATH;
+  const business = businessSchema(BUSINESS_DEFAULTS, site);
+  const schemas = [
+    business,
+    { "@context": "https://schema.org", "@type": "Service", name: "Book a Driver in Jaipur", url: canonical, description: driverCatalogueMeta.description, areaServed: { "@type": "City", name: "Jaipur" }, provider: { "@id": business["@id"] } },
+    { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: site },
+      { "@type": "ListItem", position: 2, name: "Book a Driver", item: canonical },
+    ] },
+  ];
+  const fallback = `<noscript><style>#app-loader{display:none!important}</style><main><h1>Book a Driver in Jaipur for Your Own Car</h1><p>${escapeXml(driverCatalogueMeta.description)}</p><ul>${options.map(title => `<li>${escapeXml(title)}</li>`).join("")}</ul><p><a href="${DRIVER_GUIDE_PATH}">Compare Jaipur driver booking options</a></p></main></noscript>`;
+  const image = escapeXml(site + DRIVER_CATALOGUE_IMAGE);
+  const imageAlt = escapeXml(DRIVER_CATALOGUE_IMAGE_ALT);
+  const social = `<meta property="og:image" content="${image}" data-rh="true"><meta property="og:image:alt" content="${imageAlt}" data-rh="true"><meta name="twitter:image" content="${image}" data-rh="true"><meta name="twitter:card" content="summary_large_image" data-rh="true">`;
+  return routeHeadHtml(template, driverCatalogueMeta, canonical)
+    .replace(/<meta\b[^>]*(?:property="og:image(?::alt)?"|name="twitter:(?:image|card)")[^>]*>/gi, "")
+    .replace("</head>", `${social}<script type="application/ld+json" data-rh="true">${serializeSchema(schemas)}</script></head>`)
+    .replace("</body>", fallback + "</body>");
+}
 
 export function routeHeadHtml(template, meta, canonical, robots = INDEX_PUBLIC) {
   const tag = (name, value, property = false) => `<meta ${property ? "property" : "name"}="${name}" content="${escapeXml(value)}" data-rh="true">`;
@@ -64,7 +88,14 @@ export async function generateRouteHeads() {
     if (!safeSlug(service.slug)) throw new Error(`Unsafe service slug: ${service.slug}`);
     const servicePath = `/applications/${service.slug}`;
     routeSet.add(servicePath);
-    if (!PUBLIC[servicePath]) {
+    if (servicePath === DRIVER_CATALOGUE_PATH) {
+      const categoryIds = new Set(categoriesFor(service).map(row => idOf(row._id)));
+      const childIds = new Set(children.filter(row => categoryIds.has(idOf(row.categoryId))).map(row => idOf(row._id)));
+      const options = plans.filter(row => childIds.has(idOf(row.childServiceId))).map(row => row.title);
+      const directory = join(dist, servicePath.slice(1));
+      await mkdir(directory, { recursive: true });
+      await writeFile(join(directory, "index.html"), driverCatalogueHtml(template, site, options));
+    } else if (!PUBLIC[servicePath]) {
       await writeRoute(servicePath, {
         title: `${service.title} | LocalPintu Jaipur`,
         description: service.shortDescription || `Explore ${String(service.title).toLowerCase()} services from LocalPintu in Jaipur. Check your location for current availability and booking options.`,

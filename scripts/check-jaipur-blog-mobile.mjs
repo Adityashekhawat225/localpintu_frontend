@@ -53,7 +53,8 @@ try {
     });
   }
   let next = 0;
-  await Promise.all(Array.from({ length: 4 }, async () => {
+  const workers = applianceGuides && process.argv.includes("--serial") ? 1 : 4;
+  await Promise.all(Array.from({ length: workers }, async () => {
     const page = await browser.newPage();
     const errors = [];
     const bookingEvents = [];
@@ -63,14 +64,18 @@ try {
     page.on("pageerror", error => errors.push(error.message));
     await preparePage(page);
     await page.evaluateOnNewDocument(() => {
-      const metrics = { lcp: null, cls: 0 };
+      const metrics = { lcp: null, cls: 0, lcpElement: null, lcpImage: null };
       window.jaipurLabMetrics = metrics;
       const observe = (type, callback) => {
         if (PerformanceObserver.supportedEntryTypes.includes(type)) {
           new PerformanceObserver(list => list.getEntries().forEach(callback)).observe({ type, buffered: true });
         }
       };
-      observe("largest-contentful-paint", entry => { metrics.lcp = entry.startTime; });
+      observe("largest-contentful-paint", entry => {
+        metrics.lcp = entry.startTime;
+        metrics.lcpElement = entry.element?.tagName || null;
+        metrics.lcpImage = entry.url || null;
+      });
       observe("layout-shift", entry => { if (!entry.hadRecentInput) metrics.cls += entry.value; });
     });
     while (next < articles.length) {
@@ -114,20 +119,28 @@ try {
       };
       try {
         const staticTitle = await check(".blog-snapshot article", false);
-        const clientTitle = await check(".blog-detail-article", true);
+        const clientSelector = applianceGuides
+          ? (live ? ".blog-detail-article, .blog-snapshot article" : ".blog-snapshot article")
+          : ".blog-detail-article";
+        const clientTitle = await check(clientSelector, true);
         assert.equal(staticTitle, clientTitle);
         await page.waitForFunction(() => document.readyState === "complete", { timeout: 10000 });
         await page.waitForFunction(() => Number.isFinite(window.jaipurLabMetrics?.lcp), { timeout: 6000 });
         const metrics = await page.evaluate(() => {
           const navigation = performance.getEntriesByType("navigation")[0];
-          const { lcp, cls } = window.jaipurLabMetrics;
-          return { lcpMs: Math.round(lcp), cls: Number(cls.toFixed(4)), domContentLoadedMs: Math.round(navigation.domContentLoadedEventEnd) };
+          const { lcp, cls, lcpElement, lcpImage } = window.jaipurLabMetrics;
+          return {
+            lcpMs: Math.round(lcp), cls: Number(cls.toFixed(4)), lcpElement,
+            lcpImage: lcpImage ? new URL(lcpImage).pathname : null,
+            responseStartMs: Math.round(navigation.responseStart),
+            domContentLoadedMs: Math.round(navigation.domContentLoadedEventEnd),
+          };
         });
         let booking;
         if (applianceGuides && !live) {
           const expected = getJaipurApplianceGuide(slug).content.match(/\]\((\/applications\/appliance-repair\?category=[a-z-]+)\)/)?.[1];
           assert.ok(expected, "Guide has no authored appliance booking destination");
-          const selector = '#next-step a[href^="/applications/appliance-repair"]';
+          const selector = 'article a[data-blog-event="book_service_click"][href^="/applications/appliance-repair"]';
           const href = await page.$eval(selector, link => link.getAttribute("href"));
           assert.equal(href, expected, "Rendered booking CTA differs from the authored category");
           bookingEvents.length = 0;
@@ -136,7 +149,7 @@ try {
               if (command === "event" && name === "book_service_click") window.recordJaipurBookingEvent(name, data);
             };
           });
-          await page.click(selector);
+          await Promise.all([page.waitForNavigation({ waitUntil: "domcontentloaded", timeout: 15000 }), page.click(selector)]);
           await page.waitForFunction(target => location.pathname + location.search === target, { timeout: 10000 }, expected);
           assert.deepEqual(bookingEvents, [{ name: "book_service_click", data: { blog_slug: slug } }]);
           booking = { destination: expected, event: "book_service_click" };

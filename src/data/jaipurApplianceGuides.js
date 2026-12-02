@@ -116,6 +116,38 @@ const followUpFaqs = {
   'compare-service-quotes': ['What can make two chimney quotes difficult to compare?', 'Ask whether both include the same filters, oil collector and interior cleaning. Compare labour, parts, access charges and follow-up terms against that common scope.'],
 };
 
+const searchTitles = [
+  'Washing Machine Not Draining in Jaipur',
+  'Fridge Door Not Sealing in Jaipur',
+  'Microwave Turntable Not Spinning in Jaipur',
+  'Geyser Tripping the Breaker in Jaipur',
+  'RO Filter Service and Maintenance in Jaipur',
+  'Washing Machine Detergent Residue in Jaipur',
+  'Fridge Warm but Freezer Cold in Jaipur',
+  'Microwave Keypad Not Responding in Jaipur',
+  'Geyser Runs Out of Hot Water in Jaipur',
+  'Slow RO Water Flow in Jaipur',
+  'Samsung Washer Error Codes in Jaipur',
+  'LG Refrigerator Clicking in Jaipur',
+  'IFB Microwave Convection Fault in Jaipur',
+  'Electric Geyser Replacement in Jaipur',
+  'Kent RO Filter Alarm in Jaipur',
+  'Kitchen Chimney Fan Noise in Jaipur',
+  'Chimney Baffle Filter Cleaning in Jaipur',
+  'Kitchen Chimney Installation and Ducting in Jaipur',
+  'Kitchen Chimney Weak Suction in Jaipur',
+  'Compare Kitchen Chimney Service Quotes in Jaipur',
+];
+
+const bookingAnchors = {
+  washer: 'Check washing machine service availability',
+  fridge: 'Check refrigerator service availability',
+  microwave: 'Check microwave service availability',
+  geyser: 'Check geyser service availability',
+  ro: 'Check water purifier service availability',
+  chimney: 'Check kitchen chimney service availability',
+};
+
 const guides = topics.map((topic, index) => {
   const [label, subtitle, group, symptom, heading, observe, check, visit, question, answer] = topic;
   const [followUpQuestion, followUpAnswer] = followUpFaqs[symptom];
@@ -133,17 +165,17 @@ const guides = topics.map((topic, index) => {
     image: `/media/blogs/jaipur-guide-${slug}.webp`,
     createdAt: '2026-11-28T00:00:00Z',
     isActive: true,
-    metaTitle: `${heading} in Jaipur | LocalPintu`,
+    metaTitle: `${searchTitles[index]} | LocalPintu`,
     metaDescription: description,
     excerpt: description,
-    secondaryKeywords: `${heading.toLowerCase()} Jaipur, ${label.toLowerCase()} doorstep visit, ${topic[3].replaceAll('-', ' ')}`,
+    secondaryKeywords: `${searchTitles[index].toLowerCase()}, ${label.toLowerCase()} doorstep visit, ${topic[3].replaceAll('-', ' ')}`,
     content: [
       `## ${heading}`, decision, observe,
       '## What to check before the visit', check,
       '## What to ask the technician', visit,
       '## Example booking scenario', examples[index],
-      '## Book a doorstep visit in Jaipur', `If you live in ${area} or elsewhere in Jaipur, enter your exact pincode to check booking availability. Include your full address, floor and gate instructions, plus the model and notes above. [Explore the appliance repair service](/applications/appliance-repair?category=${categories[group]}), or [ask LocalPintu about the booking](/contact) if the required work is missing from the available plans.`,
-      '## Related guides and reference', `Read [${related[0]} in Jaipur](/blogs/${slugOf(related)}), the [${archiveTitle}](/blogs/${archiveSlug}) or the [Jaipur appliance repair guide](/blogs/appliance-repair-services-in-jaipur). For general background, see [${reference}](${referenceUrl}) and follow the manual for your exact model.`,
+      '## Book a doorstep visit in Jaipur', `If you live in ${area} or elsewhere in Jaipur, enter your exact pincode to check booking availability. Include your full address, floor and gate instructions, plus the model and notes above. [${bookingAnchors[group]}](/applications/appliance-repair?category=${categories[group]}), or [ask LocalPintu about the booking](/contact) if the required work is missing from the available plans.`,
+      '## Related guides and reference', `If your issue is different, read about [${related[4].toLowerCase()}](/blogs/${slugOf(related)}). You can also read the [${archiveTitle}](/blogs/${archiveSlug}) or the [Jaipur appliance repair guide](/blogs/appliance-repair-services-in-jaipur). For general background, see [${reference}](${referenceUrl}) and follow the manual for your exact model.`,
       '## Frequently asked questions', `### ${question}`, answer,
       `### ${followUpQuestion}`, followUpAnswer,
     ].join('\n\n'),

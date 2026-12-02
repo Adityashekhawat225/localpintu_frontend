@@ -2,6 +2,7 @@ import applianceCovers from "../data/jaipurApplianceCovers.json" with { type: "j
 
 const serviceForArticle = (blog) => {
   const topic = `${blog?.slug || ""} ${blog?.title || ""} ${blog?.category || ""}`.toLowerCase();
+  if (blog?.category === "Driver Service") return { to: "/applications/book-a-driver", label: "Book a driver in Jaipur", text: "Compare hourly, full-day and outstation driver plans for your own car." };
   const appliance = (category, label, text) => ({ to: `/applications/appliance-repair?category=${category}`, label, text });
   const homeRepair = (category, label, text) => ({ to: `/applications/home-repair?category=${category}`, label, text });
   if (/(washing|washer|laundry)/.test(topic)) return appliance("washing-machine", "Washing machine services", "Compare washing machine check-up, service and installation options in Jaipur.");

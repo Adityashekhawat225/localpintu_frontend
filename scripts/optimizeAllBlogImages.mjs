@@ -2,6 +2,7 @@ import { readFile, mkdir, readdir, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import sharp from "sharp";
+import { addJaipurDriverGuides } from "../src/data/jaipurDriverGuides.js";
 
 const root = fileURLToPath(new URL("..", import.meta.url));
 const images = JSON.parse(await readFile(join(root, "src/data/blogImages.json"), "utf8"));
@@ -40,13 +41,17 @@ for (const [slug, filename] of Object.entries(fallbackImageBySlug)) {
 for (const slug of Object.keys(applianceCovers)) {
   imageSources.set(slug, join(root, "public/media/blogs", `jaipur-guide-${slug}.webp`));
 }
+const driverGuides = new Set(addJaipurDriverGuides([]).map(({ slug, image }) => {
+  imageSources.set(slug, join(root, "public", image.slice(1)));
+  return slug;
+}));
 
 let generated = 0;
 for (const [slug, source] of imageSources) {
   try {
     await sharp(source).metadata();
   } catch (error) {
-    if (Object.hasOwn(applianceCovers, slug)) throw new Error(`Invalid appliance guide cover for ${slug}`, { cause: error });
+    if (Object.hasOwn(applianceCovers, slug) || driverGuides.has(slug)) throw new Error(`Invalid Jaipur guide cover for ${slug}`, { cause: error });
     continue;
   }
   responsive[slug] = true;

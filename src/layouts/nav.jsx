@@ -19,7 +19,7 @@ const loadServices = () => {
 };
 
 const SEARCH_SUGGESTIONS = ["Home cleaning near me", "Interior designer", "Home repair service", "Trusted electrician", "Plumbing and water care"];
-const SERVICE_PRIORITY = ["home-repair", "interior-designer", "cleaning-services", "appliance-repair", "plumbing-water-care", "electrical-smart-home", "painting-waterproofing"];
+const SERVICE_PRIORITY = ["home-repair", "interior-designer", "cleaning-services", "appliance-repair", "book-a-driver", "plumbing-water-care", "electrical-smart-home", "painting-waterproofing"];
 const prioritizeServices = (services) => [...services].sort((a, b) => {
   const aRank = SERVICE_PRIORITY.indexOf(a.slug);
   const bRank = SERVICE_PRIORITY.indexOf(b.slug);
