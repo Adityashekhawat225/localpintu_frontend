@@ -2,7 +2,7 @@ import { trackBookingConversion, rememberConversionBookings } from "../utils/goo
 import { trackOpenAiAppointmentScheduled } from "../utils/openAiAdsPixel";
 import "../styles/luxurySystem.css";
 import { useEffect, useEffectEvent, useMemo, useRef, useState } from "react";
-import { FiArrowLeft, FiCalendar, FiCheckCircle, FiChevronDown, FiClock, FiEdit3, FiLock, FiMapPin, FiMinus, FiNavigation, FiPlus, FiUser } from "react-icons/fi";
+import { FiArrowLeft, FiCalendar, FiCheckCircle, FiClock, FiEdit3, FiLock, FiMapPin, FiMinus, FiNavigation, FiPlus, FiUser } from "react-icons/fi";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import Nav from "../layouts/nav";
 import Footer from "../layouts/Footer";
@@ -37,45 +37,65 @@ const includedDriverHours = (item) => {
 const endTimeAfter = (start, hours) => {
   if (!start) return "";
   const [hour, minute] = start.split(":").map(Number);
-  if (hour + hours >= 24) return "";
-  return `${String(hour + hours).padStart(2, "0")}:${String(minute).padStart(2, "0")}`;
+  return `${String((hour + hours) % 24).padStart(2, "0")}:${String(minute).padStart(2, "0")}`;
 };
-const driverHours = [12, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11];
-const driverMinutes = Array.from({ length: 60 }, (_, minute) => String(minute).padStart(2, "0"));
+const indiaClock = new Intl.DateTimeFormat("sv-SE", {
+  timeZone: "Asia/Kolkata", year: "numeric", month: "2-digit", day: "2-digit",
+  hour: "2-digit", minute: "2-digit", hourCycle: "h23",
+});
+const currentMinute = () => Math.floor(Date.now() / 60000) * 60000;
+const driverStartTimestamp = (date, time) => Date.parse(`${date}T${time}:00+05:30`);
+const driverTimes = Array.from({ length: 1440 }, (_, index) => {
+  const hour = String(Math.floor(index / 60)).padStart(2, "0");
+  const minute = String(index % 60).padStart(2, "0");
+  return `${hour}:${minute}`;
+});
 
-function DriverTimeField({ label, value, onChange }) {
-  const picker = useRef(null);
-  const [hours, minute = "00"] = value.split(":");
-  const hour = hours ? Number(hours) % 12 || 12 : "";
-  const period = Number(hours) >= 12 ? "PM" : "AM";
-  const update = (nextHour, nextMinute, nextPeriod) => {
-    const hour24 = Number(nextHour) % 12 + (nextPeriod === "PM" ? 12 : 0);
-    onChange(nextHour ? `${String(hour24).padStart(2, "0")}:${nextMinute}` : "");
-  };
+function DriverTimeField({ label, value, onChange, earliest = "", popupRef }) {
+  const localPopup = useRef(null);
+  const popup = popupRef || localPopup;
+  const available = driverTimes.filter((time) => time > earliest);
+  const hours = [...new Set(available.map((time) => time.slice(0, 2)))];
+  const hour = available.includes(value) ? value.slice(0, 2) : "";
+  const minutes = available.filter((time) => time.startsWith(hour + ":"));
 
-  return <fieldset className="driver-time-field">
-    <legend>{label} (IST)</legend>
-    <details ref={picker}>
-      <summary>
-        <FiClock aria-hidden="true" />
-        <span>{hour ? `${hour}:${minute} ${period}` : "Select time"}</span>
-        <FiChevronDown aria-hidden="true" />
+  return <fieldset className={popupRef ? "driver-time-field driver-start-time" : "driver-time-field"}>
+    <legend className={popupRef ? "driver-time-legend" : undefined}>{label} (IST)</legend>
+    <details className="driver-time-popup" ref={popup} onBlur={(event) => {
+      if (!event.currentTarget.contains(event.relatedTarget)) event.currentTarget.open = false;
+    }} onKeyDown={(event) => {
+      if (event.key === "Escape" && popup.current.open) {
+        popup.current.open = false;
+        popup.current.querySelector("summary").focus();
+      }
+    }}>
+      <summary aria-label={hour ? `Change ${label.toLowerCase()}, ${formatBookingTime(value)} IST` : `Choose ${label.toLowerCase()} (IST)`}>
+        <FiClock aria-hidden="true"/>{hour ? formatBookingTime(value) : "Select time"}
       </summary>
       <div className="driver-time-options">
-        <label>Hour<select value={hour} onChange={(event) => update(event.target.value, minute, period)}>
-          <option value="">Select</option>
-          {driverHours.map((option) => <option key={option} value={option}>{option}</option>)}
-        </select></label>
-        <label>Minute<select value={minute} onChange={(event) => update(hour, event.target.value, period)} disabled={!hour}>
-          {driverMinutes.map((option) => <option key={option} value={option}>{option}</option>)}
-        </select></label>
-        <label>AM / PM<select value={period} onChange={(event) => update(hour, minute, event.target.value)} disabled={!hour}>
-          <option value="AM">AM</option><option value="PM">PM</option>
-        </select></label>
-        <button type="button" disabled={!hour} onClick={() => {
-          picker.current.open = false;
-          picker.current.querySelector("summary").focus();
-        }}>Done</button>
+        <div className="driver-time-heading">
+          <FiClock aria-hidden="true"/>
+          <strong>{label} <span>IST</span></strong>
+        </div>
+        {hours.length ? <>
+          <label>Hour<select value={hour} onChange={(event) => {
+            const selectedHour = event.target.value;
+            onChange(available.find((time) => time.startsWith(selectedHour + ":")) || "");
+          }}>
+            <option value="">Select hour</option>
+            {hours.map((option) => <option key={option} value={option}>
+              {formatBookingTime(option + ":00").replace(":00", "")}
+            </option>)}
+          </select></label>
+          <label>Minute<select value={hour ? value : ""} onChange={(event) => onChange(event.target.value)} disabled={!hour}>
+            {!hour && <option value="">Select minute</option>}
+            {minutes.map((time) => <option key={time} value={time}>{formatBookingTime(time)}</option>)}
+          </select></label>
+          <button type="button" disabled={!hour} onClick={() => {
+            popup.current.open = false;
+            popup.current.querySelector("summary").focus();
+          }}>Done</button>
+        </> : <small role="status">No upcoming times. Choose another date.</small>}
       </div>
     </details>
   </fieldset>;
@@ -145,22 +165,61 @@ export default function CheckoutPage() {
   const hasDriver = cart.items.some(isDriverItem);
   const hasRegularServices = cart.items.some((item) => !isDriverItem(item));
   const serviceIds = useMemo(() => [...new Set(cart.items.filter((item) => !isDriverItem(item)).map((item) => item.childId).filter(Boolean))], [cart.items]);
-  const { driverStartTime = "", driverEndTime = "" } = form;
+  const { driverStartTime = "" } = form;
+  const [driverNow, setDriverNow] = useState(currentMinute);
+  const driverTimePopupRef = useRef(null);
+  const focusDriverTime = useRef(false);
+  const [todayIST, currentTimeIST] = indiaClock.format(driverNow).split(" ");
+  const earliestDriverTime = form.bookingDate < todayIST ? "23:59" : form.bookingDate === todayIST ? currentTimeIST : "";
+  useEffect(() => {
+    if (!hasDriver) return;
+    const refresh = () => setDriverNow(currentMinute());
+    refresh();
+    const interval = window.setInterval(refresh, 1000);
+    window.addEventListener("focus", refresh);
+    return () => {
+      window.clearInterval(interval);
+      window.removeEventListener("focus", refresh);
+    };
+  }, [hasDriver]);
+  useEffect(() => {
+    if (focusDriverTime.current) {
+      focusDriverTime.current = false;
+      const popup = driverTimePopupRef.current;
+      if (popup) {
+        popup.open = true;
+        (popup.querySelector("select") || popup.querySelector("summary"))?.focus();
+      }
+    }
+  }, [form.bookingDate]);
+
+  const changeBookingDate = (event) => {
+    const bookingDate = event.target.value;
+    if (hasDriver) {
+      setDriverNow(currentMinute());
+      focusDriverTime.current = Boolean(bookingDate && bookingDate !== form.bookingDate);
+    }
+    setForm({ ...form, bookingDate, timeSlot: "", ...(hasDriver ? {
+      driverStartTime: "",
+    } : {}) });
+  };
   const driverItems = cart.items.filter(isDriverItem);
-  const maxDriverHours = driverStartTime ? 23 - Number(driverStartTime.split(":")[0]) : 23;
   const driverSchedules = new Map(driverItems.map((item) => {
     const includedHours = includedDriverHours(item);
-    const hours = Math.max(includedHours, Math.min(maxDriverHours, Number(form.driverHoursByPlan?.[item.planId]) || 0));
-    const endTime = includedHours ? endTimeAfter(driverStartTime, hours) : driverEndTime;
-    const range = driverStartTime && endTime && driverStartTime < endTime
-      ? `${formatBookingTime(driverStartTime)} - ${formatBookingTime(endTime)}` : "";
-    return [item.planId, { includedHours, hours, endTime, range }];
+    const minHours = includedHours || 1;
+    const maxHours = includedHours ? 23 : 24;
+    const defaultHours = includedHours || maxHours;
+    const hours = Math.max(minHours, Math.min(maxHours, Number(form.driverHoursByPlan?.[item.planId]) || defaultHours));
+    const endTime = endTimeAfter(driverStartTime, hours);
+    const range = driverStartTime && endTime
+      ? `${formatBookingTime(driverStartTime)} - ${formatBookingTime(endTime)}${hours === 24 ? " (next day)" : ""}` : "";
+    return [item.planId, { includedHours, minHours, maxHours, hours, endTime, range, overnight: Boolean(range && endTime <= driverStartTime) }];
   }));
   const extraDriverCharge = driverItems.reduce((sum, item) => {
     const { includedHours, hours } = driverSchedules.get(item.planId);
     return sum + (includedHours ? (hours - includedHours) * 100 * Math.max(1, Number(item.quantity || 1)) : 0);
   }, 0);
-  const driverStartIsFuture = Boolean(form.bookingDate && driverStartTime && new Date(`${form.bookingDate}T${driverStartTime}:00+05:30`).getTime() > new Date().getTime());
+  const driverStartIsFuture = driverStartTimestamp(form.bookingDate, driverStartTime) > driverNow;
   const breakdown = usePriceBreakdown(cart.serviceSubtotal, cart.productSubtotal, 0, cart.servicePlatformFee);
   const pricing = { ...breakdown, settingsReady: breakdown.settingsReady, settingsError: breakdown.settingsError || cart.pricesError };
   if (extraDriverCharge) {
@@ -241,6 +300,10 @@ export default function CheckoutPage() {
     event?.preventDefault();
     if (form.customerName.trim().length < 2) { const message = "Enter your name first"; setEditingName(true); setNameError(message); toast.error(message); return; }
     if (!(resumeSaved ? detailsValid : valid) || busy || submitting.current) return;
+    if (hasDriver && !(driverStartTimestamp(form.bookingDate, driverStartTime) > currentMinute())) {
+      setDriverNow(currentMinute());
+      return;
+    }
     if (!isAuthenticated) {
       pendingLogin.current = true;
       saveCheckoutDraft({ cartKey, form, locationMode, method, pending: true });
@@ -331,39 +394,43 @@ export default function CheckoutPage() {
       <h2>{hasDriver ? "Schedule your driver" : "Choose your visit"}</h2>
       <p>{hasDriver && !hasRegularServices ? "Choose your date, start time and booking duration." : "Choose an upcoming slot. Availability is confirmed when you book."}</p>
     </div></div><div className="checkout-fields">
-    <label className={hasDriver ? `driver-date${!hasRegularServices && !form.bookingDate ? " wide" : ""}` : undefined}><span><FiCalendar/>{hasDriver ? "Booking date" : "Date"}</span><input type="date" min={new Date().toISOString().slice(0, 10)} value={form.bookingDate} onChange={(event) => setForm({ ...form, bookingDate: event.target.value, timeSlot: "", ...(hasDriver ? { driverStartTime: "", driverEndTime: "", driverHoursByPlan: {} } : {}) })} required/></label>{hasRegularServices && <label><span><FiClock/>{hasDriver ? "Time slot for other services" : "Time"}</span><select disabled={!canLoadAvailability || !currentSlots.length} value={form.timeSlot} onChange={(event) => setForm({ ...form, timeSlot: event.target.value })} required><option value="">Select a time slot</option>{visibleSlots.map((slot) => { const row = currentSlots.find((item) => item.timeSlot === slot); return <option key={slot} value={slot} disabled={!row?.available}>{slot}{row?.available === false ? " — Fully booked" : ""}</option>; })}</select>{availabilityError && !slotSettings && availabilityKey === currentAvailabilityKey && <span role="alert">{availabilityError} <button type="button" onClick={() => { setAvailabilityKey(""); setAvailabilityError(""); setSlotAttempt(value => value + 1); }}>Retry slots</button></span>}{canLoadAvailability && availabilityKey === currentAvailabilityKey && !availabilityError && !visibleSlots.length && <small>No upcoming slots for this date. Choose another date.</small>}</label>}{hasDriver && form.bookingDate && <>
-      <DriverTimeField label="Driver start time" value={driverStartTime} onChange={(value) => setForm({ ...form, driverStartTime: value })} />
-      {driverItems.some((item) => !includedDriverHours(item)) && <DriverTimeField label="Outstation end time" value={driverEndTime} onChange={(value) => setForm({ ...form, driverEndTime: value })} />}
-      {driverItems.filter(includedDriverHours).map((item) => {
-        const { includedHours, hours, endTime } = driverSchedules.get(item.planId);
+    {hasDriver ? <div className="driver-picker">
+      <label className="driver-date"><span><FiCalendar/> Booking date</span>
+        <input type="date" min={todayIST} value={form.bookingDate} onChange={changeBookingDate} required/>
+      </label>
+      {form.bookingDate && <DriverTimeField key={form.bookingDate} label="Driver start time" value={driverStartTime}
+        earliest={earliestDriverTime} popupRef={driverTimePopupRef}
+        onChange={(value) => setForm({ ...form, driverStartTime: value })} />}
+    </div> : <label><span><FiCalendar/> Date</span>
+      <input type="date" min={new Date().toISOString().slice(0, 10)} value={form.bookingDate} onChange={changeBookingDate} required/>
+    </label>}{hasRegularServices && <label><span><FiClock/>{hasDriver ? "Time slot for other services" : "Time"}</span><select disabled={!canLoadAvailability || !currentSlots.length} value={form.timeSlot} onChange={(event) => setForm({ ...form, timeSlot: event.target.value })} required><option value="">Select a time slot</option>{visibleSlots.map((slot) => { const row = currentSlots.find((item) => item.timeSlot === slot); return <option key={slot} value={slot} disabled={!row?.available}>{slot}{row?.available === false ? " — Fully booked" : ""}</option>; })}</select>{availabilityError && !slotSettings && availabilityKey === currentAvailabilityKey && <span role="alert">{availabilityError} <button type="button" onClick={() => { setAvailabilityKey(""); setAvailabilityError(""); setSlotAttempt(value => value + 1); }}>Retry slots</button></span>}{canLoadAvailability && availabilityKey === currentAvailabilityKey && !availabilityError && !visibleSlots.length && <small>No upcoming slots for this date. Choose another date.</small>}</label>}{hasDriver && <>
+      {driverItems.map((item) => {
+        const { includedHours, minHours, maxHours, hours, endTime, overnight } = driverSchedules.get(item.planId);
         const additionalHours = hours - includedHours;
-        const maxHours = Math.max(includedHours, maxDriverHours);
         const setHours = (value) => setForm({
           ...form,
           driverHoursByPlan: { ...form.driverHoursByPlan, [item.planId]: value },
         });
         return <div className="driver-duration" key={item.planId}>
           <div className="driver-duration-header">
-            <div><h3>{item.planTitle}</h3><p>{includedHours} hours included</p></div>
+            <div><h3>{item.planTitle}</h3><p>{includedHours ? `${includedHours} hours included` : "Per-day rate"}</p></div>
             <output htmlFor={`driver-duration-${item.planId}`}><strong>{hours}</strong> hours</output>
           </div>
           <div className="driver-duration-controls">
-            <button type="button" aria-label={`Remove one hour from ${item.planTitle}`} disabled={hours <= includedHours} onClick={() => setHours(hours - 1)}><FiMinus /></button>
+            <button type="button" aria-label={`Remove one hour from ${item.planTitle}`} disabled={hours <= minHours} onClick={() => setHours(hours - 1)}><FiMinus /></button>
             <DriverDurationSlider id={`driver-duration-${item.planId}`} planTitle={item.planTitle}
-              min={includedHours} max={maxHours} hours={hours} onChange={setHours} />
+              min={minHours} max={maxHours} hours={hours} onChange={setHours} />
             <button type="button" aria-label={`Add one hour to ${item.planTitle}`} disabled={hours >= maxHours} onClick={() => setHours(hours + 1)}><FiPlus /></button>
           </div>
           <div className="driver-duration-summary">
-            <div><span>Ends at (IST)</span><strong>{endTime ? formatBookingTime(endTime) : "Select start time"}</strong></div>
-            <div><span>Extra charge</span><strong>{money(additionalHours * 100 * Math.max(1, Number(item.quantity || 1)))}</strong></div>
+            <div><span>Ends at (IST)</span><strong>{endTime ? `${formatBookingTime(endTime)}${overnight ? " (next day)" : ""}` : "Select start time"}</strong></div>
+            {Boolean(includedHours) && <div><span>Extra charge</span><strong>{money(additionalHours * 100 * Math.max(1, Number(item.quantity || 1)))}</strong></div>}
           </div>
-          {driverStartTime && !endTime && <p className="checkout-error" role="alert">Choose an earlier start time to fit the plan on the selected date.</p>}
         </div>;
       })}
-    </>}</div>{hasDriver && form.bookingDate && <>
+    </>}</div>{hasDriver && <>
       {driverStartTime && !driverStartIsFuture && <p className="checkout-error" role="alert">Choose a start time in the future.</p>}
-      {driverStartTime && driverEndTime && driverStartTime >= driverEndTime && <p className="checkout-error" role="alert">The end time must be after the start time on the selected date.</p>}
-      <p className="driver-overtime-note">{'Additional hours are charged at \u20B9100 per hour.'}</p>
+      {driverItems.some(includedDriverHours) && <p className="driver-overtime-note">{'Additional hours are charged at \u20B9100 per hour.'}</p>}
     </>}</article>
     {error && <p className="checkout-error">{error}</p>}</section><aside className="price-card checkout-summary"><span>Your order</span>{cart.items.map((item) => <div className="checkout-line" key={item.planId}><p>{item.planTitle}<small>{item.childTitle}</small></p><strong>{pricing.settingsReady ? money(pricing.pricingDisplayMode === "total_only" ? calculatePricing({serviceSubtotal: item.offerPrice ?? item.price ?? 0, platformFee: item.platformFee ?? 5, settings: pricing.settings}).totalAmount : (item.offerPrice ?? item.price)) : Number.isFinite(item.customerPrice) ? money(item.customerPrice) : "?"}</strong></div>)}{extraDriverCharge > 0 && <div className="checkout-line"><p>Additional driver hours</p><strong>{money(extraDriverCharge)}</strong></div>}<CheckoutPaymentOptions method={method} onChange={setMethod}/>{pricing.settingsReady && pricing.pricingDisplayMode !== "total_only" && <><div className="price-row"><p>Service charges</p><strong>{money(pricing.subtotal)}</strong></div>{pricing.platformFee > 0 && <div className="price-row"><p>Platform fee</p><strong>{money(pricing.platformFee)}</strong></div>}<div className="price-row"><p>GST ({pricing.gstPercentage}%)</p><strong>{money(pricing.gstAmount)}</strong></div></>}<div className="grand-total"><p>{method === "cod" ? "Pay at visit" : "Total payable"}</p><strong>{pricing.settingsReady ? money(pricing.totalAmount) : cart.items.every(item => Number.isFinite(item.customerPrice)) && !cart.productItems.length ? money(cart.items.reduce((sum,item)=>sum+item.customerPrice*Math.max(1,Number(item.quantity||1)),extraDriverCharge)) : "Calculated at confirmation"}</strong></div>{pricing.settingsReady && pricing.pricingDisplayMode === "total_only" && <div className="included"><FiCheckCircle/> GST included in total payable</div>}<button className="primary-action" disabled={busy || (!valid && form.customerName.trim().length >= 2)}><FiLock/>{busy ? "Please wait…" : method === "cod" ? "Confirm booking" : `Pay with ${method === "payu" ? "PayU" : "Razorpay"}`}</button><small className="secure-copy">No card, UPI PIN or bank details are stored by LocalPintu.</small></aside></form></main><Footer/></>;
 }
