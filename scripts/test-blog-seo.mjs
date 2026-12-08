@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { articleParagraphs, buildBlogSeo, serializeSchema } from "../src/utils/blogSeo.js";
 import { localBlogSearchCopy } from "../src/data/localBlogSearchCopy.js";
 import { relatedBlogsForArticle } from "../src/utils/blogRelations.js";
+import { blogBlocks, inlineParts, plainBlogText } from "../src/utils/blogContent.js";
 
 const blog = { slug: "ac-care", title: "AC care in Jaipur", excerpt: "Simple maintenance checks.", content: "Keep this original short article.", createdAt: "2026-01-02T10:00:00Z", metaTitle: "AC Maintenance Guide", metaDescription: "Know when your AC needs maintenance.", focusKeyword: "AC care", secondaryKeywords: "AC care, maintenance" };
 const seo = buildBlogSeo(blog, "/assets/ac.webp");
@@ -39,8 +40,15 @@ const cityDrain = { slug: "washing-machine-repair-jaipur-water-left-in-drum" };
 assert.equal(relatedBlogsForArticle(localDrain, [cityDrain])[0], cityDrain);
 assert.equal(relatedBlogsForArticle(cityDrain, [localDrain])[0], localDrain);
 assert.deepEqual(relatedBlogsForArticle(cityDrain, [{ ...localDrain, isActive: false }]), []);
+for (const [legacy, current] of [
+  ["ac-not-cooling-safe-checks-jaipur", "ac-repair-near-me-jaipur"],
+  ["ro-water-purifier-leaking-service-jaipur", "ro-uninstallation-near-me"],
+  ["ro-water-purifier-low-flow-guide-jaipur", "ro-service-near-me-jaipur"],
+  ["washing-machine-not-draining-jaipur", "washing-machine-repair-vaishali-nagar"],
+]) {
+  assert.deepEqual(inlineParts(`[Guide](https://localpintu.com/blogs/${legacy}/)`), [{ text: "Guide", href: `/blogs/${current}` }]);
+}
 
-const { blogBlocks, inlineParts, plainBlogText } = await import('../src/utils/blogContent.js');
 const { snapshotHtml, renderBody } = await import('./prerender-blogs.mjs');
 assert.equal(blogBlocks('## Drain checks\nRead the manual.')[0].type, 'heading');
 assert.equal(plainBlogText('## Drain checks\nRead [service plans](/applications/appliance-repair).'), 'Drain checks Read service plans.');
@@ -90,5 +98,5 @@ for (const guide of newGuides) {
   assert.equal(articleFaqsForBlog(guide).length, 2);
   assert.ok(guide.content.includes(`(${serviceForArticle(guide).to})`), `Mismatched booking route for ${guide.slug}`);
 }
-assert.deepEqual(relatedBlogsForArticle(archived, journal), []);
+assert.deepEqual(relatedBlogsForArticle({ slug: "tax-filing", title: "Tax filing" }, journal), []);
 console.log('PASS: 20 unique appliance guides, authored FAQs, cover descriptions and booking destinations');

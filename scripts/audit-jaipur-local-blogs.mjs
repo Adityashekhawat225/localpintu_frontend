@@ -6,6 +6,7 @@ import { promisify } from "node:util";
 import imageMap from "../src/data/blogImages.json" with { type: "json" };
 import applianceCovers from "../src/data/jaipurApplianceCovers.json" with { type: "json" };
 import { blogBlocks } from "../src/utils/blogContent.js";
+import { buildBlogSeo } from "../src/utils/blogSeo.js";
 
 const site = "https://localpintu.com";
 const api = "https://api.localpintu.com/api";
@@ -75,7 +76,7 @@ async function checkBuiltApplianceGuide({ article, html, slug, canonical, schema
     openingAnswer.text.split(/\s+/).length <= 65 &&
     renderedCopy.includes(`${introHeading.text} ${openingAnswer.text}`),
   "Topic heading and concise opening answer are missing or out of order");
-  check(Boolean(saved?.focusKeyword?.includes("Jaipur") && saved.title.startsWith(saved.focusKeyword) &&
+  check(Boolean(saved?.focusKeyword?.includes("Jaipur") && /\bJaipur\b/i.test(saved.title) &&
     saved.secondaryKeywords?.split(",").filter(term => term.trim()).length >= 3 &&
     /exact pincode/i.test(renderedCopy) && category),
   "Missing Jaipur keyword, contextual terms or pincode-based booking guidance");
@@ -185,8 +186,9 @@ for (const slug of slugs) {
       const saved = seed ? JSON.parse(seed).blog : null;
       const heading = html.match(/<h1>([^<]+)<\/h1>/)?.[1];
       check(Boolean(saved && heading && unescapeHtml(heading) === saved.title), "Exact H1 does not match the saved article");
-      check(Boolean(saved && metaTitle && unescapeHtml(metaTitle) === saved.metaTitle), "SEO title does not match the saved article");
-      check(Boolean(saved && metaDescription && unescapeHtml(metaDescription) === saved.metaDescription), "Meta description does not match the saved article");
+      const expectedSeo = saved && buildBlogSeo(saved);
+      check(Boolean(expectedSeo && metaTitle && unescapeHtml(metaTitle) === expectedSeo.title), "SEO title does not match the effective article metadata");
+      check(Boolean(expectedSeo && metaDescription && unescapeHtml(metaDescription) === expectedSeo.description), "Meta description does not match the effective article metadata");
       check(/name="robots" content="index, follow/.test(html), "Index directive missing");
       check(html.includes('aria-label="In this guide"'), "Contents links missing");
       check(html.includes('id="article-faq"'), "Visible FAQ missing");

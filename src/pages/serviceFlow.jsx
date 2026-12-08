@@ -14,7 +14,9 @@ import "../styles/applicationStyle/quickCartSummary.css";
 import { useCart } from "../context/CartContext";
 import { useSiteSettings } from "../context/SiteSettingsContext";
 import { usePricingSettings } from "../hooks/usePricingSettings";
-import { DRIVER_GUIDE_PATH, DRIVER_PLAN_INTRO } from "../data/driverCatalogueSeo.js";
+import { DRIVER_PLAN_INTRO } from "../data/driverCatalogueSeo.js";
+import { driverGuideLinks } from "../data/jaipurDriverGuides.js";
+import { applianceGuideLinks } from "../data/jaipurApplianceGuides.js";
 import { serviceGuideLinks } from "../data/serviceGuideLinks.js";
 import { applianceLandingPages } from "../data/applianceLandingPages.js";
 import { serviceVisual } from "../utils/premiumAssets";
@@ -219,7 +221,12 @@ export function ServiceCategoriesPage() {
         {selectedChild && <><aside className="quick-selection-strip"><span><FiCheck /></span><div><small>Your selection</small><strong>{selectedCategory?.title} <i>/</i> {selectedChild.title}</strong></div><button type="button" onClick={() => setChildId("")}>Change</button></aside><div className="quick-step quick-plans"><div className="quick-step-title"><i>{isDriverService ? 2 : 3}</i><div><strong>Choose a service plan</strong><small>Clear scope and transparent pricing</small></div></div>{plans.length ? <div className="quick-plan-list">{plans.map((plan, index) => { const servicePrice = planDisplayPrice(plan, pricingSettings.pricingDisplayMode); const regularPrice = planRegularDisplayPrice(plan, pricingSettings.pricingDisplayMode); const discounted = Number(regularPrice) > Number(servicePrice); const added = cart.items.some((item) => item.planId === plan._id); return <article key={plan._id} className={added ? "is-added" : ""}><div className="quick-plan-visual"><ServicePlanImage plan={plan} index={index} alt={plan.title} loading={index < 4 ? "eager" : "lazy"} /><span>{index === 0 ? "Popular" : "Expert care"}</span></div><div className="quick-plan-copy"><span>{index === 0 ? "MOST BOOKED" : "SERVICE PLAN"}</span><h3>{plan.title}</h3><p>{plan.description || "Professional service with transparent pricing."}</p><div><small><FiShield /> Verified professional</small><small><FiClock /> Doorstep visit</small>{Number(plan.visitCharge) > 0 && <small><FiCheck /> Visit charge {money(plan.visitCharge)}</small>}</div></div><div className="quick-plan-action">{discounted && !isCleaningService && <em>Save {Math.round((1 - Number(servicePrice) / Number(regularPrice)) * 100)}%</em>}{discounted && !isCleaningService && <del>{money(regularPrice)}</del>}<strong>{money(servicePrice)}{isCctvPlan(plan) && pricingSettings.gstEnabled && <small> incl. GST</small>}</strong><button type="button" onClick={() => cart.addItem(cartItemFor({ service, category: selectedCategory, child: selectedChild, plan }))}>{added ? <FiCheck /> : <FiPlus />}{added ? "Added" : "Add"}</button>{added && <Link className="quick-plan-view-cart" to="/cart">View cart <FiArrowRight /></Link>}</div></article>; })}</div> : <StatusMessage>No service plans are available.</StatusMessage>}<QuickCartSummary cart={cart} inline /></div></>}
       </section>
       {!isDriverService && <RecommendedProducts products={recommendedProducts} />}
-      {isDriverService && <p><Link to={DRIVER_GUIDE_PATH}>Read the Jaipur driver booking guide <FiArrowRight /></Link></p>}
+      {(isDriverService || applianceGuideLinks[selectedCategory?.slug]) && <section aria-label="Related booking guides">
+        <h2>{isDriverService ? "Jaipur driver booking guides" : "Guides for this appliance"}</h2>
+        <ul>{(isDriverService ? driverGuideLinks : applianceGuideLinks[selectedCategory.slug]).map(([slug, title]) => (
+          <li key={slug}><Link to={`/blogs/${slug}`}>{title}</Link></li>
+        ))}</ul>
+      </section>}
       {serviceGuideLinks[serviceSlug] && <section aria-label="Related home-care guides">
         <h2>Guides before you book</h2>
         <ul>{serviceGuideLinks[serviceSlug].map(([slug, label]) => <li key={slug}><Link to={`/blogs/${slug}`}>{label}</Link></li>)}</ul>

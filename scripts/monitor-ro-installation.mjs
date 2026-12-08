@@ -1,6 +1,7 @@
 const site = (process.env.RO_BLOG_SITE_URL || "https://localpintu.com").replace(/\/$/, "");
 const api = (process.env.RO_BLOG_API_URL || "https://api.localpintu.com/api").replace(/\/$/, "");
 const slug = "ro-installation";
+const canonicalUrl = `https://localpintu.com/blogs/${slug}`;
 const targetUrl = `${site}/blogs/${slug}`;
 const request = async (url) => {
   const response = await fetch(url, { signal: AbortSignal.timeout(20000), redirect: "follow" });
@@ -30,15 +31,15 @@ async function main() {
   const robots = html.match(/<meta\b[^>]*name="robots"[^>]*content="([^"]+)"/i)?.[1] || "";
   requireMatch(pageResponse.url.replace(/\/$/, "") === targetUrl, "RO article URL redirected away from its canonical URL.");
   requireMatch(title.includes("RO Installation in Jaipur"), "Published RO page title is missing or stale.");
-  requireMatch(canonical === targetUrl, "Published RO page canonical is missing or incorrect.");
+  requireMatch(canonical === canonicalUrl, "Published RO page canonical is missing or incorrect.");
   requireMatch(/index\s*,\s*follow/i.test(robots), "Published RO page is not marked index, follow.");
   requireMatch(html.includes("BlogPosting") && html.includes("BreadcrumbList") && html.includes("FAQPage") && html.includes('"@type":"Organization"'), "Expected RO article structured data is missing.");
   requireMatch(html.includes("RO installation in Jaipur") && html.includes("wa.me/917023320977"), "RO page booking or WhatsApp CTA is missing.");
 
-  const entry = sitemap.match(new RegExp(`<url>\\s*<loc>${targetUrl.replace(/[.*+?^${}()|[\\]\\\\]/g, "\\\\$&")}<\\/loc>([\\s\\S]*?)<\\/url>`))?.[1] || "";
+  const entry = sitemap.split("</url>").find(row => row.includes(`<loc>${canonicalUrl}</loc>`)) || "";
   const lastmod = entry.match(/<lastmod>([^<]+)<\/lastmod>/)?.[1] || "";
   requireMatch(Boolean(entry), "RO article is missing from sitemap.xml.");
-  requireMatch(!sitemap.includes(`${site}/blogs/ro-installation-service-jaipur`), "Duplicate RO installation URL reappeared in sitemap.xml.");
+  requireMatch(!sitemap.includes("<loc>https://localpintu.com/blogs/ro-installation-service-jaipur</loc>"), "Duplicate RO installation URL reappeared in sitemap.xml.");
   const modified = new Date(blog.updatedAt || blog.createdAt);
   const lastmodDate = new Date(lastmod);
   requireMatch(lastmod && !Number.isNaN(lastmodDate.getTime()), "RO sitemap lastmod is missing or invalid.");

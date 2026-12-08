@@ -9,11 +9,19 @@ export function blogContentWithoutFaq(content = "") {
   return String(content).replace(/(?:^|\n)#{2,3}\s*(?:frequently asked questions|faqs)\b[\s\S]*?(?=\n#{2}\s|$)/i, "").trim();
 }
 
+const correctedArticleLinks = new Map([
+  ["/blogs/ac-not-cooling-safe-checks-jaipur", "/blogs/ac-repair-near-me-jaipur"],
+  ["/blogs/ro-water-purifier-leaking-service-jaipur", "/blogs/ro-uninstallation-near-me"],
+  ["/blogs/ro-water-purifier-low-flow-guide-jaipur", "/blogs/ro-service-near-me-jaipur"],
+  ["/blogs/washing-machine-not-draining-jaipur", "/blogs/washing-machine-repair-vaishali-nagar"],
+]);
+
 export function inlineParts(value) {
   const parts = []; let end = 0;
   for (const match of String(value).matchAll(/\[([^\]]+)\]\(([^\s)]+)\)/g)) {
     if (match.index > end) parts.push({ text: value.slice(end, match.index) });
-    const href = match[2];
+    const localPath = match[2].replace(/^https?:\/\/(?:www\.)?localpintu\.com(?=\/)/i, "").replace(/\/$/, "");
+    const href = correctedArticleLinks.get(localPath) || match[2];
     const safe = /^https?:\/\//i.test(href) || /^\/(?!\/)/.test(href);
     parts.push({ text: match[1], ...(safe ? { href } : {}) });
     end = match.index + match[0].length;

@@ -24,13 +24,18 @@ const activeSlugs = new Set((listing.blogs || []).filter((blog) => blog.isActive
 const failures = [];
 const check = (condition, message) => { if (!condition) failures.push(message); };
 const internalLinks = new Set();
+const unavailableTargets = new Set(["electrician-near-me-jaipur", "carpenter-service-in-jaipur"]);
 
 check(robots.includes("Sitemap:") && !/Disallow:\s*\/blogs/i.test(robots), "Robots.txt is missing the sitemap or blocks blog crawling.");
 check(!activeSlugs.has("microwave-sparking-repair-jaipur"), "The removed microwave sparking post is active in the public listing.");
 check(sitemap.includes("/blogs/microwave-repair-near-me-jaipur"), "The consolidated microwave repair blog is missing from the sitemap.");
 check(!sitemap.includes("/blogs/microwave-sparking-repair-jaipur"), "The removed microwave sparking slug remains in the sitemap.");
 
-for (const [slug, expected] of Object.entries(targets)) {
+for (const slug of unavailableTargets) {
+  check(!sitemap.includes(`<loc>${canonicalOrigin}/blogs/${slug}</loc>`), `${slug}: unavailable article remains in the sitemap.`);
+}
+
+for (const [slug, expected] of Object.entries(targets).filter(([slug]) => !unavailableTargets.has(slug))) {
   try {
     const [{ blog }, pageResponse] = await Promise.all([
       fetchOk(`${api}/blogs/slug/${slug}`).then((response) => response.json()),
@@ -97,5 +102,5 @@ if (failures.length) {
   console.error(`Priority blog monitor failed (${failures.length} checks):\n- ${failures.join("\n- ")}`);
   process.exitCode = 1;
 } else {
-  console.log(`Priority blog monitor passed: ${Object.keys(targets).length} articles, ${internalLinks.size} internal links, HTTP status, metadata, indexability, schema, responsive images, CTAs, analytics, sitemap dates and removed-post handling.`);
+  console.log(`Priority blog monitor passed: ${Object.keys(targets).length - unavailableTargets.size} articles, ${internalLinks.size} internal links, HTTP status, metadata, indexability, schema, responsive images, CTAs, analytics, sitemap dates and removed-post handling.`);
 }

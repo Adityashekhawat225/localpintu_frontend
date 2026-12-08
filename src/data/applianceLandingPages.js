@@ -9,7 +9,7 @@ export const applianceLandingPages = Object.fromEntries([
   ["chimney-service-jaipur", "Kitchen Chimney Service in Jaipur", "kitchen-chimney", "Compare cleaning and service options for wall-mounted and island chimneys. Before choosing a plan, check the chimney type and whether the issue is grease buildup, weak suction or unusual fan noise.", "kitchen-chimney-service-jaipur-baffle-filter-care", "Baffle-filter care guide"],
 ].map(([slug, heading, category, description, guide, guideLabel]) => [
   `/services/${slug}`,
-  { heading, title: `${heading} | LocalPintu`, description, booking: `${catalogue}?category=${category}`, guide: `/blogs/${guide}`, guideLabel },
+  { heading, title: `${category === "washing-machine" ? "Book Washing Machine Repair in Jaipur" : heading} | LocalPintu`, description, booking: `${catalogue}?category=${category}`, guide: `/blogs/${guide}`, guideLabel },
 ]));
 
 export const applianceBookingNote = "Choose your Jaipur location to check availability and see current plan prices. Review what the plan includes before booking. Any additional work or parts should be quoted for approval.";

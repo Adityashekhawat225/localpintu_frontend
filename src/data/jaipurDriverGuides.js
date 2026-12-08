@@ -104,9 +104,18 @@ const bookingQuestions = [
   ['What should an outstation quote explain?', 'Ask how trip days are counted and whether tolls, parking, meals and accommodation are separate. Share your start, destination and expected return before comparing the totals.'],
   ['Is the amount shown for the driver or for the car and driver?', 'LocalPintu driver hire is for your own car. Check the selected plan and the payable total before confirming, and ask which trip expenses are separate.'],
 ];
-const guides = topics.map(({ slug, keyword, subtitle, summary, sections, faq, related, terms, alt }, index) => ({
+const bookingExamples = [
+  "Start with your last drop-off time and work backward to the first pickup. A trip that takes seven elapsed hours fits the eight-hour option better than the six-hour option. Use the outstation plan when your itinerary leaves Jaipur.",
+  "For a gated pickup, send a message such as: visitor gate B, car in basement parking, meet at the security desk at 9 a.m. Confirm who will meet the driver and where the keys will be returned before leaving.",
+  "For two dates with the same commute, give the booking team each date and pickup window together. Ask whether the car must stay with you between journeys and whether the same driver can be assigned on both dates.",
+  "For a pickup at 10 a.m. and a final drop at 5 p.m., the trip uses seven hours before delays. Compare the eight-hour option with the ten-hour option if a meeting may run late. Confirm how any extension is priced.",
+  "For a 12-hour plan that starts at 11 a.m., the planned finish is 11 p.m. Allow for the time needed to collect passengers, reach the car and complete the last drop-off when planning an evening event.",
+  "For a Jaipur–Ajmer–Pushkar return, send both stops and the return date in one message. Ask for a quote that states the driver charge, whether the trip crosses into a new booking day and who pays tolls, parking and any overnight expenses.",
+  "Before confirming online, compare the checkout total against your selected trip length and route. Save the booking reference, then check that the pickup address and time in the confirmation match what you entered.",
+];
+const guides = topics.map(({ slug, keyword, summary, sections, faq, related, terms, alt }, index) => ({
   slug,
-  title: `${keyword} – ${subtitle}`,
+  title: searchTitles[index],
   category: 'Driver Service',
   focusKeyword: keyword,
   secondaryKeywords: terms,
@@ -119,6 +128,7 @@ const guides = topics.map(({ slug, keyword, subtitle, summary, sections, faq, re
   isActive: true,
   content: [
     ...sections.flatMap(([heading, body]) => [`## ${heading}`, body]),
+    '## Worked booking example', bookingExamples[index],
     '## Check availability and book',
     `[Book a driver in Jaipur](${service}) and check your pickup pincode and preferred time. For a trip that needs a custom itinerary, [contact LocalPintu](/contact) with your planned route and dates.`,
     '## Related driver booking guides',
@@ -131,9 +141,15 @@ const guides = topics.map(({ slug, keyword, subtitle, summary, sections, faq, re
 const guideBySlug = new Map(guides.map(guide => [guide.slug, guide]));
 
 export const getJaipurDriverGuide = slug => guideBySlug.get(slug);
+export const driverGuideLinks = guides.map(({ slug, title }) => [slug, title]);
 
 export function addJaipurDriverGuides(blogs) {
   const slugs = new Set(blogs.map(blog => blog.slug));
   const titles = new Set(blogs.map(blog => blog.title?.trim().toLowerCase()));
-  return [...guides.filter(guide => !slugs.has(guide.slug) && !titles.has(guide.title.toLowerCase())), ...blogs];
+  const additions = guides.filter((guide, index) => {
+    const { keyword, subtitle } = topics[index];
+    const previousTitle = `${keyword} – ${subtitle}`.toLowerCase();
+    return !slugs.has(guide.slug) && !titles.has(guide.title.toLowerCase()) && !titles.has(previousTitle);
+  });
+  return [...additions, ...blogs];
 }

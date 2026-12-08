@@ -148,11 +148,34 @@ const bookingAnchors = {
   chimney: 'Check kitchen chimney service availability',
 };
 
+const symptomChecks = [
+  "Before the visit, record three observations together: whether the drain pump can be heard, whether water leaves the hose, and whether the drum reaches the spin stage. These describe different parts of the cycle and are more useful than reporting that the washer simply stopped.",
+  "Note which corner fails to seal and whether the gap changes after removing items from the door shelves. A photo with the door closed and a second photo of the visible gasket help distinguish an obstruction from damage to the seal.",
+  "Tell the repair team whether the turntable stalls every time or only with a particular dish. Check the dish is allowed for the selected mode and does not extend past the tray. Leave drive and electrical checks to the technician.",
+  "Report whether the breaker trips as soon as the switch is turned on or after water starts heating. If there is moisture around electrical fittings, keep clear and leave the heater off pending inspection.",
+  "Put the service date, filter stages changed, part numbers and any flushing instructions on the same record. At the next visit, the provider can compare what was installed with the parts specified for your model.",
+  "Separate powder left in the drawer from marks on clothes. Record which compartment held detergent and whether the issue happens on a short or normal programme. This gives the technician a repeatable cycle to review.",
+  "Record the fridge and freezer readings at the same time and note whether the doors were opened often beforehand. A warm fridge with a cold freezer gives a technician a different starting point from both compartments warming together.",
+  "Write a short list of which keys still respond and whether the display shows a lock symbol. If the microwave starts on its own, stop using it and report that directly when arranging service.",
+  "For comparison, note the time from a full heating cycle to the first drop in water temperature. Include how many outlets were in use. Those details help separate tank capacity and mixing from a heating problem.",
+  "Compare the first glass dispensed after the tank has rested with the flow shortly afterward. Record whether the stream recovers after waiting. This pattern is more useful for diagnosis than a single flow reading.",
+  "Include the full Samsung model suffix in the booking notes. Send a photo of the displayed code and say whether it appeared during fill, wash, drain or spin. That lets the technician look up the right documentation before arriving.",
+  "Pair your sound recording with notes about when the clicking occurs and whether either compartment is warming. A recording by itself cannot establish which component needs replacing.",
+  "List the IFB programme, temperature setting and point at which it stops behaving as expected. Mention whether microwave-only and grill programmes are affected too, without repeating a test if the oven sparks or has visible damage.",
+  "Send photos of the existing heater and mounting area before the visit. Ask for separate quote items for removal, mounting, required materials and commissioning, so a basic fitting quote can be compared fairly with a replacement quote.",
+  "Photograph the Kent indicator and find the exact model and last service date before calling. Describe whether the alert is constant or appears during dispensing. A reset alone does not explain what triggered it.",
+  "Write down the lowest speed at which the new noise starts and whether suction falls at the same time. A short recording from a safe distance can show whether it starts immediately or builds during operation.",
+  "Identify the removable filter type before comparing plans. Ask whether the quote covers only filters or also the oil collector and accessible surfaces. Use the model manual to determine which filter parts can be cleaned.",
+  "Include photos of the hob, cabinet clearance and possible exhaust point. Ask the installer to confirm the approved duct route before pricing drilling or reusing an existing duct.",
+  "Note whether weak suction started gradually or after a cabinet or duct change. Compare cleaning and diagnosis as separate quote items so you know what will be checked if cleaning does not restore extraction.",
+  "Ask both providers to quote the same chimney type, access conditions and work items. Compare the full visit cost, parts policy and what happens if the original issue returns.",
+];
+
 const guides = topics.map((topic, index) => {
-  const [label, subtitle, group, symptom, heading, observe, check, visit, question, answer] = topic;
+  const [label, , group, symptom, heading, observe, check, visit, question, answer] = topic;
   const [followUpQuestion, followUpAnswer] = followUpFaqs[symptom];
   const focusKeyword = `${label} in Jaipur`;
-  const title = `${focusKeyword} – ${subtitle}`;
+  const title = searchTitles[index];
   const slug = slugOf(topic);
   const cluster = topics.filter(item => item[2] === group);
   const related = cluster[(cluster.indexOf(topic) + 1) % cluster.length];
@@ -171,6 +194,7 @@ const guides = topics.map((topic, index) => {
     secondaryKeywords: `${searchTitles[index].toLowerCase()}, ${label.toLowerCase()} doorstep visit, ${topic[3].replaceAll('-', ' ')}`,
     content: [
       `## ${heading}`, decision, observe,
+      '## What to include in your booking notes', symptomChecks[index],
       '## What to check before the visit', check,
       '## What to ask the technician', visit,
       '## Example booking scenario', examples[index],
@@ -184,10 +208,18 @@ const guides = topics.map((topic, index) => {
 
 const guidesBySlug = new Map(guides.map(guide => [guide.slug, guide]));
 export const getJaipurApplianceGuide = slug => guidesBySlug.get(slug);
+export const applianceGuideLinks = Object.fromEntries(Object.entries(categories).map(([group, category]) => [
+  category,
+  topics.flatMap((topic, index) => topic[2] === group ? [[guides[index].slug, guides[index].title]] : []),
+]));
 
 export function addJaipurApplianceGuides(blogs) {
   const slugs = new Set(blogs.map(blog => blog.slug));
   const titles = new Set(blogs.map(blog => blog.title?.trim().toLowerCase()));
-  const additions = guides.filter(guide => !slugs.has(guide.slug) && !titles.has(guide.title.toLowerCase()));
+  const additions = guides.filter((guide, index) => {
+    const [label, subtitle] = topics[index];
+    const previousTitle = `${label} in Jaipur – ${subtitle}`.toLowerCase();
+    return !slugs.has(guide.slug) && !titles.has(guide.title.toLowerCase()) && !titles.has(previousTitle);
+  });
   return [...additions, ...blogs];
 }
