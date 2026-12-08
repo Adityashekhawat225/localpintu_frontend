@@ -2,6 +2,7 @@ import { plainBlogText } from "./blogContent.js";
 import { businessSchema, BUSINESS_DEFAULTS } from "./businessSeo.js";
 import seoTargets from "../data/blogSeoTargetsNov2026.json" with { type: "json" };
 import applianceCovers from "../data/jaipurApplianceCovers.json" with { type: "json" };
+import { localBlogSearchCopy } from "../data/localBlogSearchCopy.js";
 export const BLOG_SITE = (import.meta.env?.VITE_SITE_URL || "https://localpintu.com").replace(/\/$/, "");
 export const INDEX_ARTICLE = "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1";
 const text = (value) => String(value || "").replace(/\s+/g, " ").trim();
@@ -65,8 +66,9 @@ export function articleFaqsForBlog(blog) {
 export function buildBlogSeo(blog, image, site = BLOG_SITE, imageSrcSet, imageSizes) {
   const canonical = `${site}/blogs/${encodeURIComponent(blog.slug)}`;
   const focusKeyword = text(blog.focusKeyword) || text(blog.title);
-  const title = text(blog.metaTitle) || `${text(blog.title)} | LocalPintu`;
-  const sourceDescription = text(blog.metaDescription) || text(blog.excerpt) || `Practical ${focusKeyword} guidance for Jaipur homes: what to check, how to prepare, and what to confirm before booking with LocalPintu.`;
+  const [localTitle, localDescription] = localBlogSearchCopy[blog.slug] || [];
+  const title = localTitle || text(blog.metaTitle) || `${text(blog.title)} | LocalPintu`;
+  const sourceDescription = localDescription || text(blog.metaDescription) || text(blog.excerpt) || `Practical ${focusKeyword} guidance for Jaipur homes: what to check, how to prepare, and what to confirm before booking with LocalPintu.`;
   const description = sourceDescription.length > 170 ? `${sourceDescription.slice(0, 167).replace(/\s+\S*$/, "")}…` : sourceDescription;
   const imageUrl = absoluteUrl(image, site);
   const published = isoDate(blog.publishedAt || blog.createdAt);

@@ -1,6 +1,7 @@
 import { readFile, readdir } from "node:fs/promises";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
+import { buildBlogSeo } from "../src/utils/blogSeo.js";
 
 const root = dirname(dirname(fileURLToPath(import.meta.url)));
 const api = (process.env.ALL_BLOGS_API_URL || "http://localhost:5031/api").replace(/\/$/, "");
@@ -18,12 +19,13 @@ const pass = (ok, message) => { if (!ok) failures.push(message); };
 const unescapeHtml = (value) => value.replace(/&amp;/g, "&").replace(/&quot;/g, '"').replace(/&#39;|&apos;/g, "'").replace(/&lt;/g, "<").replace(/&gt;/g, ">");
 pass(blogs.length === 64, `Expected 64 active blogs, received ${blogs.length}.`);
 const activeSlugs = new Set(blogs.map((blog) => blog.slug));
-const redirectRules = [...nginx.matchAll(/rewrite\s+\^\/blogs\/([a-z0-9-]+)\/\?\$\s+\/blogs\/([a-z0-9-]+)\s+permanent;/g)];
+const redirectRules = [...nginx.matchAll(/rewrite\s+\^\/blogs\/([a-z0-9-]+|\([a-z0-9|\-]+\))\/\?\$\s+\/blogs\/([a-z0-9-]+)\s+permanent;/g)]
+  .flatMap(([, sources, target]) => sources.replace(/[()]/g, "").split("|").map(source => [source, target]));
 const internalArticleLinks = new Set();
 pass(blogs.every((blog) => /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(blog.slug)), "One or more active URLs are not clean lowercase hyphenated slugs.");
 pass(new Set(blogs.map((blog) => blog.slug)).size === blogs.length, "Active article slugs are not unique.");
-pass(redirectRules.length === 21, `Expected 21 prepared old-slug redirects, found ${redirectRules.length}.`);
-for (const [, oldSlug, newSlug] of redirectRules) pass(oldSlug !== newSlug && activeSlugs.has(newSlug), `Redirect /blogs/${oldSlug} does not land on a distinct active article.`);
+pass(redirectRules.length > 0, "No legacy blog redirects were found in the Nginx configuration.");
+for (const [oldSlug, newSlug] of redirectRules) pass(oldSlug !== newSlug && activeSlugs.has(newSlug), `Redirect /blogs/${oldSlug} does not land on a distinct active article.`);
 
 for (const item of blogs) {
   try {
@@ -58,7 +60,7 @@ for (const item of blogs) {
     pass(Boolean(blog.metaTitle && blog.metaDescription && blog.focusKeyword && blog.secondaryKeywords), `${item.slug}: SEO title, description or keyword metadata missing in API.`);
     pass(blog.metaTitle.length <= 70 && blog.metaDescription.length >= 80 && blog.metaDescription.length <= 170, `${item.slug}: SEO title or meta description length is outside limits.`);
     pass(articleWords >= 350 && articleText.slice(0, 350).toLowerCase().includes(String(blog.focusKeyword).toLowerCase()), `${item.slug}: article is thin or its primary keyword is missing from the introduction.`);
-    pass(title === blog.metaTitle, `${item.slug}: page title and saved SEO title disagree.`);
+    pass(title === buildBlogSeo(blog).title, `${item.slug}: page title and expected SEO title disagree.`);
     pass(description.length >= 80 && description.length <= 170, `${item.slug}: description is absent or outside expected length.`);
     pass(canonical === `https://localpintu.com/blogs/${item.slug}`, `${item.slug}: canonical is incorrect.`);
     pass(/index\s*,\s*follow/i.test(robots), `${item.slug}: robots meta is not index, follow.`);

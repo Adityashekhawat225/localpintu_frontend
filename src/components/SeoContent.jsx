@@ -1,6 +1,7 @@
 ﻿import { Link } from "react-router-dom";
 import { FiArrowRight, FiCheckCircle, FiHelpCircle, FiMapPin, FiShield } from "react-icons/fi";
 import "../styles/Home/lowerHomeRefresh.css";
+import { applianceLandingPages } from "../data/applianceLandingPages.js";
 
 const faqs = [
   { q: "Which home services can I book in Jaipur?", a: "LocalPintu helps Jaipur households explore appliance repair, AC service, cleaning, plumbing, electrical, carpentry and other doorstep home-care services through clear service plans." },
@@ -30,6 +31,9 @@ export default function SeoContent() {
           </div>
           <Link className="home-lower-link" to="/applications">Browse home services <FiArrowRight aria-hidden="true" /></Link>
           <Link className="home-questions__guide" to="/blogs">Read our home-care guides</Link>
+          <ul aria-label="Appliance services in Jaipur">
+            {Object.entries(applianceLandingPages).map(([path, page]) => <li key={path}><Link to={path}>{page.heading}</Link></li>)}
+          </ul>
         </div>
         <div className="home-questions__list">
           {faqs.map(({ q, a }) => (

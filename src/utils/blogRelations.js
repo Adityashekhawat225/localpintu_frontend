@@ -1,4 +1,4 @@
-import applianceCovers from "../data/jaipurApplianceCovers.json" with { type: "json" };
+import { redirectedBlogSlugs } from "../data/blogRedirects.js";
 
 const serviceForArticle = (blog) => {
   const topic = `${blog?.slug || ""} ${blog?.title || ""} ${blog?.category || ""}`.toLowerCase();
@@ -16,7 +16,7 @@ const serviceForArticle = (blog) => {
   if (/(plumb)/.test(topic)) return homeRepair("plumber", "Plumbing services", "Explore transparent plumbing and water-care service options.");
   if (/(carpenter|furniture)/.test(topic)) return homeRepair("carpenter", "Carpenter services", "Find furniture repair and professional carpentry options.");
   if (/(paint)/.test(topic)) return homeRepair("painter", "Painting services", "Explore professional painting and wall-care options.");
-  if (/(clean)/.test(topic)) return { to: "/applications", label: "Home cleaning services", text: "Browse available cleaning and home-care services in Jaipur." };
+  if (/(clean)/.test(topic)) return { to: "/applications/cleaning-services", label: "Home cleaning services", text: "Browse available cleaning and home-care services in Jaipur." };
   return { to: "/applications/appliance-repair", label: "Appliance repair services", text: "Compare clear appliance-repair service options and book a doorstep visit." };
 };
 
@@ -51,20 +51,31 @@ const priorityRelatedSlugs = {
   "ro-service-near-me-jaipur": ["ro-installation", "ro-repair-in-jaipur", "ro-filter-replacement-service"],
 };
 
+const relatedSymptomPairs = [
+  ["washing-machine-repair-in-mansarovar-jaipur-stuck-on-drain", "washing-machine-repair-jaipur-water-left-in-drum"],
+  ["fridge-repair-in-mansarovar-jaipur-freezer-cold-fridge-warm", "refrigerator-repair-jaipur-uneven-compartment-cooling"],
+  ["fridge-repair-in-vaishali-nagar-jaipur-door-seal-gap", "fridge-repair-jaipur-door-not-sealing"],
+  ["fridge-repair-in-raja-park-jaipur-clicking-and-warming", "lg-refrigerator-repair-jaipur-clicking-noise"],
+  ["geyser-repair-in-raja-park-jaipur-runs-out-of-hot-water", "geyser-service-jaipur-hot-water-runs-out"],
+  ["microwave-repair-in-vaishali-nagar-jaipur-turntable-not-turning", "microwave-oven-repair-jaipur-turntable-stopped"],
+  ["microwave-repair-in-malviya-nagar-jaipur-display-on-no-heat", "microwave-not-heating-safe-checks-jaipur"],
+  ["ro-service-in-malviya-nagar-jaipur-filter-change-aftercare", "ro-service-jaipur-filter-service-record"],
+  ["ro-service-in-mansarovar-jaipur-slow-tank-refill", "ro-repair-jaipur-low-tap-flow"],
+];
+const symptomRelatedSlugs = new Map(relatedSymptomPairs.flatMap(([local, guide]) => [[local, guide], [guide, local]]));
+
 const relatedBlogsForArticle = (current, allCandidates) => {
-  const candidates = Object.hasOwn(applianceCovers, current?.slug)
-    ? allCandidates
-    : allCandidates.filter(item => !Object.hasOwn(applianceCovers, item.slug));
-  const curated = priorityRelatedSlugs[current?.slug];
-  if (!curated) return candidates
-    .filter((item) => item.slug !== current?.slug)
+  const candidates = allCandidates.filter(item => item.slug && item.slug !== current?.slug && item.isActive !== false && !redirectedBlogSlugs.has(item.slug));
+  const curated = [symptomRelatedSlugs.get(current?.slug), ...(priorityRelatedSlugs[current?.slug] || [])].filter(Boolean);
+  if (!curated.length) return candidates
+    .filter(item => relatedScore(current, item) > 2)
     .sort((a, b) => relatedScore(current, b) - relatedScore(current, a))
     .slice(0, 3);
   const bySlug = new Map(candidates.map((item) => [item.slug, item]));
   const selected = curated.map((slug) => bySlug.get(slug)).filter(Boolean);
   if (selected.length < 3) {
     for (const candidate of candidates.slice().sort((a, b) => relatedScore(current, b) - relatedScore(current, a))) {
-      if (candidate.slug !== current?.slug && !selected.some((item) => item.slug === candidate.slug)) selected.push(candidate);
+      if (relatedScore(current, candidate) > 2 && !selected.some(item => item.slug === candidate.slug)) selected.push(candidate);
       if (selected.length >= 3) break;
     }
   }

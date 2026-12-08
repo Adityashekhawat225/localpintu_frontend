@@ -3,6 +3,8 @@ import { fileURLToPath } from "node:url";
 import { resolve, join } from "node:path";
 import { loadEnv } from "vite";
 import { PUBLIC } from "../src/data/routeSeo.js";
+import { serviceGuideLinks } from "../src/data/serviceGuideLinks.js";
+import { applianceBookingNote, applianceLandingPages } from "../src/data/applianceLandingPages.js";
 import { INDEX_PUBLIC } from "../src/utils/routeSeoPolicy.js";
 import { escapeXml } from "./sitemap-core.mjs";
 import { DRIVER_CATALOGUE_IMAGE, DRIVER_CATALOGUE_IMAGE_ALT, DRIVER_CATALOGUE_PATH, DRIVER_GUIDE_PATH, driverCatalogueMeta } from "../src/data/driverCatalogueSeo.js";
@@ -79,7 +81,29 @@ export async function generateRouteHeads() {
     if (path === "/blogs") continue; // Blog snapshots are generated separately.
     const directory = path === "/" ? dist : join(dist, path.slice(1));
     await mkdir(directory, { recursive: true });
-    await writeFile(join(directory, "index.html"), routeHeadHtml(template, meta, `${site}${path === "/" ? "" : path}`));
+    const landing = applianceLandingPages[path];
+    if (landing) {
+      const canonical = site + path;
+      const schema = { "@context": "https://schema.org", "@type": "Service", name: landing.heading, description: landing.description, url: canonical, areaServed: { "@type": "City", name: "Jaipur" }, provider: { "@type": "Organization", name: "LocalPintu", url: site } };
+      const content = `<nav aria-label="Breadcrumb"><a href="/">LocalPintu</a> / <a href="/applications/appliance-repair">Appliance repair</a></nav><main><h1>${escapeXml(landing.heading)}</h1><p>${escapeXml(landing.description)}</p><h2>Plans and availability</h2><p>${escapeXml(applianceBookingNote)}</p><p><a class="plan-link" href="${escapeXml(landing.booking)}">View available plans</a></p><p><a href="${escapeXml(landing.guide)}">${escapeXml(landing.guideLabel)}</a></p></main>`;
+      const styles = "<style>body{margin:0;background:#fff;color:#27202b;font:1rem/1.6 system-ui,sans-serif}#root{max-width:48rem;margin:auto;padding:2rem 1.25rem 4rem}nav{font-size:.9rem}h1{font-size:clamp(1.9rem,6vw,3rem);line-height:1.15}h2{font-size:1.3rem}a{color:#723817}.plan-link{display:inline-block;background:#35213f;color:white;border-radius:.4rem;padding:.65rem 1rem}</style>";
+      // Direct visits can read the service page and follow links without
+      // downloading the storefront bundle used by the booking selector.
+      const html = routeHeadHtml(template, meta, canonical)
+        .replace(/\s*<script\b[^>]*type="module"[^>]*><\/script>/gi, "")
+        .replace(/\s*<link\b[^>]*rel="(?:modulepreload|stylesheet)"[^>]*href="\/assets\/[^"]+"[^>]*>/gi, "")
+        .replace(/<div id="app-loader"[\s\S]*?(?=<div id="root"><\/div>)/, "")
+        .replace("</head>", `<script type="application/ld+json" data-rh="true">${serializeSchema(schema)}</script>${styles}</head>`)
+        .replace('<div id="root"></div>', `<div id="root">${content}</div>`);
+      await writeFile(join(directory, "index.html"), html);
+      continue;
+    }
+    const guides = serviceGuideLinks[path.split("/").at(-1)] || [];
+    const fallback = guides.length
+      ? `<noscript><style>#app-loader{display:none!important}</style><main><h1>${escapeXml(meta.title.split(" | ")[0])}</h1><p>${escapeXml(meta.description)}</p><h2>Guides before you book</h2><ul>${guides.map(([slug, label]) => `<li><a href="/blogs/${slug}">${escapeXml(label)}</a></li>`).join("")}</ul></main></noscript>`
+      : "";
+    const html = routeHeadHtml(template, meta, `${site}${path === "/" ? "" : path}`);
+    await writeFile(join(directory, "index.html"), html.replace("</body>", fallback + "</body>"));
   }
 
   const routeSet = new Set(["/applications"]);

@@ -1,5 +1,7 @@
 import assert from "node:assert/strict";
 import { articleParagraphs, buildBlogSeo, serializeSchema } from "../src/utils/blogSeo.js";
+import { localBlogSearchCopy } from "../src/data/localBlogSearchCopy.js";
+import { relatedBlogsForArticle } from "../src/utils/blogRelations.js";
 
 const blog = { slug: "ac-care", title: "AC care in Jaipur", excerpt: "Simple maintenance checks.", content: "Keep this original short article.", createdAt: "2026-01-02T10:00:00Z", metaTitle: "AC Maintenance Guide", metaDescription: "Know when your AC needs maintenance.", focusKeyword: "AC care", secondaryKeywords: "AC care, maintenance" };
 const seo = buildBlogSeo(blog, "/assets/ac.webp");
@@ -20,6 +22,23 @@ assert.equal(invalid.schemas[0].image, undefined);
 assert.ok(!serializeSchema({ title: "</script><script>" }).includes("<"));
 assert.equal(JSON.parse(serializeSchema({ title: "</script>" })).title, "</script>");
 console.log("PASS: blog metadata, canonical URLs, schema, short content and safe serialization");
+
+const localCopy = Object.entries(localBlogSearchCopy);
+assert.equal(localCopy.length, 25);
+assert.equal(new Set(localCopy.map(([, [title]]) => title)).size, localCopy.length);
+assert.equal(new Set(localCopy.map(([, [, description]]) => description)).size, localCopy.length);
+for (const [slug, [title, description]] of localCopy) {
+  const result = buildBlogSeo({ ...blog, slug });
+  assert.equal(result.title, title);
+  assert.equal(result.description, description);
+  assert.equal(result.canonical, `https://localpintu.com/blogs/${slug}`);
+  assert.ok(title.length <= 65 && description.length <= 170);
+}
+const localDrain = { slug: "washing-machine-repair-in-mansarovar-jaipur-stuck-on-drain" };
+const cityDrain = { slug: "washing-machine-repair-jaipur-water-left-in-drum" };
+assert.equal(relatedBlogsForArticle(localDrain, [cityDrain])[0], cityDrain);
+assert.equal(relatedBlogsForArticle(cityDrain, [localDrain])[0], localDrain);
+assert.deepEqual(relatedBlogsForArticle(cityDrain, [{ ...localDrain, isActive: false }]), []);
 
 const { blogBlocks, inlineParts, plainBlogText } = await import('../src/utils/blogContent.js');
 const { snapshotHtml, renderBody } = await import('./prerender-blogs.mjs');
@@ -57,7 +76,6 @@ console.log('PASS: relevant plans, AMC guides, populated relations and inactive/
 
 const { addJaipurApplianceGuides, getJaipurApplianceGuide } = await import('../src/data/jaipurApplianceGuides.js');
 const { articleFaqsForBlog, blogCoverAlt } = await import('../src/utils/blogSeo.js');
-const { relatedBlogsForArticle } = await import('../src/utils/blogRelations.js');
 const archived = { slug: 'older-washer-article', title: 'Older washer article' };
 const journal = addJaipurApplianceGuides([archived]);
 const newGuides = journal.slice(0, -1);

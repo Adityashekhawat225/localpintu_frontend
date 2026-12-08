@@ -15,6 +15,8 @@ import { useCart } from "../context/CartContext";
 import { useSiteSettings } from "../context/SiteSettingsContext";
 import { usePricingSettings } from "../hooks/usePricingSettings";
 import { DRIVER_GUIDE_PATH, DRIVER_PLAN_INTRO } from "../data/driverCatalogueSeo.js";
+import { serviceGuideLinks } from "../data/serviceGuideLinks.js";
+import { applianceLandingPages } from "../data/applianceLandingPages.js";
 import { serviceVisual } from "../utils/premiumAssets";
 import { cartItemFor } from "../utils/serviceCartItem";
 import applianceCategorySprite from "../assets/service-catalog/generated/appliance-category-sprite-v1.png";
@@ -218,6 +220,14 @@ export function ServiceCategoriesPage() {
       </section>
       {!isDriverService && <RecommendedProducts products={recommendedProducts} />}
       {isDriverService && <p><Link to={DRIVER_GUIDE_PATH}>Read the Jaipur driver booking guide <FiArrowRight /></Link></p>}
+      {serviceGuideLinks[serviceSlug] && <section aria-label="Related home-care guides">
+        <h2>Guides before you book</h2>
+        <ul>{serviceGuideLinks[serviceSlug].map(([slug, label]) => <li key={slug}><Link to={`/blogs/${slug}`}>{label}</Link></li>)}</ul>
+      </section>}
+      {serviceSlug === "appliance-repair" && <section aria-label="Appliance services in Jaipur">
+        <h2>Explore appliance services</h2>
+        <ul>{Object.entries(applianceLandingPages).map(([path, page]) => <li key={path}><Link to={path}>{page.heading}</Link></li>)}</ul>
+      </section>}
       <TrustStrip />
     </>}</FlowState>
     <QuickCartSummary cart={cart} hiddenOnMobile={Boolean(selectedChild && service && !loading && !error)} />

@@ -4,6 +4,8 @@ import { fileURLToPath } from "node:url";
 import { loadEnv } from "vite";
 import { JAIPUR_APPLIANCE_COVER_SIZES, hasJaipurApplianceCover, jaipurApplianceEditorial, blogCoverAlt, articleFaqsForBlog, buildBlogSeo, serializeSchema, INDEX_ARTICLE, isPrioritySeoBlog, isJaipurLocalBlog } from "../src/utils/blogSeo.js";
 import { addJaipurJournalGuides } from "../src/data/jaipurJournalGuides.js";
+import { redirectedBlogSlugs } from "../src/data/blogRedirects.js";
+import { PUBLIC } from "../src/data/routeSeo.js";
 import { blogBlocks, blogContentWithoutFaq, inlineParts } from "../src/utils/blogContent.js";
 
 import { serviceForArticle, relatedBlogsForArticle } from "../src/utils/blogRelations.js";
@@ -72,7 +74,7 @@ export async function buildBlogSnapshots() {
   };
   const listing = await get("/blogs");
   if (!Array.isArray(listing.blogs)) throw new Error("Blog snapshot: invalid public listing");
-  const entries = addJaipurJournalGuides(listing.blogs).filter(blog => blog.isActive !== false && blog.slug);
+  const entries = addJaipurJournalGuides(listing.blogs).filter(blog => blog.isActive !== false && blog.slug && !redirectedBlogSlugs.has(blog.slug));
   const curatedImages = JSON.parse(await readFile(join(root, "src/data/blogImages.json"), "utf8"));
   const articles = [];
   const publicImageFiles = await readdir(join(dist, "blog-images"));
@@ -123,7 +125,7 @@ export async function buildBlogSnapshots() {
   }
   const blogs = articles.map(({ content, ...blog }) => blog);
   const canonical = `${site}/blogs`;
-  const seo = { title: "Home Care & Appliance Repair Guides | LocalPintu Journal", description: "Practical washing machine, AC, refrigerator and home-care guides for Jaipur households.", canonical, imageUrl: `${site}/localpintu-brand-v3.png`, schemas: [{ "@context": "https://schema.org", "@type": "CollectionPage", url: canonical, name: "LocalPintu Home Care Journal", mainEntity: { "@type": "ItemList", itemListElement: blogs.map((blog, index) => ({ "@type": "ListItem", position: index + 1, name: blog.title, url: `${site}/blogs/${blog.slug}` })) } }] };
+  const seo = { ...PUBLIC["/blogs"], canonical, imageUrl: `${site}/localpintu-brand-v3.png`, schemas: [{ "@context": "https://schema.org", "@type": "CollectionPage", url: canonical, name: "LocalPintu Home Care Journal", mainEntity: { "@type": "ItemList", itemListElement: blogs.map((blog, index) => ({ "@type": "ListItem", position: index + 1, name: blog.title, url: `${site}/blogs/${blog.slug}` })) } }] };
   await mkdir(join(dist, "blogs"), { recursive: true });
   await writeFile(join(dist, "blogs", "index.html"), snapshotHtml(template, seo, `<nav><a href="/">Home</a></nav><h1>Home care and appliance repair guides</h1><ul>${blogs.map(blog => `<li><h2><a href="/blogs/${blog.slug}">${escapeHtml(blog.title)}</a></h2><p>${escapeHtml(blog.excerpt)}</p></li>`).join("")}</ul>`, { slug: "/blogs", blogs }));
   const xml = `<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">${articles.map(blog => {
