@@ -73,7 +73,7 @@ export function buildBlogSeo(blog, image, site = BLOG_SITE, imageSrcSet, imageSi
   const imageUrl = absoluteUrl(image, site);
   const published = isoDate(blog.publishedAt || blog.createdAt);
   const modified = isoDate(blog.updatedAt) || published;
-  const inferredSecondary = [
+  const inferredSecondary = hasJaipurApplianceCover(blog.slug) ? [] : [
     `${focusKeyword} Jaipur`, `professional ${focusKeyword}`, `${focusKeyword} booking checklist`,
   ];
   const keywords = [...new Set([focusKeyword, ...String(blog.secondaryKeywords || "").split(","), ...inferredSecondary, blog.category].map(text).filter(Boolean))];
@@ -121,7 +121,7 @@ export function buildBlogSeo(blog, image, site = BLOG_SITE, imageSrcSet, imageSi
         url: imageUrl, contentUrl: imageUrl, caption: `${text(blog.title)} — LocalPintu Jaipur home-service guide`,
         representativeOfPage: true,
       });
-      schemas.push({
+      if (blog.slug !== "washing-machine-repair-in-jaipur") schemas.push({
         "@context": "https://schema.org", "@type": "Service", "@id": `${canonical}#service`,
         name: target.title, serviceType: target.keyword, description: target.description,
         provider: { "@id": `${site}/#business` }, areaServed: { "@type": "City", name: "Jaipur" },

@@ -89,14 +89,28 @@ const journal = addJaipurApplianceGuides([archived]);
 const newGuides = journal.slice(0, -1);
 assert.equal(journal.at(-1), archived);
 assert.equal(newGuides.length, 20);
-for (const key of ['slug', 'title', 'content', 'metaTitle', 'metaDescription']) {
+for (const key of ['slug', 'title', 'content', 'metaTitle', 'metaDescription', 'focusKeyword']) {
   assert.equal(new Set(newGuides.map(guide => guide[key])).size, 20, `Repeated guide ${key}`);
 }
 for (const guide of newGuides) {
   assert.equal(getJaipurApplianceGuide(guide.slug), guide);
+  assert.match(guide.title, / in Jaipur: .+/);
+  assert.ok(guide.metaTitle.length <= 65);
+  const guideSeo = buildBlogSeo(guide);
+  assert.equal(guideSeo.canonical, `https://localpintu.com/blogs/${guide.slug}`);
+  assert.equal(guideSeo.title, guide.title);
+  assert.equal(guideSeo.description, guide.metaDescription);
+  assert.equal(guideSeo.schemas[0].headline, guide.title);
+  assert.ok(guideSeo.keywords.includes(guide.focusKeyword));
+  assert.ok(guideSeo.keywords.every(keyword => !/Jaipur Jaipur/i.test(keyword)));
   assert.ok(blogCoverAlt(guide).startsWith('Technician in a navy uniform'));
   assert.equal(articleFaqsForBlog(guide).length, 2);
   assert.ok(guide.content.includes(`(${serviceForArticle(guide).to})`), `Mismatched booking route for ${guide.slug}`);
 }
+const previousMicrowave = { slug: "microwave-oven-repair-jaipur-turntable-stopped", title: "Microwave Turntable Not Spinning in Jaipur", _id: "existing" };
+const refreshedMicrowave = addJaipurApplianceGuides([previousMicrowave]).filter(guide => guide.slug === previousMicrowave.slug);
+assert.equal(refreshedMicrowave.length, 1);
+assert.equal(refreshedMicrowave[0]._id, previousMicrowave._id);
+assert.equal(refreshedMicrowave[0].title, "Microwave Service and Repair in Jaipur: Turntable Not Spinning");
 assert.deepEqual(relatedBlogsForArticle({ slug: "tax-filing", title: "Tax filing" }, journal), []);
 console.log('PASS: 20 unique appliance guides, authored FAQs, cover descriptions and booking destinations');

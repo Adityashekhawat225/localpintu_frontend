@@ -1,4 +1,4 @@
-// Each guide targets a specific homeowner decision while retaining the requested title.
+// Topic labels and symptom keys define the published slugs.
 const topics = [
   ['Washing Machine Repair', 'Doorstep Repair and Service', 'washer', 'water-left-in-drum', 'Water left in the drum', 'Note whether the washer stops before spinning or drains only partway. Record the programme and any error on the display.', 'Look for a visible kink in the outlet hose without pulling the machine. Leave the filter closed if there is standing hot water.', 'Ask the technician to distinguish a blocked outlet from a pump or control fault before quoting parts.', 'Should I run another cycle to clear standing water?', 'Avoid repeated cycles when the drum will not empty. Follow the model manual for safe draining or wait for a technician.'],
   ['Fridge Repair', 'Doorstep Repair and Service', 'fridge', 'door-not-sealing', 'Fridge door seal inspection', 'Look for condensation near a particular corner and note whether the door springs open after closing.', 'Move any bottles or drawers blocking the door. Compare the visible gasket along all four edges without removing it.', 'Ask whether alignment, a damaged gasket or another problem is preventing the door from sealing.', 'Does a door that will not close always need a new gasket?', 'A shelf obstruction or hinge misalignment can produce similar symptoms. Ask for an inspection before ordering a gasket.'],
@@ -23,6 +23,13 @@ const topics = [
 ];
 
 const categories = { washer: 'washing-machine', fridge: 'refrigerator', microwave: 'microwave', geyser: 'geyser', ro: 'water-purifier', chimney: 'kitchen-chimney' };
+const servicePages = {
+  washer: ['Washing machine repair in Jaipur', '/services/washing-machine-repair-jaipur'],
+  fridge: ['Refrigerator repair in Jaipur', '/services/refrigerator-repair-jaipur'],
+  geyser: ['Geyser service and repair in Jaipur', '/services/geyser-service-jaipur'],
+  ro: ['RO water purifier service in Jaipur', '/services/ro-service-jaipur'],
+  chimney: ['Kitchen chimney service in Jaipur', '/services/chimney-service-jaipur'],
+};
 const relatedArchive = {
   washer: ['Washing machine maintenance guide', 'washing-machine-maintenance-guide-jaipur'],
   fridge: ['Refrigerator cooling guide', 'refrigerator-not-cooling-guide-jaipur'],
@@ -117,27 +124,50 @@ const followUpFaqs = {
 };
 
 const searchTitles = [
-  'Washing Machine Not Draining in Jaipur',
-  'Fridge Door Not Sealing in Jaipur',
-  'Microwave Turntable Not Spinning in Jaipur',
-  'Geyser Tripping the Breaker in Jaipur',
-  'RO Filter Service and Maintenance in Jaipur',
-  'Washing Machine Detergent Residue in Jaipur',
-  'Fridge Warm but Freezer Cold in Jaipur',
-  'Microwave Keypad Not Responding in Jaipur',
-  'Geyser Runs Out of Hot Water in Jaipur',
-  'Slow RO Water Flow in Jaipur',
-  'Samsung Washer Error Codes in Jaipur',
-  'LG Refrigerator Clicking in Jaipur',
-  'IFB Microwave Convection Fault in Jaipur',
-  'Electric Geyser Replacement in Jaipur',
-  'Kent RO Filter Alarm in Jaipur',
-  'Kitchen Chimney Fan Noise in Jaipur',
-  'Chimney Baffle Filter Cleaning in Jaipur',
-  'Kitchen Chimney Installation and Ducting in Jaipur',
-  'Kitchen Chimney Weak Suction in Jaipur',
-  'Compare Kitchen Chimney Service Quotes in Jaipur',
+  'Washing Machine Repair in Jaipur: Water Left in the Drum',
+  'Fridge Repair in Jaipur: Door Seal Gaps and Condensation',
+  'Microwave Service and Repair in Jaipur: Turntable Not Spinning',
+  'Geyser Repair in Jaipur: Breaker Trips While Heating',
+  'RO Filter Service in Jaipur: Replacement and Flushing Checklist',
+  'Washing Machine Service in Jaipur: Detergent Residue Checks',
+  'Refrigerator Repair in Jaipur: Fridge Warm, Freezer Cold',
+  'Microwave Repair in Jaipur: Keypad Not Responding',
+  'Geyser Service in Jaipur: Hot Water Runs Out Too Soon',
+  'RO Water Purifier Repair in Jaipur: Slow Flow at the Tap',
+  'Samsung Washing Machine Repair in Jaipur: Error Code Checklist',
+  'LG Refrigerator Repair in Jaipur: Clicking Noise and Cooling',
+  'IFB Microwave Repair in Jaipur: Convection and Preheat Faults',
+  'Electric Geyser Installation in Jaipur: Replacement Checklist',
+  'Kent RO Service in Jaipur: Filter Alarm and Parts Checklist',
+  'Kitchen Chimney Repair in Jaipur: Fan Noise and Vibration',
+  'Kitchen Chimney Cleaning in Jaipur: Baffle Filter Service',
+  'Kitchen Chimney Installation in Jaipur: Ducting and Clearance',
+  'Kitchen Chimney Service in Jaipur: Weak Suction and Grease',
+  'Kitchen Chimney Service in Jaipur: Compare Visit Fees and Quotes',
 ];
+
+const searchQueries = {
+  'water-left-in-drum': ['washing machine not draining', 'water stuck in washing machine drum', 'washer stops before spin'],
+  'door-not-sealing': ['fridge door not sealing', 'fridge gasket gap', 'condensation around fridge door'],
+  'turntable-stopped': ['microwave turntable not spinning', 'microwave plate not rotating', 'microwave roller ring check'],
+  'repeated-power-trips': ['geyser trips breaker while heating', 'geyser trips MCB', 'water heater electrical inspection'],
+  'filter-service-record': ['RO filter replacement and flushing', 'RO filter service checklist', 'RO filter replacement invoice'],
+  'detergent-residue': ['washing machine leaves detergent residue', 'washing machine detergent drawer not emptying', 'detergent marks after washing'],
+  'uneven-compartment-cooling': ['fridge warm but freezer cold', 'refrigerator uneven cooling', 'fridge and freezer temperature readings'],
+  'unresponsive-keypad': ['microwave keypad not responding', 'microwave buttons not working', 'microwave control lock'],
+  'hot-water-runs-out': ['geyser hot water runs out quickly', 'geyser hot water turns cold', 'water heater capacity check'],
+  'low-tap-flow': ['RO water flow slow at the tap', 'RO purifier low output', 'RO flow drops after first glass'],
+  'error-code-visit': ['Samsung washing machine error code diagnosis', 'Samsung washer model and error code', 'Samsung washer repair visit'],
+  'clicking-noise': ['LG refrigerator clicking noise', 'LG fridge clicking and getting warm', 'LG refrigerator cooling check'],
+  'convection-mode-fault': ['IFB microwave convection mode not working', 'IFB microwave not preheating', 'IFB convection repair visit'],
+  'replacement-site-readiness': ['electric geyser replacement and installation', 'geyser mounting requirements', 'geyser removal and fitting quote'],
+  'filter-alarm-checklist': ['Kent RO filter alarm', 'Kent purifier filter indicator', 'Kent RO filter compatibility'],
+  'fan-noise': ['kitchen chimney fan making noise', 'kitchen chimney rattles', 'chimney fan inspection'],
+  'baffle-filter-care': ['kitchen chimney baffle filter cleaning', 'chimney oil collector cleaning', 'baffle filter service scope'],
+  'duct-and-mounting-checklist': ['kitchen chimney installation and ducting', 'kitchen chimney mounting clearance', 'chimney exhaust duct route'],
+  'grease-and-weak-suction': ['kitchen chimney weak suction', 'chimney grease buildup', 'chimney cleaning and airflow check'],
+  'compare-service-quotes': ['kitchen chimney service charges', 'compare chimney cleaning quotes', 'chimney visit fee and parts'],
+};
 
 const bookingAnchors = {
   washer: 'Check washing machine service availability',
@@ -174,13 +204,15 @@ const symptomChecks = [
 const guides = topics.map((topic, index) => {
   const [label, , group, symptom, heading, observe, check, visit, question, answer] = topic;
   const [followUpQuestion, followUpAnswer] = followUpFaqs[symptom];
-  const focusKeyword = `${label} in Jaipur`;
+  const [query, ...relatedQueries] = searchQueries[symptom];
+  const focusKeyword = `${query} in Jaipur`;
   const title = searchTitles[index];
   const slug = slugOf(topic);
   const cluster = topics.filter(item => item[2] === group);
   const related = cluster[(cluster.indexOf(topic) + 1) % cluster.length];
   const [reference, referenceUrl] = brandReferences[label] || references[group];
   const [archiveTitle, archiveSlug] = relatedArchive[group];
+  const servicePage = servicePages[group];
   const area = ['Mansarovar', 'Vaishali Nagar', 'Malviya Nagar', 'Jagatpura', 'Raja Park'][index % 5];
   const [description, decision] = bookingDecisions[index];
   return {
@@ -188,10 +220,10 @@ const guides = topics.map((topic, index) => {
     image: `/media/blogs/jaipur-guide-${slug}.webp`,
     createdAt: '2026-11-28T00:00:00Z',
     isActive: true,
-    metaTitle: `${searchTitles[index]} | LocalPintu`,
+    metaTitle: title,
     metaDescription: description,
     excerpt: description,
-    secondaryKeywords: `${searchTitles[index].toLowerCase()}, ${label.toLowerCase()} doorstep visit, ${topic[3].replaceAll('-', ' ')}`,
+    secondaryKeywords: relatedQueries.join(', '),
     content: [
       `## ${heading}`, decision, observe,
       '## What to include in your booking notes', symptomChecks[index],
@@ -199,7 +231,7 @@ const guides = topics.map((topic, index) => {
       '## What to ask the technician', visit,
       '## Example booking scenario', examples[index],
       '## Book a doorstep visit in Jaipur', `If you live in ${area} or elsewhere in Jaipur, enter your exact pincode to check booking availability. Include your full address, floor and gate instructions, plus the model and notes above. [${bookingAnchors[group]}](/applications/appliance-repair?category=${categories[group]}), or [ask LocalPintu about the booking](/contact) if the required work is missing from the available plans.`,
-      '## Related guides and reference', `If your issue is different, read about [${related[4].toLowerCase()}](/blogs/${slugOf(related)}). You can also read the [${archiveTitle}](/blogs/${archiveSlug}) or the [Jaipur appliance repair guide](/blogs/appliance-repair-services-in-jaipur). For general background, see [${reference}](${referenceUrl}) and follow the manual for your exact model.`,
+      '## Related guides and reference', `If your issue is different, read about [${related[4].toLowerCase()}](/blogs/${slugOf(related)}). You can also read the [${archiveTitle}](/blogs/${archiveSlug}) or explore [${servicePage?.[0] || 'appliance repair in Jaipur'}](${servicePage?.[1] || '/applications/appliance-repair'}). For general background, see [${reference}](${referenceUrl}) and follow the manual for your exact model.`,
       '## Frequently asked questions', `### ${question}`, answer,
       `### ${followUpQuestion}`, followUpAnswer,
     ].join('\n\n'),
@@ -221,5 +253,10 @@ export function addJaipurApplianceGuides(blogs) {
     const previousTitle = `${label} in Jaipur – ${subtitle}`.toLowerCase();
     return !slugs.has(guide.slug) && !titles.has(guide.title.toLowerCase()) && !titles.has(previousTitle);
   });
-  return [...additions, ...blogs];
+  return [...additions, ...blogs.map(blog => {
+    const guide = getJaipurApplianceGuide(blog.slug);
+    if (!guide) return blog;
+    const { title, metaTitle, metaDescription, excerpt, focusKeyword, secondaryKeywords } = guide;
+    return { ...blog, title, metaTitle, metaDescription, excerpt, focusKeyword, secondaryKeywords };
+  })];
 }

@@ -76,8 +76,9 @@ async function checkBuiltApplianceGuide({ article, html, slug, canonical, schema
     openingAnswer.text.split(/\s+/).length <= 65 &&
     renderedCopy.includes(`${introHeading.text} ${openingAnswer.text}`),
   "Topic heading and concise opening answer are missing or out of order");
+  const contextualTerms = new Set(saved?.secondaryKeywords?.split(",").map(term => term.trim().toLowerCase()).filter(Boolean));
   check(Boolean(saved?.focusKeyword?.includes("Jaipur") && /\bJaipur\b/i.test(saved.title) &&
-    saved.secondaryKeywords?.split(",").filter(term => term.trim()).length >= 3 &&
+    contextualTerms.size >= 2 && !contextualTerms.has(saved.focusKeyword.toLowerCase()) &&
     /exact pincode/i.test(renderedCopy) && category),
   "Missing Jaipur keyword, contextual terms or pincode-based booking guidance");
   check(article.includes("Household examples and technician illustrations are illustrative."), "Editorial sourcing and illustration disclosure missing");

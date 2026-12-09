@@ -1,10 +1,16 @@
 import { redirectedBlogSlugs } from "../data/blogRedirects.js";
+import { applianceLandingPages } from "../data/applianceLandingPages.js";
 
 const serviceForArticle = (blog) => {
   const topic = `${blog?.slug || ""} ${blog?.title || ""} ${blog?.category || ""}`.toLowerCase();
   if (blog?.category === "Driver Service") return { to: "/applications/book-a-driver", label: "Book a driver in Jaipur", text: "Compare hourly, full-day and outstation driver plans for your own car." };
   const appliance = (category, label, text) => ({ to: `/applications/appliance-repair?category=${category}`, label, text });
   const homeRepair = (category, label, text) => ({ to: `/applications/home-repair?category=${category}`, label, text });
+  if (blog?.slug === "washing-machine-repair-in-jaipur") {
+    const to = "/services/washing-machine-repair-jaipur";
+    const { heading, description } = applianceLandingPages[to];
+    return { to, label: heading, text: description, bookingHeading: heading };
+  }
   if (/(washing|washer|laundry)/.test(topic)) return appliance("washing-machine", "Washing machine services", "Compare washing machine check-up, service and installation options in Jaipur.");
   if (/(refrigerator|fridge|freezer)/.test(topic)) return appliance("refrigerator", "Refrigerator services", "Explore refrigerator and deep-freezer check-up options for your home.");
   if (/(microwave|oven)/.test(topic)) return appliance("microwave", "Microwave services", "See microwave check-up and clean-up plans with transparent pricing.");
@@ -37,7 +43,7 @@ const priorityRelatedSlugs = {
   "geyser-installation-in-jaipur": ["geyser-not-heating-water-safe-checks-jaipur", "geyser-service-in-jaipur", "geyser-installation-in-mansarovar"],
   "ro-repair-in-jaipur": ["ro-filter-replacement-service", "ro-service-near-me-jaipur", "ro-installation"],
   "fridge-repair-in-jaipur": ["refrigerator-not-cooling-guide-jaipur", "double-door-refrigerator-repair-near-me", "fridge-cooling-repair-service"],
-  "washing-machine-repair-near-me": ["washing-machine-maintenance-guide-jaipur", "washing-machine-service-in-jaipur", "washing-machine-installation-jaipur-checklist"],
+  "washing-machine-repair-near-me": ["washing-machine-repair-in-jaipur", "washing-machine-service-in-jaipur", "washing-machine-installation-jaipur-checklist"],
   "ac-repair-near-me-jaipur": ["ac-not-cooling-safe-checks-jaipur", "ac-service-in-jaipur", "window-ac-repair-service-in-jaipur"],
   "carpenter-service-in-jaipur": ["furniture-repair-and-service-in-jaipur", "top-carpenter-services-in-jaipur"],
   "ro-uninstallation-near-me": ["ro-installation", "water-purifier-installation-near-me", "ro-repair-in-jaipur"],
@@ -45,8 +51,8 @@ const priorityRelatedSlugs = {
   "window-ac-uninstallation-jaipur": ["window-ac-repair-service-in-jaipur", "ac-service-in-jaipur", "ac-repair-near-me-jaipur"],
   "double-door-refrigerator-repair-near-me": ["refrigerator-not-cooling-guide-jaipur", "refrigerator-repair-near-me", "fridge-cooling-repair-service"],
   "ac-service-in-jaipur": ["ac-repair-near-me-jaipur", "ac-jet-service-near-me-jaipur", "ac-not-cooling-safe-checks-jaipur"],
-  "washing-machine-service-in-jaipur": ["washing-machine-maintenance-guide-jaipur", "washing-machine-repair-near-me", "washing-machine-service-near-you-jaipur-checklist"],
-  "washing-machine-repair-in-jaipur": ["washing-machine-service-in-jaipur", "washing-machine-maintenance-guide-jaipur", "washing-machine-installation-jaipur-checklist"],
+  "washing-machine-service-in-jaipur": ["washing-machine-maintenance-guide-jaipur", "washing-machine-repair-in-jaipur", "washing-machine-service-near-you-jaipur-checklist"],
+  "washing-machine-repair-in-jaipur": ["washing-machine-service-in-jaipur", "washing-machine-repair-in-mansarovar-jaipur-stuck-on-drain", "washing-machine-repair-in-vaishali-nagar-jaipur-spin-vibration"],
   "washing-machine-repair-vaishali-nagar": ["washing-machine-repair-near-me", "washing-machine-maintenance-guide-jaipur", "washing-machine-service-in-jaipur"],
   "ro-service-near-me-jaipur": ["ro-installation", "ro-repair-in-jaipur", "ro-filter-replacement-service"],
 };
