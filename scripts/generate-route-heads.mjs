@@ -102,7 +102,8 @@ export async function generateRouteHeads() {
       // Direct visits can read the service page and follow links without
       // downloading the storefront bundle used by the booking selector.
       const html = routeHeadHtml(template, meta, canonical)
-        .replace(/\s*<script\b[^>]*type="module"[^>]*><\/script>/gi, "")
+        // Keep the application bundle so direct visits hydrate the static SEO
+        // shell into the full service-page experience.
         .replace(/\s*<link\b[^>]*rel="modulepreload"[^>]*href="\/assets\/[^"]+"[^>]*>/gi, "")
         .replace(/<div id="app-loader"[\s\S]*?(?=<div id="root"><\/div>)/, "")
         .replace("</head>", `<script type="application/ld+json" data-rh="true">${serializeSchema(schema)}</script>${styles}</head>`)
