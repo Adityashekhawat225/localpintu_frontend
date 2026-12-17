@@ -1,0 +1,159 @@
+{
+  "environment": "Local fixture, no external requests",
+  "missing": 404,
+  "checks": [
+    {
+      "slug": "washing-machine-repair-in-jaipur-door-leak",
+      "status": 200,
+      "heading": "Washing Machine Repair in Jaipur: Water Below the Door",
+      "overflow": 0,
+      "image": "/blog-images/washing-machine-repair-in-jaipur-door-leak-800.webp",
+      "events": [
+        {
+          "placement": "estimate",
+          "blog_slug": "washing-machine-repair-in-jaipur-door-leak"
+        },
+        {
+          "placement": "article",
+          "blog_slug": "washing-machine-repair-in-jaipur-door-leak"
+        }
+      ]
+    },
+    {
+      "slug": "fridge-repair-in-jaipur-condensation",
+      "status": 200,
+      "heading": "Fridge Repair in Jaipur: Water Drops Inside the Fridge",
+      "overflow": 0,
+      "image": "/blog-images/fridge-repair-in-jaipur-condensation-800.webp",
+      "events": [
+        {
+          "placement": "estimate",
+          "blog_slug": "fridge-repair-in-jaipur-condensation"
+        },
+        {
+          "placement": "article",
+          "blog_slug": "fridge-repair-in-jaipur-condensation"
+        }
+      ]
+    },
+    {
+      "slug": "ro-repair-in-jaipur-slow-refill",
+      "status": 200,
+      "heading": "RO Repair in Jaipur: Why the Tank Refills Slowly",
+      "overflow": 0,
+      "image": "/blog-images/ro-repair-in-jaipur-slow-refill-800.webp",
+      "events": [
+        {
+          "placement": "estimate",
+          "blog_slug": "ro-repair-in-jaipur-slow-refill"
+        },
+        {
+          "placement": "article",
+          "blog_slug": "ro-repair-in-jaipur-slow-refill"
+        }
+      ]
+    },
+    {
+      "slug": "microwave-repair-in-jaipur-stops-mid-cycle",
+      "status": 200,
+      "heading": "Microwave Repair in Jaipur: Oven Stops Mid-Cycle",
+      "overflow": 0,
+      "image": "/blog-images/microwave-repair-in-jaipur-stops-mid-cycle-800.webp",
+      "events": [
+        {
+          "placement": "estimate",
+          "blog_slug": "microwave-repair-in-jaipur-stops-mid-cycle"
+        },
+        {
+          "placement": "article",
+          "blog_slug": "microwave-repair-in-jaipur-stops-mid-cycle"
+        }
+      ]
+    },
+    {
+      "slug": "geyser-repair-in-jaipur-hot-water-runs-out",
+      "status": 200,
+      "heading": "Geyser Repair in Jaipur: Hot Water Runs Out Early",
+      "overflow": 0,
+      "image": "/blog-images/geyser-repair-in-jaipur-hot-water-runs-out-800.webp",
+      "events": [
+        {
+          "placement": "estimate",
+          "blog_slug": "geyser-repair-in-jaipur-hot-water-runs-out"
+        },
+        {
+          "placement": "article",
+          "blog_slug": "geyser-repair-in-jaipur-hot-water-runs-out"
+        }
+      ]
+    },
+    {
+      "slug": "kitchen-chimney-repair-in-jaipur-rattle",
+      "status": 200,
+      "heading": "Kitchen Chimney Repair in Jaipur: Rattling at High Speed",
+      "overflow": 0,
+      "image": "/blog-images/kitchen-chimney-repair-in-jaipur-rattle-800.webp",
+      "events": [
+        {
+          "placement": "estimate",
+          "blog_slug": "kitchen-chimney-repair-in-jaipur-rattle"
+        },
+        {
+          "placement": "article",
+          "blog_slug": "kitchen-chimney-repair-in-jaipur-rattle"
+        }
+      ]
+    },
+    {
+      "slug": "ac-installation-and-uninstallation-in-jaipur",
+      "status": 200,
+      "heading": "AC Installation and Uninstallation in Jaipur: Split AC Shifting",
+      "overflow": 0,
+      "image": "/blog-images/ac-installation-and-uninstallation-in-jaipur-800.webp",
+      "events": [
+        {
+          "placement": "estimate",
+          "blog_slug": "ac-installation-and-uninstallation-in-jaipur"
+        },
+        {
+          "placement": "article",
+          "blog_slug": "ac-installation-and-uninstallation-in-jaipur"
+        }
+      ]
+    },
+    {
+      "slug": "driver-service-near-me-jaipur-wedding",
+      "status": 200,
+      "heading": "Driver Service Near Me in Jaipur: Late-Night Wedding Returns",
+      "overflow": 0,
+      "image": "/blog-images/driver-service-near-me-jaipur-wedding-800.webp",
+      "events": [
+        {
+          "placement": "estimate",
+          "blog_slug": "driver-service-near-me-jaipur-wedding"
+        },
+        {
+          "placement": "article",
+          "blog_slug": "driver-service-near-me-jaipur-wedding"
+        }
+      ]
+    },
+    {
+      "slug": "driver-service-near-me-jaipur-airport",
+      "status": 200,
+      "heading": "Driver Service Near Me in Jaipur: Airport Pickup in Your Car",
+      "overflow": 0,
+      "image": "/blog-images/driver-service-near-me-jaipur-airport-800.webp",
+      "events": [
+        {
+          "placement": "estimate",
+          "blog_slug": "driver-service-near-me-jaipur-airport"
+        },
+        {
+          "placement": "article",
+          "blog_slug": "driver-service-near-me-jaipur-airport"
+        }
+      ]
+    }
+  ]
+}

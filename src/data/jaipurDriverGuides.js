@@ -1,8 +1,9 @@
+import { setupLinks } from "./setupLinks.js";
 ﻿const service = '/applications/book-a-driver';
 const topics = [
   {
     slug: 'hire-driver-in-jaipur', keyword: 'Hire Driver in Jaipur', subtitle: 'Book a Professional Driver for Your Car',
-    summary: 'Compare hourly, 12-hour and outstation driver bookings in Jaipur and prepare your own car for the handover.',
+    summary: 'Compare Jaipur driver charges for 6, 8, 10 and 12 hours or an outstation trip. See what to confirm before handing over your car.',
     sections: [
       ['Choose a plan by trip type', 'For a local trip, choose among the 6-, 8- and 10-hour hourly packages or the 12-hour full-day plan. For travel outside Jaipur, start with the outstation option. List every stop and the time you need the car back before choosing.'],
       ['Prepare your car for the driver', 'Share the make, model and whether it is manual or automatic before confirming. At pickup, point out unfamiliar controls, the fuel level and parking instructions. Keep the vehicle documents available and agree where the keys will be returned. If the car is inside a gated property, use this [doorstep handover checklist](/blogs/driver-service-in-jaipur).'],
@@ -87,7 +88,7 @@ const topics = [
 ];
 
 const searchTitles = [
-  'Hire a Driver in Jaipur for Your Car: Plan Comparison',
+  'Hire a Driver in Jaipur - Charges for Your Own Car',
   'Doorstep Driver Service in Jaipur: Pickup & Handover',
   'Personal Driver in Jaipur for Daily Commutes',
   'Hourly Driver Hire in Jaipur: 6, 8 or 10 Hours',
@@ -141,7 +142,7 @@ const guides = topics.map(({ slug, keyword, summary, sections, faq, related, ter
 const guideBySlug = new Map(guides.map(guide => [guide.slug, guide]));
 
 export const getJaipurDriverGuide = slug => guideBySlug.get(slug);
-export const driverGuideLinks = guides.map(({ slug, title }) => [slug, title]);
+export const driverGuideLinks = [...guides.map(({ slug, title }) => [slug, title]), ...setupLinks.driver];
 
 export function addJaipurDriverGuides(blogs) {
   const slugs = new Set(blogs.map(blog => blog.slug));

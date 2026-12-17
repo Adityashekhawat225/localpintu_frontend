@@ -1,0 +1,132 @@
+{
+  "checkedAt": "2026-12-17T09:57:18.131Z",
+  "ready": 0,
+  "rows": [
+    {
+      "slug": "washing-machine-repair-in-jaipur-door-leak",
+      "expected": "https://localpintu.com/blogs/washing-machine-repair-in-jaipur-door-leak/",
+      "issues": [
+        "Canonical mismatch",
+        "Expected article heading missing",
+        "Missing from sitemap",
+        "Missing from blog sitemap",
+        "Missing sitemap image"
+      ],
+      "status": 200,
+      "finalUrl": "https://localpintu.com/blogs/washing-machine-repair-in-jaipur-door-leak/",
+      "canonical": "https://localpintu.com"
+    },
+    {
+      "slug": "fridge-repair-in-jaipur-condensation",
+      "expected": "https://localpintu.com/blogs/fridge-repair-in-jaipur-condensation/",
+      "issues": [
+        "Canonical mismatch",
+        "Expected article heading missing",
+        "Missing from sitemap",
+        "Missing from blog sitemap",
+        "Missing sitemap image"
+      ],
+      "status": 200,
+      "finalUrl": "https://localpintu.com/blogs/fridge-repair-in-jaipur-condensation/",
+      "canonical": "https://localpintu.com"
+    },
+    {
+      "slug": "ro-repair-in-jaipur-slow-refill",
+      "expected": "https://localpintu.com/blogs/ro-repair-in-jaipur-slow-refill/",
+      "issues": [
+        "Canonical mismatch",
+        "Expected article heading missing",
+        "Missing from sitemap",
+        "Missing from blog sitemap",
+        "Missing sitemap image"
+      ],
+      "status": 200,
+      "finalUrl": "https://localpintu.com/blogs/ro-repair-in-jaipur-slow-refill/",
+      "canonical": "https://localpintu.com"
+    },
+    {
+      "slug": "microwave-repair-in-jaipur-stops-mid-cycle",
+      "expected": "https://localpintu.com/blogs/microwave-repair-in-jaipur-stops-mid-cycle/",
+      "issues": [
+        "Canonical mismatch",
+        "Expected article heading missing",
+        "Missing from sitemap",
+        "Missing from blog sitemap",
+        "Missing sitemap image"
+      ],
+      "status": 200,
+      "finalUrl": "https://localpintu.com/blogs/microwave-repair-in-jaipur-stops-mid-cycle/",
+      "canonical": "https://localpintu.com"
+    },
+    {
+      "slug": "geyser-repair-in-jaipur-hot-water-runs-out",
+      "expected": "https://localpintu.com/blogs/geyser-repair-in-jaipur-hot-water-runs-out/",
+      "issues": [
+        "Canonical mismatch",
+        "Expected article heading missing",
+        "Missing from sitemap",
+        "Missing from blog sitemap",
+        "Missing sitemap image"
+      ],
+      "status": 200,
+      "finalUrl": "https://localpintu.com/blogs/geyser-repair-in-jaipur-hot-water-runs-out/",
+      "canonical": "https://localpintu.com"
+    },
+    {
+      "slug": "kitchen-chimney-repair-in-jaipur-rattle",
+      "expected": "https://localpintu.com/blogs/kitchen-chimney-repair-in-jaipur-rattle/",
+      "issues": [
+        "Canonical mismatch",
+        "Expected article heading missing",
+        "Missing from sitemap",
+        "Missing from blog sitemap",
+        "Missing sitemap image"
+      ],
+      "status": 200,
+      "finalUrl": "https://localpintu.com/blogs/kitchen-chimney-repair-in-jaipur-rattle/",
+      "canonical": "https://localpintu.com"
+    },
+    {
+      "slug": "ac-installation-and-uninstallation-in-jaipur",
+      "expected": "https://localpintu.com/blogs/ac-installation-and-uninstallation-in-jaipur/",
+      "issues": [
+        "Canonical mismatch",
+        "Expected article heading missing",
+        "Missing from sitemap",
+        "Missing from blog sitemap",
+        "Missing sitemap image"
+      ],
+      "status": 200,
+      "finalUrl": "https://localpintu.com/blogs/ac-installation-and-uninstallation-in-jaipur/",
+      "canonical": "https://localpintu.com"
+    },
+    {
+      "slug": "driver-service-near-me-jaipur-wedding",
+      "expected": "https://localpintu.com/blogs/driver-service-near-me-jaipur-wedding/",
+      "issues": [
+        "Canonical mismatch",
+        "Expected article heading missing",
+        "Missing from sitemap",
+        "Missing from blog sitemap",
+        "Missing sitemap image"
+      ],
+      "status": 200,
+      "finalUrl": "https://localpintu.com/blogs/driver-service-near-me-jaipur-wedding/",
+      "canonical": "https://localpintu.com"
+    },
+    {
+      "slug": "driver-service-near-me-jaipur-airport",
+      "expected": "https://localpintu.com/blogs/driver-service-near-me-jaipur-airport/",
+      "issues": [
+        "Canonical mismatch",
+        "Expected article heading missing",
+        "Missing from sitemap",
+        "Missing from blog sitemap",
+        "Missing sitemap image"
+      ],
+      "status": 200,
+      "finalUrl": "https://localpintu.com/blogs/driver-service-near-me-jaipur-airport/",
+      "canonical": "https://localpintu.com"
+    }
+  ]
+}

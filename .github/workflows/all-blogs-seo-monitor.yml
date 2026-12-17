@@ -17,15 +17,24 @@ jobs:
         with:
           node-version: 22
           cache: npm
-          cache-dependency-path: Frontend/package-lock.json
+          cache-dependency-path: package-lock.json
       - run: npm ci
-        working-directory: Frontend
       - run: npm run build
-        working-directory: Frontend
         env:
           VITE_API_BASE_URL: https://api.localpintu.com/api
           VITE_SITE_URL: https://localpintu.com
-      - run: npm run seo:monitor:all-blogs
-        working-directory: Frontend
+      - run: node scripts/test-setup-monitor.mjs
+      - run: npm run seo:check:setup
+      - run: node scripts/check-moving-guides.mjs --mobile
         env:
-          ALL_BLOGS_API_URL: https://api.localpintu.com/api
+          CHROME_PATH: /usr/bin/google-chrome
+      - run: node scripts/report-setup-guides.mjs
+      - name: Verify published article responses
+        run: npm run seo:live:setup
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: setup-article-checks
+          path: |
+            reports/jaipur-december-guides/live-status.json
+            reports/jaipur-december-guides/keyword-map.csv

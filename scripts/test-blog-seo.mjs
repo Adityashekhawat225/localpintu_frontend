@@ -8,7 +8,7 @@ const blog = { slug: "ac-care", title: "AC care in Jaipur", excerpt: "Simple mai
 const seo = buildBlogSeo(blog, "/assets/ac.webp");
 assert.equal(seo.title, blog.metaTitle);
 assert.equal(seo.description, blog.metaDescription);
-assert.equal(seo.canonical, "https://localpintu.com/blogs/ac-care");
+assert.equal(seo.canonical, "https://localpintu.com/blogs/ac-care/");
 assert.equal(seo.imageUrl, "https://localpintu.com/assets/ac.webp");
 assert.equal(seo.schemas[0].headline, blog.title);
 assert.equal(seo.schemas[0].datePublished, "2026-01-02T10:00:00.000Z");
@@ -32,7 +32,7 @@ for (const [slug, [title, description]] of localCopy) {
   const result = buildBlogSeo({ ...blog, slug });
   assert.equal(result.title, title);
   assert.equal(result.description, description);
-  assert.equal(result.canonical, `https://localpintu.com/blogs/${slug}`);
+  assert.equal(result.canonical, `https://localpintu.com/blogs/${slug}/`);
   assert.ok(title.length <= 65 && description.length <= 170);
 }
 const localDrain = { slug: "washing-machine-repair-in-mansarovar-jaipur-stuck-on-drain" };
@@ -97,7 +97,7 @@ for (const guide of newGuides) {
   assert.match(guide.title, / in Jaipur: .+/);
   assert.ok(guide.metaTitle.length <= 65);
   const guideSeo = buildBlogSeo(guide);
-  assert.equal(guideSeo.canonical, `https://localpintu.com/blogs/${guide.slug}`);
+  assert.equal(guideSeo.canonical, `https://localpintu.com/blogs/${guide.slug}/`);
   assert.equal(guideSeo.title, guide.title);
   assert.equal(guideSeo.description, guide.metaDescription);
   assert.equal(guideSeo.schemas[0].headline, guide.title);

@@ -1,3 +1,5 @@
+import { setupLinks } from "../data/setupLinks.js";
+import { setupPlanSlugs } from "../data/setupPlans.js";
 import { redirectedBlogSlugs } from "../data/blogRedirects.js";
 import { applianceLandingPages } from "../data/applianceLandingPages.js";
 
@@ -43,7 +45,7 @@ const priorityRelatedSlugs = {
   "geyser-installation-in-jaipur": ["geyser-not-heating-water-safe-checks-jaipur", "geyser-service-in-jaipur", "geyser-installation-in-mansarovar"],
   "ro-repair-in-jaipur": ["ro-filter-replacement-service", "ro-service-near-me-jaipur", "ro-installation"],
   "fridge-repair-in-jaipur": ["refrigerator-not-cooling-guide-jaipur", "double-door-refrigerator-repair-near-me", "fridge-cooling-repair-service"],
-  "washing-machine-repair-near-me": ["washing-machine-repair-in-jaipur", "washing-machine-service-in-jaipur", "washing-machine-installation-jaipur-checklist"],
+  "washing-machine-repair-near-me": ["washing-machine-repair-in-jaipur", "washing-machine-service-in-jaipur", "washing-machine-repair-in-jaipur"],
   "ac-repair-near-me-jaipur": ["ac-not-cooling-safe-checks-jaipur", "ac-service-in-jaipur", "window-ac-repair-service-in-jaipur"],
   "carpenter-service-in-jaipur": ["furniture-repair-and-service-in-jaipur", "top-carpenter-services-in-jaipur"],
   "ro-uninstallation-near-me": ["ro-installation", "water-purifier-installation-near-me", "ro-repair-in-jaipur"],
@@ -56,6 +58,26 @@ const priorityRelatedSlugs = {
   "washing-machine-repair-vaishali-nagar": ["washing-machine-repair-near-me", "washing-machine-maintenance-guide-jaipur", "washing-machine-service-in-jaipur"],
   "ro-service-near-me-jaipur": ["ro-installation", "ro-repair-in-jaipur", "ro-filter-replacement-service"],
 };
+
+// Connect each new pair with established guides for the same service.
+const setupPillars = {
+  "washing-machine": ["washing-machine-installation-jaipur-checklist", "washing-machine-service-in-jaipur"],
+  refrigerator: ["refrigerator-repair-near-me", "fridge-repair-in-jaipur"],
+  "water-purifier": ["ro-repair-in-jaipur", "ro-service-near-me-jaipur"],
+  microwave: ["microwave-oven-repair-jaipur-turntable-stopped", "microwave-repair-near-me-jaipur"],
+  geyser: ["geyser-service-in-jaipur", "geyser-not-heating-water-safe-checks-jaipur"],
+  "kitchen-chimney": ["kitchen-chimney-low-suction-jaipur", "kitchen-chimney-cleaning-service-jaipur"],
+  "ac-repair-services": ["ac-service-in-jaipur", "ac-repair-near-me-jaipur"],
+  driver: ["hourly-driver-hire-in-jaipur", "driver-service-in-jaipur"],
+};
+for (const [category, pair] of Object.entries(setupLinks)) {
+  const pillars = setupPillars[category];
+  pair.forEach(([slug], index) => {
+    priorityRelatedSlugs[slug] = [...pair.map(([id]) => id).filter(id => id !== slug), ...pillars];
+    const parent = pillars[index];
+    priorityRelatedSlugs[parent] = [slug, ...(priorityRelatedSlugs[parent] || [])];
+  });
+}
 
 const relatedSymptomPairs = [
   ["washing-machine-repair-in-mansarovar-jaipur-stuck-on-drain", "washing-machine-repair-jaipur-water-left-in-drum"],
@@ -109,6 +131,7 @@ const planTopicKeywords = (blog) => {
 
 const relatedPlansForBlog = (blog, catalog) => {
   if (!blog || !catalog) return [];
+  const selected = setupPlanSlugs(blog.slug);
   const keywords = planTopicKeywords(blog);
   const children = new Map(catalog.childServices.map((item) => [String(item._id), item]));
   const categories = new Map(catalog.categories.map((item) => [String(item._id), item]));
@@ -118,6 +141,10 @@ const relatedPlansForBlog = (blog, catalog) => {
     const category = categories.get(String(relationId(child?.categoryId)));
     const service = services.get(String(relationId(category?.serviceId)));
     if (!child || !category || !service || child.isActive === false || category.isActive === false || service.isActive === false) return null;
+    if (selected) {
+      const position = selected.indexOf(plan.slug);
+      return position === -1 ? null : { plan, child, category, service, score: selected.length - position };
+    }
     const searchable = `${plan.title || ""} ${plan.slug || ""} ${plan.description || ""} ${child.title || ""} ${child.slug || ""} ${category.title || ""} ${category.slug || ""} ${service.title || ""} ${service.slug || ""}`.toLowerCase().replace(/[-_]+/g, " ");
     const score = keywords.reduce((total, keyword) => total + (searchable.includes(keyword) ? 1 : 0), 0);
     return score ? { plan, child, category, service, score } : null;

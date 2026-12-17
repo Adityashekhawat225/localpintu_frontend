@@ -1,3 +1,4 @@
+import { movingGuides } from "../src/data/jaipurMovingGuides.js";
 import { readFile, mkdir, readdir, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -41,7 +42,8 @@ for (const [slug, filename] of Object.entries(fallbackImageBySlug)) {
 for (const slug of Object.keys(applianceCovers)) {
   imageSources.set(slug, join(root, "public/media/blogs", `jaipur-guide-${slug}.webp`));
 }
-const driverGuides = new Set(addJaipurDriverGuides([]).map(({ slug, image }) => {
+const decemberSlugs = new Set(movingGuides.map(g => g.slug));
+const requiredGuides = new Set([...movingGuides, ...addJaipurDriverGuides([])].map(({ slug, image }) => {
   imageSources.set(slug, join(root, "public", image.slice(1)));
   return slug;
 }));
@@ -51,13 +53,13 @@ for (const [slug, source] of imageSources) {
   try {
     await sharp(source).metadata();
   } catch (error) {
-    if (Object.hasOwn(applianceCovers, slug) || driverGuides.has(slug)) throw new Error(`Invalid Jaipur guide cover for ${slug}`, { cause: error });
+    if (Object.hasOwn(applianceCovers, slug) || requiredGuides.has(slug)) throw new Error(`Invalid Jaipur guide cover for ${slug}`, { cause: error });
     continue;
   }
   responsive[slug] = true;
   for (const width of [480, 800, 1200]) {
     const output = join(outputDir, `${slug}-${width}.webp`);
-    try { await sharp(source).rotate().resize({ width, withoutEnlargement: true }).webp({ quality: 78, effort: 5 }).toFile(output); generated++; }
+    try { await sharp(source).rotate().resize({ width, withoutEnlargement: true }).webp({ quality: decemberSlugs.has(slug) ? 73 : 78, effort: 5 }).toFile(output); generated++; }
     catch (error) { throw new Error(`Unable to optimize ${slug}: ${error.message}`); }
   }
 }

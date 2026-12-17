@@ -54,7 +54,14 @@ jobs:
           GSC_PROPERTY: ${{ vars.GSC_PROPERTY }}
           GSC_ACCESS_TOKEN: ${{ steps.auth.outputs.access_token }}
         run: node scripts/monitor-jaipur-driver-search-console.mjs > jaipur-driver-search-console.json
+      - name: Inspect all 9 new articles and compare 28-day search metrics
+        env:
+          GSC_PROPERTY: ${{ vars.GSC_PROPERTY }}
+          GSC_ACCESS_TOKEN: ${{ steps.auth.outputs.access_token }}
+        run: node scripts/monitor-jaipur-driver-search-console.mjs --setup --inspect > jaipur-setup-search-console.json
       - uses: actions/upload-artifact@v4
         with:
           name: jaipur-driver-search-console
-          path: jaipur-driver-search-console.json
+          path: |
+            jaipur-driver-search-console.json
+            jaipur-setup-search-console.json

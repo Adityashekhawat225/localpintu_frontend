@@ -1,3 +1,4 @@
+import { setupLinks } from "./setupLinks.js";
 // Topic labels and symptom keys define the published slugs.
 const topics = [
   ['Washing Machine Repair', 'Doorstep Repair and Service', 'washer', 'water-left-in-drum', 'Water left in the drum', 'Note whether the washer stops before spinning or drains only partway. Record the programme and any error on the display.', 'Look for a visible kink in the outlet hose without pulling the machine. Leave the filter closed if there is standing hot water.', 'Ask the technician to distinguish a blocked outlet from a pump or control fault before quoting parts.', 'Should I run another cycle to clear standing water?', 'Avoid repeated cycles when the drum will not empty. Follow the model manual for safe draining or wait for a technician.'],
@@ -240,10 +241,15 @@ const guides = topics.map((topic, index) => {
 
 const guidesBySlug = new Map(guides.map(guide => [guide.slug, guide]));
 export const getJaipurApplianceGuide = slug => guidesBySlug.get(slug);
-export const applianceGuideLinks = Object.fromEntries(Object.entries(categories).map(([group, category]) => [
+const existingLinks = Object.fromEntries(Object.entries(categories).map(([group, category]) => [
   category,
   topics.flatMap((topic, index) => topic[2] === group ? [[guides[index].slug, guides[index].title]] : []),
 ]));
+
+export const applianceGuideLinks = { ...existingLinks };
+for (const [category, links] of Object.entries(setupLinks)) {
+  if (category !== "driver") applianceGuideLinks[category] = [...links, ...(existingLinks[category] || [])];
+}
 
 export function addJaipurApplianceGuides(blogs) {
   const slugs = new Set(blogs.map(blog => blog.slug));

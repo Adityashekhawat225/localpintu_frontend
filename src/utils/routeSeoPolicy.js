@@ -16,3 +16,9 @@ export function routeRobots({ isPrivate = false, isKnown = true, search = "" } =
   const hasContentParameter = [...new URLSearchParams(search).keys()].some(key => !tracking.test(key));
   return hasContentParameter ? "noindex, follow" : INDEX_PUBLIC;
 }
+
+// Public pages are served as directory indexes on production.
+export function publicPageUrl(site, path) {
+  const clean = seoPathname(path);
+  return site.replace(/\/+$/, "") + (clean === "/" ? "/" : clean + "/");
+}

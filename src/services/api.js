@@ -169,8 +169,9 @@ export const getBlogBySlug = async (slug) => {
     const { getJaipurApplianceGuide } = await import("../data/jaipurApplianceGuides");
     return getJaipurApplianceGuide(slug) || null;
   }
+  const { getMovingGuide } = await import("../data/jaipurMovingGuides");
   const { getJaipurDriverGuide } = await import("../data/jaipurJournalGuides");
-  return getJaipurDriverGuide(slug) || (await apiClient.get(`/blogs/slug/${encodeURIComponent(slug)}`)).data.blog || null;
+  return getMovingGuide(slug) || getJaipurDriverGuide(slug) || (await apiClient.get(`/blogs/slug/${encodeURIComponent(slug)}`)).data.blog || null;
 };
 
 export const getLatestBlogs = async () =>

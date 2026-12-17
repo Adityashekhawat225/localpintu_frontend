@@ -1,3 +1,5 @@
+import { setupPlanSlugs } from "../data/setupPlans.js";
+import { publicPageUrl } from "./routeSeoPolicy.js";
 import { plainBlogText } from "./blogContent.js";
 import { businessSchema, BUSINESS_DEFAULTS } from "./businessSeo.js";
 import seoTargets from "../data/blogSeoTargetsNov2026.json" with { type: "json" };
@@ -22,7 +24,7 @@ export const articleParagraphs = (blog) => String(blog?.content || blog?.excerpt
 export const serializeSchema = (value) => JSON.stringify(value).replace(/</g, "\\u003c");
 export const isPrioritySeoBlog = (blogOrSlug) => Boolean(seoTargets[typeof blogOrSlug === "string" ? blogOrSlug : blogOrSlug?.slug]);
 export const isJaipurLocalBlog = ({ slug, focusKeyword, category } = {}) => {
-  if (Object.hasOwn(applianceCovers, slug) || category === "Driver Service") return true;
+  if (Object.hasOwn(applianceCovers, slug) || category === "Driver Service" || setupPlanSlugs(slug)) return true;
   const localityTarget = /^(?:Washing Machine Repair|RO Service|Fridge Repair|Microwave Repair|Geyser Repair) in (?:Mansarovar|Vaishali Nagar|Malviya Nagar|Jagatpura|Raja Park) Jaipur$/;
   return localityTarget.test(focusKeyword || "") && Boolean(slug?.startsWith(`${focusKeyword.toLowerCase().replaceAll(" ", "-")}-`));
 };
@@ -30,6 +32,10 @@ export const blogCoverAlt = (blog) => applianceCovers[blog.slug] || blog.imageAl
 export const hasJaipurApplianceCover = (slug) => Object.hasOwn(applianceCovers, slug);
 export const JAIPUR_APPLIANCE_COVER_SIZES = "(max-width: 930px) calc(100vw - 48px), 880px";
 export function jaipurApplianceEditorial(slug, serviceLabel) {
+  if (setupPlanSlugs(slug)) return {
+    bio: "The LocalPintu Editorial Team compares Jaipur booking options and explains how to plan each visit. Scenarios are illustrative and covers are AI-generated.",
+    bookingLabel: slug.includes("driver") ? "Check driver availability" : "Check service options",
+  };
   if (!Object.hasOwn(applianceCovers, slug)) return null;
   return {
     bio: "The LocalPintu Editorial Team uses manufacturer guidance and published booking information. Household examples and technician illustrations are illustrative. Follow the instructions for your exact model.",
@@ -64,7 +70,7 @@ export function articleFaqsForBlog(blog) {
 }
 
 export function buildBlogSeo(blog, image, site = BLOG_SITE, imageSrcSet, imageSizes) {
-  const canonical = `${site}/blogs/${encodeURIComponent(blog.slug)}`;
+  const canonical = publicPageUrl(site, `/blogs/${encodeURIComponent(blog.slug)}`);
   const focusKeyword = text(blog.focusKeyword) || text(blog.title);
   const [localTitle, localDescription] = localBlogSearchCopy[blog.slug] || [];
   const title = localTitle || text(blog.metaTitle) || `${text(blog.title)} | LocalPintu`;
@@ -73,7 +79,7 @@ export function buildBlogSeo(blog, image, site = BLOG_SITE, imageSrcSet, imageSi
   const imageUrl = absoluteUrl(image, site);
   const published = isoDate(blog.publishedAt || blog.createdAt);
   const modified = isoDate(blog.updatedAt) || published;
-  const inferredSecondary = hasJaipurApplianceCover(blog.slug) ? [] : [
+  const inferredSecondary = (hasJaipurApplianceCover(blog.slug) || setupPlanSlugs(blog.slug)) ? [] : [
     `${focusKeyword} Jaipur`, `professional ${focusKeyword}`, `${focusKeyword} booking checklist`,
   ];
   const keywords = [...new Set([focusKeyword, ...String(blog.secondaryKeywords || "").split(","), ...inferredSecondary, blog.category].map(text).filter(Boolean))];
@@ -82,14 +88,14 @@ export function buildBlogSeo(blog, image, site = BLOG_SITE, imageSrcSet, imageSi
   const minutes = Math.max(1, Math.ceil(wordCount / 220));
   const author = blog.author?.name
     ? { "@type": "Person", name: text(blog.author.name), ...(absoluteUrl(blog.author.url, site) ? { url: absoluteUrl(blog.author.url, site) } : {}) }
-    : { "@type": "Organization", name: "LocalPintu Editorial Team", url: `${site}/about` };
+    : { "@type": "Organization", name: "LocalPintu Editorial Team", url: `${site}/about/` };
   const schemas = [
     {
       "@context": "https://schema.org", "@type": "BlogPosting", "@id": `${canonical}#article`,
       url: canonical, headline: text(blog.title), description,
       mainEntityOfPage: { "@type": "WebPage", "@id": canonical },
       ...(imageUrl ? { image: [imageUrl] } : {}),
-      ...(isPrioritySeoBlog(blog) ? { contentLocation: { "@type": "Place", name: localAreaForBlog(blog), containedInPlace: { "@type": "City", name: "Jaipur", containedInPlace: { "@type": "State", name: "Rajasthan" } } }, about: { "@type": "Thing", name: text(blog.focusKeyword || blog.title) } } : {}),
+      ...(isPrioritySeoBlog(blog) || setupPlanSlugs(blog.slug) ? { contentLocation: { "@type": "Place", name: localAreaForBlog(blog), containedInPlace: { "@type": "City", name: "Jaipur", containedInPlace: { "@type": "State", name: "Rajasthan" } } }, about: { "@type": "Thing", name: text(blog.focusKeyword || blog.title) } } : {}),
       ...(isPrioritySeoBlog(blog) || isJaipurLocalBlog(blog) ? { citation: [...new Set([...String(blog.content || "").matchAll(/\[[^\]]+\]\((https?:\/\/[^)]+)\)/g)].map((match) => match[1]))] } : {}),
       ...(published ? { datePublished: published } : {}),
       ...(modified ? { dateModified: modified } : {}),
@@ -101,14 +107,15 @@ export function buildBlogSeo(blog, image, site = BLOG_SITE, imageSrcSet, imageSi
       "@context": "https://schema.org", "@type": "BreadcrumbList", "@id": `${canonical}#breadcrumb`,
       itemListElement: [
         { "@type": "ListItem", position: 1, name: "Home", item: site },
-        { "@type": "ListItem", position: 2, name: "Blogs", item: `${site}/blogs` },
+        { "@type": "ListItem", position: 2, name: "Blogs", item: `${site}/blogs/` },
         { "@type": "ListItem", position: 3, name: text(blog.title), item: canonical },
       ],
     },
   ];
   {
     const target = seoTargets[blog?.slug];
-    if (target) {
+    const setup = setupPlanSlugs(blog.slug);
+    if (target || setup) {
       schemas.push({
         "@context": "https://schema.org", "@type": "WebPage", "@id": `${canonical}#webpage`,
         url: canonical, name: title, description, inLanguage: "en-IN",
@@ -118,10 +125,10 @@ export function buildBlogSeo(blog, image, site = BLOG_SITE, imageSrcSet, imageSi
       });
       if (imageUrl) schemas.push({
         "@context": "https://schema.org", "@type": "ImageObject", "@id": `${canonical}#primaryimage`,
-        url: imageUrl, contentUrl: imageUrl, caption: `${text(blog.title)} — LocalPintu Jaipur home-service guide`,
+        url: imageUrl, contentUrl: imageUrl, ...(setup ? { width: 1200, height: 675, name: blogCoverAlt(blog) } : {}), caption: `${text(blog.title)} — LocalPintu Jaipur home-service guide`,
         representativeOfPage: true,
       });
-      if (blog.slug !== "washing-machine-repair-in-jaipur") schemas.push({
+      if (target && blog.slug !== "washing-machine-repair-in-jaipur") schemas.push({
         "@context": "https://schema.org", "@type": "Service", "@id": `${canonical}#service`,
         name: target.title, serviceType: target.keyword, description: target.description,
         provider: { "@id": `${site}/#business` }, areaServed: { "@type": "City", name: "Jaipur" },
@@ -138,7 +145,7 @@ export function buildBlogSeo(blog, image, site = BLOG_SITE, imageSrcSet, imageSi
       logo: { "@type": "ImageObject", url: `${site}/localpintu-brand-v3.webp` },
       areaServed: { "@type": "City", name: "Jaipur", containedInPlace: { "@type": "State", name: "Rajasthan" } },
     });
-    schemas.push({
+    if (!setup) schemas.push({
       "@context": "https://schema.org", "@type": "FAQPage", "@id": `${canonical}#faq`,
       mainEntity: articleFaqsForBlog(blog).map(({ question, answer }) => ({
         "@type": "Question", name: question,
@@ -146,5 +153,5 @@ export function buildBlogSeo(blog, image, site = BLOG_SITE, imageSrcSet, imageSi
       })),
     });
   }
-  return { title, description, canonical, imageUrl, imageSrcSet, imageSizes, published, modified, keywords, author, minutes, schemas };
+  return { title, description, canonical, imageAlt: blogCoverAlt(blog), imageUrl, imageSrcSet, imageSizes, published, modified, keywords, author, minutes, schemas };
 }

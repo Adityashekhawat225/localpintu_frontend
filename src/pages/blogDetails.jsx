@@ -1,3 +1,4 @@
+import { rateSummary } from "../data/setupPlans.js";
 import "../styles/luxurySystem.css";
 import { blogPublishDate, blogReadingTime, blogVisual, blogVisualSrcSet } from "../utils/premiumAssets";
 import { useEffect, useMemo, useState, useSyncExternalStore } from "react";
@@ -98,6 +99,7 @@ const BlogDetails = ({ blogSlug }) => {
   const previousArticle = articleIndex >= 0 ? orderedBlogs[articleIndex + 1] : null;
   const nextArticle = articleIndex > 0 ? orderedBlogs[articleIndex - 1] : null;
   const relatedService = useMemo(() => serviceForArticle(blog), [blog]);
+  const estimate = rateSummary(blog?.slug, catalog?.plans);
   const editorial = jaipurApplianceEditorial(blog?.slug, relatedService.label);
   const relatedPlans = useMemo(() => relatedPlansForBlog(blog, catalog), [blog, catalog]);
   const articleFaqs = blog ? articleFaqsForBlog(blog) : [];
@@ -174,7 +176,7 @@ const BlogDetails = ({ blogSlug }) => {
               <div className="blog-detail-assurance"><span><strong>Local insight</strong><small>Jaipur home-care guidance</small></span><span><strong>Diagnosis first</strong><small>Cause before replacement</small></span><span><strong>Safer decisions</strong><small>Repair and maintenance guidance</small></span></div>
             </header>
 
-            <figure className={hasUncroppedCover ? "blog-detail-cover jaipur-appliance-cover" : "blog-detail-cover"}><img key={blog.slug} src={blogVisual(blog)} srcSet={blogVisualSrcSet(blog)} sizes={coverSizes} onError={isJaipurBatchCover ? (event) => restoreBlogCover(event, coverFallback) : undefined} alt={blogCoverAlt(blog)} title={blog.title} fetchPriority="high" loading="eager" decoding="async" width={1200} height={750} /><figcaption><FiTool /> {blog.title} — practical advice from LocalPintu Editorial Team</figcaption></figure>
+            <figure className={hasUncroppedCover ? "blog-detail-cover jaipur-appliance-cover" : "blog-detail-cover"}><img key={blog.slug} src={blogVisual(blog)} srcSet={blogVisualSrcSet(blog)} sizes={coverSizes} onError={isJaipurBatchCover ? (event) => restoreBlogCover(event, coverFallback) : undefined} alt={blogCoverAlt(blog)} title={blog.title} fetchPriority="high" loading="eager" decoding="async" width={1200} height={estimate ? 675 : 750} /><figcaption><FiTool /> {blog.title} — practical advice from LocalPintu Editorial Team</figcaption></figure>
 
             <div className="blog-detail-layout">
               <aside className="blog-detail-aside">
@@ -184,6 +186,14 @@ const BlogDetails = ({ blogSlug }) => {
               </aside>
 
               <div className="blog-detail-body">
+                {estimate && catalog && <section aria-label="Service estimate">
+                  <h2>{estimate.heading}</h2>
+                  {estimate.rates.length > 0 && <ul>{estimate.rates.map(rate => <li key={rate}>{rate}</li>)}</ul>}
+                  <p>{estimate.note}</p>
+                  <Link to={relatedService.to} onClick={() => window.gtag?.("event", "book_service_click", { blog_slug: blog.slug, placement: "estimate" })}>
+                    {isDriverGuide ? "Check driver availability" : "Check plans for your pincode"}
+                  </Link>
+                </section>}
                 {sections.length ? <section id="overview"><BlogContent content={blogContentWithoutFaq(blog.content)} /></section> : <>
                 <section id="overview"><span className="blog-detail-section-label">01 Â· Overview</span>{paragraphs.slice(0, 2).map((paragraph, index) => index === 0 ? <p className="blog-detail-lead" key={paragraph}>{paragraph}</p> : <p key={paragraph}>{paragraph}</p>)}</section>
 
@@ -197,7 +207,7 @@ const BlogDetails = ({ blogSlug }) => {
 
                                 <section className="blog-detail-faq" aria-labelledby="article-faq-title"><span className="blog-detail-section-label">Common questions</span><h2 id="article-faq-title">Questions homeowners also ask</h2>{articleFaqs.map((item)=><details key={item.question}><summary>{item.question}</summary><p>{item.answer}</p></details>)}</section>
 
-                <section className={`blog-detail-cta${isRoInstallation ? " blog-detail-cta--ro-installation" : ""}`} id="next-step"><span><FiTool /></span><div><small>LocalPintu professional care</small><h2>{isRoInstallation ? "Book RO installation in Jaipur" : isDriverGuide || relatedService.bookingHeading ? relatedService.label : `Book help for ${blog.title}`}</h2><p>Check service availability for your pincode and confirm the visit scope before booking.</p></div><div className="blog-detail-cta__actions"><Link to={isRoInstallation ? bookInstallationUrl : relatedService.to} onClick={() => { if (typeof window.gtag === "function") window.gtag("event", "book_service_click", { blog_slug: blog.slug }); }}>{editorial?.bookingLabel || (isDriverGuide ? "Check driver availability" : "Book Service")} <FiArrowRight /></Link><a href={`https://wa.me/917023320977?text=Hi%20LocalPintu%2C%20I%20want%20to%20book%20service%20for%20${encodeURIComponent(blog.title)}`} target="_blank" rel="noopener noreferrer" onClick={() => { if (typeof window.gtag === "function") window.gtag("event", "whatsapp_click", { blog_slug: blog.slug }); }}>WhatsApp us</a></div></section>
+                <section className={`blog-detail-cta${isRoInstallation ? " blog-detail-cta--ro-installation" : ""}`} id="next-step"><span><FiTool /></span><div><small>LocalPintu professional care</small><h2>{isRoInstallation ? "Book RO installation in Jaipur" : isDriverGuide || estimate || relatedService.bookingHeading ? relatedService.label : `Book help for ${blog.title}`}</h2><p>Check service availability for your pincode and confirm the visit scope before booking.</p></div><div className="blog-detail-cta__actions"><Link to={isRoInstallation ? bookInstallationUrl : relatedService.to} onClick={() => { if (typeof window.gtag === "function") window.gtag("event", "book_service_click", { blog_slug: blog.slug }); }}>{editorial?.bookingLabel || (isDriverGuide ? "Check driver availability" : estimate ? "Check service options" : "Book Service")} <FiArrowRight /></Link><a href={`https://wa.me/917023320977?text=Hi%20LocalPintu%2C%20I%20want%20to%20book%20service%20for%20${encodeURIComponent(blog.title)}`} target="_blank" rel="noopener noreferrer" onClick={() => { if (typeof window.gtag === "function") window.gtag("event", "whatsapp_click", { blog_slug: blog.slug }); }}>WhatsApp us</a></div></section>
                 <section className="blog-detail-service-link" aria-label="Related LocalPintu service"><span className="blog-detail-section-label">Related Jaipur service</span><h2>{isDriverGuide ? "Compare Jaipur driver plans" : "Need help with this at home?"}</h2><p>{relatedService.text}</p><Link to={relatedService.to}>{relatedService.label} <FiArrowRight /></Link></section>
                 <section aria-label="Further reading"><h2>{isDriverGuide ? "More Jaipur driver guides" : "More help for your home"}</h2><p>For booking advice in Jaipur, call <a href={site.phoneHref}>{site.phoneDisplay}</a>. Compare <Link to={relatedService.to}>{relatedService.label.toLowerCase()}</Link> before choosing a visit.</p>{related.map(item => <p key={item.slug}>Read our guide: <Link to={`/blogs/${item.slug}`}>{item.title}</Link>.</p>)}</section>
                 <nav className="blog-detail-internal-links" aria-label="Useful LocalPintu links"><strong>Useful LocalPintu links</strong><Link to={relatedService.to}>{relatedService.label}</Link><Link to="/applications">Browse all home services</Link><Link to="/contact">Contact LocalPintu support</Link></nav>

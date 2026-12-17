@@ -91,18 +91,18 @@ try {
       heading: document.querySelector("main h1")?.textContent,
       shareImages: [...document.querySelectorAll('meta[property="og:image"]')].map(meta => meta.content),
       plans: [...document.querySelectorAll("main li")].map(item => item.textContent),
-      pillar: document.querySelector('main a[href="/blogs/hire-driver-in-jaipur"]')?.getAttribute("href"),
+      pillar: document.querySelector('main a[href="/blogs/hire-driver-in-jaipur/"]')?.getAttribute("href"),
       schemas: [...document.querySelectorAll('script[type="application/ld+json"]')].flatMap(node => JSON.parse(node.textContent)),
     }));
     assert.equal(catalogue.title, "Book a Driver in Jaipur for Your Own Car | LocalPintu");
-    assert.equal(catalogue.canonical, site + path);
+    assert.equal(catalogue.canonical, site + path + "/");
     assert.equal(catalogue.heading, "Book a Driver in Jaipur for Your Own Car");
     assert.deepEqual(catalogue.shareImages, [site + "/blog-images/hire-driver-in-jaipur-1200.webp"]);
     const shareImage = await fetch(origin + "/blog-images/hire-driver-in-jaipur-1200.webp");
     assert.ok(shareImage.ok);
     assert.match(shareImage.headers.get("content-type"), /^image\/webp/);
     await shareImage.body.cancel();
-    assert.equal(catalogue.pillar, "/blogs/hire-driver-in-jaipur");
+    assert.equal(catalogue.pillar, "/blogs/hire-driver-in-jaipur/");
     assert.deepEqual([...catalogue.plans].sort(), [
       "6-Hour Driver Hire", "8-Hour Driver Hire", "10-Hour Driver Hire",
       "Full-Day Driver Hire (12 Hours)", "Outstation Driver Hire (Per Day)",
@@ -118,7 +118,7 @@ try {
   const destinations = new Set();
   for (const guide of guides) {
     const route = "/blogs/" + guide.slug;
-    const canonical = site + route;
+    const canonical = site + route + "/";
     assert.ok(sitemap.includes(canonical) && journal.includes(route), guide.slug + " sitemap/journal link");
     assert.ok(imageSitemap.includes(canonical) && imageSitemap.includes(guide.slug + "-1200.webp"));
     const response = await page.goto(origin + route, { waitUntil: "load" });
@@ -146,7 +146,7 @@ try {
         toc: headings.filter(heading => navigation?.querySelector('a[href="#' + heading.id + '"]')).length,
         links: [...article.querySelectorAll("a[href]")].map(link => link.getAttribute("href")),
         copy: [...article.querySelectorAll("p")].map(item => item.textContent),
-        bookingEvent: Boolean(article.querySelector('a[data-blog-event="book_service_click"][href="/applications/book-a-driver"]')),
+        bookingEvent: Boolean(article.querySelector('a[data-blog-event="book_service_click"][href="/applications/book-a-driver/"]')),
         schemas: [...document.querySelectorAll("script[type='application/ld+json']")].flatMap(script => JSON.parse(script.textContent)),
       };
     });
@@ -159,13 +159,13 @@ try {
     assert.ok(document.imageWidth > 0 && [480, 800, 1200].every(width => document.srcset.includes(width + "w")));
     assert.ok(document.toc >= 3 && !document.overflow);
     assert.deepEqual(document.faq, articleFaqsForBlog(guide));
-    assert.ok(document.links.includes("/applications/book-a-driver"));
+    assert.ok(document.links.includes("/applications/book-a-driver/"));
     assert.ok(document.bookingEvent, guide.slug + " is missing a tracked booking CTA");
     for (const link of document.links.filter(link => link.startsWith("/") || (link.startsWith("https://") && !link.startsWith("https://wa.me/")))) destinations.add(link);
     const copy = document.copy.map(paragraph => paragraph.trim()).filter(Boolean);
     articleCopy.set(guide.slug, copy);
-    for (const link of document.links.filter(link => link.startsWith("/blogs/"))) {
-      assert.ok(guides.some(({ slug }) => link === "/blogs/" + slug));
+    for (const link of document.links.filter(link => link.startsWith("/blogs/") && link !== "/blogs/")) {
+      assert.ok(guides.some(({ slug }) => link === "/blogs/" + slug + "/"));
     }
     for (const type of ["BlogPosting", "BreadcrumbList", "Organization", "LocalBusiness", "FAQPage"]) {
       assert.ok(document.schemas.some(schema => [schema["@type"]].flat().includes(type)), guide.slug + " missing " + type);
@@ -192,7 +192,7 @@ try {
       assert.ok(services.some(({ slug, isActive }) => slug === "book-a-driver" && isActive !== false), "Book a Driver is missing from the local catalogue");
     }
     const failed = await Promise.all([...destinations].map(async link => {
-      if (localCatalogue && link === "/applications/book-a-driver") return null;
+      if (localCatalogue && link === "/applications/book-a-driver/") return null;
       const response = await fetch(new URL(link, origin), { signal: AbortSignal.timeout(15000) });
       await response.body?.cancel();
       return response.ok ? null : link + " returned HTTP " + response.status;
@@ -205,7 +205,7 @@ try {
     await page.waitForSelector(".quick-child-grid button");
     const options = await page.$$eval(".quick-child-grid button strong", nodes => nodes.map(node => node.textContent));
     assert.deepEqual(options.sort(), ["Full-Day Driver Hire", "Hourly Driver Hire", "Outstation Driver Hire"]);
-    assert.deepEqual(await page.$$eval('link[rel="canonical"]', nodes => nodes.map(node => node.href)), [site + "/applications/book-a-driver"]);
+    assert.deepEqual(await page.$$eval('link[rel="canonical"]', nodes => nodes.map(node => node.href)), [site + "/applications/book-a-driver/"]);
     assert.equal(await page.$eval(".quick-booking-intro p", node => node.textContent), DRIVER_PLAN_INTRO);
     await page.waitForFunction(() => {
       const loader = document.getElementById("app-loader");
@@ -236,7 +236,7 @@ try {
     assert.equal(await page.$eval("h1", heading => heading.textContent), guide.title);
     assert.equal(cover.alt, guide.imageAlt);
     assert.ok(cover.width > 0);
-    assert.deepEqual(await page.$$eval("link[rel=canonical]", links => links.map(link => link.href)), [site + "/blogs/" + guide.slug]);
+    assert.deepEqual(await page.$$eval("link[rel=canonical]", links => links.map(link => link.href)), [site + "/blogs/" + guide.slug + "/"]);
     assert.equal(await page.$('script[type="module"]'), null);
     results[index].mobileWithJs = true;
   }

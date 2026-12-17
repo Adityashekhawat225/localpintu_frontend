@@ -1,0 +1,218 @@
+{
+  "checked": "2026-12-17T10:16:30.251Z",
+  "businessSource": "https://api.localpintu.com/api/pricing-settings?view=site",
+  "business": {
+    "businessName": "LocalPintu",
+    "phoneDisplay": "+91 70233 20977",
+    "phoneDial": "+917023320977",
+    "email": "info@localpintu.com",
+    "addressLine1": "11-12, 1st Floor, Coral Tower Opposite Ram Ratan Apartments, Narendra Nagar, Sodala",
+    "addressLine2": "Jaipur, Rajasthan 302019"
+  },
+  "planSource": "https://api.localpintu.com/api/service-plans?view=storefront",
+  "liveMissingPage": {
+    "url": "https://localpintu.com/blogs/localpintu-missing-dec17-check/",
+    "status": 200
+  },
+  "rows": [
+    {
+      "url": "https://localpintu.com/blogs/washing-machine-repair-in-jaipur-door-leak/",
+      "title": "Washing Machine Repair in Jaipur: Water Below the Door",
+      "description": "A wet floor after a wash? Compare leaks during filling, rinsing and draining, then ask for a written Jaipur washer repair estimate.",
+      "canonicalMatches": true,
+      "bothSitemaps": true,
+      "robotsAllowed": true,
+      "links": [
+        "/",
+        "/blogs/",
+        "/about/",
+        "/applications/appliance-repair/?category=washing-machine",
+        "/services/washing-machine-repair-jaipur/",
+        "/blogs/washing-machine-service-in-jaipur/",
+        "/blogs/washing-machine-installation-jaipur-checklist/",
+        "/blogs/washing-machine-repair-jaipur-water-left-in-drum/"
+      ],
+      "rates": [
+        "Fully Auto Washing Machine (CheckUp) — ₹249",
+        "Semi Auto Washing Machine (CheckUp) — ₹199"
+      ]
+    },
+    {
+      "url": "https://localpintu.com/blogs/fridge-repair-in-jaipur-condensation/",
+      "title": "Fridge Repair in Jaipur: Water Drops Inside the Fridge",
+      "description": "See why moisture forms on shelves, around the door or under a fridge drawer. Prepare a cooling and condensation report for a Jaipur technician.",
+      "canonicalMatches": true,
+      "bothSitemaps": true,
+      "robotsAllowed": true,
+      "links": [
+        "/",
+        "/blogs/",
+        "/about/",
+        "/applications/appliance-repair/?category=refrigerator",
+        "/services/refrigerator-repair-jaipur/",
+        "/blogs/fridge-repair-in-jaipur/",
+        "/blogs/refrigerator-repair-near-me/",
+        "/blogs/fridge-repair-jaipur-door-not-sealing/"
+      ],
+      "rates": [
+        "Single Door Refrigerator Check-up — ₹199",
+        "Double Door Refrigerator Check-up — ₹249",
+        "Side-by-Side Refrigerator Check-up — ₹299"
+      ]
+    },
+    {
+      "url": "https://localpintu.com/blogs/ro-repair-in-jaipur-slow-refill/",
+      "title": "RO Repair in Jaipur: Why the Tank Refills Slowly",
+      "description": "Separate slow tank refill from a weak dispensing tap. Learn what to record about water supply, indicators and filter changes before booking RO repair.",
+      "canonicalMatches": true,
+      "bothSitemaps": true,
+      "robotsAllowed": true,
+      "links": [
+        "/",
+        "/blogs/",
+        "/about/",
+        "/applications/appliance-repair/?category=water-purifier",
+        "/services/ro-service-jaipur/",
+        "/blogs/ro-repair-in-jaipur/",
+        "/blogs/ro-service-near-me-jaipur/",
+        "/blogs/ro-service-in-mansarovar-jaipur-slow-tank-refill/"
+      ],
+      "rates": [
+        "Water Purifier Check-up — ₹149"
+      ]
+    },
+    {
+      "url": "https://localpintu.com/blogs/microwave-repair-in-jaipur-stops-mid-cycle/",
+      "title": "Microwave Repair in Jaipur: Oven Stops Mid-Cycle",
+      "description": "Does the timer reset, pause or go dark during cooking? Use this symptom checklist to explain an intermittent microwave fault and compare repair quotes.",
+      "canonicalMatches": true,
+      "bothSitemaps": true,
+      "robotsAllowed": true,
+      "links": [
+        "/",
+        "/blogs/",
+        "/about/",
+        "/applications/appliance-repair/?category=microwave",
+        "/blogs/microwave-oven-repair-jaipur-turntable-stopped/",
+        "/blogs/microwave-repair-near-me-jaipur/",
+        "/blogs/best-microwave-oven-repair-in-khatipura-jaipur/"
+      ],
+      "rates": [
+        "Microwave Check-up — ₹199"
+      ]
+    },
+    {
+      "url": "https://localpintu.com/blogs/geyser-repair-in-jaipur-hot-water-runs-out/",
+      "title": "Geyser Repair in Jaipur: Hot Water Runs Out Early",
+      "description": "A hot first shower and a cold second one? Compare tank capacity, recovery time and outlet behaviour before approving a geyser repair in Jaipur.",
+      "canonicalMatches": true,
+      "bothSitemaps": true,
+      "robotsAllowed": true,
+      "links": [
+        "/",
+        "/blogs/",
+        "/about/",
+        "/applications/appliance-repair/?category=geyser",
+        "/services/geyser-service-jaipur/",
+        "/blogs/geyser-service-in-jaipur/",
+        "/blogs/geyser-not-heating-water-safe-checks-jaipur/",
+        "/blogs/geyser-service-jaipur-hot-water-runs-out/"
+      ],
+      "rates": [
+        "Geyser Check-up — ₹199"
+      ]
+    },
+    {
+      "url": "https://localpintu.com/blogs/kitchen-chimney-repair-in-jaipur-rattle/",
+      "title": "Kitchen Chimney Repair in Jaipur: Rattling at High Speed",
+      "description": "Explain a rattling kitchen hood by speed, filter type and recent cleaning. Compare a Jaipur chimney check-up with a motor replacement estimate.",
+      "canonicalMatches": true,
+      "bothSitemaps": true,
+      "robotsAllowed": true,
+      "links": [
+        "/",
+        "/blogs/",
+        "/about/",
+        "/applications/appliance-repair/?category=kitchen-chimney",
+        "/services/chimney-service-jaipur/",
+        "/blogs/kitchen-chimney-low-suction-jaipur/",
+        "/blogs/kitchen-chimney-cleaning-service-jaipur/",
+        "/blogs/kitchen-chimney-repair-jaipur-fan-noise/"
+      ],
+      "rates": [
+        "Chimney (CheckUp) (Wall Mounted) — ₹199",
+        "Chimney (CheckUp) (Island) — ₹399"
+      ]
+    },
+    {
+      "url": "https://localpintu.com/blogs/ac-installation-and-uninstallation-in-jaipur/",
+      "title": "AC Installation and Uninstallation in Jaipur: Split AC Shifting",
+      "description": "Compare split AC removal and fitting in Jaipur. Budget for both addresses, copper pipe, brackets, transport and testing before agreeing to a shifting quote.",
+      "canonicalMatches": true,
+      "bothSitemaps": true,
+      "robotsAllowed": true,
+      "links": [
+        "/",
+        "/blogs/",
+        "/about/",
+        "/applications/appliance-repair/?category=ac-repair-services",
+        "/services/ac-service-jaipur/",
+        "/blogs/ac-service-in-jaipur/",
+        "/blogs/ac-repair-near-me-jaipur/",
+        "/blogs/electric-geyser-service-jaipur-replacement-site-readiness/"
+      ],
+      "rates": [
+        "Split AC Uninstallation — ₹499",
+        "Split AC Installation — ₹1,399"
+      ]
+    },
+    {
+      "url": "https://localpintu.com/blogs/driver-service-near-me-jaipur-wedding/",
+      "title": "Driver Service Near Me in Jaipur: Late-Night Wedding Returns",
+      "description": "Taking your own car to a Jaipur wedding? Plan the reporting time, venue gate, parking handover and a return that could cross midnight.",
+      "canonicalMatches": true,
+      "bothSitemaps": true,
+      "robotsAllowed": true,
+      "links": [
+        "/",
+        "/blogs/",
+        "/about/",
+        "/applications/book-a-driver/",
+        "/blogs/hire-driver-in-jaipur/",
+        "/blogs/driver-service-near-me-jaipur-airport/",
+        "/blogs/hourly-driver-hire-in-jaipur/",
+        "/blogs/driver-service-in-jaipur/"
+      ],
+      "rates": [
+        "6-Hour Driver Hire — ₹799",
+        "8-Hour Driver Hire — ₹899",
+        "10-Hour Driver Hire — ₹999",
+        "Full-Day Driver Hire (12 Hours) — ₹1,200"
+      ]
+    },
+    {
+      "url": "https://localpintu.com/blogs/driver-service-near-me-jaipur-airport/",
+      "title": "Driver Service Near Me in Jaipur: Airport Pickup in Your Car",
+      "description": "Compare an airport drop with a family pickup in your own car. Plan key return, parking, flight delays and driver hours in Jaipur.",
+      "canonicalMatches": true,
+      "bothSitemaps": true,
+      "robotsAllowed": true,
+      "links": [
+        "/",
+        "/blogs/",
+        "/about/",
+        "/applications/book-a-driver/",
+        "/blogs/hire-driver-in-jaipur/",
+        "/blogs/driver-service-near-me-jaipur-wedding/",
+        "/blogs/hourly-driver-hire-in-jaipur/",
+        "/blogs/driver-service-in-jaipur/"
+      ],
+      "rates": [
+        "6-Hour Driver Hire — ₹799",
+        "8-Hour Driver Hire — ₹899",
+        "10-Hour Driver Hire — ₹999",
+        "Full-Day Driver Hire (12 Hours) — ₹1,200"
+      ]
+    }
+  ]
+}

@@ -22,7 +22,7 @@ export default function BlogSeo({ seo, missing, error }) {
     <meta property="og:description" content={seo.description} />
     <meta property="og:url" content={seo.canonical} />
     {seo.imageUrl && <meta property="og:image" content={seo.imageUrl} />}
-    <meta property="og:image:alt" content={seo.schemas[0].headline} />
+    <meta property="og:image:alt" content={seo.imageAlt || seo.schemas[0].headline} />
     {seo.published && <meta property="article:published_time" content={seo.published} />}
     {seo.modified && <meta property="article:modified_time" content={seo.modified} />}
     <meta property="article:section" content={seo.schemas[0].articleSection} />
@@ -30,7 +30,7 @@ export default function BlogSeo({ seo, missing, error }) {
     <meta name="twitter:title" content={seo.title} />
     <meta name="twitter:description" content={seo.description} />
     {seo.imageUrl && <meta name="twitter:image" content={seo.imageUrl} />}
-    <meta name="twitter:image:alt" content={seo.schemas[0].headline} />
+    <meta name="twitter:image:alt" content={seo.imageAlt || seo.schemas[0].headline} />
     <script type="application/ld+json">{serializeSchema(seo.schemas)}</script>
   </Helmet>;
 }

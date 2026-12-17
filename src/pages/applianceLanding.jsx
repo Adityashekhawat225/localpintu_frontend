@@ -1,3 +1,4 @@
+import { setupLinks } from "../data/setupLinks.js";
 import { Link, useLocation } from "react-router-dom";
 import Nav from "../layouts/nav";
 import Footer from "../layouts/Footer";
@@ -17,6 +18,9 @@ export default function ApplianceLanding() {
       <p>{applianceBookingNote}</p>
       <p><Link to={page.booking}>View available plans</Link></p>
       <p><Link to={page.guide}>{page.guideLabel}</Link></p>
+      <ul>{setupLinks[page.booking.split("?category=")[1]]?.map(([slug, title]) => (
+        <li key={slug}><Link to={`/blogs/${slug}/`}>{title}</Link></li>
+      ))}</ul>
     </main>
     <Footer />
   </>;

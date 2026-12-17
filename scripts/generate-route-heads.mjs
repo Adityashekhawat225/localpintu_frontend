@@ -1,3 +1,5 @@
+import { publicPageUrl } from "../src/utils/routeSeoPolicy.js";
+import { driverRates } from "./driver-rates.mjs";
 import { readFile, writeFile, mkdir } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import { resolve, join } from "node:path";
@@ -13,8 +15,15 @@ import { applianceGuideLinks } from "../src/data/jaipurApplianceGuides.js";
 import { businessSchema, BUSINESS_DEFAULTS } from "../src/utils/businessSeo.js";
 import { serializeSchema } from "../src/utils/blogSeo.js";
 
+function withPreview(html, body) {
+  const root = '<div id="root"></div>';
+  if (!html.includes(root)) throw new Error("Missing route preview root");
+  return html.replace(root, () => '<div id="root" data-route-preview><main style="max-width:680px;margin:auto;padding:24px">' + body + '</main></div>')
+    .replace("</head>", "<noscript><style>#app-loader{display:none!important}</style></noscript></head>");
+}
+
 function driverCatalogueHtml(template, site, options) {
-  const canonical = site + DRIVER_CATALOGUE_PATH;
+  const canonical = publicPageUrl(site, DRIVER_CATALOGUE_PATH);
   const business = businessSchema(BUSINESS_DEFAULTS, site);
   const schemas = [
     business,
@@ -24,14 +33,13 @@ function driverCatalogueHtml(template, site, options) {
       { "@type": "ListItem", position: 2, name: "Book a Driver", item: canonical },
     ] },
   ];
-  const fallback = `<noscript><style>#app-loader{display:none!important}</style><main><h1>Book a Driver in Jaipur for Your Own Car</h1><p>${escapeXml(driverCatalogueMeta.description)}</p><ul>${options.map(title => `<li>${escapeXml(title)}</li>`).join("")}</ul><h2>Jaipur driver booking guides</h2><ul>${driverGuideLinks.map(([slug, title]) => `<li><a href="/blogs/${slug}">${escapeXml(title)}</a></li>`).join("")}</ul></main></noscript>`;
+  const fallback = `<h1>Book a Driver in Jaipur for Your Own Car</h1><p>${escapeXml(driverCatalogueMeta.description)}</p>${driverRates(options)}<h2>Jaipur driver booking guides</h2><ul>${driverGuideLinks.map(([slug, title]) => `<li><a href="/blogs/${slug}/">${escapeXml(title)}</a></li>`).join("")}</ul>`;
   const image = escapeXml(site + DRIVER_CATALOGUE_IMAGE);
   const imageAlt = escapeXml(DRIVER_CATALOGUE_IMAGE_ALT);
   const social = `<meta property="og:image" content="${image}" data-rh="true"><meta property="og:image:alt" content="${imageAlt}" data-rh="true"><meta name="twitter:image" content="${image}" data-rh="true"><meta name="twitter:card" content="summary_large_image" data-rh="true">`;
-  return routeHeadHtml(template, driverCatalogueMeta, canonical)
+  return withPreview(routeHeadHtml(template, driverCatalogueMeta, canonical)
     .replace(/<meta\b[^>]*(?:property="og:image(?::alt)?"|name="twitter:(?:image|card)")[^>]*>/gi, "")
-    .replace("</head>", `${social}<script type="application/ld+json" data-rh="true">${serializeSchema(schemas)}</script></head>`)
-    .replace("</body>", fallback + "</body>");
+    .replace("</head>", `${social}<script type="application/ld+json" data-rh="true">${serializeSchema(schemas)}</script></head>`), fallback);
 }
 
 export function routeHeadHtml(template, meta, canonical, robots = INDEX_PUBLIC) {
@@ -85,11 +93,11 @@ export async function generateRouteHeads() {
     await mkdir(directory, { recursive: true });
     const landing = applianceLandingPages[path];
     if (landing) {
-      const canonical = site + path;
+      const canonical = publicPageUrl(site, path);
       const schema = { "@context": "https://schema.org", "@type": "Service", name: landing.heading, description: landing.description, url: canonical, areaServed: { "@type": "City", name: "Jaipur" }, provider: { "@type": "Organization", name: "LocalPintu", url: site } };
       const category = new URL(landing.booking, site).searchParams.get("category");
       const guides = applianceGuideLinks[category] || [];
-      const content = `<nav aria-label="Breadcrumb"><a href="/">LocalPintu</a> / <a href="/applications/appliance-repair">Appliance repair</a></nav><main><h1>${escapeXml(landing.heading)}</h1><p>${escapeXml(landing.description)}</p><h2>Plans and availability</h2><p>${escapeXml(applianceBookingNote)}</p><p><a class="plan-link" href="${escapeXml(landing.booking)}">View available plans</a></p><p><a href="${escapeXml(landing.guide)}">${escapeXml(landing.guideLabel)}</a></p>${guides.length ? `<h2>Related appliance guides</h2><ul>${guides.filter(([slug]) => `/blogs/${slug}` !== landing.guide).map(([slug, title]) => `<li><a href="/blogs/${slug}">${escapeXml(title)}</a></li>`).join("")}</ul>` : ""}</main>`;
+      const content = `<nav aria-label="Breadcrumb"><a href="/">LocalPintu</a> / <a href="/applications/appliance-repair/">Appliance repair</a></nav><main><h1>${escapeXml(landing.heading)}</h1><p>${escapeXml(landing.description)}</p><h2>Plans and availability</h2><p>${escapeXml(applianceBookingNote)}</p><p><a class="plan-link" href="${escapeXml(landing.booking.replace("?", "/?"))}">View available plans</a></p><p><a href="${escapeXml(landing.guide)}/">${escapeXml(landing.guideLabel)}</a></p>${guides.length ? `<h2>Related appliance guides</h2><ul>${guides.filter(([slug]) => `/blogs/${slug}` !== landing.guide).map(([slug, title]) => `<li><a href="/blogs/${slug}/">${escapeXml(title)}</a></li>`).join("")}</ul>` : ""}</main>`;
       const styles = "<style>body{margin:0;background:#fff;color:#27202b;font:1rem/1.6 system-ui,sans-serif}#root{max-width:48rem;margin:auto;padding:2rem 1.25rem 4rem}nav{font-size:.9rem}h1{font-size:clamp(1.9rem,6vw,3rem);line-height:1.15}h2{font-size:1.3rem}a{color:#723817}.plan-link{display:inline-block;background:#35213f;color:white;border-radius:.4rem;padding:.65rem 1rem}</style>";
       // Direct visits can read the service page and follow links without
       // downloading the storefront bundle used by the booking selector.
@@ -103,11 +111,23 @@ export async function generateRouteHeads() {
       continue;
     }
     const guides = serviceGuideLinks[path.split("/").at(-1)] || [];
-    const fallback = guides.length
-      ? `<noscript><style>#app-loader{display:none!important}</style><main><h1>${escapeXml(meta.title.split(" | ")[0])}</h1><p>${escapeXml(meta.description)}</p><h2>Guides before you book</h2><ul>${guides.map(([slug, label]) => `<li><a href="/blogs/${slug}">${escapeXml(label)}</a></li>`).join("")}</ul></main></noscript>`
-      : "";
-    const html = routeHeadHtml(template, meta, `${site}${path === "/" ? "" : path}`);
-    await writeFile(join(directory, "index.html"), html.replace("</body>", fallback + "</body>"));
+
+    const html = routeHeadHtml(template, meta, publicPageUrl(site, path));
+    const isHub = ["/", "/applications/appliance-repair"].includes(path);
+    const serviceLinks = isHub ? Object.entries(applianceLandingPages).map(([url, page]) =>
+      `<li><a href="${url}/">${escapeXml(page.heading)}</a></li>`) : [];
+    if (path === "/") {
+      for (const service of services) {
+        if (safeSlug(service.slug)) serviceLinks.push(`<li><a href="/applications/${service.slug}/">${escapeXml(service.title)}</a></li>`);
+      }
+    }
+    const directoryLinks = serviceLinks.length ? `<h2>Services in Jaipur</h2><ul>${serviceLinks.join("")}</ul>` : "";
+    const guideLinks = guides.map(([slug, label]) =>
+      `<li><a href="/blogs/${slug}/">${escapeXml(label)}</a></li>`).join("");
+    const resources = guideLinks ? `<h2>Guides before you book</h2><ul>${guideLinks}</ul>` : "";
+    const preview = ["/", "/about", "/faqs", "/contact", "/applications/cleaning-services"].includes(path) || guides.length;
+    const body = `<h1>${escapeXml(meta.title.split(" | ")[0])}</h1><p>${escapeXml(meta.description)}</p>${directoryLinks}${resources}<a href="/blogs/">Browse service guides</a>`;
+    await writeFile(join(directory, "index.html"), preview ? withPreview(html, body) : html);
   }
 
   const routeSet = new Set(["/applications"]);
@@ -119,7 +139,7 @@ export async function generateRouteHeads() {
     if (servicePath === DRIVER_CATALOGUE_PATH) {
       const categoryIds = new Set(categoriesFor(service).map(row => idOf(row._id)));
       const childIds = new Set(children.filter(row => categoryIds.has(idOf(row.categoryId))).map(row => idOf(row._id)));
-      const options = plans.filter(row => childIds.has(idOf(row.childServiceId))).map(row => row.title);
+      const options = plans.filter(row => childIds.has(idOf(row.childServiceId)));
       const directory = join(dist, servicePath.slice(1));
       await mkdir(directory, { recursive: true });
       await writeFile(join(directory, "index.html"), driverCatalogueHtml(template, site, options));
@@ -127,7 +147,7 @@ export async function generateRouteHeads() {
       await writeRoute(servicePath, {
         title: `${service.title} | LocalPintu Jaipur`,
         description: service.shortDescription || `Explore ${String(service.title).toLowerCase()} services from LocalPintu in Jaipur. Check your location for current availability and booking options.`,
-      }, `${site}${servicePath}`);
+      }, publicPageUrl(site, servicePath));
     }
     for (const category of categoriesFor(service)) {
       if (!safeSlug(category.slug)) throw new Error(`Unsafe category slug: ${category.slug}`);
@@ -136,7 +156,7 @@ export async function generateRouteHeads() {
       await writeRoute(categoryPath, {
         title: `${category.title} | ${service.title} | LocalPintu`,
         description: category.description || `Explore ${String(category.title).toLowerCase()} options under ${String(service.title).toLowerCase()} from LocalPintu.`,
-      }, `${site}${servicePath}`, "noindex, follow");
+      }, publicPageUrl(site, servicePath), "noindex, follow");
       for (const child of children.filter(row => idOf(row.categoryId) === idOf(category._id))) {
         if (!safeSlug(child.slug)) throw new Error(`Unsafe child-service slug: ${child.slug}`);
         const childPath = `${categoryPath}/${child.slug}`;
@@ -144,7 +164,7 @@ export async function generateRouteHeads() {
         await writeRoute(childPath, {
           title: `${child.title} | ${service.title} | LocalPintu`,
           description: child.description || `Explore ${String(child.title).toLowerCase()} options from LocalPintu.`,
-        }, `${site}${servicePath}`, "noindex, follow");
+        }, publicPageUrl(site, servicePath), "noindex, follow");
         for (const plan of plans.filter(row => idOf(row.childServiceId) === idOf(child._id))) {
           if (!safeSlug(plan.slug)) throw new Error(`Unsafe service-plan slug: ${plan.slug}`);
           const planPath = `${childPath}/${plan.slug}`;
@@ -152,7 +172,7 @@ export async function generateRouteHeads() {
           await writeRoute(planPath, {
             title: `${plan.title} | ${child.title} | LocalPintu`,
             description: plan.description || `Review the ${plan.title} service plan from LocalPintu.`,
-          }, `${site}${servicePath}`, "noindex, follow");
+          }, publicPageUrl(site, servicePath), "noindex, follow");
         }
       }
     }

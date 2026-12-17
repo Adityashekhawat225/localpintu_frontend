@@ -1,0 +1,183 @@
+{
+  "before": [
+    {
+      "slug": "washing-machine-repair-in-jaipur-door-leak",
+      "keyword": "Washing Machine Repair in Jaipur",
+      "conflicts": [
+        "washing-machine-repair-in-jaipur"
+      ],
+      "bytes": [
+        25232,
+        51598,
+        96434
+      ]
+    },
+    {
+      "slug": "fridge-repair-in-jaipur-condensation",
+      "keyword": "Fridge Repair in Jaipur",
+      "conflicts": [
+        "fridge-repair-in-jaipur"
+      ],
+      "bytes": [
+        22440,
+        45364,
+        81658
+      ]
+    },
+    {
+      "slug": "ro-repair-in-jaipur-slow-refill",
+      "keyword": "RO Repair in Jaipur",
+      "conflicts": [
+        "ro-repair-in-jaipur"
+      ],
+      "bytes": [
+        20462,
+        43658,
+        83526
+      ]
+    },
+    {
+      "slug": "microwave-repair-in-jaipur-stops-mid-cycle",
+      "keyword": "Microwave Repair in Jaipur",
+      "conflicts": [],
+      "bytes": [
+        20616,
+        43588,
+        86442
+      ]
+    },
+    {
+      "slug": "geyser-repair-in-jaipur-hot-water-runs-out",
+      "keyword": "Geyser Repair in Jaipur",
+      "conflicts": [],
+      "bytes": [
+        18326,
+        39250,
+        76726
+      ]
+    },
+    {
+      "slug": "kitchen-chimney-repair-in-jaipur-rattle",
+      "keyword": "Kitchen Chimney Repair in Jaipur",
+      "conflicts": [],
+      "bytes": [
+        25834,
+        58878,
+        122604
+      ]
+    },
+    {
+      "slug": "ac-installation-and-uninstallation-in-jaipur",
+      "keyword": "AC Installation and Uninstallation in Jaipur",
+      "conflicts": [],
+      "bytes": [
+        21036,
+        46124,
+        89528
+      ]
+    },
+    {
+      "slug": "driver-service-near-me-jaipur-wedding",
+      "keyword": "Driver Service Near Me in Jaipur: Late-Night Wedding",
+      "conflicts": [],
+      "bytes": [
+        29592,
+        64394,
+        126148
+      ]
+    },
+    {
+      "slug": "driver-service-near-me-jaipur-airport",
+      "keyword": "Driver Service Near Me in Jaipur: Airport Pickup",
+      "conflicts": [],
+      "bytes": [
+        25228,
+        55552,
+        109996
+      ]
+    }
+  ],
+  "lab": [
+    {
+      "slug": "washing-machine-repair-in-jaipur-door-leak",
+      "performance": 76,
+      "accessibility": 100,
+      "lcpMs": 1956,
+      "cls": 0,
+      "tbtMs": 1150,
+      "accessibilityIssues": []
+    },
+    {
+      "slug": "fridge-repair-in-jaipur-condensation",
+      "performance": 93,
+      "accessibility": 100,
+      "lcpMs": 1804,
+      "cls": 0,
+      "tbtMs": 299,
+      "accessibilityIssues": []
+    },
+    {
+      "slug": "ro-repair-in-jaipur-slow-refill",
+      "performance": 93,
+      "accessibility": 100,
+      "lcpMs": 1968,
+      "cls": 0,
+      "tbtMs": 303,
+      "accessibilityIssues": []
+    },
+    {
+      "slug": "microwave-repair-in-jaipur-stops-mid-cycle",
+      "performance": 98,
+      "accessibility": 100,
+      "lcpMs": 1895,
+      "cls": 0,
+      "tbtMs": 128,
+      "accessibilityIssues": []
+    },
+    {
+      "slug": "geyser-repair-in-jaipur-hot-water-runs-out",
+      "performance": 95,
+      "accessibility": 100,
+      "lcpMs": 1861,
+      "cls": 0,
+      "tbtMs": 231,
+      "accessibilityIssues": []
+    },
+    {
+      "slug": "kitchen-chimney-repair-in-jaipur-rattle",
+      "performance": 94,
+      "accessibility": 100,
+      "lcpMs": 2023,
+      "cls": 0,
+      "tbtMs": 279,
+      "accessibilityIssues": []
+    },
+    {
+      "slug": "ac-installation-and-uninstallation-in-jaipur",
+      "performance": 98,
+      "accessibility": 100,
+      "lcpMs": 1811,
+      "cls": 0,
+      "tbtMs": 142,
+      "accessibilityIssues": []
+    },
+    {
+      "slug": "driver-service-near-me-jaipur-wedding",
+      "performance": 86,
+      "accessibility": 100,
+      "lcpMs": 1955,
+      "cls": 0,
+      "tbtMs": 509,
+      "accessibilityIssues": []
+    },
+    {
+      "slug": "driver-service-near-me-jaipur-airport",
+      "performance": 97,
+      "accessibility": 100,
+      "lcpMs": 1963,
+      "cls": 0,
+      "tbtMs": 165,
+      "accessibilityIssues": []
+    }
+  ]
+}

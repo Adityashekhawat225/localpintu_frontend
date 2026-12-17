@@ -1,0 +1,87 @@
+{
+  "environment": "Local Chrome Lighthouse mobile simulation, external HTTPS requests blocked. Not field data.",
+  "version": "13.4.1",
+  "rows": [
+    {
+      "slug": "washing-machine-repair-in-jaipur-door-leak",
+      "performance": 97,
+      "accessibility": 100,
+      "lcpMs": 1957,
+      "cls": 0,
+      "tbtMs": 168,
+      "accessibilityIssues": []
+    },
+    {
+      "slug": "fridge-repair-in-jaipur-condensation",
+      "performance": 94,
+      "accessibility": 100,
+      "lcpMs": 1805,
+      "cls": 0,
+      "tbtMs": 261,
+      "accessibilityIssues": []
+    },
+    {
+      "slug": "ro-repair-in-jaipur-slow-refill",
+      "performance": 95,
+      "accessibility": 100,
+      "lcpMs": 1805,
+      "cls": 0,
+      "tbtMs": 229,
+      "accessibilityIssues": []
+    },
+    {
+      "slug": "microwave-repair-in-jaipur-stops-mid-cycle",
+      "performance": 95,
+      "accessibility": 100,
+      "lcpMs": 1817,
+      "cls": 0,
+      "tbtMs": 255,
+      "accessibilityIssues": []
+    },
+    {
+      "slug": "geyser-repair-in-jaipur-hot-water-runs-out",
+      "performance": 94,
+      "accessibility": 100,
+      "lcpMs": 1655,
+      "cls": 0,
+      "tbtMs": 287,
+      "accessibilityIssues": []
+    },
+    {
+      "slug": "kitchen-chimney-repair-in-jaipur-rattle",
+      "performance": 95,
+      "accessibility": 100,
+      "lcpMs": 1959,
+      "cls": 0,
+      "tbtMs": 233,
+      "accessibilityIssues": []
+    },
+    {
+      "slug": "ac-installation-and-uninstallation-in-jaipur",
+      "performance": 94,
+      "accessibility": 100,
+      "lcpMs": 1807,
+      "cls": 0,
+      "tbtMs": 269,
+      "accessibilityIssues": []
+    },
+    {
+      "slug": "driver-service-near-me-jaipur-wedding",
+      "performance": 92,
+      "accessibility": 100,
+      "lcpMs": 1987,
+      "cls": 0,
+      "tbtMs": 317,
+      "accessibilityIssues": []
+    },
+    {
+      "slug": "driver-service-near-me-jaipur-airport",
+      "performance": 96,
+      "accessibility": 100,
+      "lcpMs": 1964,
+      "cls": 0,
+      "tbtMs": 210,
+      "accessibilityIssues": []
+    }
+  ]
+}

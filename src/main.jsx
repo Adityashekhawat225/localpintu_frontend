@@ -27,6 +27,7 @@ const root=document.getElementById("root");const application=(
 );
 
 
+if (root.hasAttribute("data-route-preview")) root.replaceChildren();
 if(root.hasChildNodes() && !root.hasAttribute("data-blog-snapshot"))hydrateRoot(root,application);else createRoot(root).render(application);
 
 

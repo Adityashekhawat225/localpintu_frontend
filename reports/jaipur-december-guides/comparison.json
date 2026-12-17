@@ -1,0 +1,498 @@
+{
+  "corpus": 117,
+  "rows": [
+    {
+      "slug": "washing-machine-repair-in-jaipur-door-leak",
+      "before": {
+        "slug": "washing-machine-repair-in-jaipur-door-leak",
+        "keyword": "Washing Machine Repair in Jaipur",
+        "conflicts": [
+          "washing-machine-repair-in-jaipur"
+        ],
+        "bytes": [
+          25232,
+          51598,
+          96434
+        ]
+      },
+      "after": "Washing machine door leak repair in Jaipur",
+      "bytes": [
+        21742,
+        44426,
+        84434
+      ],
+      "duplicates": [],
+      "headings": [
+        1,
+        2,
+        2,
+        2,
+        2,
+        3,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "faq": 4,
+      "schemas": [
+        "BlogPosting",
+        "BreadcrumbList",
+        "WebPage",
+        "ImageObject",
+        [
+          "Organization",
+          "HomeAndConstructionBusiness",
+          "LocalBusiness"
+        ]
+      ],
+      "articleInternalLinks": [
+        "/about/",
+        "/about/",
+        "/applications/appliance-repair/?category=washing-machine",
+        "/services/washing-machine-repair-jaipur/",
+        "/applications/appliance-repair/?category=washing-machine",
+        "/blogs/washing-machine-service-in-jaipur/",
+        "/applications/appliance-repair/?category=washing-machine"
+      ]
+    },
+    {
+      "slug": "fridge-repair-in-jaipur-condensation",
+      "before": {
+        "slug": "fridge-repair-in-jaipur-condensation",
+        "keyword": "Fridge Repair in Jaipur",
+        "conflicts": [
+          "fridge-repair-in-jaipur"
+        ],
+        "bytes": [
+          22440,
+          45364,
+          81658
+        ]
+      },
+      "after": "Fridge condensation repair in Jaipur",
+      "bytes": [
+        19892,
+        39072,
+        71870
+      ],
+      "duplicates": [],
+      "headings": [
+        1,
+        2,
+        2,
+        2,
+        2,
+        3,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "faq": 4,
+      "schemas": [
+        "BlogPosting",
+        "BreadcrumbList",
+        "WebPage",
+        "ImageObject",
+        [
+          "Organization",
+          "HomeAndConstructionBusiness",
+          "LocalBusiness"
+        ]
+      ],
+      "articleInternalLinks": [
+        "/about/",
+        "/about/",
+        "/applications/appliance-repair/?category=refrigerator",
+        "/services/refrigerator-repair-jaipur/",
+        "/applications/appliance-repair/?category=refrigerator",
+        "/blogs/fridge-repair-in-jaipur/",
+        "/applications/appliance-repair/?category=refrigerator"
+      ]
+    },
+    {
+      "slug": "ro-repair-in-jaipur-slow-refill",
+      "before": {
+        "slug": "ro-repair-in-jaipur-slow-refill",
+        "keyword": "RO Repair in Jaipur",
+        "conflicts": [
+          "ro-repair-in-jaipur"
+        ],
+        "bytes": [
+          20462,
+          43658,
+          83526
+        ]
+      },
+      "after": "Slow RO tank refill in Jaipur",
+      "bytes": [
+        17668,
+        37316,
+        72608
+      ],
+      "duplicates": [],
+      "headings": [
+        1,
+        2,
+        2,
+        2,
+        2,
+        3,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "faq": 4,
+      "schemas": [
+        "BlogPosting",
+        "BreadcrumbList",
+        "WebPage",
+        "ImageObject",
+        [
+          "Organization",
+          "HomeAndConstructionBusiness",
+          "LocalBusiness"
+        ]
+      ],
+      "articleInternalLinks": [
+        "/about/",
+        "/about/",
+        "/applications/appliance-repair/?category=water-purifier",
+        "/services/ro-service-jaipur/",
+        "/applications/appliance-repair/?category=water-purifier",
+        "/blogs/ro-repair-in-jaipur/",
+        "/applications/appliance-repair/?category=water-purifier"
+      ]
+    },
+    {
+      "slug": "microwave-repair-in-jaipur-stops-mid-cycle",
+      "before": {
+        "slug": "microwave-repair-in-jaipur-stops-mid-cycle",
+        "keyword": "Microwave Repair in Jaipur",
+        "conflicts": [],
+        "bytes": [
+          20616,
+          43588,
+          86442
+        ]
+      },
+      "after": "Microwave stops mid-cycle in Jaipur",
+      "bytes": [
+        17900,
+        37516,
+        75534
+      ],
+      "duplicates": [],
+      "headings": [
+        1,
+        2,
+        2,
+        2,
+        2,
+        3,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "faq": 4,
+      "schemas": [
+        "BlogPosting",
+        "BreadcrumbList",
+        "WebPage",
+        "ImageObject",
+        [
+          "Organization",
+          "HomeAndConstructionBusiness",
+          "LocalBusiness"
+        ]
+      ],
+      "articleInternalLinks": [
+        "/about/",
+        "/about/",
+        "/applications/appliance-repair/?category=microwave",
+        "/applications/appliance-repair/?category=microwave",
+        "/blogs/microwave-oven-repair-jaipur-turntable-stopped/",
+        "/applications/appliance-repair/?category=microwave"
+      ]
+    },
+    {
+      "slug": "geyser-repair-in-jaipur-hot-water-runs-out",
+      "before": {
+        "slug": "geyser-repair-in-jaipur-hot-water-runs-out",
+        "keyword": "Geyser Repair in Jaipur",
+        "conflicts": [],
+        "bytes": [
+          18326,
+          39250,
+          76726
+        ]
+      },
+      "after": "Geyser hot water runs out early in Jaipur",
+      "bytes": [
+        15784,
+        33562,
+        67118
+      ],
+      "duplicates": [],
+      "headings": [
+        1,
+        2,
+        2,
+        2,
+        2,
+        3,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "faq": 4,
+      "schemas": [
+        "BlogPosting",
+        "BreadcrumbList",
+        "WebPage",
+        "ImageObject",
+        [
+          "Organization",
+          "HomeAndConstructionBusiness",
+          "LocalBusiness"
+        ]
+      ],
+      "articleInternalLinks": [
+        "/about/",
+        "/about/",
+        "/applications/appliance-repair/?category=geyser",
+        "/services/geyser-service-jaipur/",
+        "/applications/appliance-repair/?category=geyser",
+        "/blogs/geyser-service-in-jaipur/",
+        "/applications/appliance-repair/?category=geyser"
+      ]
+    },
+    {
+      "slug": "kitchen-chimney-repair-in-jaipur-rattle",
+      "before": {
+        "slug": "kitchen-chimney-repair-in-jaipur-rattle",
+        "keyword": "Kitchen Chimney Repair in Jaipur",
+        "conflicts": [],
+        "bytes": [
+          25834,
+          58878,
+          122604
+        ]
+      },
+      "after": "Kitchen chimney rattling repair in Jaipur",
+      "bytes": [
+        22272,
+        51592,
+        108868
+      ],
+      "duplicates": [],
+      "headings": [
+        1,
+        2,
+        2,
+        2,
+        2,
+        3,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "faq": 4,
+      "schemas": [
+        "BlogPosting",
+        "BreadcrumbList",
+        "WebPage",
+        "ImageObject",
+        [
+          "Organization",
+          "HomeAndConstructionBusiness",
+          "LocalBusiness"
+        ]
+      ],
+      "articleInternalLinks": [
+        "/about/",
+        "/about/",
+        "/applications/appliance-repair/?category=kitchen-chimney",
+        "/services/chimney-service-jaipur/",
+        "/applications/appliance-repair/?category=kitchen-chimney",
+        "/blogs/kitchen-chimney-low-suction-jaipur/",
+        "/applications/appliance-repair/?category=kitchen-chimney"
+      ]
+    },
+    {
+      "slug": "ac-installation-and-uninstallation-in-jaipur",
+      "before": {
+        "slug": "ac-installation-and-uninstallation-in-jaipur",
+        "keyword": "AC Installation and Uninstallation in Jaipur",
+        "conflicts": [],
+        "bytes": [
+          21036,
+          46124,
+          89528
+        ]
+      },
+      "after": "AC Installation and Uninstallation in Jaipur",
+      "bytes": [
+        18184,
+        40580,
+        78850
+      ],
+      "duplicates": [],
+      "headings": [
+        1,
+        2,
+        2,
+        2,
+        2,
+        3,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "faq": 3,
+      "schemas": [
+        "BlogPosting",
+        "BreadcrumbList",
+        "WebPage",
+        "ImageObject",
+        [
+          "Organization",
+          "HomeAndConstructionBusiness",
+          "LocalBusiness"
+        ]
+      ],
+      "articleInternalLinks": [
+        "/about/",
+        "/about/",
+        "/applications/appliance-repair/?category=ac-repair-services",
+        "/services/ac-service-jaipur/",
+        "/applications/appliance-repair/?category=ac-repair-services",
+        "/blogs/ac-service-in-jaipur/",
+        "/applications/appliance-repair/?category=ac-repair-services"
+      ]
+    },
+    {
+      "slug": "driver-service-near-me-jaipur-wedding",
+      "before": {
+        "slug": "driver-service-near-me-jaipur-wedding",
+        "keyword": "Driver Service Near Me in Jaipur: Late-Night Wedding",
+        "conflicts": [],
+        "bytes": [
+          29592,
+          64394,
+          126148
+        ]
+      },
+      "after": "Driver Service Near Me in Jaipur: Late-Night Wedding",
+      "bytes": [
+        25712,
+        56054,
+        110568
+      ],
+      "duplicates": [],
+      "headings": [
+        1,
+        2,
+        2,
+        2,
+        2,
+        3,
+        2,
+        2,
+        3,
+        2,
+        2,
+        2
+      ],
+      "faq": 3,
+      "schemas": [
+        "BlogPosting",
+        "BreadcrumbList",
+        "WebPage",
+        "ImageObject",
+        [
+          "Organization",
+          "HomeAndConstructionBusiness",
+          "LocalBusiness"
+        ]
+      ],
+      "articleInternalLinks": [
+        "/about/",
+        "/about/",
+        "/applications/book-a-driver/",
+        "/blogs/hire-driver-in-jaipur/",
+        "/applications/book-a-driver/",
+        "/blogs/driver-service-near-me-jaipur-airport/",
+        "/applications/book-a-driver/"
+      ]
+    },
+    {
+      "slug": "driver-service-near-me-jaipur-airport",
+      "before": {
+        "slug": "driver-service-near-me-jaipur-airport",
+        "keyword": "Driver Service Near Me in Jaipur: Airport Pickup",
+        "conflicts": [],
+        "bytes": [
+          25228,
+          55552,
+          109996
+        ]
+      },
+      "after": "Driver Service Near Me in Jaipur: Airport Pickup",
+      "bytes": [
+        22018,
+        48086,
+        96442
+      ],
+      "duplicates": [],
+      "headings": [
+        1,
+        2,
+        2,
+        2,
+        2,
+        3,
+        2,
+        2,
+        3,
+        2,
+        2,
+        2
+      ],
+      "faq": 3,
+      "schemas": [
+        "BlogPosting",
+        "BreadcrumbList",
+        "WebPage",
+        "ImageObject",
+        [
+          "Organization",
+          "HomeAndConstructionBusiness",
+          "LocalBusiness"
+        ]
+      ],
+      "articleInternalLinks": [
+        "/about/",
+        "/about/",
+        "/applications/book-a-driver/",
+        "/blogs/hire-driver-in-jaipur/",
+        "/applications/book-a-driver/",
+        "/blogs/driver-service-near-me-jaipur-wedding/",
+        "/applications/book-a-driver/"
+      ]
+    }
+  ]
+}

@@ -41,7 +41,7 @@ async function gscPost(url, body) {
 const [mainSitemap, blogSitemap, robots] = await Promise.all(["sitemap.xml", "blog-sitemap.xml", "robots.txt"].map(source));
 const journal = applianceGuides ? await source(live ? "blogs" : "blogs/index.html") : null;
 const journalSlugs = journal?.status === 200
-  ? new Set(Array.from(journal.text.matchAll(/href="\/blogs\/([a-z0-9-]+)"/g), match => match[1]))
+  ? new Set(Array.from(journal.text.matchAll(/href="\/blogs\/([a-z0-9-]+)\/"/g), match => match[1]))
   : new Set();
 const publicSlugs = !live ? null : applianceGuides ? journalSlugs
   : new Set((await (await request(`${api}/blogs`)).json()).blogs.map(blog => blog.slug));
@@ -69,7 +69,7 @@ async function checkBuiltApplianceGuide({ article, html, slug, canonical, schema
   for (const sitemap of [mainSitemap, blogSitemap]) {
     check(sitemap.text.split(`<loc>${canonical}</loc>`).length === 2, "Canonical is missing or repeated in a sitemap");
   }
-  const category = article.match(/href="\/applications\/appliance-repair\?category=([a-z-]+)"/)?.[1];
+  const category = article.match(/href="\/applications\/appliance-repair\/?\?category=([a-z-]+)"/)?.[1];
   const [introHeading, openingAnswer] = blogBlocks(saved?.content);
   const renderedCopy = unescapeHtml(article.replace(/<[^>]+>/g, " ").replace(/\s+/g, " "));
   check(introHeading?.level === 2 && openingAnswer?.type === "paragraph" &&
@@ -82,9 +82,9 @@ async function checkBuiltApplianceGuide({ article, html, slug, canonical, schema
     /exact pincode/i.test(renderedCopy) && category),
   "Missing Jaipur keyword, contextual terms or pincode-based booking guidance");
   check(article.includes("Household examples and technician illustrations are illustrative."), "Editorial sourcing and illustration disclosure missing");
-  const booking = article.match(/data-blog-event="book_service_click" href="(\/applications\/appliance-repair\?category=[a-z-]+)">Check availability for [^<]+/)?.[1];
-  const authoredBooking = saved?.content?.match(/\]\((\/applications\/appliance-repair\?category=[a-z-]+)\)/)?.[1];
-  check(Boolean(booking && booking === authoredBooking), "Static booking CTA differs from the authored appliance category");
+  const booking = article.match(/data-blog-event="book_service_click" href="(\/applications\/appliance-repair\/?\?category=[a-z-]+)">Check availability for [^<]+/)?.[1];
+  const authoredBooking = saved?.content?.match(/\]\((\/applications\/appliance-repair\/?\?category=[a-z-]+)\)/)?.[1];
+  check(Boolean(booking && booking.replace("/?", "?") === authoredBooking), "Static booking CTA differs from the authored appliance category");
   const files = [
     "about/index.html", "contact/index.html", "applications/appliance-repair/index.html",
     ...(category ? [`applications/appliance-repair/${category}/index.html`] : []),
@@ -136,7 +136,7 @@ function checkGuideLink(target) {
 }
 const rows = [];
 for (const slug of slugs) {
-  const canonical = `${site}/blogs/${slug}`;
+  const canonical = `${site}/blogs/${slug}/`;
   const issues = [];
   const result = { slug, issues };
   const check = (condition, issue) => { if (!condition) issues.push(issue); };
@@ -149,7 +149,7 @@ for (const slug of slugs) {
     entry.includes(`<image:loc>${site}/blog-images/${slug}-1200.webp</image:loc>`)), "Article cover missing from blog sitemap");
   check(robots.status === 200 && robots.text.includes(`${site}/blog-sitemap.xml`), "Blog sitemap missing from robots.txt");
   try {
-    const { status, text: html, redirected, finalUrl, robotsHeader } = await source(live ? `blogs/${slug}` : `blogs/${slug}/index.html`);
+    const { status, text: html, redirected, finalUrl, robotsHeader } = await source(live ? `blogs/${slug}/` : `blogs/${slug}/index.html`);
     result.status = status;
     if (live) {
       result.redirected = redirected;
@@ -160,10 +160,10 @@ for (const slug of slugs) {
         if (process.argv.includes("--slash-forms")) {
           const alias = await source(`blogs/${slug}/`);
           result.slashForm = { status: alias.status, finalUrl: alias.finalUrl, redirected: alias.redirected };
-          check(alias.status === 200 && !alias.redirected && alias.finalUrl === canonical + "/", "Slash form did not serve directly");
+          check(alias.status === 200 && !alias.redirected && alias.finalUrl === canonical, "Slash form did not serve directly");
           check(!/\b(?:noindex|none)\b/i.test(alias.robotsHeader || ""), "Slash form has a blocking X-Robots-Tag");
           check(alias.text.includes(`rel="canonical" href="${canonical}"`) && alias.text.includes('id="blog-snapshot-data"'),
-            "Slash form does not serve the target article and its no-slash canonical");
+            "Slash form does not serve the target article and its canonical");
         }
       }
     }
@@ -206,12 +206,12 @@ for (const slug of slugs) {
           check(result.outbound.length > 0 && result.outbound.every(link => link.ok), "Missing or unreachable outbound reference");
         }
       }
-      const guides = [...new Set([...article.matchAll(/href="(\/blogs\/[a-z0-9-]+)"/g)].map(match => match[1]))];
+      const guides = [...new Set([...article.matchAll(/href="(\/blogs\/[a-z0-9-]+)\/"/g)].map(match => match[1]))];
       result.guideLinks = guides;
       check(guides.length >= 2, "Expected a locality guide and an appliance pillar link in the article");
       const linkResults = await Promise.all(guides.map(checkGuideLink));
       guides.forEach((target, index) => check(linkResults[index], `Unavailable linked guide: ${target}`));
-      check(/href="\/applications\/appliance-repair\?category=[a-z-]+"/.test(article), "Appliance category booking link missing");
+      check(/href="\/applications\/appliance-repair\/?\?category=[a-z-]+"/.test(article), "Appliance category booking link missing");
       check([480, 800, 1200].every(width => html.includes(`${slug}-${width}.webp`)), "Responsive images missing");
       if (applianceGuides) check(article.includes(`alt="${applianceCovers[slug]}"`), "Descriptive cover alt text missing");
       const raw = html.match(/<script type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/)?.[1];

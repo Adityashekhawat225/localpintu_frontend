@@ -13,6 +13,8 @@ import "../styles/Home/lowerHomeRefresh.css";
 const exploreLinks = [
   ["About LocalPintu", "/about"],
   ["All services", "/#home-services"],
+  ["Driver hire in Jaipur", "/applications/book-a-driver"],
+  ["Compare driver charges", "/blogs/hire-driver-in-jaipur"],
   ["Expert guides", "/blogs"],
   ["FAQs", "/faqs"],
   ["Contact us", "/contact"],
