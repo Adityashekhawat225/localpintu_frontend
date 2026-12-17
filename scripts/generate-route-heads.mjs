@@ -103,7 +103,7 @@ export async function generateRouteHeads() {
       // downloading the storefront bundle used by the booking selector.
       const html = routeHeadHtml(template, meta, canonical)
         .replace(/\s*<script\b[^>]*type="module"[^>]*><\/script>/gi, "")
-        .replace(/\s*<link\b[^>]*rel="(?:modulepreload|stylesheet)"[^>]*href="\/assets\/[^"]+"[^>]*>/gi, "")
+        .replace(/\s*<link\b[^>]*rel="modulepreload"[^>]*href="\/assets\/[^"]+"[^>]*>/gi, "")
         .replace(/<div id="app-loader"[\s\S]*?(?=<div id="root"><\/div>)/, "")
         .replace("</head>", `<script type="application/ld+json" data-rh="true">${serializeSchema(schema)}</script>${styles}</head>`)
         .replace('<div id="root"></div>', `<div id="root">${content}</div>`);
