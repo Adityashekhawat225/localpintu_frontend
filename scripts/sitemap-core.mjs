@@ -1,15 +1,13 @@
 import { publicPageUrl } from "../src/utils/routeSeoPolicy.js";
 import { redirectedBlogSlugs } from "../src/data/blogRedirects.js";
-import { applianceLandingPages } from "../src/data/applianceLandingPages.js";
 
 export const escapeXml = value => String(value).replace(/[&<>"']/g, char => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&apos;" }[char]));
 export function sitemapXml({ services, blogs, site, includeBlogs = false }) {
   if (!Array.isArray(services) || !Array.isArray(blogs)) throw new Error("Sitemap: invalid API response; existing sitemap retained.");
-  const urls = new Map(["/", "/about", "/faqs", "/contact", ...Object.keys(applianceLandingPages)].map(path => [path, null]));
-  for (const entry of services.filter(item => item.isActive !== false)) {
-    if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(entry.slug || "")) throw new Error("Sitemap: invalid applications slug");
-    urls.set(`/applications/${entry.slug}`, entry.updatedAt || entry.createdAt);
-  }
+  // Keep the root sitemap limited to the core website pages. Service/application
+  // routes and articles have their own discovery paths and must not be mixed into
+  // this sitemap.
+  const urls = new Map(["/", "/about", "/faqs", "/contact"].map(path => [path, null]));
   if (includeBlogs) {
     for (const entry of blogs.filter(item => item.isActive !== false && !redirectedBlogSlugs.has(item.slug))) {
       if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(entry.slug || "")) throw new Error("Sitemap: invalid blogs slug");
