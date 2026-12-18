@@ -7,7 +7,16 @@ export function sitemapXml({ services, blogs, site, includeBlogs = false }) {
   // Keep the root sitemap limited to the core website pages. Service/application
   // routes and articles have their own discovery paths and must not be mixed into
   // this sitemap.
-  const urls = new Map(["/", "/about", "/faqs", "/contact"].map(path => [path, null]));
+  const urls = new Map([
+    "/",
+    "/about",
+    "/faqs",
+    "/contact",
+    "/applications/appliance-repair",
+    "/applications/book-a-driver",
+    "/applications/home-repair",
+    "/applications/cleaning-services",
+  ].map(path => [path, null]));
   if (includeBlogs) {
     for (const entry of blogs.filter(item => item.isActive !== false && !redirectedBlogSlugs.has(item.slug))) {
       if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(entry.slug || "")) throw new Error("Sitemap: invalid blogs slug");

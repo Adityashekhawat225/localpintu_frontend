@@ -13,8 +13,8 @@ assert.equal(routeRobots({ isPrivate: true, search: "?utm_source=google" }), "no
 assert.equal(routeRobots({ isKnown: false, search: "?category=ac" }), "noindex, nofollow");
 assert.throws(() => sitemapXml({ services: null, blogs: [], site: "https://localpintu.com" }));
 const xml = sitemapXml({ services: [{ slug: "appliance-repair" }, { slug: "disabled", isActive: false }], blogs: [{ slug: "care-guide", updatedAt: "bad date" }], site: "https://localpintu.com" });
-for (const path of ["/", "/about", "/faqs", "/contact"]) assert.ok(xml.includes(`${path === "/" ? "https://localpintu.com/" : `https://localpintu.com${path}/`}</loc>`));
-assert.ok(!xml.includes("/applications/") && !xml.includes("/services/") && !xml.includes("/blogs/"));
+for (const path of ["/", "/about", "/faqs", "/contact", "/applications/appliance-repair", "/applications/book-a-driver", "/applications/home-repair", "/applications/cleaning-services"]) assert.ok(xml.includes(`${path === "/" ? "https://localpintu.com/" : `https://localpintu.com${path}/`}</loc>`));
+assert.ok(!xml.includes("/services/") && !xml.includes("/blogs/"));
 assert.ok(!xml.includes("disabled") && !xml.includes("Invalid Date"));
 const aliasXml = sitemapXml({ services: [], blogs: [
   { slug: "best-washing-machine-repair-service-in-jaipur" },
