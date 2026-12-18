@@ -9,7 +9,7 @@ const out = new URL("../reports/jaipur-december-guides/", import.meta.url);
 await mkdir(out, { recursive: true });
 const read = path => readFile(new URL(path, dist), "utf8");
 const site = "https://localpintu.com";
-const urls = [...(await read("sitemap.xml")).matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1]);
+const urls = [...(await read("blog-sitemap.xml")).matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1]);
 const articles = new Map();
 const inbound = new Map();
 function tokens(text) {

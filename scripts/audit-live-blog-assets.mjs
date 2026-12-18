@@ -1,6 +1,6 @@
 import { writeFile, mkdir } from "node:fs/promises";
 const origin = "https://localpintu.com";
-const sitemap = await (await fetch(`${origin}/sitemap.xml`, { signal: AbortSignal.timeout(20000) })).text();
+const sitemap = await (await fetch(`${origin}/blog-sitemap.xml`, { signal: AbortSignal.timeout(20000) })).text();
 const urls = [...sitemap.matchAll(/<loc>(https:\/\/localpintu\.com\/blogs\/[^<]+)<\/loc>/g)].map(match => match[1]);
 const rows = [];
 let cursor = 0;

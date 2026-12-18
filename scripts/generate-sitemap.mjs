@@ -13,6 +13,6 @@ const get = async path => {
   return response.json();
 };
 const [catalogue, journal] = await Promise.all([get("/appliance-services"), get("/blogs")]);
-const xml = sitemapXml({ services: catalogue.services, blogs: addJaipurJournalGuides(journal.blogs), site });
+const xml = sitemapXml({ services: catalogue.services, blogs: addJaipurJournalGuides(journal.blogs), site, includeBlogs: false });
 await writeFile(new URL("../public/sitemap.xml", import.meta.url), xml);
 console.log(`SEO sitemap: ${(xml.match(/<loc>/g) || []).length} canonical URLs generated.`);

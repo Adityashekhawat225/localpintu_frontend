@@ -20,7 +20,7 @@ const rows=[];
 for(const guide of movingGuides){
   const path="/blogs/"+guide.slug+"/",url=site+path;
   const html=await read(path.slice(1)+"index.html");
-  for(const map of [main,blog]) assert.equal(map.split("<loc>"+url+"</loc>").length,2,url);
+  assert.equal(blog.split("<loc>"+url+"</loc>").length,2,url);
   for(const [,rule] of robots.matchAll(/^Disallow:\s*(\S+)/gm)) assert.ok(!path.startsWith(rule),rule);
   assert.equal(html.match(/rel="canonical" href="([^"]+)"/)?.[1],url);
   assert.ok(html.includes(guide.metaDescription),url);

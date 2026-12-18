@@ -1,18 +1,15 @@
 {
   "checked": 117,
-  "passed": 62,
-  "failed": 55,
+  "passed": 117,
+  "failed": 0,
   "rows": [
     {
       "url": "https://localpintu.com/blogs/washing-machine-repair-in-jaipur-door-leak/",
       "slug": "washing-machine-repair-in-jaipur-door-leak",
       "status": 200,
-      "issues": [
-        "missing module",
-        "missing stylesheet"
-      ],
-      "module": false,
-      "stylesheet": false,
+      "issues": [],
+      "module": true,
+      "stylesheet": true,
       "snapshot": true,
       "canonical": "https://localpintu.com/blogs/washing-machine-repair-in-jaipur-door-leak/"
     },
@@ -20,12 +17,9 @@
       "url": "https://localpintu.com/blogs/fridge-repair-in-jaipur-condensation/",
       "slug": "fridge-repair-in-jaipur-condensation",
       "status": 200,
-      "issues": [
-        "missing module",
-        "missing stylesheet"
-      ],
-      "module": false,
-      "stylesheet": false,
+      "issues": [],
+      "module": true,
+      "stylesheet": true,
       "snapshot": true,
       "canonical": "https://localpintu.com/blogs/fridge-repair-in-jaipur-condensation/"
     },
@@ -33,12 +27,9 @@
       "url": "https://localpintu.com/blogs/ro-repair-in-jaipur-slow-refill/",
       "slug": "ro-repair-in-jaipur-slow-refill",
       "status": 200,
-      "issues": [
-        "missing module",
-        "missing stylesheet"
-      ],
-      "module": false,
-      "stylesheet": false,
+      "issues": [],
+      "module": true,
+      "stylesheet": true,
       "snapshot": true,
       "canonical": "https://localpintu.com/blogs/ro-repair-in-jaipur-slow-refill/"
     },
@@ -46,12 +37,9 @@
       "url": "https://localpintu.com/blogs/microwave-repair-in-jaipur-stops-mid-cycle/",
       "slug": "microwave-repair-in-jaipur-stops-mid-cycle",
       "status": 200,
-      "issues": [
-        "missing module",
-        "missing stylesheet"
-      ],
-      "module": false,
-      "stylesheet": false,
+      "issues": [],
+      "module": true,
+      "stylesheet": true,
       "snapshot": true,
       "canonical": "https://localpintu.com/blogs/microwave-repair-in-jaipur-stops-mid-cycle/"
     },
@@ -59,12 +47,9 @@
       "url": "https://localpintu.com/blogs/geyser-repair-in-jaipur-hot-water-runs-out/",
       "slug": "geyser-repair-in-jaipur-hot-water-runs-out",
       "status": 200,
-      "issues": [
-        "missing module",
-        "missing stylesheet"
-      ],
-      "module": false,
-      "stylesheet": false,
+      "issues": [],
+      "module": true,
+      "stylesheet": true,
       "snapshot": true,
       "canonical": "https://localpintu.com/blogs/geyser-repair-in-jaipur-hot-water-runs-out/"
     },
@@ -72,12 +57,9 @@
       "url": "https://localpintu.com/blogs/kitchen-chimney-repair-in-jaipur-rattle/",
       "slug": "kitchen-chimney-repair-in-jaipur-rattle",
       "status": 200,
-      "issues": [
-        "missing module",
-        "missing stylesheet"
-      ],
-      "module": false,
-      "stylesheet": false,
+      "issues": [],
+      "module": true,
+      "stylesheet": true,
       "snapshot": true,
       "canonical": "https://localpintu.com/blogs/kitchen-chimney-repair-in-jaipur-rattle/"
     },
@@ -85,12 +67,9 @@
       "url": "https://localpintu.com/blogs/ac-installation-and-uninstallation-in-jaipur/",
       "slug": "ac-installation-and-uninstallation-in-jaipur",
       "status": 200,
-      "issues": [
-        "missing module",
-        "missing stylesheet"
-      ],
-      "module": false,
-      "stylesheet": false,
+      "issues": [],
+      "module": true,
+      "stylesheet": true,
       "snapshot": true,
       "canonical": "https://localpintu.com/blogs/ac-installation-and-uninstallation-in-jaipur/"
     },
@@ -98,12 +77,9 @@
       "url": "https://localpintu.com/blogs/driver-service-near-me-jaipur-wedding/",
       "slug": "driver-service-near-me-jaipur-wedding",
       "status": 200,
-      "issues": [
-        "missing module",
-        "missing stylesheet"
-      ],
-      "module": false,
-      "stylesheet": false,
+      "issues": [],
+      "module": true,
+      "stylesheet": true,
       "snapshot": true,
       "canonical": "https://localpintu.com/blogs/driver-service-near-me-jaipur-wedding/"
     },
@@ -111,12 +87,9 @@
       "url": "https://localpintu.com/blogs/driver-service-near-me-jaipur-airport/",
       "slug": "driver-service-near-me-jaipur-airport",
       "status": 200,
-      "issues": [
-        "missing module",
-        "missing stylesheet"
-      ],
-      "module": false,
-      "stylesheet": false,
+      "issues": [],
+      "module": true,
+      "stylesheet": true,
       "snapshot": true,
       "canonical": "https://localpintu.com/blogs/driver-service-near-me-jaipur-airport/"
     },
@@ -124,12 +97,9 @@
       "url": "https://localpintu.com/blogs/hire-driver-in-jaipur/",
       "slug": "hire-driver-in-jaipur",
       "status": 200,
-      "issues": [
-        "missing module",
-        "missing stylesheet"
-      ],
-      "module": false,
-      "stylesheet": false,
+      "issues": [],
+      "module": true,
+      "stylesheet": true,
       "snapshot": true,
       "canonical": "https://localpintu.com/blogs/hire-driver-in-jaipur/"
     },
@@ -137,12 +107,9 @@
       "url": "https://localpintu.com/blogs/driver-service-in-jaipur/",
       "slug": "driver-service-in-jaipur",
       "status": 200,
-      "issues": [
-        "missing module",
-        "missing stylesheet"
-      ],
-      "module": false,
-      "stylesheet": false,
+      "issues": [],
+      "module": true,
+      "stylesheet": true,
       "snapshot": true,
       "canonical": "https://localpintu.com/blogs/driver-service-in-jaipur/"
     },
@@ -150,12 +117,9 @@
       "url": "https://localpintu.com/blogs/personal-driver-in-jaipur/",
       "slug": "personal-driver-in-jaipur",
       "status": 200,
-      "issues": [
-        "missing module",
-        "missing stylesheet"
-      ],
-      "module": false,
-      "stylesheet": false,
+      "issues": [],
+      "module": true,
+      "stylesheet": true,
       "snapshot": true,
       "canonical": "https://localpintu.com/blogs/personal-driver-in-jaipur/"
     },
@@ -163,12 +127,9 @@
       "url": "https://localpintu.com/blogs/hourly-driver-hire-in-jaipur/",
       "slug": "hourly-driver-hire-in-jaipur",
       "status": 200,
-      "issues": [
-        "missing module",
-        "missing stylesheet"
-      ],
-      "module": false,
-      "stylesheet": false,
+      "issues": [],
+      "module": true,
+      "stylesheet": true,
       "snapshot": true,
       "canonical": "https://localpintu.com/blogs/hourly-driver-hire-in-jaipur/"
     },
@@ -176,12 +137,9 @@
       "url": "https://localpintu.com/blogs/full-day-driver-service-in-jaipur/",
       "slug": "full-day-driver-service-in-jaipur",
       "status": 200,
-      "issues": [
-        "missing module",
-        "missing stylesheet"
-      ],
-      "module": false,
-      "stylesheet": false,
+      "issues": [],
+      "module": true,
+      "stylesheet": true,
       "snapshot": true,
       "canonical": "https://localpintu.com/blogs/full-day-driver-service-in-jaipur/"
     },
@@ -189,12 +147,9 @@
       "url": "https://localpintu.com/blogs/outstation-driver-service-in-jaipur/",
       "slug": "outstation-driver-service-in-jaipur",
       "status": 200,
-      "issues": [
-        "missing module",
-        "missing stylesheet"
-      ],
-      "module": false,
-      "stylesheet": false,
+      "issues": [],
+      "module": true,
+      "stylesheet": true,
       "snapshot": true,
       "canonical": "https://localpintu.com/blogs/outstation-driver-service-in-jaipur/"
     },
@@ -202,12 +157,9 @@
       "url": "https://localpintu.com/blogs/car-driver-on-rent-in-jaipur/",
       "slug": "car-driver-on-rent-in-jaipur",
       "status": 200,
-      "issues": [
-        "missing module",
-        "missing stylesheet"
-      ],
-      "module": false,
-      "stylesheet": false,
+      "issues": [],
+      "module": true,
+      "stylesheet": true,
       "snapshot": true,
       "canonical": "https://localpintu.com/blogs/car-driver-on-rent-in-jaipur/"
     },
@@ -215,12 +167,9 @@
       "url": "https://localpintu.com/blogs/washing-machine-repair-jaipur-water-left-in-drum/",
       "slug": "washing-machine-repair-jaipur-water-left-in-drum",
       "status": 200,
-      "issues": [
-        "missing module",
-        "missing stylesheet"
-      ],
-      "module": false,
-      "stylesheet": false,
+      "issues": [],
+      "module": true,
+      "stylesheet": true,
       "snapshot": true,
       "canonical": "https://localpintu.com/blogs/washing-machine-repair-jaipur-water-left-in-drum/"
     },
@@ -228,12 +177,9 @@
       "url": "https://localpintu.com/blogs/fridge-repair-jaipur-door-not-sealing/",
       "slug": "fridge-repair-jaipur-door-not-sealing",
       "status": 200,
-      "issues": [
-        "missing module",
-        "missing stylesheet"
-      ],
-      "module": false,
-      "stylesheet": false,
+      "issues": [],
+      "module": true,
+      "stylesheet": true,
       "snapshot": true,
       "canonical": "https://localpintu.com/blogs/fridge-repair-jaipur-door-not-sealing/"
     },
@@ -241,12 +187,9 @@
       "url": "https://localpintu.com/blogs/microwave-oven-repair-jaipur-turntable-stopped/",
       "slug": "microwave-oven-repair-jaipur-turntable-stopped",
       "status": 200,
-      "issues": [
-        "missing module",
-        "missing stylesheet"
-      ],
-      "module": false,
-      "stylesheet": false,
+      "issues": [],
+      "module": true,
+      "stylesheet": true,
       "snapshot": true,
       "canonical": "https://localpintu.com/blogs/microwave-oven-repair-jaipur-turntable-stopped/"
     },
@@ -254,12 +197,9 @@
       "url": "https://localpintu.com/blogs/geyser-repair-jaipur-repeated-power-trips/",
       "slug": "geyser-repair-jaipur-repeated-power-trips",
       "status": 200,
-      "issues": [
-        "missing module",
-        "missing stylesheet"
-      ],
-      "module": false,
-      "stylesheet": false,
+      "issues": [],
+      "module": true,
+      "stylesheet": true,
       "snapshot": true,
       "canonical": "https://localpintu.com/blogs/geyser-repair-jaipur-repeated-power-trips/"
     },
@@ -267,12 +207,9 @@
       "url": "https://localpintu.com/blogs/ro-service-jaipur-filter-service-record/",
       "slug": "ro-service-jaipur-filter-service-record",
       "status": 200,
-      "issues": [
-        "missing module",
-        "missing stylesheet"
-      ],
-      "module": false,
-      "stylesheet": false,
+      "issues": [],
+      "module": true,
+      "stylesheet": true,
       "snapshot": true,
       "canonical": "https://localpintu.com/blogs/ro-service-jaipur-filter-service-record/"
     },
@@ -280,12 +217,9 @@
       "url": "https://localpintu.com/blogs/washing-machine-service-jaipur-detergent-residue/",
       "slug": "washing-machine-service-jaipur-detergent-residue",
       "status": 200,
-      "issues": [
-        "missing module",
-        "missing stylesheet"
-      ],
-      "module": false,
-      "stylesheet": false,
+      "issues": [],
+      "module": true,
+      "stylesheet": true,
       "snapshot": true,
       "canonical": "https://localpintu.com/blogs/washing-machine-service-jaipur-detergent-residue/"
     },
@@ -293,12 +227,9 @@
       "url": "https://localpintu.com/blogs/refrigerator-repair-jaipur-uneven-compartment-cooling/",
       "slug": "refrigerator-repair-jaipur-uneven-compartment-cooling",
       "status": 200,
-      "issues": [
-        "missing module",
-        "missing stylesheet"
-      ],
-      "module": false,
-      "stylesheet": false,
+      "issues": [],
+      "module": true,
+      "stylesheet": true,
       "snapshot": true,
       "canonical": "https://localpintu.com/blogs/refrigerator-repair-jaipur-uneven-compartment-cooling/"
     },
@@ -306,12 +237,9 @@
       "url": "https://localpintu.com/blogs/microwave-repair-jaipur-unresponsive-keypad/",
       "slug": "microwave-repair-jaipur-unresponsive-keypad",
       "status": 200,
-      "issues": [
-        "missing module",
-        "missing stylesheet"
-      ],
-      "module": false,
-      "stylesheet": false,
+      "issues": [],
+      "module": true,
+      "stylesheet": true,
       "snapshot": true,
       "canonical": "https://localpintu.com/blogs/microwave-repair-jaipur-unresponsive-keypad/"
     },
@@ -319,12 +247,9 @@
       "url": "https://localpintu.com/blogs/geyser-service-jaipur-hot-water-runs-out/",
       "slug": "geyser-service-jaipur-hot-water-runs-out",
       "status": 200,
-      "issues": [
-        "missing module",
-        "missing stylesheet"
-      ],
-      "module": false,
-      "stylesheet": false,
+      "issues": [],
+      "module": true,
+      "stylesheet": true,
       "snapshot": true,
       "canonical": "https://localpintu.com/blogs/geyser-service-jaipur-hot-water-runs-out/"
     },
@@ -332,12 +257,9 @@
       "url": "https://localpintu.com/blogs/ro-repair-jaipur-low-tap-flow/",
       "slug": "ro-repair-jaipur-low-tap-flow",
       "status": 200,
-      "issues": [
-        "missing module",
-        "missing stylesheet"
-      ],
-      "module": false,
-      "stylesheet": false,
+      "issues": [],
+      "module": true,
+      "stylesheet": true,
       "snapshot": true,
       "canonical": "https://localpintu.com/blogs/ro-repair-jaipur-low-tap-flow/"
     },
@@ -345,12 +267,9 @@
       "url": "https://localpintu.com/blogs/samsung-washing-machine-repair-jaipur-error-code-visit/",
       "slug": "samsung-washing-machine-repair-jaipur-error-code-visit",
       "status": 200,
-      "issues": [
-        "missing module",
-        "missing stylesheet"
-      ],
-      "module": false,
-      "stylesheet": false,
+      "issues": [],
+      "module": true,
+      "stylesheet": true,
       "snapshot": true,
       "canonical": "https://localpintu.com/blogs/samsung-washing-machine-repair-jaipur-error-code-visit/"
     },
@@ -358,12 +277,9 @@
       "url": "https://localpintu.com/blogs/lg-refrigerator-repair-jaipur-clicking-noise/",
       "slug": "lg-refrigerator-repair-jaipur-clicking-noise",
       "status": 200,
-      "issues": [
-        "missing module",
-        "missing stylesheet"
-      ],
-      "module": false,
-      "stylesheet": false,
+      "issues": [],
+      "module": true,
+      "stylesheet": true,
       "snapshot": true,
       "canonical": "https://localpintu.com/blogs/lg-refrigerator-repair-jaipur-clicking-noise/"
     },
@@ -371,12 +287,9 @@
       "url": "https://localpintu.com/blogs/ifb-microwave-repair-jaipur-convection-mode-fault/",
       "slug": "ifb-microwave-repair-jaipur-convection-mode-fault",
       "status": 200,
-      "issues": [
-        "missing module",
-        "missing stylesheet"
-      ],
-      "module": false,
-      "stylesheet": false,
+      "issues": [],
+      "module": true,
+      "stylesheet": true,
       "snapshot": true,
       "canonical": "https://localpintu.com/blogs/ifb-microwave-repair-jaipur-convection-mode-fault/"
     },
@@ -384,12 +297,9 @@
       "url": "https://localpintu.com/blogs/electric-geyser-service-jaipur-replacement-site-readiness/",
       "slug": "electric-geyser-service-jaipur-replacement-site-readiness",
       "status": 200,
-      "issues": [
-        "missing module",
-        "missing stylesheet"
-      ],
-      "module": false,
-      "stylesheet": false,
+      "issues": [],
+      "module": true,
+      "stylesheet": true,
       "snapshot": true,
       "canonical": "https://localpintu.com/blogs/electric-geyser-service-jaipur-replacement-site-readiness/"
     },
@@ -397,12 +307,9 @@
       "url": "https://localpintu.com/blogs/kent-ro-service-jaipur-filter-alarm-checklist/",
       "slug": "kent-ro-service-jaipur-filter-alarm-checklist",
       "status": 200,
-      "issues": [
-        "missing module",
-        "missing stylesheet"
-      ],
-      "module": false,
-      "stylesheet": false,
+      "issues": [],
+      "module": true,
+      "stylesheet": true,
       "snapshot": true,
       "canonical": "https://localpintu.com/blogs/kent-ro-service-jaipur-filter-alarm-checklist/"
     },
@@ -410,12 +317,9 @@
       "url": "https://localpintu.com/blogs/kitchen-chimney-repair-jaipur-fan-noise/",
       "slug": "kitchen-chimney-repair-jaipur-fan-noise",
       "status": 200,
-      "issues": [
-        "missing module",
-        "missing stylesheet"
-      ],
-      "module": false,
-      "stylesheet": false,
+      "issues": [],
+      "module": true,
+      "stylesheet": true,
       "snapshot": true,
       "canonical": "https://localpintu.com/blogs/kitchen-chimney-repair-jaipur-fan-noise/"
     },
@@ -423,12 +327,9 @@
       "url": "https://localpintu.com/blogs/kitchen-chimney-service-jaipur-baffle-filter-care/",
       "slug": "kitchen-chimney-service-jaipur-baffle-filter-care",
       "status": 200,
-      "issues": [
-        "missing module",
-        "missing stylesheet"
-      ],
-      "module": false,
-      "stylesheet": false,
+      "issues": [],
+      "module": true,
+      "stylesheet": true,
       "snapshot": true,
       "canonical": "https://localpintu.com/blogs/kitchen-chimney-service-jaipur-baffle-filter-care/"
     },
@@ -436,12 +337,9 @@
       "url": "https://localpintu.com/blogs/kitchen-chimney-installation-jaipur-duct-and-mounting-checklist/",
       "slug": "kitchen-chimney-installation-jaipur-duct-and-mounting-checklist",
       "status": 200,
-      "issues": [
-        "missing module",
-        "missing stylesheet"
-      ],
-      "module": false,
-      "stylesheet": false,
+      "issues": [],
+      "module": true,
+      "stylesheet": true,
       "snapshot": true,
       "canonical": "https://localpintu.com/blogs/kitchen-chimney-installation-jaipur-duct-and-mounting-checklist/"
     },
@@ -449,12 +347,9 @@
       "url": "https://localpintu.com/blogs/kitchen-chimney-repair-and-cleaning-jaipur-grease-and-weak-suction/",
       "slug": "kitchen-chimney-repair-and-cleaning-jaipur-grease-and-weak-suction",
       "status": 200,
-      "issues": [
-        "missing module",
-        "missing stylesheet"
-      ],
-      "module": false,
-      "stylesheet": false,
+      "issues": [],
+      "module": true,
+      "stylesheet": true,
       "snapshot": true,
       "canonical": "https://localpintu.com/blogs/kitchen-chimney-repair-and-cleaning-jaipur-grease-and-weak-suction/"
     },
@@ -462,12 +357,9 @@
       "url": "https://localpintu.com/blogs/best-kitchen-chimney-service-jaipur-compare-service-quotes/",
       "slug": "best-kitchen-chimney-service-jaipur-compare-service-quotes",
       "status": 200,
-      "issues": [
-        "missing module",
-        "missing stylesheet"
-      ],
-      "module": false,
-      "stylesheet": false,
+      "issues": [],
+      "module": true,
+      "stylesheet": true,
       "snapshot": true,
       "canonical": "https://localpintu.com/blogs/best-kitchen-chimney-service-jaipur-compare-service-quotes/"
     },
@@ -735,10 +627,8 @@
       "url": "https://localpintu.com/blogs/geyser-service-in-jaipur/",
       "slug": "geyser-service-in-jaipur",
       "status": 200,
-      "issues": [
-        "missing module"
-      ],
-      "module": false,
+      "issues": [],
+      "module": true,
       "stylesheet": true,
       "snapshot": true,
       "canonical": "https://localpintu.com/blogs/geyser-service-in-jaipur/"
@@ -747,10 +637,8 @@
       "url": "https://localpintu.com/blogs/water-purifier-installation-near-me/",
       "slug": "water-purifier-installation-near-me",
       "status": 200,
-      "issues": [
-        "missing module"
-      ],
-      "module": false,
+      "issues": [],
+      "module": true,
       "stylesheet": true,
       "snapshot": true,
       "canonical": "https://localpintu.com/blogs/water-purifier-installation-near-me/"
@@ -759,10 +647,8 @@
       "url": "https://localpintu.com/blogs/microwave-repair-near-me-jaipur/",
       "slug": "microwave-repair-near-me-jaipur",
       "status": 200,
-      "issues": [
-        "missing module"
-      ],
-      "module": false,
+      "issues": [],
+      "module": true,
       "stylesheet": true,
       "snapshot": true,
       "canonical": "https://localpintu.com/blogs/microwave-repair-near-me-jaipur/"
@@ -771,10 +657,8 @@
       "url": "https://localpintu.com/blogs/refrigerator-repair-near-me/",
       "slug": "refrigerator-repair-near-me",
       "status": 200,
-      "issues": [
-        "missing module"
-      ],
-      "module": false,
+      "issues": [],
+      "module": true,
       "stylesheet": true,
       "snapshot": true,
       "canonical": "https://localpintu.com/blogs/refrigerator-repair-near-me/"
@@ -803,10 +687,8 @@
       "url": "https://localpintu.com/blogs/geyser-installation-in-jaipur/",
       "slug": "geyser-installation-in-jaipur",
       "status": 200,
-      "issues": [
-        "missing module"
-      ],
-      "module": false,
+      "issues": [],
+      "module": true,
       "stylesheet": true,
       "snapshot": true,
       "canonical": "https://localpintu.com/blogs/geyser-installation-in-jaipur/"
@@ -815,10 +697,8 @@
       "url": "https://localpintu.com/blogs/ro-repair-in-jaipur/",
       "slug": "ro-repair-in-jaipur",
       "status": 200,
-      "issues": [
-        "missing module"
-      ],
-      "module": false,
+      "issues": [],
+      "module": true,
       "stylesheet": true,
       "snapshot": true,
       "canonical": "https://localpintu.com/blogs/ro-repair-in-jaipur/"
@@ -827,10 +707,8 @@
       "url": "https://localpintu.com/blogs/fridge-repair-in-jaipur/",
       "slug": "fridge-repair-in-jaipur",
       "status": 200,
-      "issues": [
-        "missing module"
-      ],
-      "module": false,
+      "issues": [],
+      "module": true,
       "stylesheet": true,
       "snapshot": true,
       "canonical": "https://localpintu.com/blogs/fridge-repair-in-jaipur/"
@@ -839,10 +717,8 @@
       "url": "https://localpintu.com/blogs/washing-machine-repair-near-me/",
       "slug": "washing-machine-repair-near-me",
       "status": 200,
-      "issues": [
-        "missing module"
-      ],
-      "module": false,
+      "issues": [],
+      "module": true,
       "stylesheet": true,
       "snapshot": true,
       "canonical": "https://localpintu.com/blogs/washing-machine-repair-near-me/"
@@ -851,10 +727,8 @@
       "url": "https://localpintu.com/blogs/ac-repair-near-me-jaipur/",
       "slug": "ac-repair-near-me-jaipur",
       "status": 200,
-      "issues": [
-        "missing module"
-      ],
-      "module": false,
+      "issues": [],
+      "module": true,
       "stylesheet": true,
       "snapshot": true,
       "canonical": "https://localpintu.com/blogs/ac-repair-near-me-jaipur/"
@@ -863,10 +737,8 @@
       "url": "https://localpintu.com/blogs/ro-uninstallation-near-me/",
       "slug": "ro-uninstallation-near-me",
       "status": 200,
-      "issues": [
-        "missing module"
-      ],
-      "module": false,
+      "issues": [],
+      "module": true,
       "stylesheet": true,
       "snapshot": true,
       "canonical": "https://localpintu.com/blogs/ro-uninstallation-near-me/"
@@ -875,10 +747,8 @@
       "url": "https://localpintu.com/blogs/geyser-installation-in-mansarovar/",
       "slug": "geyser-installation-in-mansarovar",
       "status": 200,
-      "issues": [
-        "missing module"
-      ],
-      "module": false,
+      "issues": [],
+      "module": true,
       "stylesheet": true,
       "snapshot": true,
       "canonical": "https://localpintu.com/blogs/geyser-installation-in-mansarovar/"
@@ -887,10 +757,8 @@
       "url": "https://localpintu.com/blogs/window-ac-uninstallation-jaipur/",
       "slug": "window-ac-uninstallation-jaipur",
       "status": 200,
-      "issues": [
-        "missing module"
-      ],
-      "module": false,
+      "issues": [],
+      "module": true,
       "stylesheet": true,
       "snapshot": true,
       "canonical": "https://localpintu.com/blogs/window-ac-uninstallation-jaipur/"
@@ -909,10 +777,8 @@
       "url": "https://localpintu.com/blogs/double-door-refrigerator-repair-near-me/",
       "slug": "double-door-refrigerator-repair-near-me",
       "status": 200,
-      "issues": [
-        "missing module"
-      ],
-      "module": false,
+      "issues": [],
+      "module": true,
       "stylesheet": true,
       "snapshot": true,
       "canonical": "https://localpintu.com/blogs/double-door-refrigerator-repair-near-me/"
@@ -921,10 +787,8 @@
       "url": "https://localpintu.com/blogs/ac-service-in-jaipur/",
       "slug": "ac-service-in-jaipur",
       "status": 200,
-      "issues": [
-        "missing module"
-      ],
-      "module": false,
+      "issues": [],
+      "module": true,
       "stylesheet": true,
       "snapshot": true,
       "canonical": "https://localpintu.com/blogs/ac-service-in-jaipur/"
@@ -933,10 +797,8 @@
       "url": "https://localpintu.com/blogs/washing-machine-service-in-jaipur/",
       "slug": "washing-machine-service-in-jaipur",
       "status": 200,
-      "issues": [
-        "missing module"
-      ],
-      "module": false,
+      "issues": [],
+      "module": true,
       "stylesheet": true,
       "snapshot": true,
       "canonical": "https://localpintu.com/blogs/washing-machine-service-in-jaipur/"
@@ -945,10 +807,8 @@
       "url": "https://localpintu.com/blogs/washing-machine-repair-vaishali-nagar/",
       "slug": "washing-machine-repair-vaishali-nagar",
       "status": 200,
-      "issues": [
-        "missing module"
-      ],
-      "module": false,
+      "issues": [],
+      "module": true,
       "stylesheet": true,
       "snapshot": true,
       "canonical": "https://localpintu.com/blogs/washing-machine-repair-vaishali-nagar/"
@@ -967,10 +827,8 @@
       "url": "https://localpintu.com/blogs/ro-service-near-me-jaipur/",
       "slug": "ro-service-near-me-jaipur",
       "status": 200,
-      "issues": [
-        "missing module"
-      ],
-      "module": false,
+      "issues": [],
+      "module": true,
       "stylesheet": true,
       "snapshot": true,
       "canonical": "https://localpintu.com/blogs/ro-service-near-me-jaipur/"
@@ -1179,10 +1037,8 @@
       "url": "https://localpintu.com/blogs/washing-machine-repair-in-jaipur/",
       "slug": "washing-machine-repair-in-jaipur",
       "status": 200,
-      "issues": [
-        "missing module"
-      ],
-      "module": false,
+      "issues": [],
+      "module": true,
       "stylesheet": true,
       "snapshot": true,
       "canonical": "https://localpintu.com/blogs/washing-machine-repair-in-jaipur/"
@@ -1311,10 +1167,8 @@
       "url": "https://localpintu.com/blogs/ro-installation/",
       "slug": "ro-installation",
       "status": 200,
-      "issues": [
-        "missing module"
-      ],
-      "module": false,
+      "issues": [],
+      "module": true,
       "stylesheet": true,
       "snapshot": true,
       "canonical": "https://localpintu.com/blogs/ro-installation/"

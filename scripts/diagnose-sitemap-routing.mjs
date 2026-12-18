@@ -22,7 +22,7 @@ const sitemap = await sitemapResponse.text();
 const blogSitemapResponse = await fetch(`${origin}/blog-sitemap.xml`, { signal: AbortSignal.timeout(20000) });
 const blogSitemap = await blogSitemapResponse.text();
 const allUrls = [...sitemap.matchAll(/<loc>(https:\/\/localpintu\.com(?:\/[^<]*)?)<\/loc>/g)].map(match => match[1]);
-const blogUrls = allUrls.filter(url => /\/blogs\/[^/]+\/$/.test(new URL(url).pathname));
+const blogUrls = [...blogSitemap.matchAll(/<loc>(https:\/\/localpintu\.com\/blogs\/[^<]+)<\/loc>/g)].map(match => match[1]);
 const serviceUrls = allUrls.filter(url => url.includes("/services/"));
 
 const blogRows = [];

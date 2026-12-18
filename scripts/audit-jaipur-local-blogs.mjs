@@ -66,9 +66,7 @@ async function checkBuiltApplianceGuide({ article, html, slug, canonical, schema
   const anchors = [article, html.match(/<nav aria-label="In this guide">[\s\S]*?<\/nav>/)?.[0] || ""]
     .flatMap(section => Array.from(section.matchAll(/href="#([^"]+)"/g), match => match[1]));
   check(anchors.length > 0 && anchors.every(anchor => ids.filter(id => id === anchor).length === 1), "Missing or ambiguous contents anchor");
-  for (const sitemap of [mainSitemap, blogSitemap]) {
-    check(sitemap.text.split(`<loc>${canonical}</loc>`).length === 2, "Canonical is missing or repeated in a sitemap");
-  }
+  check(blogSitemap.text.split(`<loc>${canonical}</loc>`).length === 2, "Canonical is missing or repeated in blog-sitemap.xml");
   const category = article.match(/href="\/applications\/appliance-repair\/?\?category=([a-z-]+)"/)?.[1];
   const [introHeading, openingAnswer] = blogBlocks(saved?.content);
   const renderedCopy = unescapeHtml(article.replace(/<[^>]+>/g, " ").replace(/\s+/g, " "));
@@ -143,7 +141,7 @@ for (const slug of slugs) {
 
   if (applianceGuides) check(journalSlugs.has(slug), "Missing from journal");
   else if (live) check(publicSlugs.has(slug), "Missing from public API");
-  check(mainSitemap.status === 200 && mainSitemap.text.includes(`<loc>${canonical}</loc>`), "Missing from main sitemap");
+  check(blogSitemap.status === 200 && blogSitemap.text.includes(`<loc>${canonical}</loc>`), "Missing from blog sitemap");
   check(blogSitemap.status === 200 && blogSitemap.text.includes(`<loc>${canonical}</loc>`), "Missing from blog sitemap");
   check(blogSitemap.text.split("</url>").some(entry => entry.includes(`<loc>${canonical}</loc>`) &&
     entry.includes(`<image:loc>${site}/blog-images/${slug}-1200.webp</image:loc>`)), "Article cover missing from blog sitemap");

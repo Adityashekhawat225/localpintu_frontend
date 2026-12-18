@@ -1,4 +1,4 @@
-const xml = await (await fetch("https://localpintu.com/sitemap.xml")).text();
+const xml = await (await fetch("https://localpintu.com/blog-sitemap.xml")).text();
 const urls = [...xml.matchAll(/<loc>(https:\/\/localpintu\.com\/blogs\/[^<]+)<\/loc>/g)].map(match => match[1]);
 const bad = [];
 for (const url of urls) {

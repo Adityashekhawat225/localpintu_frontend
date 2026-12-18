@@ -14,7 +14,7 @@ async function main() {
   const [{ blog }, pageResponse, sitemapResponse] = await Promise.all([
     request(`${api}/blogs/slug/${slug}`).then(response => response.json()),
     request(targetUrl),
-    request(`${site}/sitemap.xml`),
+    request(`${site}/blog-sitemap.xml`),
   ]);
   requireMatch(blog?.slug === slug && blog?.isActive !== false, "RO installation article is missing or inactive.");
   requireMatch(blog.metaTitle === "RO Installation in Jaipur | LocalPintu", "RO blog SEO title drifted.");
@@ -38,8 +38,8 @@ async function main() {
 
   const entry = sitemap.split("</url>").find(row => row.includes(`<loc>${canonicalUrl}</loc>`)) || "";
   const lastmod = entry.match(/<lastmod>([^<]+)<\/lastmod>/)?.[1] || "";
-  requireMatch(Boolean(entry), "RO article is missing from sitemap.xml.");
-  requireMatch(!sitemap.includes("<loc>https://localpintu.com/blogs/ro-installation-service-jaipur</loc>"), "Duplicate RO installation URL reappeared in sitemap.xml.");
+  requireMatch(Boolean(entry), "RO article is missing from blog-sitemap.xml.");
+  requireMatch(!sitemap.includes("<loc>https://localpintu.com/blogs/ro-installation-service-jaipur</loc>"), "Duplicate RO installation URL reappeared in blog-sitemap.xml.");
   const modified = new Date(blog.updatedAt || blog.createdAt);
   const lastmodDate = new Date(lastmod);
   requireMatch(lastmod && !Number.isNaN(lastmodDate.getTime()), "RO sitemap lastmod is missing or invalid.");

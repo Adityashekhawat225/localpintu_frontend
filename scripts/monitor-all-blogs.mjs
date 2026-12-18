@@ -20,9 +20,9 @@ const [mainXml, blogXml] = await Promise.all([readPage("/sitemap.xml"), readPage
 const urls = urlsFor(mainXml);
 const blogs = urlsFor(blogXml);
 const active = new Set(blogs);
-check(urls.length === Number(process.env.SEO_EXPECTED_CANONICAL_PAGES || 132) && new Set(urls).size === urls.length, "Unexpected or duplicate main sitemap URLs");
+check(urls.length === Number(process.env.SEO_EXPECTED_CANONICAL_PAGES || 14) && new Set(urls).size === urls.length, "Unexpected or duplicate main sitemap URLs");
 check(blogs.length === Number(process.env.SEO_EXPECTED_BLOG_PAGES || 117) && active.size === blogs.length, "Unexpected or duplicate blog sitemap URLs");
-check(urls.filter(url => url.startsWith(origin + "/blogs/") && url !== origin + "/blogs/").sort().join("\n") === [...active].sort().join("\n"), "Main and blog sitemaps disagree");
+check(urls.every(url => !url.startsWith(origin + "/blogs/")), "Main sitemap unexpectedly contains blog article URLs");
 
 const titles = new Map();
 for (const url of urls) {

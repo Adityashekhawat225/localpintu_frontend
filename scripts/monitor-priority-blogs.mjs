@@ -15,7 +15,7 @@ const fetchOk = async (url) => {
 };
 const assert = (condition, message) => { if (!condition) throw new Error(message); };
 const listingPromise = fetchOk(`${api}/blogs`).then((response) => response.json());
-const sitemapPromise = fetchOk(`${site}/sitemap.xml`).then((response) => response.text());
+const sitemapPromise = fetchOk(`${site}/blog-sitemap.xml`).then((response) => response.text());
 const robotsPromise = fetchOk(`${site}/robots.txt`).then((response) => response.text());
 const listing = await listingPromise;
 const sitemap = await sitemapPromise;

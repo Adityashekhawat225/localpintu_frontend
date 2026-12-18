@@ -20,7 +20,7 @@ assert.ok(!xml.includes("disabled") && !xml.includes("Invalid Date"));
 const aliasXml = sitemapXml({ services: [], blogs: [
   { slug: "best-washing-machine-repair-service-in-jaipur" },
   { slug: "washing-machine-repair-in-jaipur" },
-], site: "https://localpintu.com" });
+], site: "https://localpintu.com", includeBlogs: true });
 assert.ok(!aliasXml.includes("best-washing-machine-repair-service-in-jaipur"));
 assert.ok(aliasXml.includes("/blogs/washing-machine-repair-in-jaipur/</loc>"));
 assert.throws(() => sitemapXml({ services: [{ slug: "../unsafe" }], blogs: [], site: "https://localpintu.com" }));
