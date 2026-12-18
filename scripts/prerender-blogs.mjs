@@ -42,7 +42,10 @@ ${seo.imageUrl && seo.imageSrcSet ? `<link rel="preload" as="image" href="${esca
   output = output.replace("</head>", `${contactPolish}</head>`);
   const isDriverGuide = data.blog?.category === "Driver Service";
   const isStaticAppliance = hasJaipurApplianceCover(data.slug) || setupPlanSlugs(data.slug);
-  if (data.slug === "ro-installation" || isPrioritySeoBlog(data.slug) || isDriverGuide || isStaticAppliance) {
+  // Keep the shared storefront bundle for every blog so the static snapshot
+  // upgrades to the complete React BlogDetails/Nav/Footer experience.
+  const stripLegacySnapshotAssets = false;
+  if (stripLegacySnapshotAssets && (data.slug === "ro-installation" || isPrioritySeoBlog(data.slug) || isDriverGuide || isStaticAppliance)) {
     // This article is already rendered as complete HTML. Avoid loading the full SPA
     // over it; preserve lightweight blog conversion and page-view analytics.
     output = output
@@ -51,7 +54,7 @@ ${seo.imageUrl && seo.imageSrcSet ? `<link rel="preload" as="image" href="${esca
       .replace(/\s*<link\b[^>]*rel="preload"[^>]*as="image"[^>]*href="\/localpintu-brand-v3\.webp"[^>]*>/gi, "")
       .replace("</body>", `<script>window.gtag&&window.gtag("event","view_blog_article",${serializeSchema({ blog_slug: data.slug, blog_title: data.blog?.title })});document.addEventListener("click",function(event){var link=event.target.closest("[data-blog-event]");if(link&&window.gtag)window.gtag("event",link.dataset.blogEvent,{blog_slug:${JSON.stringify(data.slug)}});});</script></body>`);
   }
-  if (isDriverGuide || isStaticAppliance) {
+  if (stripLegacySnapshotAssets && (isDriverGuide || isStaticAppliance)) {
     output = output.replace(/\s*<link\b[^>]*rel="stylesheet"[^>]*href="\/assets\/[^"]+"[^>]*>/gi, "");
   }
   if (getMovingGuide(data.slug)) {

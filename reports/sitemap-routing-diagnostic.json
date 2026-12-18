@@ -1,0 +1,41 @@
+{
+  "checkedAt": "2026-12-18T05:18:48.589Z",
+  "sitemap": {
+    "status": 200,
+    "totalUrls": 132,
+    "blogUrls": 117,
+    "serviceUrls": 6,
+    "blogSitemap": {
+      "status": 200,
+      "urls": 117
+    }
+  },
+  "blogAudit": {
+    "checked": 117,
+    "bad": 0,
+    "rows": []
+  },
+  "examples": {
+    "blog": {
+      "url": "https://localpintu.com/blogs/washing-machine-drum-repair/",
+      "status": 200,
+      "location": "",
+      "canonical": "https://localpintu.com/blogs/washing-machine-drum-repair/",
+      "title": "Washing Machine Drum Repair | LocalPintu",
+      "isBlogSnapshot": true,
+      "hasArticle": true,
+      "isServiceLanding": false
+    },
+    "service": {
+      "url": "https://localpintu.com/services/washing-machine-repair-jaipur/",
+      "status": 200,
+      "location": "",
+      "canonical": "https://localpintu.com/services/washing-machine-repair-jaipur/",
+      "title": "Book Washing Machine Repair in Jaipur | LocalPintu",
+      "isBlogSnapshot": false,
+      "hasArticle": false,
+      "isServiceLanding": true
+    }
+  },
+  "conclusion": "Blog sitemap URLs resolve to blog snapshots. Service URLs resolve to service landing pages by design; they are different URL types, not blog redirects."
+}
